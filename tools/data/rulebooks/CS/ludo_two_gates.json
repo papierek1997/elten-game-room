@@ -146,16 +146,16 @@
           "cs": "D: přečti, kdo házel naposledy a s jakým výsledkem."
         },
         {
-          "cs": "V: procházej své figurky, když hraješ."
+          "cs": "V: prohlédnout vlastní figurky během hry, seskupené podle polohy."
         },
         {
-          "cs": "Shift+V: procházej všechny figurky v pořadí polí dráhy, potom cílových drah, základen a cíle. Figurky jednoho hráče stojící spolu tvoří jednu položku s počtem a blokáda je označena."
+          "cs": "Shift+V: prohlédnout figurky všech hráčů podle polí dráhy, potom v cílových drahách, základnách a cíli. U skupin se uvádí počet figurek a případná blokáda."
         },
         {
-          "cs": "P: když hraješ, přečti pozice svých figurek, které ještě nejsou v cíli, včetně těch v základnách."
+          "cs": "P: během hry přečíst polohy vlastních figurek a jejich počty v základnách a v cíli."
         },
         {
-          "cs": "Shift+P: přečti pozice soupeřových figurek, které ještě nejsou v cíli, včetně těch v základnách; při sledování hry figurek všech hráčů."
+          "cs": "Shift+P: přečíst polohy a počty figurek soupeřů, při sledování hry všech hráčů."
         },
         {
           "cs": "S: přečti, kolik figurek dovedl každý hráč do cíle."

@@ -17,9 +17,11 @@ own_pawn_list = ludo_shortcuts.find { |shortcut| shortcut.key == "v" && shortcut
 all_pawn_list = ludo_shortcuts.find { |shortcut| shortcut.key == "v" && shortcut.modifiers == [:shift] }
 assert(own_pawns_shortcut&.message == "Alice: In base: 4.", "Ludo P does not group base pawns")
 assert(opponent_pawns_shortcut&.message.to_s.include?("Bob: In base: 4"), "Ludo Shift+P does not report opposing pawn positions")
-assert(own_pawn_list&.kind == :browse && own_pawn_list.choices.map(&:label) == ["Alice, base"] * 4, "Ludo V does not expose one own pawn per row")
-assert(all_pawn_list&.kind == :browse && all_pawn_list.choices.length == 16, "Ludo Shift+V does not expose every pawn in one list")
-assert(all_pawn_list.choices.first.label == "Alice, base", "Ludo Shift+V does not identify the owner before its position")
+assert(own_pawn_list&.kind == :browse && own_pawn_list.choices.map(&:label) == ["Alice, base, 4 pawns"], "Ludo V does not group waiting pawns")
+assert(all_pawn_list&.kind == :browse && all_pawn_list.choices.map(&:label) == ludo_players.map { |name| "#{name}, base, 4 pawns" },
+  "Ludo Shift+V does not account for all pawns by owner and position")
+assert(ludo_shortcuts.find { |shortcut| shortcut.key == "s" }.label == "read how many pawns each player has at the finish",
+  "Ludo S help says it counts remaining pawns")
 ludo_waiting_surface = ludo.surface_spec(ludo_replay, "Alice")
 ludo_track_spec = ludo_waiting_surface
 assert(ludo_track_spec.is_a?(GameSurfaces::PawnTrackSpec), "Ludo still exposes a spatial board")

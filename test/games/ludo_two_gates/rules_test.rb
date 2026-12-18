@@ -93,7 +93,11 @@ history = []
 game.send(:apply_pawn_move_index!, cap, "Alice", 0, 4, 900, history)
 assert(cap[:pawns][1][5] == -1, "Captured pawn did not return to its base")
 assert(game.send(:pawn_status_labels, cap, 1) == ["In base 1: 4", "In base 2: 4"], "Captured pawn did not go back to the base it came from")
-assert(history.any? { |e| e.kind == :capture && e.text == "Alice sent a pawn belonging to Bob back to the base." }, "Capture was not announced")
+capture = history.find { |entry| entry.kind == :capture }
+assert(capture&.text == "Alice sent a pawn belonging to Bob back to base 2." && capture.value[:captured_base] == 2,
+  "Capture did not identify the base to which the pawn returned")
+assert(game.send(:displayed_capture, "Alice", "Bob", capture.value) ==
+  "Alice: captured a pawn of Bob on track 70; back to base 2.", "Capture feedback lost its destination base")
 
 # Gate squares are safe, including the second gates.
 safe = game.send(:initial_state, players, game.default_options)

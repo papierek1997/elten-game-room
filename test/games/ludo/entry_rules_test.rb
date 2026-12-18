@@ -9,6 +9,7 @@ assert(exit_options.map(&:label) == ["A 6 allows leaving the base", "A 1 allows 
 catalog = GameRoomLocalization::Catalog.new(File.binread(File.expand_path("../../../locale/PL.mo", __dir__)))
 assert(exit_options.map { |option| catalog.translate(option.label) } == ["Szóstka pozwala wyjść z bazy", "Jedynka pozwala wyjść z bazy"], "Exit checkboxes did not receive the requested Polish names")
 assert(defaults["enter_on_one"] == true, "New tables do not default to exit on one")
+assert(!game.option_visible?(exit_options.last, {"enter_on_six" => false}), "Irrelevant exit-on-one checkbox stays visible")
 [{}, {"enter_on_one" => false}, {"enter_on_one" => true}, {"enter_on_six" => false, "enter_on_one" => false}].each do |options|
   session = {"options" => JSON.generate(options)}
   [1, 2, 6].each do |roll|
@@ -33,7 +34,9 @@ assert(names.first(3) == ["Alice, track 3", "Alice, track 5", "Bob, track 14"], 
 game.board_presentation_preferences = {"player_labels" => "colours"}
 colours = game.send(:all_pawn_browse_choices, replay.state).map(&:label)
 assert(colours.first(3) == ["red, track 3", "red, track 5", "blue, track 14"], "Colour-to-seat mapping changed")
-assert(colours.size == 16, "Overlapping/base entries were removed")
+assert(colours == ["red, track 3", "red, track 5", "blue, track 14", "red, base",
+  "blue, base, 3 pawns", "yellow, base, 4 pawns", "green, base, 4 pawns", "red, finish"],
+  "Grouped positions lost pawns or changed their order: #{colours.inspect}")
 shortcuts = game.game_shortcuts(replay, "Bob")
 assert(shortcuts.find { |key| key.key == "1" }.message.start_with?("blue:"), "Digit one stopped describing the viewer")
 assert(shortcuts.find { |key| key.key == "c" && key.modifiers.empty? }.message.include?("Alice, red; Bob, blue"), "Colour map lost names")

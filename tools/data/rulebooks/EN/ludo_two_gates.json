@@ -146,16 +146,16 @@
           "en": "D: read who rolled last and the result."
         },
         {
-          "en": "V: browse your pawns while you are playing."
+          "en": "V: browse your pawns while playing, grouped by position."
         },
         {
-          "en": "Shift+V: browse all pawns in track order, then home lanes, bases and the finish. Pawns of one player standing together form one entry with their number, and a blockade is named."
+          "en": "Shift+V: browse everyone's pawns by track square, then home lanes, bases and the finish. Groups give the number of pawns and indicate blockades."
         },
         {
-          "en": "P: while playing, read your unfinished pawns, including those in your bases."
+          "en": "P: while playing, hear your pawns' positions and the numbers in your bases and at the finish."
         },
         {
-          "en": "Shift+P: read your opponents' unfinished pawns, including those in their bases; when observing, read every player's."
+          "en": "Shift+P: hear your opponents' pawn positions and counts; as a spectator, hear those of all players."
         },
         {
           "en": "S: read how many pawns each player has brought to the finish."

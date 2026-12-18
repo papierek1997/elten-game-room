@@ -768,15 +768,23 @@ msgstr "%{minimum} až %{maximum}"
 msgid "%{mode}: started %{started}, completed %{completed}"
 msgstr ""
 
-#: games/ludo.rb:580
+#: games/ludo.rb:589
+msgid "%{move}; breaks a blockade"
+msgstr "%{move}; ruší blokádu"
+
+#: games/ludo.rb:582
 msgid "%{move}; captures an opposing pawn"
 msgstr "%{move}; vyhodí soupeřovu figurku"
 
-#: games/ludo.rb:582
+#: games/ludo.rb:592
+msgid "%{move}; forms a blockade"
+msgstr "%{move}; tvoří blokádu"
+
+#: games/ludo.rb:584
 msgid "%{move}; opposing pawns captured: %{count}"
 msgstr "%{move}; počet vyhozených soupeřových figurek: %{count}"
 
-#: games/ludo.rb:584
+#: games/ludo.rb:586
 msgid "%{move}; safe field"
 msgstr "%{move}; bezpečné pole"
 
@@ -915,14 +923,14 @@ msgstr "%{piece} z pole %{from} na %{to}."
 msgid "%{piece}; %{cell}"
 msgstr "%{piece}; %{cell}"
 
-#: games/ludo_two_gates.rb:105
+#: games/ludo.rb:653
 msgid "%{place}, %{count} pawn"
 msgid_plural "%{place}, %{count} pawns"
 msgstr[0] "%{place}, %{count} figurka"
 msgstr[1] "%{place}, %{count} figurky"
 msgstr[2] "%{place}, %{count} figurek"
 
-#: games/ludo_two_gates.rb:107
+#: games/ludo.rb:655
 msgid "%{place}, blockade"
 msgstr "%{place}, blokáda"
 
@@ -1680,7 +1688,7 @@ msgstr ""
 msgid "%{player} has no legal move; the turn is passed."
 msgstr "Hráč %{player} nemá žádný přípustný tah; na řadě je další hráč."
 
-#: games/ludo.rb:703
+#: games/ludo.rb:719
 msgid "%{player} has no legal pawn move."
 msgstr "Hráč %{player} nemá žádný povolený tah figurkou."
 
@@ -1889,7 +1897,7 @@ msgstr "Hráč %{player} opustil vězení."
 msgid "%{player} left the room."
 msgstr "Hráč %{player} opustil místnost."
 
-#: games/base/round_tournament.rb:61 games/categories/membership.rb:177 games/ludo.rb:446 games/ludo.rb:504 games/quiz_party/reduction.rb:262
+#: games/base/round_tournament.rb:61 games/categories/membership.rb:177 games/ludo.rb:448 games/ludo.rb:506 games/quiz_party/reduction.rb:262
 msgid "%{player} left this game."
 msgstr "%{player} opouští hru."
 
@@ -1990,14 +1998,14 @@ msgstr "%{player} přesunul figuru %{piece} z %{from} na %{to} a sebral figuru %
 msgid "%{player} moved %{piece} from %{from} to %{to}."
 msgstr "%{player} přesouvá figuru %{piece} z %{from} na %{to}."
 
-#: games/ludo_two_gates.rb:123
+#: games/ludo_two_gates.rb:111
 msgid "%{player} moved a pawn from %{from} to %{to}."
 msgstr "Hráč %{player} přesunul figurku: %{from}, nyní %{to}."
 
 msgid "%{player} moved from %{from} to %{to}."
 msgstr "Hráč %{player} se přesunul z %{from} na %{to}."
 
-#: games/ludo.rb:777
+#: games/ludo.rb:793
 msgid "%{player} moved pawn %{pawn} from %{from} to %{to}."
 msgstr "Hráč %{player} přesunul figurku %{pawn} z %{from} na %{to}."
 
@@ -2533,7 +2541,7 @@ msgctxt "cat_head_tail"
 msgid "%{player} rolled %{roll} and now has %{points} points in this turn."
 msgstr "Hráč %{player} hodil %{roll}. Body v tomto tahu: %{points}."
 
-#: games/ludo.rb:493 games/ludo.rb:688
+#: games/ludo.rb:495 games/ludo.rb:704
 msgid "%{player} rolled %{value}."
 msgstr "Hráč %{player} hodil %{value}."
 
@@ -2702,11 +2710,15 @@ msgstr "Hráč %{player} prodává všechny budovy ve skupině %{group}."
 msgid "%{player} sent %{count} opposing pawns back to their base."
 msgstr "%{player} poslal figurky soupeřů zpět na jejich základny. Počet figurek: %{count}."
 
+#: games/ludo_two_gates.rb:115
+msgid "%{player} sent a pawn belonging to %{opponent} back to base %{base}."
+msgstr "Hráč %{player} vyhodil figurku hráče %{opponent} zpět na základnu %{base}."
+
 #: games/ludo_two_gates.rb:127
 msgid "%{player} sent a pawn belonging to %{opponent} back to the base."
 msgstr "Hráč %{player} poslal figurku hráče %{opponent} zpět na základnu."
 
-#: games/ludo.rb:783
+#: games/ludo.rb:799
 msgid "%{player} sent pawn %{pawn} belonging to %{opponent} back to the base."
 msgstr "Hráč %{player} poslal figurku %{pawn} hráče %{opponent} zpět na základnu."
 
@@ -2953,7 +2965,7 @@ msgstr[2] ""
 msgid "%{player} wins the challenge."
 msgstr "%{player} vyhrává výzvu."
 
-#: games/ludo.rb:350
+#: games/ludo.rb:351
 msgid "%{player} wins the game."
 msgstr "Hráč %{player} vyhrává hru."
 
@@ -3040,7 +3052,7 @@ msgstr "Hráč %{player} vyhrál aukci nemovitosti %{property} za %{amount}."
 msgid "%{player} won the game with %{points} points."
 msgstr "Hráč %{player} vyhrál hru s bodovým ziskem %{points}."
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:577 games/base.rb:700 games/categories.rb:989 games/dealt_card_game.rb:189 games/ludo.rb:222 games/ludo.rb:508 games/mille_bornes/presentation.rb:126 games/public_event_replay.rb:215 games/quiz_party.rb:838 games/rummy.rb:591
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:577 games/base.rb:700 games/categories.rb:989 games/dealt_card_game.rb:189 games/ludo.rb:222 games/ludo.rb:510 games/mille_bornes/presentation.rb:126 games/public_event_replay.rb:215 games/quiz_party.rb:838 games/rummy.rb:591
 msgid "%{player} won the game."
 msgstr "Hráč %{player} vyhrál hru."
 
@@ -3158,7 +3170,7 @@ msgctxt "cat_head_tail"
 msgid "%{player}, %{dice}, %{points} points."
 msgstr "Hráč %{player}, %{dice}, body: %{points}."
 
-#: games/cat_head_tail.rb:466 games/ludo.rb:365
+#: games/cat_head_tail.rb:466 games/ludo.rb:366
 msgid "%{player}, %{dice}."
 msgstr "Hráč %{player}, %{dice}."
 
@@ -3167,15 +3179,15 @@ msgctxt "cat_head_tail"
 msgid "%{player}, %{dice}."
 msgstr "Hráč %{player}, %{dice}."
 
-#: games/ludo.rb:515
+#: games/ludo.rb:517
 msgid "%{player}, %{from} %{to}."
 msgstr "%{player}, %{from} %{to}."
 
-#: games/ludo.rb:573
+#: games/ludo.rb:575
 msgid "%{player}, %{from}; will move to %{to}"
 msgstr "%{player}, %{from}; nová pozice: %{to}"
 
-#: games/ludo.rb:637 games/ludo_two_gates.rb:102
+#: games/ludo.rb:649
 msgid "%{player}, %{position}"
 msgstr "%{player}, %{position}"
 
@@ -3191,7 +3203,7 @@ msgstr "Hráč %{player}, nasbíráno %{collected}, přiděleno %{points}."
 msgid "%{player}, collected %{collected}, lost %{points}."
 msgstr "Hráč %{player}, získáno %{collected}, ztraceno %{points}."
 
-#: games/ludo_two_gates.rb:112
+#: games/ludo_two_gates.rb:99
 msgid "%{player}, from %{from} to %{to}."
 msgstr "%{player}, %{from}, nyní %{to}."
 
@@ -3286,7 +3298,7 @@ msgstr "Hráč %{player}: %{chips}"
 msgid "%{player}: %{count}"
 msgstr "%{player}: %{count}"
 
-#: games/ludo.rb:360
+#: games/ludo.rb:361
 msgid "%{player}: %{count} at the finish"
 msgstr "%{player}: v cíli %{count}"
 
@@ -3356,11 +3368,11 @@ msgstr "%{player}: %{points} bodů v tomto kole; celkem %{total}."
 msgid "%{player}: %{points} tournament points"
 msgstr "%{player}: %{points} turnajových bodů"
 
-#: games/ludo.rb:358 games/ludo.rb:660
+#: games/ludo.rb:359 games/ludo.rb:676
 msgid "%{player}: %{positions}"
 msgstr "%{player}: %{positions}"
 
-#: games/ludo.rb:319 games/ludo.rb:652 games/ludo_two_gates.rb:78
+#: games/ludo.rb:320 games/ludo.rb:667 games/ludo_two_gates.rb:78
 msgid "%{player}: %{positions}."
 msgstr "%{player}: %{positions}."
 
@@ -3434,9 +3446,13 @@ msgstr "%{player}: bingo pro %{goal}!"
 msgid "%{player}: captured %{opponent} on %{field}; back to the base."
 msgstr "%{player}: vyhozen %{opponent}, %{field}; zpět na základnu."
 
-#: games/ludo.rb:520
+#: games/ludo.rb:522
 msgid "%{player}: captured %{opponent}, %{from}; back to the base."
 msgstr "%{player}: vyhozen %{opponent}, %{from}; zpět na základnu."
+
+#: games/ludo_two_gates.rb:105
+msgid "%{player}: captured a pawn of %{opponent} on %{field}; back to base %{base}."
+msgstr "Hráč %{player} vyhodil figurku hráče %{opponent}: %{field}; zpět na základnu %{base}."
 
 #: games/monopoly/presentation.rb:272
 msgid "%{player}: cash %{cash}, net worth %{value}"
@@ -3481,7 +3497,7 @@ msgstr "%{player}: okruh %{lap} z %{laps}, políčko %{square} (%{name}), pírka
 msgid "%{player}: lap %{lap} of %{laps}, square %{square}, feathers: %{feathers}, cards: %{cards}."
 msgstr "%{player}: kolo %{lap} z %{laps}, políčko %{square}, pírka: %{feathers}, karty: %{cards}."
 
-#: games/ludo.rb:497
+#: games/ludo.rb:499
 msgid "%{player}: no legal move."
 msgstr "%{player}: žádný možný tah."
 
@@ -3545,7 +3561,7 @@ msgstr "Hráč %{player}: třetí nula."
 msgid "%{player}: this deal: %{points}; total: %{total}."
 msgstr "%{player}: za rozdání: %{points}; celkem: %{total}."
 
-#: games/ludo.rb:495
+#: games/ludo.rb:497
 msgid "%{player}: three consecutive sixes; end of turn."
 msgstr "%{player}: tři šestky za sebou; konec tahu."
 
@@ -3837,7 +3853,7 @@ msgstr "%{team}. Body: %{points}."
 msgid "%{team}: collected: %{collected}; recorded: %{awarded}."
 msgstr "%{team}: získáno: %{collected}; zapsáno: %{awarded}."
 
-#: games/ludo.rb:502
+#: games/ludo.rb:504
 msgid "%{text} Capture %{index} of %{count}."
 msgstr "%{text} Vyhození %{index} z %{count}."
 
@@ -6123,13 +6139,13 @@ msgstr "; požadovaná hodnota %{rank}"
 msgid "@: keep one selected die showing 2."
 msgstr "@: ponechte jednu vybranou kostku s hodnotou 2."
 
-#: games/ludo.rb:398
+#: games/ludo.rb:399
 msgid "A 1 allows leaving the base"
 msgstr "Jednička dovoluje opustit základnu"
 
 #: games/ludo.rb:54
 msgid "A 1 also allows leaving the base, without another roll"
-msgstr ""
+msgstr "Jednička umožňuje nasadit figurku, ale nedává další hod."
 
 msgid "A 2 doubles the total, except that an even total above 49 is halved. A jack skips the next player; with two players it therefore gives the same player another turn. A 4 reverses direction when at least three players remain."
 msgstr ""
@@ -6137,7 +6153,7 @@ msgstr ""
 msgid "A 2 may take your banked score to the limit without ending your turn. The check still waits until you finish the turn, by banking or rolling 1. If you bank a negative turn total and fall below the limit before that check, you have not triggered the final circuit."
 msgstr ""
 
-#: games/ludo.rb:397
+#: games/ludo.rb:398
 msgid "A 6 allows leaving the base"
 msgstr "Šestka dovoluje opustit základnu"
 
@@ -6150,7 +6166,7 @@ msgstr "K opuštění základny je potřeba hodit 6"
 
 #: games/ludo.rb:75
 msgid "A 6 is required to leave the base is on by default. A six lets you place a pawn on its entry square; it does not then advance another six squares. With this option off, any roll lets you enter the track."
-msgstr ""
+msgstr "Ve výchozím nastavení potřebuješ k nasazení šestku. Po šestce umístíš figurku na vstupní pole a dál ji tímto hodem neposouváš. Po vypnutí této volby můžeš nasadit po libovolném hodu."
 
 msgid "A 6 is required to leave the base: on by default. A six places a pawn on its entry field; it does not move it six fields further. When disabled, any roll allows entry. Roll again after a 6: on by default; disabling it passes the turn after the move even on a six."
 msgstr ""
@@ -8013,7 +8029,7 @@ msgstr "Tato volba je ve výchozím nastavení zapnutá. Získáš-li v kole vš
 msgid "All or nothing: taking every scoring item reverses your round score"
 msgstr "Všechno, nebo nic: získání všeho bodovaného obrátí znaménko výsledku kola"
 
-#: games/ludo.rb:341
+#: games/ludo.rb:342
 msgid "All pawns"
 msgstr "Všechny figurky"
 
@@ -8869,7 +8885,7 @@ msgstr "Na konci každý otevře své truhly, i vyřazení hráči. Pro každou 
 msgid "At the end, subtract each player's unused tile values. If someone emptied their rack with an empty bag, add the others' unused values to that player's score. With a blocked board there is no such bonus. Blanks cost zero. The highest adjusted score wins; equal highest scores share the result. Save only after submitting or cancelling the local draft."
 msgstr ""
 
-#: games/ludo.rb:600
+#: games/ludo.rb:609
 msgid "At the finish: %{count} of %{total} pawns"
 msgstr "Figurky v cíli: %{count} z %{total}"
 
@@ -18585,7 +18601,7 @@ msgstr "Hudba do her je připravená. Hudbu můžete zapnout v nastavení zvuků
 msgid "Game started: %{first} versus %{second}."
 msgstr "Hra začala: %{first} proti %{second}."
 
-#: games/base.rb:683 games/ludo.rb:491 lib/game_table_background.rb:129
+#: games/base.rb:683 games/ludo.rb:493 lib/game_table_background.rb:129
 msgid "Game started: %{players}."
 msgstr "Hra byla zahájena. Hráči: %{players}."
 
@@ -20206,7 +20222,7 @@ msgstr ""
 msgid "In base %{gate}: %{count}"
 msgstr "Na základně %{gate}: %{count}"
 
-#: games/ludo.rb:607
+#: games/ludo.rb:616
 msgid "In base: %{count}"
 msgstr "Na základně: %{count}"
 
@@ -25372,6 +25388,14 @@ msgstr "P: přečtěte polohy svých figurek mimo cíl, včetně těch v základ
 msgid "P: repeat the challenge instructions."
 msgstr ""
 
+#: games/generated/rulebooks/ludo.rb:35
+msgid "P: while playing, hear your pawns' positions and the numbers in your base and at the finish."
+msgstr "P: během hry přečíst polohy vlastních figurek a jejich počty v základně a v cíli."
+
+#: games/generated/rulebooks/ludo_two_gates.rb:48
+msgid "P: while playing, hear your pawns' positions and the numbers in your bases and at the finish."
+msgstr "P: během hry přečíst polohy vlastních figurek a jejich počty v základnách a v cíli."
+
 #: games/generated/rulebooks/ludo_two_gates.rb:48
 msgid "P: while playing, read your unfinished pawns, including those in your bases."
 msgstr "P: když hraješ, přečti pozice svých figurek, které ještě nejsou v cíli, včetně těch v základnách."
@@ -26185,11 +26209,11 @@ msgstr "Hráč %{player} vyhrává set."
 msgid "Player %{player}: tournament points %{points}, played %{played}, wins %{wins}, draws %{draws}, losses %{losses}"
 msgstr ""
 
-#: games/ludo.rb:328
+#: games/ludo.rb:329
 msgid "Player colours."
 msgstr "Barvy hráčů."
 
-#: games/ludo.rb:328
+#: games/ludo.rb:329
 msgid "Player names."
 msgstr "Jména hráčů."
 
@@ -26681,7 +26705,7 @@ msgstr ""
 
 #: games/ludo.rb:90
 msgid "Positions are read with the player first, followed by the square, without pawn numbers. Ctrl+C switches between player names and colours. C always reads who has each colour. Red, blue, yellow and green follow the fixed seats at the table. Your choice is saved on this computer for future tables; it does not change other people's settings or the game history."
-msgstr ""
+msgstr "Při čtení polohy zazní nejprve hráč a pak číslo pole, bez číslování figurek. Ctrl+C přepíná mezi jmény a barvami hráčů. C vždy oznámí, kdo má jakou barvu. Červená, modrá, žlutá a zelená odpovídají pevnému pořadí míst u stolu. Volba se ukládá v tomto počítači pro další stoly; nemění nastavení jiných hráčů ani historii hry."
 
 #: lib/krowa_word_proposals.rb:107
 msgid "Posting the proposal was not confirmed. Retry to check its status."
@@ -28844,7 +28868,7 @@ msgstr "Byla vrácena předchozí dvojice kamenů."
 
 #: games/ludo.rb:53
 msgid "Restrict rolls that allow leaving the base"
-msgstr ""
+msgstr "Omezit hody pro opuštění základny"
 
 #: games/krowa_support/leaderboards.rb:325
 msgid "Result"
@@ -29288,7 +29312,7 @@ msgstr "Nejdříve hoď kostkami"
 msgid "Roll the dice, set aside scoring dice and decide whether to bank your points or risk another roll."
 msgstr "Házej kostkami, odkládej ty bodované a rozhodni se, zda si body zapíšeš, nebo riskneš další hod."
 
-#: games/duck_racing_support/presentation.rb:209 games/ludo.rb:542
+#: games/duck_racing_support/presentation.rb:209 games/ludo.rb:544
 msgid "Roll the die"
 msgstr "Hoďte kostkou"
 
@@ -31192,6 +31216,10 @@ msgstr "Shift+P: zrušte připravenou skupinu karet."
 msgid "Shift+P: edit the draft."
 msgstr "Shift+P: upravte návrh."
 
+#: games/generated/rulebooks/ludo.rb:36 games/generated/rulebooks/ludo_two_gates.rb:49
+msgid "Shift+P: hear your opponents' pawn positions and counts; as a spectator, hear those of all players."
+msgstr "Shift+P: přečíst polohy a počty figurek soupeřů, při sledování hry všech hráčů."
+
 #: games/generated/rulebooks/ludo.rb:36
 msgid "Shift+P: read opponents' unfinished pawn positions, including their bases."
 msgstr "Shift+P: přečtěte pozice soupeřových figurek, které ještě nedošly do cíle, včetně těch na základnách."
@@ -31290,6 +31318,10 @@ msgstr "Shift+V: procházej všechny figurky v pořadí polí dráhy, potom cíl
 #: games/generated/rulebooks/balut.rb:28 games/generated/rulebooks/kosciane.rb:36
 msgid "Shift+V: browse another player's score sheet."
 msgstr ""
+
+#: games/generated/rulebooks/ludo.rb:34 games/generated/rulebooks/ludo_two_gates.rb:47
+msgid "Shift+V: browse everyone's pawns by track square, then home lanes, bases and the finish. Groups give the number of pawns and indicate blockades."
+msgstr "Shift+V: prohlédnout figurky všech hráčů podle polí dráhy, potom v cílových drahách, základnách a cíli. U skupin se uvádí počet figurek a případná blokáda."
 
 #: games/generated/rulebooks/ludo.rb:34
 msgid "Shift+V: browse everyone's pawns in track order, then home lanes, bases and finished pawns."
@@ -33992,7 +34024,7 @@ msgstr ""
 msgid "The describing player presses Enter when everyone is ready. After three seconds, a sound starts the turn and reveals the card. Enter marks a correct guess; P skips. An opponent presses B for a violation. The next card appears immediately without restarting the clock. Guessers do not press anything. The deck is shuffled; no card repeats until exhaustion, and reshuffling avoids an immediate repeat."
 msgstr ""
 
-#: games/cat_head_tail.rb:458 games/ludo.rb:365 games/yahtzee.rb:607 lib/game_surfaces/roll_and_score.rb:188
+#: games/cat_head_tail.rb:458 games/ludo.rb:366 games/yahtzee.rb:607 lib/game_surfaces/roll_and_score.rb:188
 msgid "The dice have not been rolled."
 msgstr "Kostkami se ještě neházelo."
 
@@ -34383,7 +34415,7 @@ msgstr "Hra skončila. Herní desku si můžete dál prohlížet."
 msgid "The game includes the agreed international board list and a Polish board. Every board uses the same rules engine and differs only in names and presentation."
 msgstr ""
 
-#: games/base.rb:652 games/ludo.rb:540 games/ninety_nine.rb:918 games/scientific_war.rb:849 games/uno.rb:1474
+#: games/base.rb:652 games/ludo.rb:542 games/ninety_nine.rb:918 games/scientific_war.rb:849 games/uno.rb:1474
 msgid "The game is finished."
 msgstr "Hra skončila."
 
@@ -37229,7 +37261,7 @@ msgstr "Tři šestky za sebou ukončí tah"
 msgid "Three consecutive sixes lose the turn is on by default. The third six ends your turn without a move for that roll. Moves made after the first two sixes stay on the board: they are not undone."
 msgstr ""
 
-#: games/ludo.rb:693
+#: games/ludo.rb:709
 msgid "Three consecutive sixes; %{player}'s turn ends."
 msgstr "Tři šestky za sebou; tah hráče %{player} končí."
 
@@ -38131,7 +38163,7 @@ msgstr ""
 msgid "Turn-time settings are now consistent across UNO, Makao, Domino, Mexican Train, Rummy, Scrabble, 99 and Poker. The limit is off by default. Timeouts follow each game's rules and never choose and play a card for you."
 msgstr "Nastavení času na tah je nyní jednotné ve hrách UNO, Makao, Domino, Mexican Train, Rummy, Scrabble, 99 a Poker. Ve výchozím nastavení je limit vypnutý. Při vypršení času se postupuje podle pravidel dané hry; program za vás nikdy nevybere ani nezahraje kartu."
 
-#: games/ludo.rb:211 games/ludo.rb:353 games/ludo.rb:506
+#: games/ludo.rb:211 games/ludo.rb:354 games/ludo.rb:508
 msgid "Turn: %{player}."
 msgstr "Na tahu: %{player}."
 
@@ -39090,6 +39122,10 @@ msgstr "V: Předpovědět odraz od mantinelu a další zásah koule."
 msgid "V: browse the whole chain."
 msgstr "V: procházejte celý řetězec."
 
+#: games/generated/rulebooks/ludo.rb:33 games/generated/rulebooks/ludo_two_gates.rb:46
+msgid "V: browse your pawns while playing, grouped by position."
+msgstr "V: prohlédnout vlastní figurky během hry, seskupené podle polohy."
+
 #: games/generated/rulebooks/ludo_two_gates.rb:46
 msgid "V: browse your pawns while you are playing."
 msgstr "V: procházej své figurky, když hraješ."
@@ -39427,7 +39463,7 @@ msgstr "Čeká se, až hráč %{player} rozhodne o koupi."
 msgid "Waiting for %{player} to roll."
 msgstr "Čeká se na hod hráče %{player}."
 
-#: games/ludo.rb:544
+#: games/ludo.rb:546
 msgid "Waiting for a move: %{player}"
 msgstr "Čeká se na tah: %{player}"
 
@@ -39745,7 +39781,7 @@ msgstr ""
 
 #: games/ludo.rb:74
 msgid "What the five checkboxes change"
-msgstr ""
+msgstr "Co mění pět zaškrtávacích polí"
 
 #: games/generated/rulebooks/bridge.rb:9
 msgid "What the game is about"
@@ -41417,7 +41453,7 @@ msgstr ""
 msgid "You receive two private cards; press D to hear them. Five shared cards will appear during the hand. Use any combination of your cards and the shared cards to make the best five-card hand: both private cards, one, or neither."
 msgstr ""
 
-#: games/ludo.rb:552
+#: games/ludo.rb:554
 msgid "You rolled %{value}. Choose a pawn to move"
 msgstr "Váš hod: %{value}. Vyberte figurku, kterou chcete posunout"
 
@@ -41906,7 +41942,7 @@ msgstr "Váš spoluhráč: %{player}"
 msgid "Your partnership with %{player} in %{name} has ended."
 msgstr "Tvá dvojice s %{player} v turnaji %{name} byla zrušena."
 
-#: games/ludo.rb:423
+#: games/ludo.rb:425
 msgid "Your pawns"
 msgstr "Vaše figurky"
 
@@ -42314,7 +42350,7 @@ msgstr "v bankrotu"
 msgid "bar"
 msgstr "bar"
 
-#: games/ludo.rb:989
+#: games/ludo.rb:1007
 msgid "base"
 msgstr "základna"
 
@@ -42382,7 +42418,7 @@ msgstr "zablokovaný"
 msgid "blocked on both sides"
 msgstr "blokovaný z obou stran"
 
-#: games/ludo.rb:455 games/uno.rb:46
+#: games/ludo.rb:457 games/uno.rb:46
 msgid "blue"
 msgstr "modrá"
 
@@ -42414,7 +42450,7 @@ msgstr "příď"
 msgid "brown group"
 msgstr "hnědá skupina"
 
-#: games/ludo.rb:340
+#: games/ludo.rb:341
 msgid "browse all pawns"
 msgstr "procházet všechny figurky"
 
@@ -42470,7 +42506,7 @@ msgstr "procházet váš majetek"
 msgid "browse your library"
 msgstr "procházet svou knihovnu"
 
-#: games/ludo.rb:422
+#: games/ludo.rb:424
 msgid "browse your pawns"
 msgstr "procházet své figurky"
 
@@ -42887,7 +42923,7 @@ msgstr "vykřičník"
 msgid "fan"
 msgstr "fan"
 
-#: games/ludo.rb:990
+#: games/ludo.rb:1008
 msgid "finish"
 msgstr "cíl"
 
@@ -42938,19 +42974,19 @@ msgstr "čtyři rohy"
 msgid "four of a kind"
 msgstr "čtveřice"
 
-#: games/ludo.rb:527
+#: games/ludo.rb:529
 msgid "from home lane %{position}"
 msgstr "z cílové dráhy, pole %{position},"
 
-#: games/ludo.rb:525
+#: games/ludo.rb:527
 msgid "from the base"
 msgstr "ze základny"
 
-#: games/ludo.rb:526
+#: games/ludo.rb:528
 msgid "from the finish"
 msgstr "z cíle"
 
-#: games/ludo.rb:528
+#: games/ludo.rb:530
 msgid "from track %{position}"
 msgstr "z dráhy %{position}"
 
@@ -43014,7 +43050,7 @@ msgstr "šedá skupina"
 msgid "greater-than sign"
 msgstr "větší než"
 
-#: games/ludo.rb:455 games/uno.rb:46
+#: games/ludo.rb:457 games/uno.rb:46
 msgid "green"
 msgstr "zelená"
 
@@ -43073,7 +43109,7 @@ msgstr "cílová dráha"
 msgid "home lane %{gate}, square %{position} of %{total}"
 msgstr "cílová dráha %{gate}, pole %{position} z %{total}"
 
-#: games/ludo.rb:992
+#: games/ludo.rb:1010
 msgid "home lane %{position} of %{total}"
 msgstr "cílová dráha, pole %{position} z %{total}"
 
@@ -43449,7 +43485,7 @@ msgstr "oranžová skupina"
 msgid "out"
 msgstr "vyřazen"
 
-#: games/ludo.rb:358 games/ludo.rb:589
+#: games/ludo.rb:359 games/ludo.rb:599
 msgid "out of the game"
 msgstr "mimo hru"
 
@@ -43664,7 +43700,7 @@ msgstr "přečtěte aktivní hráče a hráče, kteří složili karty"
 msgid "read active shields and invisible ball"
 msgstr "přečtěte aktivní štíty a stav neviditelnosti míčku"
 
-#: games/ludo.rb:333
+#: games/ludo.rb:334
 msgid "read all players' pawn positions"
 msgstr "přečíst pozice figurek všech hráčů"
 
@@ -43716,6 +43752,10 @@ msgstr "přečíst délku kola"
 msgid "read how many cards each player owns"
 msgstr ""
 
+#: games/ludo.rb:357
+msgid "read how many pawns each player has at the finish"
+msgstr "přečíst, kolik figurek má každý hráč v cíli"
+
 #: games/mahjong_support/information_shortcuts.rb:16
 msgid "read other players exposed sets"
 msgstr "přečíst vyložené sestavy ostatních hráčů"
@@ -43728,7 +43768,7 @@ msgstr "přečíst počty žetonů ostatních hráčů"
 msgid "read player positions"
 msgstr "přečíst pozice hráčů"
 
-#: games/ludo.rb:325
+#: games/ludo.rb:326
 msgid "read players' colours"
 msgstr "přečíst barvy hráčů"
 
@@ -43736,7 +43776,7 @@ msgstr "přečíst barvy hráčů"
 msgid "read points and sets"
 msgstr "přečíst body a sety"
 
-#: games/ludo.rb:318
+#: games/ludo.rb:319
 msgid "read positions: %{player}"
 msgstr "přečíst pozice: %{player}"
 
@@ -43900,7 +43940,7 @@ msgstr "přečíst počet kamenů zbývajících ve zdi"
 msgid "read the observed player's paddle position"
 msgstr ""
 
-#: games/ludo.rb:333
+#: games/ludo.rb:334
 msgid "read the opponents' pawn positions"
 msgstr "přečtěte pozice soupeřových figurek"
 
@@ -44120,7 +44160,7 @@ msgstr "přečtěte svou ujetou vzdálenost, překážky a ochrany"
 msgid "read your paddle position"
 msgstr "přečíst polohu vlastní pálky"
 
-#: games/ludo.rb:417
+#: games/ludo.rb:419
 msgid "read your pawn positions"
 msgstr "přečíst pozice vašich figurek"
 
@@ -44176,7 +44216,7 @@ msgstr "získejte %{amount}"
 msgid "receive %{property}"
 msgstr "získat %{property}"
 
-#: games/ludo.rb:455 games/uno.rb:46
+#: games/ludo.rb:457 games/uno.rb:46
 msgid "red"
 msgstr "červená"
 
@@ -44447,7 +44487,7 @@ msgstr "potopena"
 msgid "surrendered"
 msgstr "vzdáno"
 
-#: games/ludo.rb:327
+#: games/ludo.rb:328
 msgid "switch between player names and colours"
 msgstr "přepnout mezi jmény a barvami hráčů"
 
@@ -44543,19 +44583,19 @@ msgstr "do %{score} bodů"
 msgid "to %{score} points; %{variants}"
 msgstr "do %{score} bodů; %{variants}"
 
-#: games/ludo.rb:534
+#: games/ludo.rb:536
 msgid "to home lane %{position}"
 msgstr "na cílovou dráhu, pole %{position}"
 
-#: games/ludo.rb:532
+#: games/ludo.rb:534
 msgid "to the base"
 msgstr "na základnu"
 
-#: games/ludo.rb:533
+#: games/ludo.rb:535
 msgid "to the finish"
 msgstr "do cíle"
 
-#: games/ludo.rb:535
+#: games/ludo.rb:537
 msgid "to track %{position}"
 msgstr "na dráhu %{position}"
 
@@ -44577,7 +44617,7 @@ msgstr "horní mantinel"
 msgid "track"
 msgstr "dráha"
 
-#: games/ludo.rb:998
+#: games/ludo.rb:1016
 msgid "track %{position}"
 msgstr "dráha %{position}"
 
@@ -44829,7 +44869,7 @@ msgstr "píše"
 msgid "yakuman"
 msgstr "yakuman"
 
-#: games/ludo.rb:455 games/uno.rb:46
+#: games/ludo.rb:457 games/uno.rb:46
 msgid "yellow"
 msgstr "žlutá"
 

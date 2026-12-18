@@ -10,7 +10,7 @@ catalog = count.times.to_h do |i|
 end
 paths = %w[games/scrabble.rb games/scrabble_ui.rb games/taboo.rb games/taboo_ui.rb
   lib/scrabble_rules.rb lib/game_surfaces/word_board.rb lib/game_surfaces/taboo_surface.rb
-  games/yahtzee.rb games/ludo.rb games/farkle.rb __app.rb lib/participant_menu.rb lib/table_activity_repository.rb]
+  games/yahtzee.rb games/ludo.rb games/ludo_two_gates.rb games/farkle.rb __app.rb lib/participant_menu.rb lib/table_activity_repository.rb]
 keys = paths.flat_map do |path|
   code = File.read(File.join(root, path), encoding: "UTF-8")
   code.scan(/(?<![\w])_\("((?:[^"\\]|\\.)*)"\)/m).flatten.map { |literal| JSON.parse('"' + literal + '"') } +

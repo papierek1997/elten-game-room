@@ -146,16 +146,16 @@
           "es": "D: lee quién tiró por última vez y qué sacó."
         },
         {
-          "es": "V: recorre tus fichas cuando juegas."
+          "es": "V: revisar tus fichas mientras juegas, agrupadas por posición."
         },
         {
-          "es": "Shift+V: recorre todas las fichas en el orden del recorrido, luego pasillos, bases y meta. Las fichas de un jugador que están juntas forman una sola entrada con su número, y se indica si hay un bloqueo."
+          "es": "Shift+V: revisar las fichas de todos por orden de casilla en el recorrido, luego en los pasillos de llegada, las bases y la meta. Se indica cuántas fichas están juntas y si forman una barrera."
         },
         {
-          "es": "P: cuando juegas, lee la posición de tus fichas que aún no han llegado a la meta, incluidas las de tus bases."
+          "es": "P: consultar mientras juegas la posición de tus fichas y cuántas tienes en las bases y en la meta."
         },
         {
-          "es": "Shift+P: lee la posición de las fichas rivales que aún no han llegado a la meta, incluidas las de sus bases; si observas la partida, las de todos los jugadores."
+          "es": "Shift+P: consultar las posiciones y los recuentos de fichas de los rivales; si observas la partida, los de todos los jugadores."
         },
         {
           "es": "S: lee cuántas fichas ha llevado cada jugador a la meta."

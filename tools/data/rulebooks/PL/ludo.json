@@ -143,16 +143,16 @@
           "pl": "D: odczytaj, kto rzucał ostatnio i jaki miał wynik."
         },
         {
-          "pl": "V: przejrzyj swoje pionki."
+          "pl": "V: przejrzyj swoje pionki, gdy grasz. Pionki w jednym miejscu są pogrupowane."
         },
         {
-          "pl": "Shift+V: przejrzyj wszystkie pionki w kolejności pól toru, następnie ścieżek do domu, baz i mety."
+          "pl": "Shift+V: przejrzyj pionki wszystkich graczy według pól toru, następnie ścieżek do domu, baz i mety. Przy grupie usłyszysz liczbę pionków oraz informację, czy tworzą blokadę."
         },
         {
-          "pl": "P: odczytaj pozycje swoich pionków, które nie dotarły do mety, także tych w bazie."
+          "pl": "P: gdy grasz, odczytaj pozycje swoich pionków oraz liczbę pionków w bazie i na mecie."
         },
         {
-          "pl": "Shift+P: odczytaj pozycje pionków przeciwników, które nie dotarły do mety, także tych w bazach."
+          "pl": "Shift+P: odczytaj pozycje i liczbę pionków przeciwników; gdy obserwujesz grę, wszystkich graczy."
         },
         {
           "pl": "S: odczytaj, ile pionków każdy gracz doprowadził do mety."

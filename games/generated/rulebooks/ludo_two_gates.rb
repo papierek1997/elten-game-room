@@ -43,10 +43,10 @@ module GameRoomGames
             GameRoomRules.translate("C: read each player's colour."),
             GameRoomRules.translate("Ctrl+C: switch between player names and colours in game messages."),
             GameRoomRules.translate("D: read who rolled last and the result."),
-            GameRoomRules.translate("V: browse your pawns while you are playing."),
-            GameRoomRules.translate("Shift+V: browse all pawns in track order, then home lanes, bases and the finish. Pawns of one player standing together form one entry with their number, and a blockade is named."),
-            GameRoomRules.translate("P: while playing, read your unfinished pawns, including those in your bases."),
-            GameRoomRules.translate("Shift+P: read your opponents' unfinished pawns, including those in their bases; when observing, read every player's."),
+            GameRoomRules.translate("V: browse your pawns while playing, grouped by position."),
+            GameRoomRules.translate("Shift+V: browse everyone's pawns by track square, then home lanes, bases and the finish. Groups give the number of pawns and indicate blockades."),
+            GameRoomRules.translate("P: while playing, hear your pawns' positions and the numbers in your bases and at the finish."),
+            GameRoomRules.translate("Shift+P: hear your opponents' pawn positions and counts; as a spectator, hear those of all players."),
             GameRoomRules.translate("S: read how many pawns each player has brought to the finish."),
             GameRoomRules.translate("T: read whose turn it is."))
         ]
@@ -93,10 +93,10 @@ module GameRoomGames
               "C: p\u0159e\u010Dti barvu ka\u017Ed\u00E9ho hr\u00E1\u010De.",
               "Ctrl+C: p\u0159epni mezi jm\u00E9ny hr\u00E1\u010D\u016F a barvami v hl\u00E1\u0161en\u00EDch hry.",
               "D: p\u0159e\u010Dti, kdo h\u00E1zel naposledy a s jak\u00FDm v\u00FDsledkem.",
-              "V: proch\u00E1zej sv\u00E9 figurky, kdy\u017E hraje\u0161.",
-              "Shift+V: proch\u00E1zej v\u0161echny figurky v po\u0159ad\u00ED pol\u00ED dr\u00E1hy, potom c\u00EDlov\u00FDch drah, z\u00E1kladen a c\u00EDle. Figurky jednoho hr\u00E1\u010De stoj\u00EDc\u00ED spolu tvo\u0159\u00ED jednu polo\u017Eku s po\u010Dtem a blok\u00E1da je ozna\u010Dena.",
-              "P: kdy\u017E hraje\u0161, p\u0159e\u010Dti pozice sv\u00FDch figurek, kter\u00E9 je\u0161t\u011B nejsou v c\u00EDli, v\u010Detn\u011B t\u011Bch v z\u00E1kladn\u00E1ch.",
-              "Shift+P: p\u0159e\u010Dti pozice soupe\u0159ov\u00FDch figurek, kter\u00E9 je\u0161t\u011B nejsou v c\u00EDli, v\u010Detn\u011B t\u011Bch v z\u00E1kladn\u00E1ch; p\u0159i sledov\u00E1n\u00ED hry figurek v\u0161ech hr\u00E1\u010D\u016F.",
+              "V: prohl\u00E9dnout vlastn\u00ED figurky b\u011Bhem hry, seskupen\u00E9 podle polohy.",
+              "Shift+V: prohl\u00E9dnout figurky v\u0161ech hr\u00E1\u010D\u016F podle pol\u00ED dr\u00E1hy, potom v c\u00EDlov\u00FDch drah\u00E1ch, z\u00E1kladn\u00E1ch a c\u00EDli. U skupin se uv\u00E1d\u00ED po\u010Det figurek a p\u0159\u00EDpadn\u00E1 blok\u00E1da.",
+              "P: b\u011Bhem hry p\u0159e\u010D\u00EDst polohy vlastn\u00EDch figurek a jejich po\u010Dty v z\u00E1kladn\u00E1ch a v c\u00EDli.",
+              "Shift+P: p\u0159e\u010D\u00EDst polohy a po\u010Dty figurek soupe\u0159\u016F, p\u0159i sledov\u00E1n\u00ED hry v\u0161ech hr\u00E1\u010D\u016F.",
               "S: p\u0159e\u010Dti, kolik figurek dovedl ka\u017Ed\u00FD hr\u00E1\u010D do c\u00EDle.",
               "T: p\u0159e\u010Dti, kdo je na tahu.")
           ]
@@ -139,10 +139,10 @@ module GameRoomGames
               "C: read each player's colour.",
               "Ctrl+C: switch between player names and colours in game messages.",
               "D: read who rolled last and the result.",
-              "V: browse your pawns while you are playing.",
-              "Shift+V: browse all pawns in track order, then home lanes, bases and the finish. Pawns of one player standing together form one entry with their number, and a blockade is named.",
-              "P: while playing, read your unfinished pawns, including those in your bases.",
-              "Shift+P: read your opponents' unfinished pawns, including those in their bases; when observing, read every player's.",
+              "V: browse your pawns while playing, grouped by position.",
+              "Shift+V: browse everyone's pawns by track square, then home lanes, bases and the finish. Groups give the number of pawns and indicate blockades.",
+              "P: while playing, hear your pawns' positions and the numbers in your bases and at the finish.",
+              "Shift+P: hear your opponents' pawn positions and counts; as a spectator, hear those of all players.",
               "S: read how many pawns each player has brought to the finish.",
               "T: read whose turn it is.")
           ]
@@ -185,10 +185,10 @@ module GameRoomGames
               "C: lee el color de cada jugador.",
               "Ctrl+C: alterna entre nombres de jugadores y colores en los mensajes del juego.",
               "D: lee qui\u00E9n tir\u00F3 por \u00FAltima vez y qu\u00E9 sac\u00F3.",
-              "V: recorre tus fichas cuando juegas.",
-              "Shift+V: recorre todas las fichas en el orden del recorrido, luego pasillos, bases y meta. Las fichas de un jugador que est\u00E1n juntas forman una sola entrada con su n\u00FAmero, y se indica si hay un bloqueo.",
-              "P: cuando juegas, lee la posici\u00F3n de tus fichas que a\u00FAn no han llegado a la meta, incluidas las de tus bases.",
-              "Shift+P: lee la posici\u00F3n de las fichas rivales que a\u00FAn no han llegado a la meta, incluidas las de sus bases; si observas la partida, las de todos los jugadores.",
+              "V: revisar tus fichas mientras juegas, agrupadas por posici\u00F3n.",
+              "Shift+V: revisar las fichas de todos por orden de casilla en el recorrido, luego en los pasillos de llegada, las bases y la meta. Se indica cu\u00E1ntas fichas est\u00E1n juntas y si forman una barrera.",
+              "P: consultar mientras juegas la posici\u00F3n de tus fichas y cu\u00E1ntas tienes en las bases y en la meta.",
+              "Shift+P: consultar las posiciones y los recuentos de fichas de los rivales; si observas la partida, los de todos los jugadores.",
               "S: lee cu\u00E1ntas fichas ha llevado cada jugador a la meta.",
               "T: lee a qui\u00E9n le toca.")
           ]
@@ -231,10 +231,10 @@ module GameRoomGames
               "C: odczytaj, jaki kolor ma ka\u017Cdy gracz.",
               "Ctrl+C: prze\u0142\u0105cz nazwy graczy i kolory w komunikatach gry.",
               "D: odczytaj, kto rzuca\u0142 ostatnio i jaki mia\u0142 wynik.",
-              "V: przejrzyj swoje pionki, gdy grasz.",
-              "Shift+V: przejrzyj wszystkie pionki w kolejno\u015Bci p\u00F3l toru, nast\u0119pnie \u015Bcie\u017Cek do domu, baz i mety. Pionki jednego gracza stoj\u0105ce razem tworz\u0105 jedn\u0105 pozycj\u0119 z podan\u0105 liczb\u0105, a przy blokadzie jest to zaznaczone.",
-              "P: gdy grasz, odczytaj pozycje swoich pionk\u00F3w, kt\u00F3re nie dotar\u0142y do mety, tak\u017Ce tych w bazach.",
-              "Shift+P: odczytaj pozycje pionk\u00F3w przeciwnik\u00F3w, kt\u00F3re nie dotar\u0142y do mety, tak\u017Ce tych w bazach; je\u015Bli obserwujesz gr\u0119, pionk\u00F3w wszystkich graczy.",
+              "V: przejrzyj swoje pionki, gdy grasz. Pionki w jednym miejscu s\u0105 pogrupowane.",
+              "Shift+V: przejrzyj pionki wszystkich graczy wed\u0142ug p\u00F3l toru, nast\u0119pnie \u015Bcie\u017Cek do domu, baz i mety. Przy grupie us\u0142yszysz liczb\u0119 pionk\u00F3w oraz informacj\u0119, czy tworz\u0105 blokad\u0119.",
+              "P: gdy grasz, odczytaj pozycje swoich pionk\u00F3w oraz liczb\u0119 pionk\u00F3w w bazach i na mecie.",
+              "Shift+P: odczytaj pozycje i liczb\u0119 pionk\u00F3w przeciwnik\u00F3w; gdy obserwujesz gr\u0119, wszystkich graczy.",
               "S: odczytaj, ile pionk\u00F3w ka\u017Cdy gracz doprowadzi\u0142 do mety.",
               "T: odczytaj, czyja jest tura.")
           ]
@@ -277,10 +277,10 @@ module GameRoomGames
               "C: \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u0446\u0432\u0435\u0442 \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0438\u0433\u0440\u043E\u043A\u0430.",
               "Ctrl+C: \u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0438\u043C\u0435\u043D\u0430 \u0438\u0433\u0440\u043E\u043A\u043E\u0432 \u0438 \u0446\u0432\u0435\u0442\u0430 \u0432 \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F\u0445 \u0438\u0433\u0440\u044B.",
               "D: \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C, \u043A\u0442\u043E \u0431\u0440\u043E\u0441\u0430\u043B \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u043C \u0438 \u0447\u0442\u043E \u0432\u044B\u043F\u0430\u043B\u043E.",
-              "V: \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0441\u0432\u043E\u0438 \u0444\u0438\u0448\u043A\u0438, \u0435\u0441\u043B\u0438 \u0432\u044B \u0438\u0433\u0440\u0430\u0435\u0442\u0435.",
-              "Shift+V: \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0432\u0441\u0435 \u0444\u0438\u0448\u043A\u0438 \u043F\u043E \u043F\u043E\u0440\u044F\u0434\u043A\u0443 \u043A\u043B\u0435\u0442\u043E\u043A \u0434\u043E\u0440\u043E\u0436\u043A\u0438, \u0437\u0430\u0442\u0435\u043C \u0434\u043E\u043C\u0430\u0448\u043D\u0438\u0445 \u0434\u043E\u0440\u043E\u0436\u0435\u043A, \u0431\u0430\u0437 \u0438 \u0444\u0438\u043D\u0438\u0448\u0430. \u0424\u0438\u0448\u043A\u0438 \u043E\u0434\u043D\u043E\u0433\u043E \u0438\u0433\u0440\u043E\u043A\u0430, \u0441\u0442\u043E\u044F\u0449\u0438\u0435 \u0432\u043C\u0435\u0441\u0442\u0435, \u043E\u0431\u0440\u0430\u0437\u0443\u044E\u0442 \u043E\u0434\u0438\u043D \u043F\u0443\u043D\u043A\u0442 \u0441 \u0438\u0445 \u0447\u0438\u0441\u043B\u043E\u043C, \u0430 \u0431\u043B\u043E\u043A\u0430\u0434\u0430 \u043E\u0442\u043C\u0435\u0447\u0430\u0435\u0442\u0441\u044F.",
-              "P: \u0435\u0441\u043B\u0438 \u0432\u044B \u0438\u0433\u0440\u0430\u0435\u0442\u0435, \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0441\u0432\u043E\u0438\u0445 \u0444\u0438\u0448\u0435\u043A, \u0435\u0449\u0451 \u043D\u0435 \u0434\u043E\u0448\u0435\u0434\u0448\u0438\u0445 \u0434\u043E \u0444\u0438\u043D\u0438\u0448\u0430, \u0432\u043A\u043B\u044E\u0447\u0430\u044F \u0444\u0438\u0448\u043A\u0438 \u0432 \u0431\u0430\u0437\u0430\u0445.",
-              "Shift+P: \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0444\u0438\u0448\u0435\u043A \u0441\u043E\u043F\u0435\u0440\u043D\u0438\u043A\u043E\u0432, \u0435\u0449\u0451 \u043D\u0435 \u0434\u043E\u0448\u0435\u0434\u0448\u0438\u0445 \u0434\u043E \u0444\u0438\u043D\u0438\u0448\u0430, \u0432\u043A\u043B\u044E\u0447\u0430\u044F \u0444\u0438\u0448\u043A\u0438 \u0432 \u0438\u0445 \u0431\u0430\u0437\u0430\u0445; \u043F\u0440\u0438 \u043D\u0430\u0431\u043B\u044E\u0434\u0435\u043D\u0438\u0438 \u2014 \u0444\u0438\u0448\u0435\u043A \u0432\u0441\u0435\u0445 \u0438\u0433\u0440\u043E\u043A\u043E\u0432.",
+              "V: \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0441\u0432\u043E\u0438 \u0444\u0438\u0448\u043A\u0438 \u0432\u043E \u0432\u0440\u0435\u043C\u044F \u0438\u0433\u0440\u044B. \u0424\u0438\u0448\u043A\u0438 \u0432 \u043E\u0434\u043D\u043E\u043C \u043C\u0435\u0441\u0442\u0435 \u043E\u0431\u044A\u0435\u0434\u0438\u043D\u0435\u043D\u044B.",
+              "Shift+V: \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0444\u0438\u0448\u043A\u0438 \u0432\u0441\u0435\u0445 \u0438\u0433\u0440\u043E\u043A\u043E\u0432 \u043F\u043E \u043F\u043E\u0440\u044F\u0434\u043A\u0443 \u043A\u043B\u0435\u0442\u043E\u043A \u043E\u0431\u0449\u0435\u0439 \u0434\u043E\u0440\u043E\u0436\u043A\u0438, \u0437\u0430\u0442\u0435\u043C \u0432 \u0434\u043E\u043C\u0430\u0448\u043D\u0438\u0445 \u0434\u043E\u0440\u043E\u0436\u043A\u0430\u0445, \u043D\u0430 \u0431\u0430\u0437\u0430\u0445 \u0438 \u043D\u0430 \u0444\u0438\u043D\u0438\u0448\u0435. \u0414\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0439 \u0433\u0440\u0443\u043F\u043F\u044B \u0443\u043A\u0430\u0437\u0430\u043D\u043E \u0447\u0438\u0441\u043B\u043E \u0444\u0438\u0448\u0435\u043A \u0438 \u043D\u0430\u043B\u0438\u0447\u0438\u0435 \u0431\u043B\u043E\u043A\u0430\u0434\u044B.",
+              "P: \u0432\u043E \u0432\u0440\u0435\u043C\u044F \u0438\u0433\u0440\u044B \u0443\u0437\u043D\u0430\u0442\u044C \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0441\u0432\u043E\u0438\u0445 \u0444\u0438\u0448\u0435\u043A \u0438 \u0438\u0445 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u043D\u0430 \u0431\u0430\u0437\u0430\u0445 \u0438 \u043D\u0430 \u0444\u0438\u043D\u0438\u0448\u0435.",
+              "Shift+P: \u0443\u0437\u043D\u0430\u0442\u044C \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0438 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0444\u0438\u0448\u0435\u043A \u0441\u043E\u043F\u0435\u0440\u043D\u0438\u043A\u043E\u0432, \u0430 \u043F\u0440\u0438 \u043D\u0430\u0431\u043B\u044E\u0434\u0435\u043D\u0438\u0438 \u2014 \u0432\u0441\u0435\u0445 \u0438\u0433\u0440\u043E\u043A\u043E\u0432.",
               "S: \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C, \u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0444\u0438\u0448\u0435\u043A \u043A\u0430\u0436\u0434\u044B\u0439 \u0438\u0433\u0440\u043E\u043A \u0434\u043E\u0432\u0451\u043B \u0434\u043E \u0444\u0438\u043D\u0438\u0448\u0430.",
               "T: \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C, \u0447\u044C\u044F \u0441\u0435\u0439\u0447\u0430\u0441 \u043E\u0447\u0435\u0440\u0435\u0434\u044C.")
           ]

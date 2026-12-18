@@ -64,5 +64,29 @@ end
   assert(gain.positive? && loss <= -gain, "#{game.id}: blockade valued at #{gain}/#{loss}")
   wall[:options] = wall[:options].merge('blockades' => false)
   assert(game.send(:blockade_change, wall, moved.merge(options: wall[:options]), 0, 1, 18, 20).zero?, "#{game.id}: disabled blockades still count")
+
+  # A read-only position groups all pawns, but does not change move IDs.
+  position = blank.call(2)
+  position[:pawns][0][0, 3] = [10, 10, 12]
+  assert(game.send(:pawn_status_labels, position, 0).include?("track 11, 2 pawns, blockade"), "#{game.id}: missing grouped blockade")
+  label = game.send(:move_choice_label, position, 0, 0)
+  assert(label.include?("breaks a blockade") && label.include?("forms a blockade"), "#{game.id}: missing blockade consequences")
+  assert(game.send(:legal_pawn_indices, position, 0).include?(1) == (game.id == "ludo"),
+    "#{game.id}: grouping descriptions changed legal moves")
+  position[:options] = position[:options].merge("blockades" => false)
+  assert(!game.send(:move_choice_label, position, 0, 0).include?("blockade"), "#{game.id}: disabled blockade in move description")
+
+  # Removing an original seat must not collide with removing another seat,
+  # nor may the first and second six have the same search identity.
+  original = game.send(:initial_state, %w[Alice Bob Carol Dave], game.default_options)
+  original.merge!(phase: :moving, roll: 6, consecutive_sixes: 1, current_player: "Carol")
+  original[:pawns][0] = []
+  replay = GameRoomGames::Replay.new(players: original[:players], state: original, current_player: "Carol")
+  key = game.bot_search_key(replay, "Carol")
+  other = original.merge(pawns: [original[:pawns][1], [], *original[:pawns][2..]])
+  replay.state = other
+  assert(game.bot_search_key(replay, "Carol") != key, "#{game.id}: different eliminated seats share a key")
+  replay.state = original.merge(consecutive_sixes: 2)
+  assert(game.bot_search_key(replay, "Carol") != key, "#{game.id}: consecutive sixes share a key")
 end
 puts 'PASS Ludo bots: last-pawn defence, immediate win, winning chance and blockades in both games'

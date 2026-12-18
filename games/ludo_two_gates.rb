@@ -95,19 +95,6 @@ module GameRoomGames
       end
     end
 
-    # Pawns together in a base, on a square or at the finish form one entry.
-    def pawn_browse_labels(state, rows)
-      groups = rows.group_by { |player, pawn, progress| [player, progress_label(player, pawn, progress)] }
-      groups.map do |(player, position), pawns|
-        label = _("%{player}, %{position}") % {player: display_player(state, state[:players][player]), position: position}
-        next label if pawns.one?
-
-        label = n_("%{place}, %{count} pawn", "%{place}, %{count} pawns", pawns.length) % {place: label, count: pawns.length}
-        blockade = state[:options]["blockades"] && on_track?(pawns.first.last)
-        blockade ? _("%{place}, blockade") % {place: label} : label
-      end
-    end
-
     def displayed_move(player, data)
       _("%{player}, from %{from} to %{to}.") % {player: player,
         from: progress_label(data[:ludo_seat], data[:pawn], data[:from]),
@@ -115,21 +102,26 @@ module GameRoomGames
     end
 
     def displayed_capture(player, opponent, data)
-      _("%{player}: captured %{opponent} on %{field}; back to the base.") % {
-        player: player, opponent: opponent, field: progress_label(data[:ludo_seat], data[:pawn], data[:to])}
+      _("%{player}: captured a pawn of %{opponent} on %{field}; back to base %{base}.") % {
+        player: player, opponent: opponent, field: progress_label(data[:ludo_seat], data[:pawn], data[:to]),
+        base: data[:captured_base]}
     end
 
     def recorded_move(actor, _pawn, from, to)
       _("%{player} moved a pawn from %{from} to %{to}.") % {player: participant_name(actor), from: from, to: to}
     end
 
-    def recorded_capture(actor, opponent, _pawn)
-      _("%{player} sent a pawn belonging to %{opponent} back to the base.") % {
-        player: participant_name(actor), opponent: participant_name(opponent)
+    def recorded_capture(actor, opponent, pawn)
+      _("%{player} sent a pawn belonging to %{opponent} back to base %{base}.") % {
+        player: participant_name(actor), opponent: participant_name(opponent), base: base_of(pawn) + 1
       }
     end
 
     def recorded_pawn(pawn); {pawn: pawn}; end
+
+    def recorded_capture_metadata(pawn, captured_pawn)
+      super.merge(captured_base: base_of(captured_pawn) + 1)
+    end
   end
 end
 

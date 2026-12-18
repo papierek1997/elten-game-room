@@ -306,7 +306,8 @@ module GameRoomGames
 
     def bot_search_key(replay, actor)
       state = replay.state
-      "#{player_index(replay.players, actor)}:#{player_index(replay.players, replay.current_player)}:#{state[:phase]}:#{state[:roll]}:#{state[:pawns].flatten.join(',')}"
+      seats = state[:pawns].map { |own| own.join(',') }.join('/')
+      "#{player_index(replay.players, actor)}:#{player_index(replay.players, replay.current_player)}:#{state[:phase]}:#{state[:roll]}:#{state[:consecutive_sixes]}:#{seats}:#{canonical_json(state[:options])}"
     end
 
     def custom_game_shortcuts(replay, viewer)
@@ -353,7 +354,7 @@ module GameRoomGames
         return {message: _("Turn: %{player}.") % {player: display_player(replay.state, replay.current_player)}}
       end
       if feature == :material
-        return {message: replay.players.each_with_index.map { |name, index|
+        return {label: _("read how many pawns each player has at the finish"), message: replay.players.each_with_index.map { |name, index|
           if eliminated_seat?(replay.state, index)
             next _("%{player}: %{positions}") % {player: full_player(replay.state, name), positions: _("out of the game")}
           end
@@ -395,7 +396,8 @@ module GameRoomGames
     def base_exit_options
       [
         OptionDefinition.new(key: "enter_on_six", label: _("A 6 allows leaving the base"), kind: :boolean, default: true),
-        OptionDefinition.new(key: "enter_on_one", label: _("A 1 allows leaving the base"), kind: :boolean, default: true)
+        OptionDefinition.new(key: "enter_on_one", label: _("A 1 allows leaving the base"), kind: :boolean, default: true,
+          visible_if: {"enter_on_six" => true})
       ]
     end
 
@@ -582,6 +584,14 @@ module GameRoomGames
         label = _("%{move}; opposing pawns captured: %{count}") % { move: label, count: captures }
       end
       label = _("%{move}; safe field") % { move: label } if on_track?(after) && safe_progress?(player, pawn, after)
+      if state[:options]["blockades"]
+        if on_track?(before) && pawns_on_square(state, player, global_track_index(player, pawn, before)).length == 2
+          label = _("%{move}; breaks a blockade") % {move: label}
+        end
+        if on_track?(after) && pawns_on_square(state, player, global_track_index(player, pawn, after)).length == 1
+          label = _("%{move}; forms a blockade") % {move: label}
+        end
+      end
       label
     end
 
@@ -590,11 +600,10 @@ module GameRoomGames
 
       pawns = state[:pawns][player]
       labels = base_status_labels(pawns)
-      pawns.each_with_index do |progress, pawn|
-        next if progress < 0 || progress == FINISH_PROGRESS
-
-        labels << progress_label(player, pawn, progress)
+      rows = pawns.each_with_index.filter_map do |progress, pawn|
+        [player, pawn, progress] unless progress < 0 || progress == FINISH_PROGRESS
       end
+      labels.concat(pawn_browse_labels(state, rows, include_player: false))
       finished = pawns.count { |progress| progress == FINISH_PROGRESS }
       if finished > 0
         labels << _("At the finish: %{count} of %{total} pawns") % { count: finished, total: pawns_per_player }
@@ -632,12 +641,18 @@ module GameRoomGames
       shortcut_choices(pawn_browse_labels(state, rows))
     end
 
-    def pawn_browse_labels(state, rows)
-      rows.map do |player, pawn, progress|
-        _("%{player}, %{position}") % {
-          position: progress_label(player, pawn, progress),
-          player: display_player(state, state[:players][player])
-        }
+    # Group read-only positions in both variants. Legal move identity and
+    # automatic movement are deliberately independent of these descriptions.
+    def pawn_browse_labels(state, rows, include_player: true)
+      groups = rows.group_by { |player, pawn, progress| [player, progress_label(player, pawn, progress)] }
+      groups.map do |(player, position), pawns|
+        label = include_player ? _("%{player}, %{position}") % {
+          player: display_player(state, state[:players][player]), position: position} : position
+        next label if pawns.one?
+
+        label = n_("%{place}, %{count} pawn", "%{place}, %{count} pawns", pawns.length) % {place: label, count: pawns.length}
+        blockade = state[:options]["blockades"] && on_track?(pawns.first.last)
+        blockade ? _("%{place}, blockade") % {place: label} : label
       end
     end
 
@@ -654,6 +669,7 @@ module GameRoomGames
 
     def opponents_pawn_positions_text(state, viewer)
       viewer_index = player_index(state[:players], viewer)
+      viewer_index = nil if viewer_index && eliminated_seat?(state, viewer_index)
       positions = state[:players].each_index.filter_map do |player|
         next if player == viewer_index
 
@@ -755,7 +771,7 @@ module GameRoomGames
           text: recorded_capture(actor, state[:players][other], captured_pawn),
           event_id: event_id, actor: actor, kind: :capture,
           value: {ludo_seat: player, opponent: state[:players][other], opponent_seat: other,
-            to: destination, index: index + 1, count: captured.length, **recorded_pawn(pawn)}.freeze
+            to: destination, index: index + 1, count: captured.length, **recorded_capture_metadata(pawn, captured_pawn)}.freeze
         )
       end
       if state[:pawns][player].all? { |progress| progress == FINISH_PROGRESS }
@@ -787,6 +803,8 @@ module GameRoomGames
 
     # Extra move metadata needed to describe a pawn's position later.
     def recorded_pawn(_pawn); {}; end
+
+    def recorded_capture_metadata(pawn, _captured_pawn); recorded_pawn(pawn); end
 
     def legal_pawn_indices(state, player)
       return [] if player == nil || state[:roll] == nil

@@ -183,20 +183,20 @@
           "pl": "D: odczytaj, kto rzucał ostatnio i jaki miał wynik."
         },
         {
-          "en": "V: browse your pawns while you are playing.",
-          "pl": "V: przejrzyj swoje pionki, gdy grasz."
+          "en": "V: browse your pawns while playing, grouped by position.",
+          "pl": "V: przejrzyj swoje pionki, gdy grasz. Pionki w jednym miejscu są pogrupowane."
         },
         {
-          "en": "Shift+V: browse all pawns in track order, then home lanes, bases and the finish. Pawns of one player standing together form one entry with their number, and a blockade is named.",
-          "pl": "Shift+V: przejrzyj wszystkie pionki w kolejności pól toru, następnie ścieżek do domu, baz i mety. Pionki jednego gracza stojące razem tworzą jedną pozycję z podaną liczbą, a przy blokadzie jest to zaznaczone."
+          "en": "Shift+V: browse everyone's pawns by track square, then home lanes, bases and the finish. Groups give the number of pawns and indicate blockades.",
+          "pl": "Shift+V: przejrzyj pionki wszystkich graczy według pól toru, następnie ścieżek do domu, baz i mety. Przy grupie usłyszysz liczbę pionków oraz informację, czy tworzą blokadę."
         },
         {
-          "en": "P: while playing, read your unfinished pawns, including those in your bases.",
-          "pl": "P: gdy grasz, odczytaj pozycje swoich pionków, które nie dotarły do mety, także tych w bazach."
+          "en": "P: while playing, hear your pawns' positions and the numbers in your bases and at the finish.",
+          "pl": "P: gdy grasz, odczytaj pozycje swoich pionków oraz liczbę pionków w bazach i na mecie."
         },
         {
-          "en": "Shift+P: read your opponents' unfinished pawns, including those in their bases; when observing, read every player's.",
-          "pl": "Shift+P: odczytaj pozycje pionków przeciwników, które nie dotarły do mety, także tych w bazach; jeśli obserwujesz grę, pionków wszystkich graczy."
+          "en": "Shift+P: hear your opponents' pawn positions and counts; as a spectator, hear those of all players.",
+          "pl": "Shift+P: odczytaj pozycje i liczbę pionków przeciwników; gdy obserwujesz grę, wszystkich graczy."
         },
         {
           "en": "S: read how many pawns each player has brought to the finish.",
