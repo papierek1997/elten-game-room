@@ -143,6 +143,12 @@
     "source": "games/ludo.rb",
     "output": "games/generated/rulebooks/ludo.rb"
   },
+  "ludo_two_gates.json": {
+    "class": "LudoTwoGates",
+    "kind": "class",
+    "source": "games/ludo_two_gates.rb",
+    "output": "games/generated/rulebooks/ludo_two_gates.rb"
+  },
   "mahjong.json": {
     "class": "MahjongRules",
     "kind": "module",

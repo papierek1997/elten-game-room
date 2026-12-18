@@ -4,7 +4,8 @@ P = TournamentPresenceNative
 [GameRoomGames::Farkle.new, GameRoomGames::CatHeadTail.new, GameRoomGames::Yahtzee.new,
  GameRoomGames::Categories.new, GameRoomGames::QuizParty.new, GameRoomGames::Blackjack.new,
  GameRoomGames::BlackjackDice.new, GameRoomGames::DicePoker.new, GameRoomGames::Bingo.new,
- GameRoomGames::LiarsDice.new, GameRoomGames::Roulette.new].each do |game|
+ GameRoomGames::LiarsDice.new, GameRoomGames::Roulette.new, GameRoomGames::Ludo.new,
+ GameRoomGames::LudoTwoGates.new].each do |game|
   TournamentForfeitNative.with_fixture(game: game, users: %w[Alice Bob Carol]) do |f|
     f.start
     h, clock = f.h, [0.0]

@@ -96,6 +96,7 @@ Dir.mktmpdir do |directory|
   raise 'Download failed to report completion' unless last_progress == GameRoomMusicPack::TOTAL_BYTES
   raise 'Fresh runtime could not find downloaded music' unless GameRoomMusicPack.new(directory).track('uno') == File.join(directory, 'uno.opus')
   raise 'Unknown games must not select arbitrary paths' if pack.track('../uno')
+  raise 'A variant does not play its related track' unless pack.track('ludo_two_gates') == File.join(directory, 'ludo.opus')
   http.requests.clear
   raise 'Verification redownloaded valid tracks' unless pack.install(progress, token) == :installed && http.requests.empty?
   path = File.join(directory, 'uno.opus')

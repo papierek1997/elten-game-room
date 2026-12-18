@@ -1,0 +1,176 @@
+{
+  "source": "games/ludo_two_gates.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "es": "Objetivo del juego"
+      },
+      "paragraphs": [
+        {
+          "es": "Es el parchís de siempre para dos a cuatro jugadores, pero cada uno tiene ocho fichas en lugar de cuatro. Esperan en dos bases de cuatro, situadas junto a tus dos puertas, en lados opuestos del tablero. Gana quien lleve primero sus ocho fichas a la meta."
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "title": {
+        "es": "El tablero y tus dos puertas"
+      },
+      "paragraphs": [
+        {
+          "es": "El recorrido común tiene 104 casillas, el doble que en el juego normal. Las fichas avanzan hacia números más altos y, después de la casilla 104, siguen por la 1."
+        },
+        {
+          "es": "Cada jugador tiene dos puertas, separadas exactamente por medio recorrido. Por orden de asiento, las primeras puertas están en las casillas 1, 14, 27 y 40, y las segundas en las casillas 53, 66, 79 y 92. Las fichas de la base 1 salen al recorrido por tu primera puerta, y las de la base 2 por la segunda."
+        },
+        {
+          "es": "Una ficha no da la vuelta completa. Tras 52 casillas llega a tu otra puerta y entra en el pasillo de llegada que hay delante de ella. Por eso una ficha de la base 1 termina en el pasillo 2, y una de la base 2 en el pasillo 1. Cada pasillo tiene seis casillas, la última es la meta y los rivales no pueden entrar en él."
+        },
+        {
+          "es": "Así, las fichas de la base 1 van de tu primera puerta a la segunda, y las de la base 2, de la segunda a la primera. Entre todas cubren el recorrido completo, así que vigila las dos mitades. Pulsa G para recordar dónde están tus puertas y tus pasillos."
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "title": {
+        "es": "Tirar y mover"
+      },
+      "paragraphs": [
+        {
+          "es": "Cuando te toque, pulsa Intro para tirar el dado. Con un 6 o un 1 puedes sacar una ficha de cualquiera de tus bases a la casilla de su puerta. La ficha se queda ahí y no avanza más con esa tirada."
+        },
+        {
+          "es": "En lugar de sacar una ficha, puedes mover otra que ya esté en el recorrido tantas casillas como marque el dado. Toda la tirada se usa para una sola ficha. Las fichas que esperan en la misma base, o que están juntas en una casilla, son iguales entre sí, por eso la lista de movimientos muestra cada grupo una sola vez."
+        },
+        {
+          "es": "Si hay varios movimientos posibles, elige uno con las flechas y confírmalo con Intro. Si solo hay uno, el juego lo hace por ti. Si ninguna ficha puede moverse, pierdes el turno."
+        },
+        {
+          "es": "Después de un 6 vuelves a tirar, aunque no hayas podido mover. Un tercer 6 seguido termina tu turno sin mover con esa tirada; los movimientos hechos tras los dos seises anteriores se mantienen."
+        }
+      ]
+    },
+    {
+      "id": "captures",
+      "title": {
+        "es": "Capturas y casillas seguras"
+      },
+      "paragraphs": [
+        {
+          "es": "Si terminas un movimiento en una casilla normal ocupada por una sola ficha rival, la capturas. Esa ficha vuelve a la base de la que salió y tendrá que salir de nuevo."
+        },
+        {
+          "es": "Las ocho casillas de puerta son seguras: las fichas que están en ellas no se pueden capturar. Dos o más fichas de un mismo jugador en la misma casilla forman un bloqueo. Los rivales no pueden atravesarlo ni detenerse en él, ni siquiera en una casilla segura. Con ocho fichas, un bloqueo bien colocado frena mucho a quienes vienen detrás."
+        },
+        {
+          "es": "Tus propias fichas nunca te bloquean. Un bloqueo rival tampoco impide salir de la base: la ficha puede colocarse junto a él en la casilla de su puerta."
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": {
+        "es": "Llegar a la meta"
+      },
+      "paragraphs": [
+        {
+          "es": "Para llegar a la meta necesitas sacar exactamente las casillas que le faltan a la ficha. Si la tirada es demasiado alta, elige otra ficha que pueda moverse. Una ficha en la meta ya no se mueve."
+        },
+        {
+          "es": "La partida termina cuando un jugador lleva sus ocho fichas a la meta. Pulsa S para saber cuántas fichas tiene ya cada jugador en la meta."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "es": "Cambiar las reglas"
+      },
+      "paragraphs": [
+        {
+          "es": "Antes de la partida, en la configuración de la mesa puedes cambiar estas reglas:"
+        },
+        {
+          "es": "- Puedes elegir con qué tiradas sale una ficha de la base: con un 1 o un 6, solo con un 6 o con cualquiera."
+        },
+        {
+          "es": "- Puedes renunciar a la tirada extra después de un 6."
+        },
+        {
+          "es": "- Si un 6 da otra tirada, puedes desactivar por separado la pérdida del turno tras tres seises seguidos."
+        },
+        {
+          "es": "- Sin la exigencia de tirada exacta, una ficha también puede llegar a la meta con una tirada más alta de la que necesita."
+        },
+        {
+          "es": "- Sin bloqueos, un grupo de fichas de un jugador no detiene a los rivales. En una casilla normal se puede capturar entonces todo el grupo con un solo movimiento. Las casillas de puerta siguen siendo seguras."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "es": "Atajos de teclado"
+      },
+      "paragraphs": [
+        {
+          "es": "Flechas: elige un movimiento disponible."
+        },
+        {
+          "es": "Intro: tira el dado o confirma un movimiento."
+        },
+        {
+          "es": "1: lee tus fichas; si observas la partida, las del primer jugador."
+        },
+        {
+          "es": "2: lee las fichas del siguiente jugador por orden de asiento."
+        },
+        {
+          "es": "3: lee las fichas del jugador que sigue, si participa."
+        },
+        {
+          "es": "4: lee las fichas del último jugador en una mesa de cuatro."
+        },
+        {
+          "es": "G: lee dónde están tus puertas y tus pasillos; si observas la partida, los de todos los jugadores."
+        },
+        {
+          "es": "C: lee el color de cada jugador."
+        },
+        {
+          "es": "Ctrl+C: alterna entre nombres de jugadores y colores en los mensajes del juego."
+        },
+        {
+          "es": "D: lee quién tiró por última vez y qué sacó."
+        },
+        {
+          "es": "V: revisar tus fichas mientras juegas, agrupadas por posición."
+        },
+        {
+          "es": "Shift+V: revisar las fichas de todos por orden de casilla en el recorrido, luego en los pasillos de llegada, las bases y la meta. Se indica cuántas fichas están juntas y si forman una barrera."
+        },
+        {
+          "es": "P: consultar mientras juegas la posición de tus fichas y cuántas tienes en las bases y en la meta."
+        },
+        {
+          "es": "Shift+P: consultar las posiciones y los recuentos de fichas de los rivales; si observas la partida, los de todos los jugadores."
+        },
+        {
+          "es": "S: lee cuántas fichas ha llevado cada jugador a la meta."
+        },
+        {
+          "es": "T: lee a quién le toca."
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "base_exit": "variants",
+    "extra_on_six": "variants",
+    "exact_finish": "variants",
+    "three_sixes": "variants",
+    "blockades": "variants"
+  }
+}

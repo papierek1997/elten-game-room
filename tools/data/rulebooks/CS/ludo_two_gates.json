@@ -1,0 +1,176 @@
+{
+  "source": "games/ludo_two_gates.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "cs": "Cíl hry"
+      },
+      "paragraphs": [
+        {
+          "cs": "Tohle je Člověče, nezlob se pro dva až čtyři hráče, jen každý má místo čtyř figurek osm. Čekají ve dvou základnách po čtyřech, které stojí u tvých dvou bran na protilehlých stranách desky. Vyhrává ten, kdo jako první dovede do cíle všech osm figurek."
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "title": {
+        "cs": "Deska a tvé dvě brány"
+      },
+      "paragraphs": [
+        {
+          "cs": "Společná dráha má 104 polí, dvakrát víc než v obyčejné hře. Figurky postupují ve směru rostoucích čísel a po poli 104 následuje opět pole 1."
+        },
+        {
+          "cs": "Každý hráč má dvě brány, vzdálené od sebe přesně o polovinu dráhy. Podle pořadí u stolu leží první brány na polích 1, 14, 27 a 40 a druhé na polích 53, 66, 79 a 92. Figurky ze základny 1 vstupují na dráhu u tvé první brány, figurky ze základny 2 u druhé."
+        },
+        {
+          "cs": "Figurka neobchází celou desku. Po 52 polích dojde k tvé druhé bráně a odbočí na cílovou dráhu před ní. Figurka ze základny 1 proto končí na cílové dráze 2 a figurka ze základny 2 na cílové dráze 1. Každá cílová dráha má šest polí, poslední z nich je cíl a soupeři na ni nesmějí."
+        },
+        {
+          "cs": "Figurky ze základny 1 tedy jdou od tvé první brány ke druhé a figurky ze základny 2 od druhé zpět k první. Dohromady projdou celou dráhu, proto hlídej obě její poloviny. Klávesou G si připomeneš, kde leží tvé brány a cílové dráhy."
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "title": {
+        "cs": "Hod kostkou a tah"
+      },
+      "paragraphs": [
+        {
+          "cs": "Když jsi na tahu, hoď kostkou klávesou Enter. Šestka nebo jednička ti dovolí nasadit figurku z kterékoli základny na pole její brány. Nasazená figurka tam zůstane a s tímto hodem už dál nepostupuje."
+        },
+        {
+          "cs": "Místo nasazení můžeš o hozený počet polí posunout figurku, která už je na dráze. Celý hod použiješ pro jedinou figurku. Figurky čekající ve stejné základně nebo stojící spolu na jednom poli jsou zaměnitelné, proto je seznam tahů nabízí jen jednou."
+        },
+        {
+          "cs": "Pokud máš více možných tahů, vyber jeden šipkami a potvrď Enterem. Když je možný jen jeden tah, hra ho provede sama. Nemůže-li se pohnout žádná figurka, tah přechází na dalšího hráče."
+        },
+        {
+          "cs": "Po šestce házíš znovu, i když se žádná figurka pohnout nemohla. Třetí šestka za sebou ukončí tvůj tah a s tímto hodem už netáhneš. Tahy provedené po dvou předchozích šestkách na desce zůstávají."
+        }
+      ]
+    },
+    {
+      "id": "captures",
+      "title": {
+        "cs": "Vyhazování a bezpečná pole"
+      },
+      "paragraphs": [
+        {
+          "cs": "Když ukončíš tah na obyčejném poli, kde stojí jediná soupeřova figurka, vyhodíš ji. Vrátí se do základny, ze které vyšla, a musí být nasazena znovu."
+        },
+        {
+          "cs": "Všech osm polí bran je bezpečných: figurky na nich vyhodit nelze. Dvě nebo více figurek jednoho hráče na stejném poli tvoří blokádu. Soupeři ji nemohou přeskočit ani na ni vstoupit, a to ani na bezpečném poli. S osmi figurkami dokáže dobře postavená blokáda účinně zdržet hráče, kteří jdou za tebou."
+        },
+        {
+          "cs": "Vlastní figurky ti cestu neblokují. Soupeřova blokáda nebrání ani nasazení ze základny: figurka se může postavit vedle ní na pole své brány."
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": {
+        "cs": "Dojití do cíle"
+      },
+      "paragraphs": [
+        {
+          "cs": "Do cíle se dostaneš jen přesným hodem, tedy přesně tolika oky, kolik polí figurce zbývá. Je-li hod příliš vysoký, zvol jinou figurku, se kterou táhnout lze. Figurka v cíli už netáhne."
+        },
+        {
+          "cs": "Hra končí, jakmile jeden hráč dovede do cíle všech osm figurek. Klávesou S zjistíš, kolik figurek má každý hráč už v cíli."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "cs": "Úpravy pravidel"
+      },
+      "paragraphs": [
+        {
+          "cs": "V nastavení stolu před hrou lze změnit tato pravidla:"
+        },
+        {
+          "cs": "- Můžeš zvolit, po jakém hodu figurka opouští základnu: po jedničce nebo šestce, jen po šestce, nebo po jakémkoli."
+        },
+        {
+          "cs": "- Lze se vzdát dalšího hodu po šestce."
+        },
+        {
+          "cs": "- Pokud šestka dává další hod, můžeš zvlášť vypnout ztrátu tahu po třech šestkách za sebou."
+        },
+        {
+          "cs": "- Bez požadavku přesného hodu může figurka dojít do cíle i s vyšším hodem, než potřebuje."
+        },
+        {
+          "cs": "- Bez blokád skupina figurek jednoho hráče soupeře nezastaví. Na obyčejném poli pak lze jediným tahem vyhodit celou skupinu, která tam stojí. Pole bran zůstávají bezpečná."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "cs": "Klávesové zkratky"
+      },
+      "paragraphs": [
+        {
+          "cs": "Šipky: vyber dostupný tah figurkou."
+        },
+        {
+          "cs": "Enter: hoď kostkou nebo potvrď tah."
+        },
+        {
+          "cs": "1: přečti své figurky; při sledování hry figurky prvního hráče."
+        },
+        {
+          "cs": "2: přečti figurky dalšího hráče podle pořadí u stolu."
+        },
+        {
+          "cs": "3: přečti figurky následujícího hráče, pokud hraje."
+        },
+        {
+          "cs": "4: přečti figurky posledního hráče u stolu pro čtyři."
+        },
+        {
+          "cs": "G: přečti, kde leží tvé brány a cílové dráhy; při sledování hry brány a dráhy všech hráčů."
+        },
+        {
+          "cs": "C: přečti barvu každého hráče."
+        },
+        {
+          "cs": "Ctrl+C: přepni mezi jmény hráčů a barvami v hlášeních hry."
+        },
+        {
+          "cs": "D: přečti, kdo házel naposledy a s jakým výsledkem."
+        },
+        {
+          "cs": "V: prohlédnout vlastní figurky během hry, seskupené podle polohy."
+        },
+        {
+          "cs": "Shift+V: prohlédnout figurky všech hráčů podle polí dráhy, potom v cílových drahách, základnách a cíli. U skupin se uvádí počet figurek a případná blokáda."
+        },
+        {
+          "cs": "P: během hry přečíst polohy vlastních figurek a jejich počty v základnách a v cíli."
+        },
+        {
+          "cs": "Shift+P: přečíst polohy a počty figurek soupeřů, při sledování hry všech hráčů."
+        },
+        {
+          "cs": "S: přečti, kolik figurek dovedl každý hráč do cíle."
+        },
+        {
+          "cs": "T: přečti, kdo je na tahu."
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "base_exit": "variants",
+    "extra_on_six": "variants",
+    "exact_finish": "variants",
+    "three_sixes": "variants",
+    "blockades": "variants"
+  }
+}
