@@ -42,31 +42,32 @@ labels = {
   'pl' => ['Opublikuj', 'Opublikuj bez listy prób', 'Nie publikuj']
 }
 mode_labels = {
-  'en' => ['Word Tower', 'Play as a team', 'Play solo'],
-  'pl' => ['Wieża Słów', 'Gra zespołowa', 'Gra solo'],
-  'cs' => ['Věž slov', 'Společná hra', 'Hra pro jednoho'],
-  'es' => ['Torre de palabras', 'Jugar en equipo', 'Jugar en solitario'],
-  'ru' => ['Башня слов', 'Совместная игра', 'Одиночная игра']
+  'en' => ['Word Tower - solo play', 'Word Tower - team play'],
+  'pl' => ['Wieża Słów - gra solo', 'Wieża Słów - gra zespołowa'],
+  'cs' => ['Věž slov - hra pro jednoho', 'Věž slov - společná hra'],
+  'es' => ['Torre de palabras - en solitario', 'Torre de palabras - en equipo'],
+  'ru' => ['Башня слов - одиночная игра', 'Башня слов - совместная игра']
 }
 
 %w[en pl cs es ru].each do |language|
   NativeOptionTest.language = language
   game = EltenGameRoom::GAME_REGISTRY.build('krowa')
-  editor = NativeOptionTest::Driver.new(game, creating_table: true)
-  variant = editor.focus('variant')
-  assert(variant.options.length == 4 && variant.options.last == mode_labels.fetch(language).first,
-    "#{language}: Word Tower is not a single variant")
-  assert(!editor.visible?('tower_mode'), "#{language}: Tower mode appeared for Daily Krowa")
-  3.times { editor.press([40]) }
-  assert(editor.visible?('tower_mode') && !editor.visible?('length'), "#{language}: choosing Word Tower did not reveal its mode")
-  editor.press([9])
-  mode = editor.control('tower_mode')
-  assert(editor.form.fields[editor.form.index].equal?(mode) && mode.options == mode_labels.fetch(language).drop(1),
-    "#{language}: Tab did not reach the translated Tower modes")
-  editor.press([40])
-  editor.press([13])
-  assert(editor.finished.fetch(:game_options).values_at('variant', 'tower_mode') == %w[tower solo],
-    "#{language}: choosing solo did not create a solo Tower table")
+  order = %w[daily tower_solo tower random race]
+  definition = game.option_definitions.find { |option| option.key == 'variant' }
+  assert(definition.choices.map(&:value) == order, "#{language}: Krowa variants are out of order")
+  %w[tower_solo tower].each do |mode|
+    editor = NativeOptionTest::Driver.new(game, creating_table: true)
+    variant = editor.focus('variant')
+    assert(variant.options.length == order.length && variant.options[1, 2] == mode_labels.fetch(language),
+      "#{language}: the form did not show both translated Tower variants")
+    order.index(mode).times { editor.press([40]) }
+    editor.press([9])
+    assert(!editor.visible?('length') && editor.form.fields[editor.form.index].equal?(editor.form.accept_button),
+      "#{language}: Tab exposed another Tower option")
+    editor.press([13])
+    assert(editor.finished.fetch(:game_options).values_at('variant', 'tower_mode') == [mode, nil],
+      "#{language}: the editor did not save the selected Tower variant")
+  end
 
   [0, 1, 2, :escape].each do |choice|
     driver = KrowaPublicationDriver.new
@@ -111,4 +112,4 @@ mode_labels = {
   driver.pristine
 end
 
-puts 'PASS Krowa native controls: Tower mode under Tab, publication, and gallery histories in five languages'
+puts 'PASS Krowa native controls: separate Tower variants, publication, and gallery histories in five languages'

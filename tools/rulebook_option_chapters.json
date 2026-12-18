@@ -280,7 +280,6 @@
   },
   "krowa": {
     "variant": "setup",
-    "tower_mode": "setup",
     "length": "play",
     "race_scoring": "play"
   },

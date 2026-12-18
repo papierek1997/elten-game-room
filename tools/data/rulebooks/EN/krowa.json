@@ -131,7 +131,7 @@
       },
       "paragraphs": [
         {
-          "en": "When creating a table, choose Word Tower and press Tab to reach Word Tower mode. Select Play solo to guess on your own or Play as a team to take turns with others. Solving a word starts the next round. In both modes, words have 3 to 8 letters, and the number of attempts depends on the word length:"
+          "en": "When creating a table, choose Word Tower - solo play to guess on your own or Word Tower - team play to take turns with others. Solving a word starts the next round. In both modes, words have 3 to 8 letters, and the number of attempts depends on the word length:"
         },
         {
           "en": "- 3 letters: 10 attempts."
@@ -161,7 +161,7 @@
           "en": "When you save or finish a solo game with more completed rounds than your best published score, the game asks whether to publish it on the leaderboard. You can publish it with or without the attempt list, or decline. If you decline, that game stays unpublished even after you finish it. If you publish a game before it ends, it appears as “In progress”."
         },
         {
-          "en": "Peterman came up with the idea for Solo Word Tower."
+          "en": "Peterman came up with Solo Word Tower and the changes to the attempt limits."
         }
       ]
     },
@@ -238,7 +238,6 @@
   ],
   "option_chapters": {
     "variant": "variants",
-    "tower_mode": "tower",
     "length": "variants",
     "race_scoring": "race"
   }

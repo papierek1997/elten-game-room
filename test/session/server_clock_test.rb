@@ -62,7 +62,9 @@ begin
   assert(GameRoomSessionClock.for_state(state) == 396, 'Game epoch changed')
   frozen = GameRoomSessionClock.attach({}, session.merge('__frozen_at' => 2010))
   assert(GameRoomSessionClock.for_state(frozen) == 105, 'Frozen game moved with server clock')
-  assert(GameRoomSessionClock.new.now(session) == GameRoomSessionClock.for_state(state), 'UI and action epochs differ')
+  # Use the controlled tick on both paths when comparing exact integer time.
+  action_clock = GameRoomSessionClock.new(elapsed: -> { tick })
+  assert(action_clock.now(session) == GameRoomSessionClock.for_state(state), 'UI and action epochs differ')
 
   old_request = request_class.new([Session.name, Session.token], tick, nil)
   native.instance_variable_set(:@request, old_request)
