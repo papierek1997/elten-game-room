@@ -93,6 +93,6 @@ assert(equities[1] < equities[0], 'draw equity is not heads-up equity against fi
 ludo = GameRoomGames::Ludo.new
 ls = ludo.send(:initial_state, players, ludo.default_options)
 ls.update(pawns:[[14,-1,-1,-1],[50,-1,-1,-1]])
-assert(ludo.send(:exposure_risk, ls, 0, 14) == 0, 'a pawn entering home cannot capture on the outer track beyond it')
+assert(ludo.send(:exposure_risk, ls, 0, 0, 14) == 0, 'a pawn entering home cannot capture on the outer track beyond it')
 
 puts 'Audit 212: rule and decision regressions passed'

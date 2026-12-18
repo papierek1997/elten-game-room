@@ -756,15 +756,15 @@ msgstr ""
 msgid "%{mode}: started %{started}, completed %{completed}"
 msgstr ""
 
-#: games/ludo.rb:474 games/ludo_two_gates.rb:491
+#: games/ludo.rb:580
 msgid "%{move}; captures an opposing pawn"
 msgstr ""
 
-#: games/ludo.rb:476 games/ludo_two_gates.rb:493
+#: games/ludo.rb:582
 msgid "%{move}; opposing pawns captured: %{count}"
 msgstr ""
 
-#: games/ludo.rb:478 games/ludo_two_gates.rb:495
+#: games/ludo.rb:584
 msgid "%{move}; safe field"
 msgstr ""
 
@@ -901,6 +901,16 @@ msgstr ""
 
 #: lib/game_surfaces/piece_board.rb:293
 msgid "%{piece}; %{cell}"
+msgstr ""
+
+#: games/ludo_two_gates.rb:105
+msgid "%{place}, %{count} pawn"
+msgid_plural "%{place}, %{count} pawns"
+msgstr[0] ""
+msgstr[1] ""
+
+#: games/ludo_two_gates.rb:107
+msgid "%{place}, blockade"
 msgstr ""
 
 #: lib/tournaments/server_schedule_overview.rb:243
@@ -1644,7 +1654,7 @@ msgstr ""
 msgid "%{player} has no legal move; the turn is passed."
 msgstr ""
 
-#: games/ludo.rb:600 games/ludo_two_gates.rb:631
+#: games/ludo.rb:703
 msgid "%{player} has no legal pawn move."
 msgstr ""
 
@@ -1856,7 +1866,7 @@ msgstr ""
 msgid "%{player} left the room."
 msgstr ""
 
-#: games/base/round_tournament.rb:61 games/categories/membership.rb:177 games/quiz_party/reduction.rb:262
+#: games/base/round_tournament.rb:61 games/categories/membership.rb:177 games/ludo.rb:446 games/ludo.rb:504 games/quiz_party/reduction.rb:262
 msgid "%{player} left this game."
 msgstr ""
 
@@ -1963,14 +1973,14 @@ msgstr ""
 msgid "%{player} moved %{piece} from %{from} to %{to}."
 msgstr ""
 
-#: games/ludo_two_gates.rb:667
+#: games/ludo_two_gates.rb:123
 msgid "%{player} moved a pawn from %{from} to %{to}."
 msgstr ""
 
 msgid "%{player} moved from %{from} to %{to}."
 msgstr ""
 
-#: games/ludo.rb:643
+#: games/ludo.rb:777
 msgid "%{player} moved pawn %{pawn} from %{from} to %{to}."
 msgstr ""
 
@@ -2503,7 +2513,7 @@ msgctxt "cat_head_tail"
 msgid "%{player} rolled %{roll} and now has %{points} points in this turn."
 msgstr ""
 
-#: games/ludo.rb:396 games/ludo.rb:585 games/ludo_two_gates.rb:426 games/ludo_two_gates.rb:616
+#: games/ludo.rb:493 games/ludo.rb:688
 msgid "%{player} rolled %{value}."
 msgstr ""
 
@@ -2669,11 +2679,11 @@ msgstr ""
 msgid "%{player} sent %{count} opposing pawns back to their base."
 msgstr ""
 
-#: games/ludo_two_gates.rb:679
+#: games/ludo_two_gates.rb:127
 msgid "%{player} sent a pawn belonging to %{opponent} back to the base."
 msgstr ""
 
-#: games/ludo.rb:655
+#: games/ludo.rb:783
 msgid "%{player} sent pawn %{pawn} belonging to %{opponent} back to the base."
 msgstr ""
 
@@ -2923,7 +2933,7 @@ msgstr[1] ""
 msgid "%{player} wins the challenge."
 msgstr ""
 
-#: games/ludo.rb:338 games/ludo_two_gates.rb:350
+#: games/ludo.rb:350
 msgid "%{player} wins the game."
 msgstr ""
 
@@ -3005,7 +3015,7 @@ msgstr ""
 msgid "%{player} won the game with %{points} points."
 msgstr ""
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:577 games/base.rb:700 games/categories.rb:989 games/dealt_card_game.rb:189 games/ludo.rb:205 games/ludo.rb:412 games/ludo_two_gates.rb:213 games/ludo_two_gates.rb:443 games/mille_bornes/presentation.rb:126 games/public_event_replay.rb:215 games/quiz_party.rb:838 games/rummy.rb:591
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:577 games/base.rb:700 games/categories.rb:989 games/dealt_card_game.rb:189 games/ludo.rb:222 games/ludo.rb:508 games/mille_bornes/presentation.rb:126 games/public_event_replay.rb:215 games/quiz_party.rb:838 games/rummy.rb:591
 msgid "%{player} won the game."
 msgstr ""
 
@@ -3123,7 +3133,7 @@ msgctxt "cat_head_tail"
 msgid "%{player}, %{dice}, %{points} points."
 msgstr ""
 
-#: games/cat_head_tail.rb:466 games/ludo.rb:350 games/ludo_two_gates.rb:362
+#: games/cat_head_tail.rb:466 games/ludo.rb:365
 msgid "%{player}, %{dice}."
 msgstr ""
 
@@ -3132,15 +3142,15 @@ msgctxt "cat_head_tail"
 msgid "%{player}, %{dice}."
 msgstr ""
 
-#: games/ludo.rb:402
+#: games/ludo.rb:515
 msgid "%{player}, %{from} %{to}."
 msgstr ""
 
-#: games/ludo.rb:467 games/ludo_two_gates.rb:484
+#: games/ludo.rb:573
 msgid "%{player}, %{from}; will move to %{to}"
 msgstr ""
 
-#: games/ludo.rb:505 games/ludo.rb:531 games/ludo_two_gates.rb:538 games/ludo_two_gates.rb:562
+#: games/ludo.rb:637 games/ludo_two_gates.rb:102
 msgid "%{player}, %{position}"
 msgstr ""
 
@@ -3156,7 +3166,7 @@ msgstr ""
 msgid "%{player}, collected %{collected}, lost %{points}."
 msgstr ""
 
-#: games/ludo_two_gates.rb:432
+#: games/ludo_two_gates.rb:112
 msgid "%{player}, from %{from} to %{to}."
 msgstr ""
 
@@ -3251,7 +3261,7 @@ msgstr ""
 msgid "%{player}: %{count}"
 msgstr ""
 
-#: games/ludo.rb:345 games/ludo_two_gates.rb:357
+#: games/ludo.rb:360
 msgid "%{player}: %{count} at the finish"
 msgstr ""
 
@@ -3319,11 +3329,11 @@ msgstr ""
 msgid "%{player}: %{points} tournament points"
 msgstr ""
 
-#: games/ludo.rb:557 games/ludo_two_gates.rb:588
+#: games/ludo.rb:358 games/ludo.rb:660
 msgid "%{player}: %{positions}"
 msgstr ""
 
-#: games/ludo.rb:297 games/ludo.rb:549 games/ludo_two_gates.rb:304 games/ludo_two_gates.rb:580
+#: games/ludo.rb:319 games/ludo.rb:652 games/ludo_two_gates.rb:78
 msgid "%{player}: %{positions}."
 msgstr ""
 
@@ -3397,11 +3407,11 @@ msgstr ""
 msgid "%{player}: bingo for %{goal}!"
 msgstr ""
 
-#: games/ludo_two_gates.rb:436
+#: games/ludo_two_gates.rb:118
 msgid "%{player}: captured %{opponent} on %{field}; back to the base."
 msgstr ""
 
-#: games/ludo.rb:405
+#: games/ludo.rb:520
 msgid "%{player}: captured %{opponent}, %{from}; back to the base."
 msgstr ""
 
@@ -3452,7 +3462,7 @@ msgstr ""
 msgid "%{player}: lap %{lap} of %{laps}, square %{square}, feathers: %{feathers}, cards: %{cards}."
 msgstr ""
 
-#: games/ludo.rb:400 games/ludo_two_gates.rb:430
+#: games/ludo.rb:497
 msgid "%{player}: no legal move."
 msgstr ""
 
@@ -3516,7 +3526,7 @@ msgstr ""
 msgid "%{player}: this deal: %{points}; total: %{total}."
 msgstr ""
 
-#: games/ludo.rb:398 games/ludo_two_gates.rb:428
+#: games/ludo.rb:495
 msgid "%{player}: three consecutive sixes; end of turn."
 msgstr ""
 
@@ -3806,7 +3816,7 @@ msgstr ""
 msgid "%{team}: collected: %{collected}; recorded: %{awarded}."
 msgstr ""
 
-#: games/ludo.rb:408 games/ludo_two_gates.rb:439
+#: games/ludo.rb:502
 msgid "%{text} Capture %{index} of %{count}."
 msgstr ""
 
@@ -4439,6 +4449,10 @@ msgstr ""
 msgid "- Chinitsu: one numbered suit without honours. Closed: 6 han; open: 5 han."
 msgstr ""
 
+#: games/generated/rulebooks/ludo_two_gates.rb:30
+msgid "- Choose which rolls let a pawn leave its base: 1 or 6, only 6, or any roll."
+msgstr ""
+
 #: games/generated/rulebooks/mahjong.rb:29
 msgid "- Chow: three consecutive numbers in one suit, such as bamboo 3, 4 and 5."
 msgstr ""
@@ -4818,10 +4832,6 @@ msgstr ""
 msgid "- IMPs convert the difference into points. A difference of up to 10 earns none; 20–40 earns 1, 50–80 earns 2 and 90–120 earns 3. Larger differences earn more, up to 24. The pair that outperforms the reference receives those points."
 msgstr ""
 
-#: games/generated/rulebooks/ludo_two_gates.rb:31
-msgid "- If you turn off “A 6 allows leaving the base”, any roll lets you bring a pawn out."
-msgstr ""
-
 #: games/generated/rulebooks/mahjong.rb:190
 msgid "- Iipeikou: two identical chows in one suit. Closed only: 1 han."
 msgstr ""
@@ -4872,10 +4882,6 @@ msgstr ""
 
 #: games/generated/rulebooks/cash_auction.rb:36
 msgid "- Lose 500 points."
-msgstr ""
-
-#: games/generated/rulebooks/ludo_two_gates.rb:33
-msgid "- Losing the turn after three sixes in a row can be turned off separately."
 msgstr ""
 
 #: games/generated/rulebooks/mahjong.rb:305
@@ -5602,6 +5608,10 @@ msgstr ""
 msgid "- When there is a bet to match, C calls it. You pay the difference and stay in the hand. If you cannot afford the full amount, you put in all your chips and remain eligible for the part of the pot you have covered."
 msgstr ""
 
+#: games/generated/rulebooks/ludo_two_gates.rb:32
+msgid "- While a 6 gives another roll, you can separately turn off losing your turn after three sixes in a row."
+msgstr ""
+
 #: games/generated/rulebooks/bridge.rb:44
 msgid "- With a doubled contract, each overtrick earns 100, or 200 if vulnerable. Redoubling makes those amounts 200 and 400."
 msgstr ""
@@ -5618,11 +5628,11 @@ msgstr ""
 msgid "- Without a double: 50 for each missing trick, or 100 if your pair is vulnerable."
 msgstr ""
 
-#: games/generated/rulebooks/ludo_two_gates.rb:35
+#: games/generated/rulebooks/ludo_two_gates.rb:34
 msgid "- Without blockades, a group of one player's pawns does not stop opponents. On an ordinary square, a single move can then capture the whole group standing there. Gate squares stay safe."
 msgstr ""
 
-#: games/generated/rulebooks/ludo_two_gates.rb:34
+#: games/generated/rulebooks/ludo_two_gates.rb:33
 msgid "- Without the exact-roll requirement, a pawn can also reach the finish with a higher roll than it needs."
 msgstr ""
 
@@ -5642,12 +5652,8 @@ msgstr ""
 msgid "- Yakuman or at least 13 han: respectively 32,000 or 48,000. Multiple compatible yakuman multiply that payment."
 msgstr ""
 
-#: games/generated/rulebooks/ludo_two_gates.rb:32
+#: games/generated/rulebooks/ludo_two_gates.rb:31
 msgid "- You can give up the extra roll after a 6."
-msgstr ""
-
-#: games/generated/rulebooks/ludo_two_gates.rb:30
-msgid "- You can turn off leaving a base with a 1. You then need a 6 to bring a pawn out."
 msgstr ""
 
 #: games/generated/rulebooks/billiards.rb:82
@@ -5695,6 +5701,10 @@ msgstr ""
 
 #: games/mania_pisania.rb:79
 msgid "1 minute"
+msgstr ""
+
+#: games/ludo_two_gates.rb:54
+msgid "1 or 6"
 msgstr ""
 
 #: games/scopa.rb:282
@@ -5772,7 +5782,7 @@ msgstr ""
 msgid "1: read your pawns; for an observer, read the first player's pawns."
 msgstr ""
 
-#: games/generated/rulebooks/ludo_two_gates.rb:39
+#: games/generated/rulebooks/ludo_two_gates.rb:38
 msgid "1: read your pawns; when observing, read the first player's pawns."
 msgstr ""
 
@@ -5843,7 +5853,7 @@ msgstr ""
 msgid "2: read rack position 2, without placing it."
 msgstr ""
 
-#: games/generated/rulebooks/ludo.rb:25 games/generated/rulebooks/ludo_two_gates.rb:40
+#: games/generated/rulebooks/ludo.rb:25 games/generated/rulebooks/ludo_two_gates.rb:39
 msgid "2: read the next player's pawns in seating order."
 msgstr ""
 
@@ -5935,7 +5945,7 @@ msgstr ""
 msgid "3: read the first shared card in Hold'em, or your third card in draw poker."
 msgstr ""
 
-#: games/generated/rulebooks/ludo_two_gates.rb:41
+#: games/generated/rulebooks/ludo_two_gates.rb:40
 msgid "3: read the following player's pawns, if they take part."
 msgstr ""
 
@@ -5967,7 +5977,7 @@ msgstr ""
 msgid "4: read rack position 4, without placing it."
 msgstr ""
 
-#: games/generated/rulebooks/ludo.rb:27 games/generated/rulebooks/ludo_two_gates.rb:42
+#: games/generated/rulebooks/ludo.rb:27 games/generated/rulebooks/ludo_two_gates.rb:41
 msgid "4: read the last player's pawns at a four-player table."
 msgstr ""
 
@@ -6090,7 +6100,7 @@ msgstr ""
 msgid "@: keep one selected die showing 2."
 msgstr ""
 
-#: games/ludo.rb:71 games/ludo_two_gates.rb:81
+#: games/ludo.rb:398
 msgid "A 1 allows leaving the base"
 msgstr ""
 
@@ -6103,7 +6113,7 @@ msgstr ""
 msgid "A 2 may take your banked score to the limit without ending your turn. The check still waits until you finish the turn, by banking or rolling 1. If you bank a negative turn total and fall below the limit before that check, you have not triggered the final circuit."
 msgstr ""
 
-#: games/ludo.rb:70 games/ludo_two_gates.rb:80
+#: games/ludo.rb:397
 msgid "A 6 allows leaving the base"
 msgstr ""
 
@@ -7983,7 +7993,7 @@ msgstr ""
 msgid "All or nothing: taking every scoring item reverses your round score"
 msgstr ""
 
-#: games/ludo.rb:329 games/ludo_two_gates.rb:341
+#: games/ludo.rb:341
 msgid "All pawns"
 msgstr ""
 
@@ -8192,7 +8202,7 @@ msgstr ""
 msgid "An exact answer wins over any near miss. Among exact answers, fewer guesses win; if that ties, the faster answer wins. If nobody finds the number, the closest guess from any of your attempts counts. Equal closest guesses tie. The winner takes three feathers from each opponent."
 msgstr ""
 
-#: games/ludo.rb:73 games/ludo_two_gates.rb:83
+#: games/ludo.rb:78
 msgid "An exact roll is required to reach the finish"
 msgstr ""
 
@@ -8686,7 +8696,7 @@ msgstr ""
 msgid "Arrows: choose a tile. Enter: play it. G selects the left end and D the right end for tiles that fit both. This is a remembered preference, initially right; the keys do not play a tile themselves. If only one end fits, Enter uses it regardless of the preference."
 msgstr ""
 
-#: games/generated/rulebooks/ludo.rb:28 games/generated/rulebooks/ludo_two_gates.rb:37
+#: games/generated/rulebooks/ludo.rb:28 games/generated/rulebooks/ludo_two_gates.rb:36
 msgid "Arrows: choose an available pawn move."
 msgstr ""
 
@@ -8833,7 +8843,7 @@ msgstr ""
 msgid "At the end, subtract each player's unused tile values. If someone emptied their rack with an empty bag, add the others' unused values to that player's score. With a blocked board there is no such bonus. Blanks cost zero. The highest adjusted score wins; equal highest scores share the result. Save only after submitting or cancelling the local draft."
 msgstr ""
 
-#: games/ludo.rb:494 games/ludo_two_gates.rb:513
+#: games/ludo.rb:600
 msgid "At the finish: %{count} of %{total} pawns"
 msgstr ""
 
@@ -9486,7 +9496,7 @@ msgstr ""
 msgid "Barcelona board"
 msgstr ""
 
-#: games/ludo_two_gates.rb:523
+#: games/ludo_two_gates.rb:71
 msgid "Base %{base}: enters at track %{entry}, finishes in home lane %{lane} before track %{turn}"
 msgstr ""
 
@@ -10493,7 +10503,7 @@ msgstr ""
 msgid "C: read both ends of the chain."
 msgstr ""
 
-#: games/generated/rulebooks/ludo.rb:30 games/generated/rulebooks/ludo_two_gates.rb:44
+#: games/generated/rulebooks/ludo.rb:30 games/generated/rulebooks/ludo_two_gates.rb:43
 msgid "C: read each player's colour."
 msgstr ""
 
@@ -11282,7 +11292,7 @@ msgstr ""
 msgid "Characters and words"
 msgstr ""
 
-#: lib/game_history_navigation.rb:138 lib/game_layout.rb:186
+#: lib/game_history_navigation.rb:138 lib/game_layout.rb:198
 msgid "Chat"
 msgstr ""
 
@@ -13511,7 +13521,7 @@ msgstr ""
 msgid "Ctrl+C: inspect the table cards."
 msgstr ""
 
-#: games/generated/rulebooks/ludo_two_gates.rb:45
+#: games/generated/rulebooks/ludo_two_gates.rb:44
 msgid "Ctrl+C: switch between player names and colours in game messages."
 msgstr ""
 
@@ -14040,7 +14050,7 @@ msgstr ""
 msgid "D: read who rolled last and the result, without rolling again."
 msgstr ""
 
-#: games/generated/rulebooks/ludo_two_gates.rb:46
+#: games/generated/rulebooks/ludo_two_gates.rb:45
 msgid "D: read who rolled last and the result."
 msgstr ""
 
@@ -15563,10 +15573,6 @@ msgstr ""
 msgid "Each entry below awards 1 yakuman and replaces ordinary han and fu. Different compatible yakuman can stack. This version does not double a yakuman for a special wait or for big four winds."
 msgstr ""
 
-#: games/generated/rulebooks/ludo_two_gates.rb:15
-msgid "Each group therefore covers its own half of the board: pawns from base 1 run from your first gate to your second, and pawns from base 2 from your second gate back to your first. You have pawns all the way round, so you need to keep an eye on both halves. Press G to hear where your gates and home lanes are."
-msgstr ""
-
 #: games/generated/rulebooks/mahjong.rb:240
 msgid "Each honba adds 300 to a discard payment or 100 from each opponent on self-draw. Riichi deposits are awarded to the winner in addition. Honba increases after a draw or dealer repeat and resets after another player wins."
 msgstr ""
@@ -16595,7 +16601,7 @@ msgstr ""
 msgid "Enter: roll or reroll selected dice; with none selected or no rolls left, choose a scoring category."
 msgstr ""
 
-#: games/generated/rulebooks/ludo_two_gates.rb:38
+#: games/generated/rulebooks/ludo_two_gates.rb:37
 msgid "Enter: roll the die or confirm a move."
 msgstr ""
 
@@ -18382,8 +18388,8 @@ msgstr ""
 msgid "G: read the pending penalty."
 msgstr ""
 
-#: games/generated/rulebooks/ludo_two_gates.rb:43
-msgid "G: read where your gates and home lanes are."
+#: games/generated/rulebooks/ludo_two_gates.rb:42
+msgid "G: read where your gates and home lanes are; when observing, read every player's."
 msgstr ""
 
 #: games/generated/rulebooks/biblios.rb:39
@@ -18481,7 +18487,7 @@ msgstr ""
 msgid "Game duration: %{duration}."
 msgstr ""
 
-#: lib/game_layout.rb:305
+#: lib/game_layout.rb:317
 msgid "Game history"
 msgstr ""
 
@@ -18592,7 +18598,7 @@ msgstr ""
 msgid "Game started: %{first} versus %{second}."
 msgstr ""
 
-#: games/base.rb:683 games/ludo.rb:394 games/ludo_two_gates.rb:424 lib/game_table_background.rb:129
+#: games/base.rb:683 games/ludo.rb:491 lib/game_table_background.rb:129
 msgid "Game started: %{players}."
 msgstr ""
 
@@ -20213,11 +20219,11 @@ msgstr ""
 msgid "In an ordinary deal the dealer's target is 3 tricks, the player to the dealer's right needs 5, and the chooser to the dealer's left needs 8. Your score for the deal is tricks won minus your target. The three changes therefore always total zero."
 msgstr ""
 
-#: games/ludo_two_gates.rb:504
+#: games/ludo_two_gates.rb:94
 msgid "In base %{gate}: %{count}"
 msgstr ""
 
-#: games/ludo.rb:486
+#: games/ludo.rb:607
 msgid "In base: %{count}"
 msgstr ""
 
@@ -20838,7 +20844,7 @@ msgstr ""
 msgid "It is your birthday: collect 25 from every other player."
 msgstr ""
 
-#: games/base.rb:429 games/bridge/presentation.rb:51 games/ludo.rb:193 games/ludo_two_gates.rb:201
+#: games/base.rb:429 games/bridge/presentation.rb:51 games/ludo.rb:210
 msgid "It is your turn."
 msgstr ""
 
@@ -21117,7 +21123,7 @@ msgstr ""
 msgid "Keyboard reference"
 msgstr ""
 
-#: games/generated/rulebooks/billiards.rb:113 games/generated/rulebooks/bouillabaisse.rb:28 games/generated/rulebooks/bridge.rb:72 games/generated/rulebooks/dice_poker.rb:21 games/generated/rulebooks/ludo_two_gates.rb:36 games/generated/rulebooks/mania_pisania.rb:119 games/generated/rulebooks/scopa.rb:33 lib/game_room_ui.rb:479
+#: games/generated/rulebooks/billiards.rb:113 games/generated/rulebooks/bouillabaisse.rb:28 games/generated/rulebooks/bridge.rb:72 games/generated/rulebooks/dice_poker.rb:21 games/generated/rulebooks/ludo_two_gates.rb:35 games/generated/rulebooks/mania_pisania.rb:119 games/generated/rulebooks/scopa.rb:33 lib/game_room_ui.rb:479
 msgid "Keyboard shortcuts"
 msgstr ""
 
@@ -21531,7 +21537,7 @@ msgstr ""
 msgid "Leaderboards will become available after the first playable game is added."
 msgstr ""
 
-#: __app.rb:2295 lib/game_layout.rb:194 lib/game_screen/input.rb:133 lib/participant_menu.rb:33
+#: __app.rb:2295 lib/game_layout.rb:206 lib/game_screen/input.rb:133 lib/participant_menu.rb:33
 msgid "Leave"
 msgstr ""
 
@@ -22189,7 +22195,7 @@ msgstr ""
 msgid "Lucky double one is off by default. When enabled, a normal moving roll of two ones also awards a prize equal to one quarter of that board's Start salary. The jail exit fee uses the same quarter-salary scale. Regional values are rounded to whole units."
 msgstr ""
 
-#: games/ludo.rb:45
+#: games/ludo.rb:52
 msgid "Ludo"
 msgstr ""
 
@@ -22197,11 +22203,11 @@ msgstr ""
 msgid "Ludo is a race for two to four players. Everyone has four pawns waiting in a base. You roll a die to bring them onto the track and move them around the board. The first player to bring all four to the finish wins."
 msgstr ""
 
-#: games/ludo_two_gates.rb:59
+#: games/ludo_two_gates.rb:20
 msgid "Ludo with eight pawns each: four start from each of your two gates on a doubled board and race to the home at the opposite gate."
 msgstr ""
 
-#: games/ludo_two_gates.rb:55
+#: games/ludo_two_gates.rb:16
 msgid "Ludo: two gates"
 msgstr ""
 
@@ -24074,7 +24080,7 @@ msgstr ""
 msgid "No more submissions."
 msgstr ""
 
-#: lib/game_layout.rb:306
+#: lib/game_layout.rb:318
 msgid "No moves yet"
 msgstr ""
 
@@ -24133,7 +24139,7 @@ msgstr ""
 msgid "No pawns on the board."
 msgstr ""
 
-#: games/ludo.rb:160 games/ludo_two_gates.rb:168
+#: games/ludo.rb:177
 msgid "No pawns to display"
 msgstr ""
 
@@ -25379,10 +25385,6 @@ msgstr ""
 msgid "P: read the pool."
 msgstr ""
 
-#: games/generated/rulebooks/ludo_two_gates.rb:49
-msgid "P: read the positions of your unfinished pawns, including those in your bases."
-msgstr ""
-
 #: games/generated/rulebooks/poker.rb:85
 msgid "P: read the pot."
 msgstr ""
@@ -25413,6 +25415,10 @@ msgstr ""
 
 #: games/generated/rulebooks/duck_racing.rb:155
 msgid "P: repeat the challenge instructions."
+msgstr ""
+
+#: games/generated/rulebooks/ludo_two_gates.rb:48
+msgid "P: while playing, read your unfinished pawns, including those in your bases."
 msgstr ""
 
 msgid "PT Telkom Indonesia"
@@ -25643,6 +25649,10 @@ msgstr ""
 
 #: games/ludo.rb:340 games/ludo.rb:358
 msgid "Pawn %{pawn}: %{position}"
+msgstr ""
+
+#: games/generated/rulebooks/ludo_two_gates.rb:15
+msgid "Pawns from base 1 therefore run from your first gate to your second, and pawns from base 2 from your second gate back to your first. Between them they cover the whole track, so keep an eye on both halves. Press G to hear where your gates and home lanes are."
 msgstr ""
 
 #: games/ludo.rb:336
@@ -26223,11 +26233,11 @@ msgstr ""
 msgid "Player %{player}: tournament points %{points}, played %{played}, wins %{wins}, draws %{draws}, losses %{losses}"
 msgstr ""
 
-#: games/ludo.rb:306 games/ludo_two_gates.rb:313
+#: games/ludo.rb:328
 msgid "Player colours."
 msgstr ""
 
-#: games/ludo.rb:306 games/ludo_two_gates.rb:313
+#: games/ludo.rb:328
 msgid "Player names."
 msgstr ""
 
@@ -27880,7 +27890,7 @@ msgstr ""
 msgid "Race with cards, cover mile after mile and slow down your opponents."
 msgstr ""
 
-#: games/ludo.rb:49
+#: games/ludo.rb:56
 msgid "Race your four pieces to the finish, sending your opponents' pieces back to base along the way."
 msgstr ""
 
@@ -28898,7 +28908,7 @@ msgstr ""
 msgid "Restart ELTEN to apply the interface language preferences."
 msgstr ""
 
-#: lib/game_layout.rb:191 lib/game_layout.rb:310
+#: lib/game_layout.rb:203 lib/game_layout.rb:322
 msgid "Restart game"
 msgstr ""
 
@@ -29319,7 +29329,7 @@ msgstr ""
 msgid "Roll a twelve-sided die for your next 3 race rolls."
 msgstr ""
 
-#: games/ludo.rb:72 games/ludo_two_gates.rb:82
+#: games/ludo.rb:77
 msgid "Roll again after a 6"
 msgstr ""
 
@@ -29379,7 +29389,7 @@ msgstr ""
 msgid "Roll the dice, set aside scoring dice and decide whether to bank your points or risk another roll."
 msgstr ""
 
-#: games/duck_racing_support/presentation.rb:209 games/ludo.rb:436 games/ludo_two_gates.rb:453
+#: games/duck_racing_support/presentation.rb:209 games/ludo.rb:542
 msgid "Roll the die"
 msgstr ""
 
@@ -29445,6 +29455,10 @@ msgid "Rolling, choosing a pawn and captures"
 msgstr ""
 
 msgid "Rolling, keeping and banking"
+msgstr ""
+
+#: games/ludo_two_gates.rb:53
+msgid "Rolls that let a pawn leave its base"
 msgstr ""
 
 #: games/duck_racing_support/challenge_presentation.rb:146
@@ -29937,7 +29951,7 @@ msgstr ""
 msgid "S: read game points."
 msgstr ""
 
-#: games/generated/rulebooks/ludo_two_gates.rb:51
+#: games/generated/rulebooks/ludo_two_gates.rb:50
 msgid "S: read how many pawns each player has brought to the finish."
 msgstr ""
 
@@ -31287,8 +31301,8 @@ msgstr ""
 msgid "Shift+P: read the opposing pits in their sowing order."
 msgstr ""
 
-#: games/generated/rulebooks/ludo_two_gates.rb:50
-msgid "Shift+P: read the positions of your opponents' unfinished pawns, including those in their bases."
+#: games/generated/rulebooks/ludo_two_gates.rb:49
+msgid "Shift+P: read your opponents' unfinished pawns, including those in their bases; when observing, read every player's."
 msgstr ""
 
 #: games/generated/rulebooks/chess.rb:37
@@ -31368,6 +31382,10 @@ msgstr ""
 
 #: games/generated/rulebooks/ludo_two_gates.rb:48
 msgid "Shift+V: browse all pawns in track order, then home lanes, bases and the finish."
+msgstr ""
+
+#: games/generated/rulebooks/ludo_two_gates.rb:47
+msgid "Shift+V: browse all pawns in track order, then home lanes, bases and the finish. Pawns of one player standing together form one entry with their number, and a blockade is named."
 msgstr ""
 
 #: games/generated/rulebooks/balut.rb:28 games/generated/rulebooks/kosciane.rb:36
@@ -32294,7 +32312,7 @@ msgstr ""
 msgid "Start from the upper opening spot"
 msgstr ""
 
-#: __app.rb:4007 games/krowa_support/presentation.rb:19 lib/game_layout.rb:189
+#: __app.rb:4007 games/krowa_support/presentation.rb:19 lib/game_layout.rb:201
 msgid "Start game"
 msgstr ""
 
@@ -32827,7 +32845,7 @@ msgstr ""
 msgid "T: read whose turn it is and any double that must be covered."
 msgstr ""
 
-#: games/generated/rulebooks/battleship.rb:37 games/generated/rulebooks/belote.rb:38 games/generated/rulebooks/biblios.rb:45 games/generated/rulebooks/billiards.rb:146 games/generated/rulebooks/bouillabaisse.rb:39 games/generated/rulebooks/bridge.rb:93 games/generated/rulebooks/checkers.rb:35 games/generated/rulebooks/chess.rb:31 games/generated/rulebooks/cribbage.rb:30 games/generated/rulebooks/darts.rb:36 games/generated/rulebooks/domino.rb:40 games/generated/rulebooks/farkle.rb:28 games/generated/rulebooks/four_in_a_row.rb:17 games/generated/rulebooks/french_tarot.rb:29 games/generated/rulebooks/hearts.rb:28 games/generated/rulebooks/jass.rb:31 games/generated/rulebooks/ludo.rb:38 games/generated/rulebooks/ludo_two_gates.rb:52 games/generated/rulebooks/makao.rb:46 games/generated/rulebooks/mancala.rb:40 games/generated/rulebooks/mille_bornes.rb:53 games/generated/rulebooks/ninety_nine.rb:34 games/generated/rulebooks/poker.rb:56 games/generated/rulebooks/reversi.rb:22 games/generated/rulebooks/rummy.rb:60 games/generated/rulebooks/scopa.rb:41 games/generated/rulebooks/scrabble.rb:43 games/generated/rulebooks/spades.rb:43 games/generated/rulebooks/three_five_eight.rb:35 games/generated/rulebooks/tic_tac_toe.rb:17 games/generated/rulebooks/tysiac.rb:55 games/generated/rulebooks/uno.rb:49 games/generated/rulebooks/war.rb:26 games/generated/rulebooks/yahtzee.rb:37
+#: games/generated/rulebooks/battleship.rb:37 games/generated/rulebooks/belote.rb:38 games/generated/rulebooks/biblios.rb:45 games/generated/rulebooks/billiards.rb:146 games/generated/rulebooks/bouillabaisse.rb:39 games/generated/rulebooks/bridge.rb:93 games/generated/rulebooks/checkers.rb:35 games/generated/rulebooks/chess.rb:31 games/generated/rulebooks/cribbage.rb:30 games/generated/rulebooks/darts.rb:36 games/generated/rulebooks/domino.rb:40 games/generated/rulebooks/farkle.rb:28 games/generated/rulebooks/four_in_a_row.rb:17 games/generated/rulebooks/french_tarot.rb:29 games/generated/rulebooks/hearts.rb:28 games/generated/rulebooks/jass.rb:31 games/generated/rulebooks/ludo.rb:38 games/generated/rulebooks/ludo_two_gates.rb:51 games/generated/rulebooks/makao.rb:46 games/generated/rulebooks/mancala.rb:40 games/generated/rulebooks/mille_bornes.rb:53 games/generated/rulebooks/ninety_nine.rb:34 games/generated/rulebooks/poker.rb:56 games/generated/rulebooks/reversi.rb:22 games/generated/rulebooks/rummy.rb:60 games/generated/rulebooks/scopa.rb:41 games/generated/rulebooks/scrabble.rb:43 games/generated/rulebooks/spades.rb:43 games/generated/rulebooks/three_five_eight.rb:35 games/generated/rulebooks/tic_tac_toe.rb:17 games/generated/rulebooks/tysiac.rb:55 games/generated/rulebooks/uno.rb:49 games/generated/rulebooks/war.rb:26 games/generated/rulebooks/yahtzee.rb:37
 msgid "T: read whose turn it is."
 msgstr ""
 
@@ -34089,7 +34107,7 @@ msgstr ""
 msgid "The describing player presses Enter when everyone is ready. After three seconds, a sound starts the turn and reveals the card. Enter marks a correct guess; P skips. An opponent presses B for a violation. The next card appears immediately without restarting the clock. Guessers do not press anything. The deck is shuffled; no card repeats until exhaustion, and reshuffling avoids an immediate repeat."
 msgstr ""
 
-#: games/cat_head_tail.rb:458 games/ludo.rb:350 games/ludo_two_gates.rb:362 games/yahtzee.rb:607 lib/game_surfaces/roll_and_score.rb:188
+#: games/cat_head_tail.rb:458 games/ludo.rb:365 games/yahtzee.rb:607 lib/game_surfaces/roll_and_score.rb:188
 msgid "The dice have not been rolled."
 msgstr ""
 
@@ -34480,7 +34498,7 @@ msgstr ""
 msgid "The game includes the agreed international board list and a Polish board. Every board uses the same rules engine and differs only in names and presentation."
 msgstr ""
 
-#: games/base.rb:652 games/ludo.rb:434 games/ludo_two_gates.rb:451 games/ninety_nine.rb:918 games/scientific_war.rb:849 games/uno.rb:1474
+#: games/base.rb:652 games/ludo.rb:540 games/ninety_nine.rb:918 games/scientific_war.rb:849 games/uno.rb:1474
 msgid "The game is finished."
 msgstr ""
 
@@ -37063,7 +37081,7 @@ msgstr ""
 msgid "This partner invitation is still pending."
 msgstr ""
 
-#: games/ludo.rb:234 games/ludo_two_gates.rb:242
+#: games/ludo.rb:251
 msgid "This pawn cannot move after the current roll."
 msgstr ""
 
@@ -37328,7 +37346,7 @@ msgstr ""
 msgid "Three consecutive passes after a bid end the auction. The last bid becomes the contract. If all four players pass before anyone bids, the deal ends without a score and the next player deals."
 msgstr ""
 
-#: games/ludo.rb:74 games/ludo_two_gates.rb:84
+#: games/ludo.rb:79
 msgid "Three consecutive sixes lose the turn"
 msgstr ""
 
@@ -37336,7 +37354,7 @@ msgstr ""
 msgid "Three consecutive sixes lose the turn is on by default. The third six ends your turn without a move for that roll. Moves made after the first two sixes stay on the board: they are not undone."
 msgstr ""
 
-#: games/ludo.rb:590 games/ludo_two_gates.rb:621
+#: games/ludo.rb:693
 msgid "Three consecutive sixes; %{player}'s turn ends."
 msgstr ""
 
@@ -38238,7 +38256,7 @@ msgstr ""
 msgid "Turn-time settings are now consistent across UNO, Makao, Domino, Mexican Train, Rummy, Scrabble, 99 and Poker. The limit is off by default. Timeouts follow each game's rules and never choose and play a card for you."
 msgstr ""
 
-#: games/ludo.rb:194 games/ludo.rb:341 games/ludo.rb:410 games/ludo_two_gates.rb:202 games/ludo_two_gates.rb:353 games/ludo_two_gates.rb:441
+#: games/ludo.rb:211 games/ludo.rb:353 games/ludo.rb:506
 msgid "Turn: %{player}."
 msgstr ""
 
@@ -38286,7 +38304,7 @@ msgstr ""
 msgid "Two partnerships play to 1,000 points. With five cards in hand, choose the suit of the upcard or pass. After four passes you may choose a different suit. Eight passes trigger a redeal."
 msgstr ""
 
-#: games/ludo.rb:75 games/ludo_two_gates.rb:85
+#: games/ludo.rb:81
 msgid "Two pawns of one player form a blockade"
 msgstr ""
 
@@ -39200,7 +39218,11 @@ msgstr ""
 msgid "V: browse the whole chain."
 msgstr ""
 
-#: games/generated/rulebooks/ludo.rb:33 games/generated/rulebooks/ludo_two_gates.rb:47
+#: games/generated/rulebooks/ludo_two_gates.rb:46
+msgid "V: browse your pawns while you are playing."
+msgstr ""
+
+#: games/generated/rulebooks/ludo.rb:33
 msgid "V: browse your pawns."
 msgstr ""
 
@@ -39539,11 +39561,11 @@ msgstr ""
 msgid "Waiting for %{player} to roll."
 msgstr ""
 
-#: games/ludo.rb:438 games/ludo_two_gates.rb:455
+#: games/ludo.rb:544
 msgid "Waiting for a move: %{player}"
 msgstr ""
 
-#: lib/game_layout.rb:311
+#: lib/game_layout.rb:323
 msgid "Waiting for a new game to start"
 msgstr ""
 
@@ -39650,7 +39672,7 @@ msgstr ""
 msgid "Waiting for the draw to finish."
 msgstr ""
 
-#: games/mahjong_support/table_game.rb:204 lib/game_layout.rb:311
+#: games/mahjong_support/table_game.rb:204 lib/game_layout.rb:323
 msgid "Waiting for the game to start"
 msgstr ""
 
@@ -41535,7 +41557,7 @@ msgstr ""
 msgid "You receive two private cards; press D to hear them. Five shared cards will appear during the hand. Use any combination of your cards and the shared cards to make the best five-card hand: both private cards, one, or neither."
 msgstr ""
 
-#: games/ludo.rb:446 games/ludo_two_gates.rb:463
+#: games/ludo.rb:552
 msgid "You rolled %{value}. Choose a pawn to move"
 msgstr ""
 
@@ -41999,7 +42021,7 @@ msgid "Your own hand is private. Everyone sees cards taken publicly or won at au
 msgstr ""
 
 #: games/generated/rulebooks/ludo_two_gates.rb:24
-msgid "Your own pawns never block you. There is one more exception: when a pawn leaves its base, it may stand on its gate square even if an opposing blockade is there."
+msgid "Your own pawns never block you. An opposing blockade does not stop you from leaving a base either: the pawn may stand on its gate square beside it."
 msgstr ""
 
 #: lib/axel_pong/settings.rb:16
@@ -42018,7 +42040,7 @@ msgstr ""
 msgid "Your partnership with %{player} in %{name} has ended."
 msgstr ""
 
-#: games/ludo.rb:322 games/ludo_two_gates.rb:334
+#: games/ludo.rb:423
 msgid "Your pawns"
 msgstr ""
 
@@ -42373,6 +42395,10 @@ msgstr ""
 msgid "ante %{ante}"
 msgstr ""
 
+#: games/ludo_two_gates.rb:56
+msgid "any roll"
+msgstr ""
+
 #: lib/mania_pisania/word_prompt.rb:29
 msgid "apostrophe"
 msgstr ""
@@ -42425,11 +42451,11 @@ msgstr ""
 msgid "bar"
 msgstr ""
 
-#: games/ludo.rb:774
+#: games/ludo.rb:989
 msgid "base"
 msgstr ""
 
-#: games/ludo_two_gates.rb:811
+#: games/ludo_two_gates.rb:83
 msgid "base %{gate}"
 msgstr ""
 
@@ -42493,7 +42519,7 @@ msgstr ""
 msgid "blocked on both sides"
 msgstr ""
 
-#: games/ludo.rb:358 games/ludo_two_gates.rb:388 games/uno.rb:46
+#: games/ludo.rb:455 games/uno.rb:46
 msgid "blue"
 msgstr ""
 
@@ -42525,7 +42551,7 @@ msgstr ""
 msgid "brown group"
 msgstr ""
 
-#: games/ludo.rb:328 games/ludo_two_gates.rb:340
+#: games/ludo.rb:340
 msgid "browse all pawns"
 msgstr ""
 
@@ -42581,7 +42607,7 @@ msgstr ""
 msgid "browse your library"
 msgstr ""
 
-#: games/ludo.rb:321 games/ludo_two_gates.rb:333
+#: games/ludo.rb:422
 msgid "browse your pawns"
 msgstr ""
 
@@ -42711,11 +42737,11 @@ msgstr ""
 msgid "claim bingo"
 msgstr ""
 
-#: games/ludo_two_gates.rb:90
+#: games/ludo_two_gates.rb:27
 msgid "classic rules; eight pawns per player"
 msgstr ""
 
-#: games/ludo.rb:80
+#: games/ludo.rb:86
 msgid "classic rules; four pawns per player"
 msgstr ""
 
@@ -42815,11 +42841,11 @@ msgstr ""
 msgid "custom category pool"
 msgstr ""
 
-#: games/ludo_two_gates.rb:90
+#: games/ludo_two_gates.rb:27
 msgid "custom rules; eight pawns per player"
 msgstr ""
 
-#: games/ludo.rb:80
+#: games/ludo.rb:86
 msgid "custom rules; four pawns per player"
 msgstr ""
 
@@ -43004,7 +43030,7 @@ msgstr ""
 msgid "fan"
 msgstr ""
 
-#: games/ludo.rb:775 games/ludo_two_gates.rb:812
+#: games/ludo.rb:990
 msgid "finish"
 msgstr ""
 
@@ -43058,19 +43084,19 @@ msgstr ""
 msgid "four of a kind"
 msgstr ""
 
-#: games/ludo.rb:421
+#: games/ludo.rb:527
 msgid "from home lane %{position}"
 msgstr ""
 
-#: games/ludo.rb:419
+#: games/ludo.rb:525
 msgid "from the base"
 msgstr ""
 
-#: games/ludo.rb:420
+#: games/ludo.rb:526
 msgid "from the finish"
 msgstr ""
 
-#: games/ludo.rb:422
+#: games/ludo.rb:528
 msgid "from track %{position}"
 msgstr ""
 
@@ -43134,7 +43160,7 @@ msgstr ""
 msgid "greater-than sign"
 msgstr ""
 
-#: games/ludo.rb:358 games/ludo_two_gates.rb:388 games/uno.rb:46
+#: games/ludo.rb:455 games/uno.rb:46
 msgid "green"
 msgstr ""
 
@@ -43189,11 +43215,11 @@ msgstr ""
 msgid "home lane"
 msgstr ""
 
-#: games/ludo_two_gates.rb:814
+#: games/ludo_two_gates.rb:86
 msgid "home lane %{gate}, square %{position} of %{total}"
 msgstr ""
 
-#: games/ludo.rb:777
+#: games/ludo.rb:992
 msgid "home lane %{position} of %{total}"
 msgstr ""
 
@@ -43536,6 +43562,10 @@ msgstr ""
 msgid "one pair"
 msgstr ""
 
+#: games/ludo_two_gates.rb:55
+msgid "only 6"
+msgstr ""
+
 #: __app.rb:3837 games/mexican_train.rb:187
 msgid "open"
 msgstr ""
@@ -43562,6 +43592,10 @@ msgstr ""
 
 #: games/poker.rb:453 games/scientific_war.rb:372 games/war.rb:152
 msgid "out"
+msgstr ""
+
+#: games/ludo.rb:358 games/ludo.rb:589
+msgid "out of the game"
 msgstr ""
 
 #: games/uno.rb:480
@@ -43775,6 +43809,10 @@ msgstr ""
 msgid "read active shields and invisible ball"
 msgstr ""
 
+#: games/ludo.rb:333
+msgid "read all players' pawn positions"
+msgstr ""
+
 #: games/go.rb:125
 msgid "read captured stones"
 msgstr ""
@@ -43793,6 +43831,10 @@ msgstr ""
 
 #: games/bridge/presentation.rb:227
 msgid "read dummy's hand"
+msgstr ""
+
+#: games/ludo_two_gates.rb:41
+msgid "read every player's gates"
 msgstr ""
 
 #: games/mille_bornes/presentation.rb:94
@@ -43831,7 +43873,7 @@ msgstr ""
 msgid "read player positions"
 msgstr ""
 
-#: games/ludo.rb:303 games/ludo_two_gates.rb:310
+#: games/ludo.rb:325
 msgid "read players' colours"
 msgstr ""
 
@@ -43839,7 +43881,7 @@ msgstr ""
 msgid "read points and sets"
 msgstr ""
 
-#: games/ludo.rb:296 games/ludo_two_gates.rb:303
+#: games/ludo.rb:318
 msgid "read positions: %{player}"
 msgstr ""
 
@@ -44003,7 +44045,7 @@ msgstr ""
 msgid "read the observed player's paddle position"
 msgstr ""
 
-#: games/ludo.rb:315 games/ludo_two_gates.rb:327
+#: games/ludo.rb:333
 msgid "read the opponents' pawn positions"
 msgstr ""
 
@@ -44191,7 +44233,7 @@ msgstr ""
 msgid "read your fleet"
 msgstr ""
 
-#: games/ludo_two_gates.rb:316
+#: games/ludo_two_gates.rb:41
 msgid "read your gates"
 msgstr ""
 
@@ -44223,7 +44265,7 @@ msgstr ""
 msgid "read your paddle position"
 msgstr ""
 
-#: games/ludo.rb:309 games/ludo_two_gates.rb:321
+#: games/ludo.rb:417
 msgid "read your pawn positions"
 msgstr ""
 
@@ -44279,7 +44321,7 @@ msgstr ""
 msgid "receive %{property}"
 msgstr ""
 
-#: games/ludo.rb:358 games/ludo_two_gates.rb:388 games/uno.rb:46
+#: games/ludo.rb:455 games/uno.rb:46
 msgid "red"
 msgstr ""
 
@@ -44550,7 +44592,7 @@ msgstr ""
 msgid "surrendered"
 msgstr ""
 
-#: games/ludo.rb:305 games/ludo_two_gates.rb:312
+#: games/ludo.rb:327
 msgid "switch between player names and colours"
 msgstr ""
 
@@ -44646,19 +44688,19 @@ msgstr ""
 msgid "to %{score} points; %{variants}"
 msgstr ""
 
-#: games/ludo.rb:428
+#: games/ludo.rb:534
 msgid "to home lane %{position}"
 msgstr ""
 
-#: games/ludo.rb:426
+#: games/ludo.rb:532
 msgid "to the base"
 msgstr ""
 
-#: games/ludo.rb:427
+#: games/ludo.rb:533
 msgid "to the finish"
 msgstr ""
 
-#: games/ludo.rb:429
+#: games/ludo.rb:535
 msgid "to track %{position}"
 msgstr ""
 
@@ -44680,7 +44722,7 @@ msgstr ""
 msgid "track"
 msgstr ""
 
-#: games/ludo.rb:783 games/ludo_two_gates.rb:821
+#: games/ludo.rb:998
 msgid "track %{position}"
 msgstr ""
 
@@ -44932,7 +44974,7 @@ msgstr ""
 msgid "yakuman"
 msgstr ""
 
-#: games/ludo.rb:358 games/ludo_two_gates.rb:388 games/uno.rb:46
+#: games/ludo.rb:455 games/uno.rb:46
 msgid "yellow"
 msgstr ""
 

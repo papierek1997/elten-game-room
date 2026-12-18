@@ -28,7 +28,7 @@ class GameRoomMusicPack
   end
 
   def track(game_id)
-    name = "#{game_id}.opus"
+    name = "#{GameRoomMusicManifest::SHARED_TRACKS.fetch(game_id.to_s, game_id)}.opus"
     return unless GameRoomMusicManifest::FILES.key?(name)
     return unless installed?
     File.join(@directory, name)

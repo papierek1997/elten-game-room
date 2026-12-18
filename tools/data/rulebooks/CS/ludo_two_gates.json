@@ -28,7 +28,7 @@
           "cs": "Figurka neobchází celou desku. Po 52 polích dojde k tvé druhé bráně a odbočí na cílovou dráhu před ní. Figurka ze základny 1 proto končí na cílové dráze 2 a figurka ze základny 2 na cílové dráze 1. Každá cílová dráha má šest polí, poslední z nich je cíl a soupeři na ni nesmějí."
         },
         {
-          "cs": "Každá skupina tak obchází svou vlastní polovinu desky: figurky ze základny 1 jdou od tvé první brány ke druhé a figurky ze základny 2 od druhé zpět k první. Tvé figurky jsou rozeseté po celé dráze, a proto musíš hlídat obě poloviny zároveň. Klávesou G si připomeneš, kde leží tvé brány a cílové dráhy."
+          "cs": "Figurky ze základny 1 tedy jdou od tvé první brány ke druhé a figurky ze základny 2 od druhé zpět k první. Dohromady projdou celou dráhu, proto hlídej obě její poloviny. Klávesou G si připomeneš, kde leží tvé brány a cílové dráhy."
         }
       ]
     },
@@ -65,7 +65,7 @@
           "cs": "Všech osm polí bran je bezpečných: figurky na nich vyhodit nelze. Dvě nebo více figurek jednoho hráče na stejném poli tvoří blokádu. Soupeři ji nemohou přeskočit ani na ni vstoupit, a to ani na bezpečném poli. S osmi figurkami dokáže dobře postavená blokáda účinně zdržet hráče, kteří jdou za tebou."
         },
         {
-          "cs": "Vlastní figurky ti cestu neblokují. Platí i jedna výjimka při nasazování: figurka smí stoupnout na pole své brány, i když tam stojí soupeřova blokáda."
+          "cs": "Vlastní figurky ti cestu neblokují. Soupeřova blokáda nebrání ani nasazení ze základny: figurka se může postavit vedle ní na pole své brány."
         }
       ]
     },
@@ -93,16 +93,13 @@
           "cs": "V nastavení stolu před hrou lze změnit tato pravidla:"
         },
         {
-          "cs": "- Nasazování po jedničce můžeš vypnout. K nasazení figurky pak potřebuješ šestku."
-        },
-        {
-          "cs": "- Když vypneš volbu, podle které šestka dovoluje opustit základnu, můžeš figurku nasadit po jakémkoli hodu."
+          "cs": "- Můžeš zvolit, po jakém hodu figurka opouští základnu: po jedničce nebo šestce, jen po šestce, nebo po jakémkoli."
         },
         {
           "cs": "- Lze se vzdát dalšího hodu po šestce."
         },
         {
-          "cs": "- Ztrátu tahu po třech šestkách za sebou lze vypnout zvlášť."
+          "cs": "- Pokud šestka dává další hod, můžeš zvlášť vypnout ztrátu tahu po třech šestkách za sebou."
         },
         {
           "cs": "- Bez požadavku přesného hodu může figurka dojít do cíle i s vyšším hodem, než potřebuje."
@@ -137,7 +134,7 @@
           "cs": "4: přečti figurky posledního hráče u stolu pro čtyři."
         },
         {
-          "cs": "G: přečti, kde leží tvé brány a cílové dráhy."
+          "cs": "G: přečti, kde leží tvé brány a cílové dráhy; při sledování hry brány a dráhy všech hráčů."
         },
         {
           "cs": "C: přečti barvu každého hráče."
@@ -149,16 +146,16 @@
           "cs": "D: přečti, kdo házel naposledy a s jakým výsledkem."
         },
         {
-          "cs": "V: procházej své figurky."
+          "cs": "V: procházej své figurky, když hraješ."
         },
         {
-          "cs": "Shift+V: procházej všechny figurky v pořadí polí dráhy, potom cílových drah, základen a cíle."
+          "cs": "Shift+V: procházej všechny figurky v pořadí polí dráhy, potom cílových drah, základen a cíle. Figurky jednoho hráče stojící spolu tvoří jednu položku s počtem a blokáda je označena."
         },
         {
-          "cs": "P: přečti pozice svých figurek, které ještě nejsou v cíli, včetně těch v základnách."
+          "cs": "P: když hraješ, přečti pozice svých figurek, které ještě nejsou v cíli, včetně těch v základnách."
         },
         {
-          "cs": "Shift+P: přečti pozice soupeřových figurek, které ještě nejsou v cíli, včetně těch v základnách."
+          "cs": "Shift+P: přečti pozice soupeřových figurek, které ještě nejsou v cíli, včetně těch v základnách; při sledování hry figurek všech hráčů."
         },
         {
           "cs": "S: přečti, kolik figurek dovedl každý hráč do cíle."
@@ -170,8 +167,7 @@
     }
   ],
   "option_chapters": {
-    "enter_on_six": "variants",
-    "enter_on_one": "variants",
+    "base_exit": "variants",
     "extra_on_six": "variants",
     "exact_finish": "variants",
     "three_sixes": "variants",

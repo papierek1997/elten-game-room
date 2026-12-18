@@ -153,8 +153,7 @@
     "blockades": "options"
   },
   "ludo_two_gates": {
-    "enter_on_six": "variants",
-    "enter_on_one": "variants",
+    "base_exit": "variants",
     "extra_on_six": "variants",
     "exact_finish": "variants",
     "three_sixes": "variants",

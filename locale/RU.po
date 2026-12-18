@@ -788,15 +788,15 @@ msgstr "От %{minimum} до %{maximum}"
 msgid "%{mode}: started %{started}, completed %{completed}"
 msgstr "%{mode}: начато %{started}, завершено %{completed}"
 
-#: games/ludo.rb:474 games/ludo_two_gates.rb:491
+#: games/ludo.rb:580
 msgid "%{move}; captures an opposing pawn"
 msgstr "%{move}; сбивает фишку соперника"
 
-#: games/ludo.rb:476 games/ludo_two_gates.rb:493
+#: games/ludo.rb:582
 msgid "%{move}; opposing pawns captured: %{count}"
 msgstr "%{move}; сбито фишек соперников: %{count}"
 
-#: games/ludo.rb:478 games/ludo_two_gates.rb:495
+#: games/ludo.rb:584
 msgid "%{move}; safe field"
 msgstr "%{move}; безопасное поле"
 
@@ -934,6 +934,17 @@ msgstr "%{piece}: с %{from} на %{to}."
 #: lib/game_surfaces/piece_board.rb:293
 msgid "%{piece}; %{cell}"
 msgstr "%{piece}; %{cell}"
+
+#: games/ludo_two_gates.rb:105
+msgid "%{place}, %{count} pawn"
+msgid_plural "%{place}, %{count} pawns"
+msgstr[0] "%{place}, %{count} фишка"
+msgstr[1] "%{place}, %{count} фишки"
+msgstr[2] "%{place}, %{count} фишек"
+
+#: games/ludo_two_gates.rb:107
+msgid "%{place}, blockade"
+msgstr "%{place}, блокада"
 
 #: lib/tournaments/server_schedule_overview.rb:243
 msgid "%{place}. %{player}; points: %{points}; played: %{played}"
@@ -1693,7 +1704,7 @@ msgstr "У игрока %{player} не осталось карт; он выбы�
 msgid "%{player} has no legal move; the turn is passed."
 msgstr "%{player} не может сделать допустимый ход; ход передаётся дальше."
 
-#: games/ludo.rb:600 games/ludo_two_gates.rb:631
+#: games/ludo.rb:703
 msgid "%{player} has no legal pawn move."
 msgstr "%{player} не может сделать допустимый ход фишкой."
 
@@ -1906,7 +1917,7 @@ msgstr "%{player} вышел из тюрьмы."
 msgid "%{player} left the room."
 msgstr "%{player} вышел из комнаты."
 
-#: games/base/round_tournament.rb:61 games/categories/membership.rb:177 games/quiz_party/reduction.rb:262
+#: games/base/round_tournament.rb:61 games/categories/membership.rb:177 games/ludo.rb:446 games/ludo.rb:504 games/quiz_party/reduction.rb:262
 msgid "%{player} left this game."
 msgstr "%{player} покинул партию."
 
@@ -2015,14 +2026,14 @@ msgstr "%{player} переместил %{piece} с %{from} на %{to} и взя�
 msgid "%{player} moved %{piece} from %{from} to %{to}."
 msgstr "%{player} переместил %{piece} с %{from} на %{to}."
 
-#: games/ludo_two_gates.rb:667
+#: games/ludo_two_gates.rb:123
 msgid "%{player} moved a pawn from %{from} to %{to}."
 msgstr "%{player} передвинул фишку: %{from}, теперь %{to}."
 
 msgid "%{player} moved from %{from} to %{to}."
 msgstr "%{player} переместился с %{from} на %{to}."
 
-#: games/ludo.rb:643
+#: games/ludo.rb:777
 msgid "%{player} moved pawn %{pawn} from %{from} to %{to}."
 msgstr "%{player} переместил фишку %{pawn} с %{from} на %{to}."
 
@@ -2562,7 +2573,7 @@ msgctxt "cat_head_tail"
 msgid "%{player} rolled %{roll} and now has %{points} points in this turn."
 msgstr "У игрока %{player} выпало %{roll}; очков за ход: %{points}."
 
-#: games/ludo.rb:396 games/ludo.rb:585 games/ludo_two_gates.rb:426 games/ludo_two_gates.rb:616
+#: games/ludo.rb:493 games/ludo.rb:688
 msgid "%{player} rolled %{value}."
 msgstr "%{player} выбросил %{value}."
 
@@ -2731,11 +2742,11 @@ msgstr "%{player} продаёт все постройки в группе %{gro
 msgid "%{player} sent %{count} opposing pawns back to their base."
 msgstr "%{player} отправил на базу фишки соперников: %{count}."
 
-#: games/ludo_two_gates.rb:679
+#: games/ludo_two_gates.rb:127
 msgid "%{player} sent a pawn belonging to %{opponent} back to the base."
 msgstr "%{player} отправил фишку игрока %{opponent} на базу."
 
-#: games/ludo.rb:655
+#: games/ludo.rb:783
 msgid "%{player} sent pawn %{pawn} belonging to %{opponent} back to the base."
 msgstr "%{player} отправил фишку %{pawn} игрока %{opponent} на базу."
 
@@ -2994,7 +3005,7 @@ msgstr[2] "%{player} выигрывает сражение и забирает %
 msgid "%{player} wins the challenge."
 msgstr "%{player} выигрывает испытание."
 
-#: games/ludo.rb:338 games/ludo_two_gates.rb:350
+#: games/ludo.rb:350
 msgid "%{player} wins the game."
 msgstr "%{player} выигрывает игру."
 
@@ -3081,7 +3092,7 @@ msgstr "%{player} выиграл аукцион за %{property}, предлож
 msgid "%{player} won the game with %{points} points."
 msgstr "%{player} выиграл партию с результатом %{points} очков."
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:577 games/base.rb:700 games/categories.rb:989 games/dealt_card_game.rb:189 games/ludo.rb:205 games/ludo.rb:412 games/ludo_two_gates.rb:213 games/ludo_two_gates.rb:443 games/mille_bornes/presentation.rb:126 games/public_event_replay.rb:215 games/quiz_party.rb:838 games/rummy.rb:591
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:577 games/base.rb:700 games/categories.rb:989 games/dealt_card_game.rb:189 games/ludo.rb:222 games/ludo.rb:508 games/mille_bornes/presentation.rb:126 games/public_event_replay.rb:215 games/quiz_party.rb:838 games/rummy.rb:591
 msgid "%{player} won the game."
 msgstr "%{player} выиграл партию."
 
@@ -3199,7 +3210,7 @@ msgctxt "cat_head_tail"
 msgid "%{player}, %{dice}, %{points} points."
 msgstr "%{player}, %{dice}, %{points} очков."
 
-#: games/cat_head_tail.rb:466 games/ludo.rb:350 games/ludo_two_gates.rb:362
+#: games/cat_head_tail.rb:466 games/ludo.rb:365
 msgid "%{player}, %{dice}."
 msgstr "%{player}, %{dice}."
 
@@ -3208,15 +3219,15 @@ msgctxt "cat_head_tail"
 msgid "%{player}, %{dice}."
 msgstr "%{player}, %{dice}."
 
-#: games/ludo.rb:402
+#: games/ludo.rb:515
 msgid "%{player}, %{from} %{to}."
 msgstr "%{player}, %{from} %{to}."
 
-#: games/ludo.rb:467 games/ludo_two_gates.rb:484
+#: games/ludo.rb:573
 msgid "%{player}, %{from}; will move to %{to}"
 msgstr "%{player}, %{from}; перейдёт к %{to}"
 
-#: games/ludo.rb:505 games/ludo.rb:531 games/ludo_two_gates.rb:538 games/ludo_two_gates.rb:562
+#: games/ludo.rb:637 games/ludo_two_gates.rb:102
 msgid "%{player}, %{position}"
 msgstr "%{player}, %{position}"
 
@@ -3232,7 +3243,7 @@ msgstr "%{player}, набрано %{collected}, начислено %{points}."
 msgid "%{player}, collected %{collected}, lost %{points}."
 msgstr "%{player}, набрано %{collected}, потеряно %{points}."
 
-#: games/ludo_two_gates.rb:432
+#: games/ludo_two_gates.rb:112
 msgid "%{player}, from %{from} to %{to}."
 msgstr "%{player}, %{from}, теперь %{to}."
 
@@ -3327,7 +3338,7 @@ msgstr "%{player}: %{chips}"
 msgid "%{player}: %{count}"
 msgstr "%{player}: %{count}"
 
-#: games/ludo.rb:345 games/ludo_two_gates.rb:357
+#: games/ludo.rb:360
 msgid "%{player}: %{count} at the finish"
 msgstr "%{player}: %{count} на финише"
 
@@ -3397,11 +3408,11 @@ msgstr "%{player}: %{points} очков за раунд; всего %{total}."
 msgid "%{player}: %{points} tournament points"
 msgstr "%{player}: %{points} турнирных очков"
 
-#: games/ludo.rb:557 games/ludo_two_gates.rb:588
+#: games/ludo.rb:358 games/ludo.rb:660
 msgid "%{player}: %{positions}"
 msgstr "%{player}: %{positions}"
 
-#: games/ludo.rb:297 games/ludo.rb:549 games/ludo_two_gates.rb:304 games/ludo_two_gates.rb:580
+#: games/ludo.rb:319 games/ludo.rb:652 games/ludo_two_gates.rb:78
 msgid "%{player}: %{positions}."
 msgstr "%{player}: %{positions}."
 
@@ -3475,11 +3486,11 @@ msgstr "%{player}: %{word}, совпадений: %{matches} из %{length}."
 msgid "%{player}: bingo for %{goal}!"
 msgstr "%{player}: бинго, %{goal}!"
 
-#: games/ludo_two_gates.rb:436
+#: games/ludo_two_gates.rb:118
 msgid "%{player}: captured %{opponent} on %{field}; back to the base."
 msgstr "%{player}: сбивает %{opponent}, %{field}; обратно на базу."
 
-#: games/ludo.rb:405
+#: games/ludo.rb:520
 msgid "%{player}: captured %{opponent}, %{from}; back to the base."
 msgstr "%{player}: сбивает %{opponent}, %{from}; обратно на базу."
 
@@ -3530,7 +3541,7 @@ msgstr "%{player}: круг %{lap} из %{laps}, клетка %{square}, пер�
 msgid "%{player}: lap %{lap} of %{laps}, square %{square}, feathers: %{feathers}, cards: %{cards}."
 msgstr "%{player}: круг %{lap} из %{laps}, клетка %{square}, перья: %{feathers}, карты: %{cards}."
 
-#: games/ludo.rb:400 games/ludo_two_gates.rb:430
+#: games/ludo.rb:497
 msgid "%{player}: no legal move."
 msgstr "%{player}: нет допустимого хода."
 
@@ -3594,7 +3605,7 @@ msgstr "%{player}: третий болт."
 msgid "%{player}: this deal: %{points}; total: %{total}."
 msgstr "%{player}: за сдачу: %{points}; всего: %{total}."
 
-#: games/ludo.rb:398 games/ludo_two_gates.rb:428
+#: games/ludo.rb:495
 msgid "%{player}: three consecutive sixes; end of turn."
 msgstr "%{player}: три шестёрки подряд; конец хода."
 
@@ -3886,7 +3897,7 @@ msgstr "%{team}. Очки: %{points}."
 msgid "%{team}: collected: %{collected}; recorded: %{awarded}."
 msgstr "%{team}: набрано: %{collected}; записано: %{awarded}."
 
-#: games/ludo.rb:408 games/ludo_two_gates.rb:439
+#: games/ludo.rb:502
 msgid "%{text} Capture %{index} of %{count}."
 msgstr "%{text} Взятие %{index} из %{count}."
 
@@ -4525,6 +4536,10 @@ msgstr "- Чиитойцу: семь различных пар; четыре о�
 msgid "- Chinitsu: one numbered suit without honours. Closed: 6 han; open: 5 han."
 msgstr "- Чиницу: одна числовая масть без благородных костей. Закрытая рука: 6 хан; открытая: 5 хан."
 
+#: games/generated/rulebooks/ludo_two_gates.rb:30
+msgid "- Choose which rolls let a pawn leave its base: 1 or 6, only 6, or any roll."
+msgstr "- Можно выбрать, при каком броске фишка выходит из базы: при единице или шестёрке, только при шестёрке или при любом."
+
 #: games/generated/rulebooks/mahjong.rb:29
 msgid "- Chow: three consecutive numbers in one suit, such as bamboo 3, 4 and 5."
 msgstr "- Чоу: три последовательных числа одной масти, например бамбуки 3, 4 и 5."
@@ -4911,10 +4926,6 @@ msgstr "- IMP, по умолчанию: разница с эталонным р�
 msgid "- IMPs convert the difference into points. A difference of up to 10 earns none; 20–40 earns 1, 50–80 earns 2 and 90–120 earns 3. Larger differences earn more, up to 24. The pair that outperforms the reference receives those points."
 msgstr "- IMP: разница до 10 очков ничего не даёт; 20–40 даёт 1 IMP, 50–80 — 2, 90–120 — 3. За более крупные различия начисляется больше, но не более 24 IMP. Их получает пара, сыгравшая лучше ориентира."
 
-#: games/generated/rulebooks/ludo_two_gates.rb:31
-msgid "- If you turn off “A 6 allows leaving the base”, any roll lets you bring a pawn out."
-msgstr "- Если отключить параметр «Шестёрка позволяет выйти из базы», фишку можно вывести при любом броске."
-
 #: games/generated/rulebooks/mahjong.rb:190
 msgid "- Iipeikou: two identical chows in one suit. Closed only: 1 han."
 msgstr "- Иипэйко: два одинаковых чоу одной масти. Только закрытая рука: 1 хан."
@@ -4966,10 +4977,6 @@ msgstr "- Потерять 1000 очков."
 #: games/generated/rulebooks/cash_auction.rb:36
 msgid "- Lose 500 points."
 msgstr "- Потерять 500 очков."
-
-#: games/generated/rulebooks/ludo_two_gates.rb:33
-msgid "- Losing the turn after three sixes in a row can be turned off separately."
-msgstr "- Потерю очереди после трёх шестёрок подряд можно отключить отдельно."
 
 #: games/generated/rulebooks/mahjong.rb:305
 msgid "- MCR 10: 64 fan — Little three dragons: two dragon pungs and a pair of the third dragon. Open or closed hand."
@@ -5695,6 +5702,10 @@ msgstr "- Запад: цветок хризантемы и осень."
 msgid "- When there is a bet to match, C calls it. You pay the difference and stay in the hand. If you cannot afford the full amount, you put in all your chips and remain eligible for the part of the pot you have covered."
 msgstr "- Когда нужно уравнять ставку, C делает это. Вы доплачиваете разницу и остаётесь в раздаче. Если фишек для полного уравнивания не хватает, вы ставите всё и можете претендовать на покрытую вами часть банка."
 
+#: games/generated/rulebooks/ludo_two_gates.rb:32
+msgid "- While a 6 gives another roll, you can separately turn off losing your turn after three sixes in a row."
+msgstr "- Если шестёрка даёт ещё один бросок, потерю хода после трёх шестёрок подряд можно отключить отдельно."
+
 #: games/generated/rulebooks/bridge.rb:44
 msgid "- With a doubled contract, each overtrick earns 100, or 200 if vulnerable. Redoubling makes those amounts 200 and 400."
 msgstr "- В контракте под контрой лишняя взятка даёт 100 очков без уязвимости или 200 при уязвимости. Под реконтрой — 200 или 400."
@@ -5711,11 +5722,11 @@ msgstr "- При подсчёте по времени побеждает игр�
 msgid "- Without a double: 50 for each missing trick, or 100 if your pair is vulnerable."
 msgstr "- Без контры: по 50 без уязвимости вашей пары или по 100 при уязвимости."
 
-#: games/generated/rulebooks/ludo_two_gates.rb:35
+#: games/generated/rulebooks/ludo_two_gates.rb:34
 msgid "- Without blockades, a group of one player's pawns does not stop opponents. On an ordinary square, a single move can then capture the whole group standing there. Gate squares stay safe."
 msgstr "- Без блокад группа фишек одного игрока не останавливает соперников. Тогда на обычной клетке одним ходом можно взять всю стоящую там группу. Клетки ворот по-прежнему безопасны."
 
-#: games/generated/rulebooks/ludo_two_gates.rb:34
+#: games/generated/rulebooks/ludo_two_gates.rb:33
 msgid "- Without the exact-roll requirement, a pawn can also reach the finish with a higher roll than it needs."
 msgstr "- Без требования точного броска фишка может дойти до финиша и при броске больше нужного."
 
@@ -5735,13 +5746,9 @@ msgstr "- Якухай: каждый панг или конг драконов �
 msgid "- Yakuman or at least 13 han: respectively 32,000 or 48,000. Multiple compatible yakuman multiply that payment."
 msgstr "- Якуман или хотя бы 13 хан: соответственно 32000 или 48000 очков. Несколько совместимых якуманов умножают эту выплату."
 
-#: games/generated/rulebooks/ludo_two_gates.rb:32
+#: games/generated/rulebooks/ludo_two_gates.rb:31
 msgid "- You can give up the extra roll after a 6."
 msgstr "- Можно отказаться от дополнительного броска после шестёрки."
-
-#: games/generated/rulebooks/ludo_two_gates.rb:30
-msgid "- You can turn off leaving a base with a 1. You then need a 6 to bring a pawn out."
-msgstr "- Можно отключить выход из базы на единице. Тогда для выхода нужна шестёрка."
 
 #: games/generated/rulebooks/billiards.rb:82
 msgid "- Your cue ball entering a pocket after contacting red scores 3; after the opponent’s ball it scores 2. When both were hit, the first contact decides; an unresolved simultaneous first contact gives 2."
@@ -5789,6 +5796,10 @@ msgstr "За 1 час до начала"
 #: games/mania_pisania.rb:79
 msgid "1 minute"
 msgstr "1 минута"
+
+#: games/ludo_two_gates.rb:54
+msgid "1 or 6"
+msgstr "единица или шестёрка"
 
 #: games/scopa.rb:282
 msgid "1 point for the most cards"
@@ -5865,7 +5876,7 @@ msgstr "1 — прочитать первую карту."
 msgid "1: read your pawns; for an observer, read the first player's pawns."
 msgstr "1: прочитать позиции своих фишек; для наблюдателя — фишек первого игрока."
 
-#: games/generated/rulebooks/ludo_two_gates.rb:39
+#: games/generated/rulebooks/ludo_two_gates.rb:38
 msgid "1: read your pawns; when observing, read the first player's pawns."
 msgstr "1: прочитать свои фишки; при наблюдении — фишки первого игрока."
 
@@ -5936,7 +5947,7 @@ msgstr "2: прочитать закрытую карту 2."
 msgid "2: read rack position 2, without placing it."
 msgstr "2: прочитать фишку на позиции 2, не выкладывая её."
 
-#: games/generated/rulebooks/ludo.rb:25 games/generated/rulebooks/ludo_two_gates.rb:40
+#: games/generated/rulebooks/ludo.rb:25 games/generated/rulebooks/ludo_two_gates.rb:39
 msgid "2: read the next player's pawns in seating order."
 msgstr "2: прочитать позиции фишек следующего игрока по порядку рассадки."
 
@@ -6028,7 +6039,7 @@ msgstr "3: прочитать фишку на позиции 3, не выкла�
 msgid "3: read the first shared card in Hold'em, or your third card in draw poker."
 msgstr "3 — прочитать первую общую карту в холдеме или третью карту в покере с обменом."
 
-#: games/generated/rulebooks/ludo_two_gates.rb:41
+#: games/generated/rulebooks/ludo_two_gates.rb:40
 msgid "3: read the following player's pawns, if they take part."
 msgstr "3: прочитать фишки следующего за ним игрока, если он участвует."
 
@@ -6060,7 +6071,7 @@ msgstr "4: прочитай запретное слово 3, если твоя �
 msgid "4: read rack position 4, without placing it."
 msgstr "4: прочитать фишку на позиции 4, не выкладывая её."
 
-#: games/generated/rulebooks/ludo.rb:27 games/generated/rulebooks/ludo_two_gates.rb:42
+#: games/generated/rulebooks/ludo.rb:27 games/generated/rulebooks/ludo_two_gates.rb:41
 msgid "4: read the last player's pawns at a four-player table."
 msgstr "4: прочитать позиции фишек последнего игрока за столом на четверых."
 
@@ -6183,7 +6194,7 @@ msgstr "; заказанное достоинство: %{rank}"
 msgid "@: keep one selected die showing 2."
 msgstr "@: отложить один выбранный кубик с двойкой."
 
-#: games/ludo.rb:71 games/ludo_two_gates.rb:81
+#: games/ludo.rb:398
 msgid "A 1 allows leaving the base"
 msgstr "Единица позволяет выйти с базы"
 
@@ -6196,7 +6207,7 @@ msgstr "Двойка удваивает сумму, но чётную сумму
 msgid "A 2 may take your banked score to the limit without ending your turn. The check still waits until you finish the turn, by banking or rolling 1. If you bank a negative turn total and fall below the limit before that check, you have not triggered the final circuit."
 msgstr "Двойка может довести ваш накопленный счёт до лимита, не завершая ход. Проверка выполняется только после завершения хода — когда вы заберёте очки или выбросите 1. Если вы заберёте отрицательую сумму за ход и до этой проверки счёт снова станет меньше лимита, финальный круг не начнётся."
 
-#: games/ludo.rb:70 games/ludo_two_gates.rb:80
+#: games/ludo.rb:397
 msgid "A 6 allows leaving the base"
 msgstr "Шестёрка позволяет выйти с базы"
 
@@ -8077,7 +8088,7 @@ msgstr "Правило «Всё или ничего» включено по ум
 msgid "All or nothing: taking every scoring item reverses your round score"
 msgstr "Всё или ничего: взятие всего, за что начисляются очки, меняет знак результата раунда"
 
-#: games/ludo.rb:329 games/ludo_two_gates.rb:341
+#: games/ludo.rb:341
 msgid "All pawns"
 msgstr "Все фишки"
 
@@ -8286,7 +8297,7 @@ msgstr "Игрок, выложивший все кости, выигрывает
 msgid "An exact answer wins over any near miss. Among exact answers, fewer guesses win; if that ties, the faster answer wins. If nobody finds the number, the closest guess from any of your attempts counts. Equal closest guesses tie. The winner takes three feathers from each opponent."
 msgstr "Точный ответ лучше любого приблизительного. Среди точных ответов побеждает меньшее число попыток, при равенстве — меньшее время. Если число никто не угадал, учитывается ближайшее предположение из всех ваших попыток. Равные ближайшие предположения дают ничью. Победитель получает по три пера от каждого соперника."
 
-#: games/ludo.rb:73 games/ludo_two_gates.rb:83
+#: games/ludo.rb:78
 msgid "An exact roll is required to reach the finish"
 msgstr "Для финиша нужен точный бросок"
 
@@ -8781,7 +8792,7 @@ msgstr "Стрелки: выбрать кость."
 msgid "Arrows: choose a tile. Enter: play it. G selects the left end and D the right end for tiles that fit both. This is a remembered preference, initially right; the keys do not play a tile themselves. If only one end fits, Enter uses it regardless of the preference."
 msgstr "Стрелки: выберите фишку. Enter: сыграйте. G выбирает левый конец, а D — правый конец для плиток, которые подходят обеим. Это запоминающееся предпочтение, изначально право; клавиши сами не играют кость. Если подходит только один конец, Enter использует его независимо от предпочтений."
 
-#: games/generated/rulebooks/ludo.rb:28 games/generated/rulebooks/ludo_two_gates.rb:37
+#: games/generated/rulebooks/ludo.rb:28 games/generated/rulebooks/ludo_two_gates.rb:36
 msgid "Arrows: choose an available pawn move."
 msgstr "Стрелки: выбрать доступный ход фишкой."
 
@@ -8933,7 +8944,7 @@ msgstr "В конце каждый открывает свои ящики, вк�
 msgid "At the end, subtract each player's unused tile values. If someone emptied their rack with an empty bag, add the others' unused values to that player's score. With a blocked board there is no such bonus. Blanks cost zero. The highest adjusted score wins; equal highest scores share the result. Save only after submitting or cancelling the local draft."
 msgstr "В конце вычтите значения неиспользованных плиток каждого игрока. Если кто-то очистил свою подставку при пустом мешке, добавьте неиспользованные значения других игроков к очкам этого игрока. При заблокированной доске такого бонуса нет. Пустые клетки стоят ноль. Побеждает игрок с наивысшим скорректированным счётом; при равных наивысших счётах результат разделяется. Сохраняйте только после отправки или отмены локального черновика."
 
-#: games/ludo.rb:494 games/ludo_two_gates.rb:513
+#: games/ludo.rb:600
 msgid "At the finish: %{count} of %{total} pawns"
 msgstr "На финише: %{count} из %{total} фишек"
 
@@ -9586,7 +9597,7 @@ msgstr "Бар: %{counts}."
 msgid "Barcelona board"
 msgstr "Поле Барселоны"
 
-#: games/ludo_two_gates.rb:523
+#: games/ludo_two_gates.rb:71
 msgid "Base %{base}: enters at track %{entry}, finishes in home lane %{lane} before track %{turn}"
 msgstr "База %{base}: выход на клетке %{entry}, финиш в доме %{lane} перед клеткой %{turn}"
 
@@ -10594,7 +10605,7 @@ msgstr "C: шах или колл. F: фолд. R: ввод рейз выше к
 msgid "C: read both ends of the chain."
 msgstr "C: прочитать оба конца цепочки."
 
-#: games/generated/rulebooks/ludo.rb:30 games/generated/rulebooks/ludo_two_gates.rb:44
+#: games/generated/rulebooks/ludo.rb:30 games/generated/rulebooks/ludo_two_gates.rb:43
 msgid "C: read each player's colour."
 msgstr "C: прочитать цвет каждого игрока."
 
@@ -11384,7 +11395,7 @@ msgstr "Символы"
 msgid "Characters and words"
 msgstr "Символы и слова"
 
-#: lib/game_history_navigation.rb:138 lib/game_layout.rb:186
+#: lib/game_history_navigation.rb:138 lib/game_layout.rb:198
 msgid "Chat"
 msgstr "Чат"
 
@@ -13615,7 +13626,7 @@ msgstr "Ctrl+C: просмотр текущей взятки."
 msgid "Ctrl+C: inspect the table cards."
 msgstr "Ctrl+C: просмотреть карты на столе."
 
-#: games/generated/rulebooks/ludo_two_gates.rb:45
+#: games/generated/rulebooks/ludo_two_gates.rb:44
 msgid "Ctrl+C: switch between player names and colours in game messages."
 msgstr "Ctrl+C: переключить имена игроков и цвета в сообщениях игры."
 
@@ -14144,7 +14155,7 @@ msgstr "D: прочитать доступные для просмотра ка�
 msgid "D: read who rolled last and the result, without rolling again."
 msgstr "D: прочитать, кто бросал последним и что выпало, не выполняя новый бросок."
 
-#: games/generated/rulebooks/ludo_two_gates.rb:46
+#: games/generated/rulebooks/ludo_two_gates.rb:45
 msgid "D: read who rolled last and the result."
 msgstr "D: прочитать, кто бросал последним и что выпало."
 
@@ -15670,10 +15681,6 @@ msgstr "Каждая редакция черновика — отдельное 
 msgid "Each entry below awards 1 yakuman and replaces ordinary han and fu. Different compatible yakuman can stack. This version does not double a yakuman for a special wait or for big four winds."
 msgstr "Каждый пункт ниже даёт 1 якуман и заменяет обычные хан и фу. Разные совместимые якуманы могут складываться. В этой версии особое ожидание или большие четыре ветра не удваивают якуман."
 
-#: games/generated/rulebooks/ludo_two_gates.rb:15
-msgid "Each group therefore covers its own half of the board: pawns from base 1 run from your first gate to your second, and pawns from base 2 from your second gate back to your first. You have pawns all the way round, so you need to keep an eye on both halves. Press G to hear where your gates and home lanes are."
-msgstr "Таким образом, каждая группа проходит свою половину поля: фишки из базы 1 идут от ваших первых ворот ко вторым, а фишки из базы 2 — от вторых обратно к первым. Ваши фишки разбросаны по всей дорожке, поэтому следить приходится сразу за обеими половинами. Нажмите G, чтобы услышать, где находятся ваши ворота и дома."
-
 #: games/generated/rulebooks/mahjong.rb:240
 msgid "Each honba adds 300 to a discard payment or 100 from each opponent on self-draw. Riichi deposits are awarded to the winner in addition. Honba increases after a draw or dealer repeat and resets after another player wins."
 msgstr "Каждая хонба добавляет 300 к выплате на сбросе или по 100 с каждого соперника при победе со стены. Взносы риичи также достаются победителю. Хонба растёт после ничьей или сохранения сдающего и обнуляется после победы другого игрока."
@@ -16702,7 +16709,7 @@ msgstr "Enter: бросить или подтвердить"
 msgid "Enter: roll or reroll selected dice; with none selected or no rolls left, choose a scoring category."
 msgstr "Enter: бросить или перебросить выбранные кубики; если ничего не выбрано или броски закончились, выбрать категорию для записи очков."
 
-#: games/generated/rulebooks/ludo_two_gates.rb:38
+#: games/generated/rulebooks/ludo_two_gates.rb:37
 msgid "Enter: roll the die or confirm a move."
 msgstr "Enter: бросить кубик или подтвердить ход."
 
@@ -18492,9 +18499,9 @@ msgstr "G: предпочитать левый конец для последу�
 msgid "G: read the pending penalty."
 msgstr "G: прочитать накопленный штраф."
 
-#: games/generated/rulebooks/ludo_two_gates.rb:43
-msgid "G: read where your gates and home lanes are."
-msgstr "G: прочитать, где находятся ваши ворота и дома."
+#: games/generated/rulebooks/ludo_two_gates.rb:42
+msgid "G: read where your gates and home lanes are; when observing, read every player's."
+msgstr "G: прочитать, где находятся ваши ворота и дома; при наблюдении — ворота и дома всех игроков."
 
 #: games/generated/rulebooks/biblios.rb:39
 msgid "G: read your Gold."
@@ -18591,7 +18598,7 @@ msgstr "Детали игры"
 msgid "Game duration: %{duration}."
 msgstr "Длительность партии: %{duration}."
 
-#: lib/game_layout.rb:305
+#: lib/game_layout.rb:317
 msgid "Game history"
 msgstr "История партии"
 
@@ -18702,7 +18709,7 @@ msgstr "Музыка для игр готова. Включить её можн�
 msgid "Game started: %{first} versus %{second}."
 msgstr "Партия началась: %{first} против %{second}."
 
-#: games/base.rb:683 games/ludo.rb:394 games/ludo_two_gates.rb:424 lib/game_table_background.rb:129
+#: games/base.rb:683 games/ludo.rb:491 lib/game_table_background.rb:129
 msgid "Game started: %{players}."
 msgstr "Партия началась: %{players}."
 
@@ -20332,11 +20339,11 @@ msgstr "На аукционе список предлагает пас и диа
 msgid "In an ordinary deal the dealer's target is 3 tricks, the player to the dealer's right needs 5, and the chooser to the dealer's left needs 8. Your score for the deal is tricks won minus your target. The three changes therefore always total zero."
 msgstr "В обычной сдаче цель сдающего — 3 взятки, игрока справа от него — 5, а игрока слева, выбравшего контракт, — 8. Очки за сдачу равны числу взятых взяток за вычетом цели. Поэтому сумма изменений счёта всех троих всегда равна нулю."
 
-#: games/ludo_two_gates.rb:504
+#: games/ludo_two_gates.rb:94
 msgid "In base %{gate}: %{count}"
 msgstr "На базе %{gate}: %{count}"
 
-#: games/ludo.rb:486
+#: games/ludo.rb:607
 msgid "In base: %{count}"
 msgstr "На базе: %{count}"
 
@@ -20965,7 +20972,7 @@ msgstr "Сейчас не ваш ход."
 msgid "It is your birthday: collect 25 from every other player."
 msgstr "У вас день рождения: получите 25 от каждого игрока."
 
-#: games/base.rb:429 games/bridge/presentation.rb:51 games/ludo.rb:193 games/ludo_two_gates.rb:201
+#: games/base.rb:429 games/bridge/presentation.rb:51 games/ludo.rb:210
 msgid "It is your turn."
 msgstr "Ваш ход."
 
@@ -21244,7 +21251,7 @@ msgstr "В справке по управлению внутри правил к
 msgid "Keyboard reference"
 msgstr "Справочник клавиш"
 
-#: games/generated/rulebooks/billiards.rb:113 games/generated/rulebooks/bouillabaisse.rb:28 games/generated/rulebooks/bridge.rb:72 games/generated/rulebooks/dice_poker.rb:21 games/generated/rulebooks/ludo_two_gates.rb:36 games/generated/rulebooks/mania_pisania.rb:119 games/generated/rulebooks/scopa.rb:33 lib/game_room_ui.rb:479
+#: games/generated/rulebooks/billiards.rb:113 games/generated/rulebooks/bouillabaisse.rb:28 games/generated/rulebooks/bridge.rb:72 games/generated/rulebooks/dice_poker.rb:21 games/generated/rulebooks/ludo_two_gates.rb:35 games/generated/rulebooks/mania_pisania.rb:119 games/generated/rulebooks/scopa.rb:33 lib/game_room_ui.rb:479
 msgid "Keyboard shortcuts"
 msgstr "Сочетания клавиш"
 
@@ -21658,7 +21665,7 @@ msgstr "Таблицы лидеров"
 msgid "Leaderboards will become available after the first playable game is added."
 msgstr "Таблицы лидеров станут доступны после добавления первой играбельной игры."
 
-#: __app.rb:2295 lib/game_layout.rb:194 lib/game_screen/input.rb:133 lib/participant_menu.rb:33
+#: __app.rb:2295 lib/game_layout.rb:206 lib/game_screen/input.rb:133 lib/participant_menu.rb:33
 msgid "Leave"
 msgstr "Покинуть"
 
@@ -22317,7 +22324,7 @@ msgstr "Счастливая двойка единиц выключена по �
 msgid "Lucky double one is off by default. When enabled, a normal moving roll of two ones also awards a prize equal to one quarter of that board's Start salary. The jail exit fee uses the same quarter-salary scale. Regional values are rounded to whole units."
 msgstr "Счастливая пара единиц отключена по умолчанию. При включении обычный бросок для перемещения из двух единиц дополнительно даёт четверть выплаты за «Старт» этой доски. Плата за выход из тюрьмы также равна четверти. Региональные суммы округляются до целых единиц."
 
-#: games/ludo.rb:45
+#: games/ludo.rb:52
 msgid "Ludo"
 msgstr "Лудо"
 
@@ -22325,11 +22332,11 @@ msgstr "Лудо"
 msgid "Ludo is a race for two to four players. Everyone has four pawns waiting in a base. You roll a die to bring them onto the track and move them around the board. The first player to bring all four to the finish wins."
 msgstr "Ludo — игра-гонка для двух–четырёх человек. У каждого игрока на базе находятся четыре фишки. Бросайте кубик, выводите фишки на общую дорожку и перемещайте их по доске. Побеждает тот, кто первым доведёт все четыре фишки до финиша."
 
-#: games/ludo_two_gates.rb:59
+#: games/ludo_two_gates.rb:20
 msgid "Ludo with eight pawns each: four start from each of your two gates on a doubled board and race to the home at the opposite gate."
 msgstr "Лудо с восемью фишками: по четыре выходят из каждых ваших ворот на удвоенном поле и бегут к дому у других ворот."
 
-#: games/ludo_two_gates.rb:55
+#: games/ludo_two_gates.rb:16
 msgid "Ludo: two gates"
 msgstr "Лудо: двое ворот"
 
@@ -24206,7 +24213,7 @@ msgstr "Больше нельзя выбрать кубиков со значе�
 msgid "No more submissions."
 msgstr "Больше предложений нет."
 
-#: lib/game_layout.rb:306
+#: lib/game_layout.rb:318
 msgid "No moves yet"
 msgstr "Ходов ещё нет"
 
@@ -24265,7 +24272,7 @@ msgstr "Нет участников."
 msgid "No pawns on the board."
 msgstr "На доске нет фишек."
 
-#: games/ludo.rb:160 games/ludo_two_gates.rb:168
+#: games/ludo.rb:177
 msgid "No pawns to display"
 msgstr "Нет фишек для отображения"
 
@@ -25512,10 +25519,6 @@ msgstr "P: прочитать подготовленные комбинации.
 msgid "P: read the pool."
 msgstr "P: прочитать банк."
 
-#: games/generated/rulebooks/ludo_two_gates.rb:49
-msgid "P: read the positions of your unfinished pawns, including those in your bases."
-msgstr "P: прочитать положение своих фишек, ещё не дошедших до финиша, включая фишки в базах."
-
 #: games/generated/rulebooks/poker.rb:85
 msgid "P: read the pot."
 msgstr "P — прочитать банк."
@@ -25547,6 +25550,10 @@ msgstr "P: прочитать позиции своих незавершивши
 #: games/generated/rulebooks/duck_racing.rb:155
 msgid "P: repeat the challenge instructions."
 msgstr "P: повторить инструкции испытания."
+
+#: games/generated/rulebooks/ludo_two_gates.rb:48
+msgid "P: while playing, read your unfinished pawns, including those in your bases."
+msgstr "P: если вы играете, прочитать положение своих фишек, ещё не дошедших до финиша, включая фишки в базах."
 
 msgid "PT Telkom Indonesia"
 msgstr "PT Telkom Indonesia"
@@ -25777,6 +25784,10 @@ msgstr "Фишка %{pawn}: %{from}; перейдёт на %{to}"
 #: games/ludo.rb:340 games/ludo.rb:358
 msgid "Pawn %{pawn}: %{position}"
 msgstr "Фишка %{pawn}: %{position}"
+
+#: games/generated/rulebooks/ludo_two_gates.rb:15
+msgid "Pawns from base 1 therefore run from your first gate to your second, and pawns from base 2 from your second gate back to your first. Between them they cover the whole track, so keep an eye on both halves. Press G to hear where your gates and home lanes are."
+msgstr "Итак, фишки из базы 1 идут от ваших первых ворот ко вторым, а фишки из базы 2 — от вторых обратно к первым. Вместе они проходят всю дорожку, поэтому следите за обеими её половинами. Нажмите G, чтобы услышать, где находятся ваши ворота и дома."
 
 #: games/ludo.rb:336
 msgid "Pawns in base: %{pawns}"
@@ -26356,11 +26367,11 @@ msgstr "Игрок %{player}: сыграно: %{played}, побед: %{wins}, н
 msgid "Player %{player}: tournament points %{points}, played %{played}, wins %{wins}, draws %{draws}, losses %{losses}"
 msgstr "Игрок %{player}: турнирных очков: %{points}, сыграно: %{played}, побед: %{wins}, ничьих: %{draws}, поражений: %{losses}"
 
-#: games/ludo.rb:306 games/ludo_two_gates.rb:313
+#: games/ludo.rb:328
 msgid "Player colours."
 msgstr "Цвета игроков."
 
-#: games/ludo.rb:306 games/ludo_two_gates.rb:313
+#: games/ludo.rb:328
 msgid "Player names."
 msgstr "Имена игроков."
 
@@ -28013,7 +28024,7 @@ msgstr "Клавиши гонки"
 msgid "Race with cards, cover mile after mile and slow down your opponents."
 msgstr "Участвуй в гонке с помощью карт, преодолевай милю за милей и мешай соперникам ехать дальше."
 
-#: games/ludo.rb:49
+#: games/ludo.rb:56
 msgid "Race your four pieces to the finish, sending your opponents' pieces back to base along the way."
 msgstr "Доведи свои четыре фишки до финиша раньше соперников, по пути отправляя их фишки обратно на базу."
 
@@ -29036,7 +29047,7 @@ msgstr "Выставить соприкасающиеся шары на отме
 msgid "Restart ELTEN to apply the interface language preferences."
 msgstr "Перезапустите ELTEN, чтобы применить настройки языка интерфейса."
 
-#: lib/game_layout.rb:191 lib/game_layout.rb:310
+#: lib/game_layout.rb:203 lib/game_layout.rb:322
 msgid "Restart game"
 msgstr "Начать партию заново"
 
@@ -29457,7 +29468,7 @@ msgstr "В следующие 2 броска в гонке ты использу
 msgid "Roll a twelve-sided die for your next 3 race rolls."
 msgstr "В следующие 3 броска в гонке ты используешь кубик с результатами от 1 до 12."
 
-#: games/ludo.rb:72 games/ludo_two_gates.rb:82
+#: games/ludo.rb:77
 msgid "Roll again after a 6"
 msgstr "Повторный бросок после шестёрки"
 
@@ -29517,7 +29528,7 @@ msgstr "Сначала брось кости"
 msgid "Roll the dice, set aside scoring dice and decide whether to bank your points or risk another roll."
 msgstr "Бросай кости, откладывай те, что приносят очки, и решай, записать результат или рискнуть ещё одним броском."
 
-#: games/duck_racing_support/presentation.rb:209 games/ludo.rb:436 games/ludo_two_gates.rb:453
+#: games/duck_racing_support/presentation.rb:209 games/ludo.rb:542
 msgid "Roll the die"
 msgstr "Бросить кубик"
 
@@ -29584,6 +29595,10 @@ msgstr "Бросок, выбор фишки и сбивание"
 
 msgid "Rolling, keeping and banking"
 msgstr "Бросок, удержание и сохранение"
+
+#: games/ludo_two_gates.rb:53
+msgid "Rolls that let a pawn leave its base"
+msgstr "Бросок, позволяющий выйти из базы"
 
 #: games/duck_racing_support/challenge_presentation.rb:146
 msgid "Rolls: %{rolls}. Total: %{total}."
@@ -30077,7 +30092,7 @@ msgstr "S: прочитать итоговый счёт после игры."
 msgid "S: read game points."
 msgstr "S — прочитать игровые очки."
 
-#: games/generated/rulebooks/ludo_two_gates.rb:51
+#: games/generated/rulebooks/ludo_two_gates.rb:50
 msgid "S: read how many pawns each player has brought to the finish."
 msgstr "S: прочитать, сколько фишек каждый игрок довёл до финиша."
 
@@ -31428,9 +31443,9 @@ msgstr "Shift+P: прочитать позиции незавершивших п
 msgid "Shift+P: read the opposing pits in their sowing order."
 msgstr "Shift+P: читать противоположные лунки в порядке посева."
 
-#: games/generated/rulebooks/ludo_two_gates.rb:50
-msgid "Shift+P: read the positions of your opponents' unfinished pawns, including those in their bases."
-msgstr "Shift+P: прочитать положение фишек соперников, ещё не дошедших до финиша, включая фишки в их базах."
+#: games/generated/rulebooks/ludo_two_gates.rb:49
+msgid "Shift+P: read your opponents' unfinished pawns, including those in their bases; when observing, read every player's."
+msgstr "Shift+P: прочитать положение фишек соперников, ещё не дошедших до финиша, включая фишки в их базах; при наблюдении — фишек всех игроков."
 
 #: games/generated/rulebooks/chess.rb:37
 msgid "Shift+R: browse the opponent's rooks."
@@ -31510,6 +31525,10 @@ msgstr "Shift+вверх: увеличить силу на 0,1 процента.
 #: games/generated/rulebooks/ludo_two_gates.rb:48
 msgid "Shift+V: browse all pawns in track order, then home lanes, bases and the finish."
 msgstr "Shift+V: просмотреть все фишки по порядку клеток дорожки, затем домашних дорожек, баз и финиша."
+
+#: games/generated/rulebooks/ludo_two_gates.rb:47
+msgid "Shift+V: browse all pawns in track order, then home lanes, bases and the finish. Pawns of one player standing together form one entry with their number, and a blockade is named."
+msgstr "Shift+V: просмотреть все фишки по порядку клеток дорожки, затем домашних дорожек, баз и финиша. Фишки одного игрока, стоящие вместе, образуют один пункт с их числом, а блокада отмечается."
 
 #: games/generated/rulebooks/balut.rb:28 games/generated/rulebooks/kosciane.rb:36
 msgid "Shift+V: browse another player's score sheet."
@@ -32442,7 +32461,7 @@ msgstr "Начать с нижней стартовой отметки"
 msgid "Start from the upper opening spot"
 msgstr "Начать с верхней стартовой отметки"
 
-#: __app.rb:4007 games/krowa_support/presentation.rb:19 lib/game_layout.rb:189
+#: __app.rb:4007 games/krowa_support/presentation.rb:19 lib/game_layout.rb:201
 msgid "Start game"
 msgstr "Начать партию"
 
@@ -32976,7 +32995,7 @@ msgstr "T: узнать, кто может действовать."
 msgid "T: read whose turn it is and any double that must be covered."
 msgstr "T: прочитать, чей сейчас ход и какой дубль нужно закрыть."
 
-#: games/generated/rulebooks/battleship.rb:37 games/generated/rulebooks/belote.rb:38 games/generated/rulebooks/biblios.rb:45 games/generated/rulebooks/billiards.rb:146 games/generated/rulebooks/bouillabaisse.rb:39 games/generated/rulebooks/bridge.rb:93 games/generated/rulebooks/checkers.rb:35 games/generated/rulebooks/chess.rb:31 games/generated/rulebooks/cribbage.rb:30 games/generated/rulebooks/darts.rb:36 games/generated/rulebooks/domino.rb:40 games/generated/rulebooks/farkle.rb:28 games/generated/rulebooks/four_in_a_row.rb:17 games/generated/rulebooks/french_tarot.rb:29 games/generated/rulebooks/hearts.rb:28 games/generated/rulebooks/jass.rb:31 games/generated/rulebooks/ludo.rb:38 games/generated/rulebooks/ludo_two_gates.rb:52 games/generated/rulebooks/makao.rb:46 games/generated/rulebooks/mancala.rb:40 games/generated/rulebooks/mille_bornes.rb:53 games/generated/rulebooks/ninety_nine.rb:34 games/generated/rulebooks/poker.rb:56 games/generated/rulebooks/reversi.rb:22 games/generated/rulebooks/rummy.rb:60 games/generated/rulebooks/scopa.rb:41 games/generated/rulebooks/scrabble.rb:43 games/generated/rulebooks/spades.rb:43 games/generated/rulebooks/three_five_eight.rb:35 games/generated/rulebooks/tic_tac_toe.rb:17 games/generated/rulebooks/tysiac.rb:55 games/generated/rulebooks/uno.rb:49 games/generated/rulebooks/war.rb:26 games/generated/rulebooks/yahtzee.rb:37
+#: games/generated/rulebooks/battleship.rb:37 games/generated/rulebooks/belote.rb:38 games/generated/rulebooks/biblios.rb:45 games/generated/rulebooks/billiards.rb:146 games/generated/rulebooks/bouillabaisse.rb:39 games/generated/rulebooks/bridge.rb:93 games/generated/rulebooks/checkers.rb:35 games/generated/rulebooks/chess.rb:31 games/generated/rulebooks/cribbage.rb:30 games/generated/rulebooks/darts.rb:36 games/generated/rulebooks/domino.rb:40 games/generated/rulebooks/farkle.rb:28 games/generated/rulebooks/four_in_a_row.rb:17 games/generated/rulebooks/french_tarot.rb:29 games/generated/rulebooks/hearts.rb:28 games/generated/rulebooks/jass.rb:31 games/generated/rulebooks/ludo.rb:38 games/generated/rulebooks/ludo_two_gates.rb:51 games/generated/rulebooks/makao.rb:46 games/generated/rulebooks/mancala.rb:40 games/generated/rulebooks/mille_bornes.rb:53 games/generated/rulebooks/ninety_nine.rb:34 games/generated/rulebooks/poker.rb:56 games/generated/rulebooks/reversi.rb:22 games/generated/rulebooks/rummy.rb:60 games/generated/rulebooks/scopa.rb:41 games/generated/rulebooks/scrabble.rb:43 games/generated/rulebooks/spades.rb:43 games/generated/rulebooks/three_five_eight.rb:35 games/generated/rulebooks/tic_tac_toe.rb:17 games/generated/rulebooks/tysiac.rb:55 games/generated/rulebooks/uno.rb:49 games/generated/rulebooks/war.rb:26 games/generated/rulebooks/yahtzee.rb:37
 msgid "T: read whose turn it is."
 msgstr "T: прочитать, чей сейчас ход."
 
@@ -34239,7 +34258,7 @@ msgstr "Описатель нажимает Enter, когда все готов�
 msgid "The describing player presses Enter when everyone is ready. After three seconds, a sound starts the turn and reveals the card. Enter marks a correct guess; P skips. An opponent presses B for a violation. The next card appears immediately without restarting the clock. Guessers do not press anything. The deck is shuffled; no card repeats until exhaustion, and reshuffling avoids an immediate repeat."
 msgstr "Описывающий игрок нажимает Enter, когда все готовы. Через три секунды звук запускает ход и показывает карту. Enter означает правильное предположение; P пропускает. Оппонент нажимает B для нарушения. Следующая карта появляется сразу, не перезапуская таймер. Угадывающие не нажимают ничего. Колода тасуется; ни одна карта не повторяется до исчерпания, а перетасовка избегает повторения."
 
-#: games/cat_head_tail.rb:458 games/ludo.rb:350 games/ludo_two_gates.rb:362 games/yahtzee.rb:607 lib/game_surfaces/roll_and_score.rb:188
+#: games/cat_head_tail.rb:458 games/ludo.rb:365 games/yahtzee.rb:607 lib/game_surfaces/roll_and_score.rb:188
 msgid "The dice have not been rolled."
 msgstr "Кубики ещё не брошены."
 
@@ -34630,7 +34649,7 @@ msgstr "Партия завершена. Доску по-прежнему мож
 msgid "The game includes the agreed international board list and a Polish board. Every board uses the same rules engine and differs only in names and presentation."
 msgstr "Игра включает согласованный список международных досок и польскую доску. Все используют общий движок правил и отличаются только названиями и представлением."
 
-#: games/base.rb:652 games/ludo.rb:434 games/ludo_two_gates.rb:451 games/ninety_nine.rb:918 games/scientific_war.rb:849 games/uno.rb:1474
+#: games/base.rb:652 games/ludo.rb:540 games/ninety_nine.rb:918 games/scientific_war.rb:849 games/uno.rb:1474
 msgid "The game is finished."
 msgstr "Партия завершена."
 
@@ -37222,7 +37241,7 @@ msgstr "Этот участник не может заменить выбран�
 msgid "This partner invitation is still pending."
 msgstr "Это приглашение в пару всё ещё ожидает ответа."
 
-#: games/ludo.rb:234 games/ludo_two_gates.rb:242
+#: games/ludo.rb:251
 msgid "This pawn cannot move after the current roll."
 msgstr "Эта фишка не может пойти по текущему броску."
 
@@ -37487,7 +37506,7 @@ msgstr "Три фола подряд: дополнительный штраф 15
 msgid "Three consecutive passes after a bid end the auction. The last bid becomes the contract. If all four players pass before anyone bids, the deal ends without a score and the next player deals."
 msgstr "Три паса подряд после назначения завершают торговлю. Последнее назначение становится контрактом. Если с самого начала пасуют все четверо, сдача заканчивается без очков, а сдающим становится следующий игрок."
 
-#: games/ludo.rb:74 games/ludo_two_gates.rb:84
+#: games/ludo.rb:79
 msgid "Three consecutive sixes lose the turn"
 msgstr "Три шестёрки подряд завершают ход"
 
@@ -37495,7 +37514,7 @@ msgstr "Три шестёрки подряд завершают ход"
 msgid "Three consecutive sixes lose the turn is on by default. The third six ends your turn without a move for that roll. Moves made after the first two sixes stay on the board: they are not undone."
 msgstr "Правило трёх последовательных шестёрок включено по умолчанию. Третья шестёрка завершает ход, и её результат не используется. Перемещения после первых двух шестёрок остаются на доске и не отменяются."
 
-#: games/ludo.rb:590 games/ludo_two_gates.rb:621
+#: games/ludo.rb:693
 msgid "Three consecutive sixes; %{player}'s turn ends."
 msgstr "Три шестёрки подряд; ход игрока %{player} завершён."
 
@@ -38399,7 +38418,7 @@ msgstr "Превратите фишки соперника в свои собс�
 msgid "Turn-time settings are now consistent across UNO, Makao, Domino, Mexican Train, Rummy, Scrabble, 99 and Poker. The limit is off by default. Timeouts follow each game's rules and never choose and play a card for you."
 msgstr "Настройки времени хода теперь одинаковы для UNO, Makao, «Домино», «Мексиканский поезд», «Рамми», Scrabble, 99 и Poker. Лимит по умолчанию отключён. Тайм-ауты следуют правилам каждой игры и никогда не выбирают и не играют карту за вас."
 
-#: games/ludo.rb:194 games/ludo.rb:341 games/ludo.rb:410 games/ludo_two_gates.rb:202 games/ludo_two_gates.rb:353 games/ludo_two_gates.rb:441
+#: games/ludo.rb:211 games/ludo.rb:353 games/ludo.rb:506
 msgid "Turn: %{player}."
 msgstr "Ход: %{player}."
 
@@ -38447,7 +38466,7 @@ msgstr "Два участника играют прямой финал без г
 msgid "Two partnerships play to 1,000 points. With five cards in hand, choose the suit of the upcard or pass. After four passes you may choose a different suit. Eight passes trigger a redeal."
 msgstr "Две пары играют до 1000 очков. Имея пять карт, выберите масть открытой карты или спасуйте. После четырёх пасов можно выбрать другую масть. Восемь пасов приводят к новой раздаче."
 
-#: games/ludo.rb:75 games/ludo_two_gates.rb:85
+#: games/ludo.rb:81
 msgid "Two pawns of one player form a blockade"
 msgstr "Две фишки одного игрока образуют блокаду"
 
@@ -39362,7 +39381,11 @@ msgstr "V: Рассчитать отскок от борта и следующе
 msgid "V: browse the whole chain."
 msgstr "V: просмотреть всю цепочку."
 
-#: games/generated/rulebooks/ludo.rb:33 games/generated/rulebooks/ludo_two_gates.rb:47
+#: games/generated/rulebooks/ludo_two_gates.rb:46
+msgid "V: browse your pawns while you are playing."
+msgstr "V: просмотреть свои фишки, если вы играете."
+
+#: games/generated/rulebooks/ludo.rb:33
 msgid "V: browse your pawns."
 msgstr "V: просмотреть свои фишки."
 
@@ -39701,11 +39724,11 @@ msgstr "Ожидание решения о покупке от игрока %{pl
 msgid "Waiting for %{player} to roll."
 msgstr "Ожидание броска игрока %{player}."
 
-#: games/ludo.rb:438 games/ludo_two_gates.rb:455
+#: games/ludo.rb:544
 msgid "Waiting for a move: %{player}"
 msgstr "Ожидание хода: %{player}"
 
-#: lib/game_layout.rb:311
+#: lib/game_layout.rb:323
 msgid "Waiting for a new game to start"
 msgstr "Ожидание начала новой партии"
 
@@ -39812,7 +39835,7 @@ msgstr "Ожидание объясняющего игрока."
 msgid "Waiting for the draw to finish."
 msgstr "Ожидание завершения добора."
 
-#: games/mahjong_support/table_game.rb:204 lib/game_layout.rb:311
+#: games/mahjong_support/table_game.rb:204 lib/game_layout.rb:323
 msgid "Waiting for the game to start"
 msgstr "Ожидание начала партии"
 
@@ -41703,7 +41726,7 @@ msgstr "После разморозки вы получаете пять пер�
 msgid "You receive two private cards; press D to hear them. Five shared cards will appear during the hand. Use any combination of your cards and the shared cards to make the best five-card hand: both private cards, one, or neither."
 msgstr "Вы получаете две личные карты. Нажмите D, чтобы услышать их. Во время раздачи появятся пять общих карт. Составьте лучшую пятикарточную комбинацию из любых личных и общих карт. Можно использовать обе личные карты, одну или ни одной."
 
-#: games/ludo.rb:446 games/ludo_two_gates.rb:463
+#: games/ludo.rb:552
 msgid "You rolled %{value}. Choose a pawn to move"
 msgstr "Вы выбросили %{value}. Выберите фишку для хода"
 
@@ -42175,8 +42198,8 @@ msgid "Your own hand is private. Everyone sees cards taken publicly or won at au
 msgstr "Карты на вашей руке скрыты. Все видят карты, взятые из открытой области или выигранные на аукционе, но не те, которые игрок тайно оставил себе при распределении подарков. Поэтому положение по открытым картам может быть неполным: фактическая сумма игрока в категории способна оказаться выше видимой."
 
 #: games/generated/rulebooks/ludo_two_gates.rb:24
-msgid "Your own pawns never block you. There is one more exception: when a pawn leaves its base, it may stand on its gate square even if an opposing blockade is there."
-msgstr "Ваши собственные фишки вам не мешают. Есть и ещё одно исключение: при выходе из базы фишка может встать на клетку своих ворот, даже если там стоит блокада соперника."
+msgid "Your own pawns never block you. An opposing blockade does not stop you from leaving a base either: the pawn may stand on its gate square beside it."
+msgstr "Ваши собственные фишки вам не мешают. Блокада соперника не мешает и выйти из базы: фишка может встать рядом с ней на клетку своих ворот."
 
 #: lib/axel_pong/settings.rb:16
 msgid "Your paddle volume"
@@ -42194,7 +42217,7 @@ msgstr "Ваш напарник: %{player}"
 msgid "Your partnership with %{player} in %{name} has ended."
 msgstr "Ваша пара с %{player} в турнире %{name} распущена."
 
-#: games/ludo.rb:322 games/ludo_two_gates.rb:334
+#: games/ludo.rb:423
 msgid "Your pawns"
 msgstr "Ваши фишки"
 
@@ -42550,6 +42573,10 @@ msgstr "отвечает"
 msgid "ante %{ante}"
 msgstr "анте %{ante}"
 
+#: games/ludo_two_gates.rb:56
+msgid "any roll"
+msgstr "любой бросок"
+
 #: lib/mania_pisania/word_prompt.rb:29
 msgid "apostrophe"
 msgstr "апостроф"
@@ -42602,11 +42629,11 @@ msgstr "банкрот"
 msgid "bar"
 msgstr "бар"
 
-#: games/ludo.rb:774
+#: games/ludo.rb:989
 msgid "base"
 msgstr "база"
 
-#: games/ludo_two_gates.rb:811
+#: games/ludo_two_gates.rb:83
 msgid "base %{gate}"
 msgstr "база %{gate}"
 
@@ -42670,7 +42697,7 @@ msgstr "заблокировано"
 msgid "blocked on both sides"
 msgstr "заблокирована с обеих сторон"
 
-#: games/ludo.rb:358 games/ludo_two_gates.rb:388 games/uno.rb:46
+#: games/ludo.rb:455 games/uno.rb:46
 msgid "blue"
 msgstr "синий"
 
@@ -42702,7 +42729,7 @@ msgstr "нос"
 msgid "brown group"
 msgstr "коричневая группа"
 
-#: games/ludo.rb:328 games/ludo_two_gates.rb:340
+#: games/ludo.rb:340
 msgid "browse all pawns"
 msgstr "просмотреть все фишки"
 
@@ -42758,7 +42785,7 @@ msgstr "просмотреть свои владения"
 msgid "browse your library"
 msgstr "просматривать вашу библиотеку"
 
-#: games/ludo.rb:321 games/ludo_two_gates.rb:333
+#: games/ludo.rb:422
 msgid "browse your pawns"
 msgstr "просмотреть свои фишки"
 
@@ -42888,11 +42915,11 @@ msgstr "выбирает категорию"
 msgid "claim bingo"
 msgstr "заявить бинго"
 
-#: games/ludo_two_gates.rb:90
+#: games/ludo_two_gates.rb:27
 msgid "classic rules; eight pawns per player"
 msgstr "классические правила; по восемь фишек"
 
-#: games/ludo.rb:80
+#: games/ludo.rb:86
 msgid "classic rules; four pawns per player"
 msgstr "классические правила; по четыре фишки"
 
@@ -42993,11 +43020,11 @@ msgstr "кроны"
 msgid "custom category pool"
 msgstr "собственный набор категорий"
 
-#: games/ludo_two_gates.rb:90
+#: games/ludo_two_gates.rb:27
 msgid "custom rules; eight pawns per player"
 msgstr "собственные правила; по восемь фишек"
 
-#: games/ludo.rb:80
+#: games/ludo.rb:86
 msgid "custom rules; four pawns per player"
 msgstr "собственные правила; по четыре фишки"
 
@@ -43183,7 +43210,7 @@ msgstr "восклицательный знак"
 msgid "fan"
 msgstr "фань"
 
-#: games/ludo.rb:775 games/ludo_two_gates.rb:812
+#: games/ludo.rb:990
 msgid "finish"
 msgstr "финиш"
 
@@ -43238,19 +43265,19 @@ msgstr "четыре угла"
 msgid "four of a kind"
 msgstr "каре"
 
-#: games/ludo.rb:421
+#: games/ludo.rb:527
 msgid "from home lane %{position}"
 msgstr "с домашней дорожки %{position}"
 
-#: games/ludo.rb:419
+#: games/ludo.rb:525
 msgid "from the base"
 msgstr "с базы"
 
-#: games/ludo.rb:420
+#: games/ludo.rb:526
 msgid "from the finish"
 msgstr "с финиша"
 
-#: games/ludo.rb:422
+#: games/ludo.rb:528
 msgid "from track %{position}"
 msgstr "с клетки общей дорожки %{position}"
 
@@ -43314,7 +43341,7 @@ msgstr "серая группа"
 msgid "greater-than sign"
 msgstr "больше"
 
-#: games/ludo.rb:358 games/ludo_two_gates.rb:388 games/uno.rb:46
+#: games/ludo.rb:455 games/uno.rb:46
 msgid "green"
 msgstr "зелёный"
 
@@ -43369,11 +43396,11 @@ msgstr "попадание"
 msgid "home lane"
 msgstr "домашняя дорожка"
 
-#: games/ludo_two_gates.rb:814
+#: games/ludo_two_gates.rb:86
 msgid "home lane %{gate}, square %{position} of %{total}"
 msgstr "дом %{gate}, клетка %{position} из %{total}"
 
-#: games/ludo.rb:777
+#: games/ludo.rb:992
 msgid "home lane %{position} of %{total}"
 msgstr "домашняя дорожка %{position} из %{total}"
 
@@ -43717,6 +43744,10 @@ msgstr "одна линия"
 msgid "one pair"
 msgstr "одна пара"
 
+#: games/ludo_two_gates.rb:55
+msgid "only 6"
+msgstr "только шестёрка"
+
 #: __app.rb:3837 games/mexican_train.rb:187
 msgid "open"
 msgstr "открыт"
@@ -43744,6 +43775,10 @@ msgstr "оранжевая группа"
 #: games/poker.rb:453 games/scientific_war.rb:372 games/war.rb:152
 msgid "out"
 msgstr "выбыл"
+
+#: games/ludo.rb:358 games/ludo.rb:589
+msgid "out of the game"
+msgstr "вне игры"
 
 #: games/uno.rb:480
 msgid "out of this round"
@@ -43956,6 +43991,10 @@ msgstr "прочитать активных и спасовавших игрок
 msgid "read active shields and invisible ball"
 msgstr "прочитать действующие щиты и невидимость мяча"
 
+#: games/ludo.rb:333
+msgid "read all players' pawn positions"
+msgstr "прочитать позиции фишек всех игроков"
+
 #: games/go.rb:125
 msgid "read captured stones"
 msgstr "узнать число захваченных камней"
@@ -43975,6 +44014,10 @@ msgstr "прочитать дора и свой статус риичи"
 #: games/bridge/presentation.rb:227
 msgid "read dummy's hand"
 msgstr "прочитать руку болвана"
+
+#: games/ludo_two_gates.rb:41
+msgid "read every player's gates"
+msgstr "прочитать ворота всех игроков"
 
 #: games/mille_bornes/presentation.rb:94
 msgid "read every player's mileage, hazards and safeties"
@@ -44012,7 +44055,7 @@ msgstr "прочитать чужие стеки"
 msgid "read player positions"
 msgstr "прочитать позиции игроков"
 
-#: games/ludo.rb:303 games/ludo_two_gates.rb:310
+#: games/ludo.rb:325
 msgid "read players' colours"
 msgstr "прочитать цвета игроков"
 
@@ -44020,7 +44063,7 @@ msgstr "прочитать цвета игроков"
 msgid "read points and sets"
 msgstr "прочитать очки и сеты"
 
-#: games/ludo.rb:296 games/ludo_two_gates.rb:303
+#: games/ludo.rb:318
 msgid "read positions: %{player}"
 msgstr "прочитать позиции: %{player}"
 
@@ -44184,7 +44227,7 @@ msgstr "прочитать число костей, оставшихся в ст
 msgid "read the observed player's paddle position"
 msgstr "прочитать положение ракетки наблюдаемого игрока"
 
-#: games/ludo.rb:315 games/ludo_two_gates.rb:327
+#: games/ludo.rb:333
 msgid "read the opponents' pawn positions"
 msgstr "прочитать позиции фишек соперников"
 
@@ -44372,7 +44415,7 @@ msgstr "прочитать свои выложенные комбинации"
 msgid "read your fleet"
 msgstr "прочитать состояние своего флота"
 
-#: games/ludo_two_gates.rb:316
+#: games/ludo_two_gates.rb:41
 msgid "read your gates"
 msgstr "прочитать свои ворота"
 
@@ -44404,7 +44447,7 @@ msgstr "прочитать своё расстояние, помехи и защ
 msgid "read your paddle position"
 msgstr "прочитать положение своей ракетки"
 
-#: games/ludo.rb:309 games/ludo_two_gates.rb:321
+#: games/ludo.rb:417
 msgid "read your pawn positions"
 msgstr "прочитать позиции своих фишек"
 
@@ -44460,7 +44503,7 @@ msgstr "получить %{amount}"
 msgid "receive %{property}"
 msgstr "получить %{property}"
 
-#: games/ludo.rb:358 games/ludo_two_gates.rb:388 games/uno.rb:46
+#: games/ludo.rb:455 games/uno.rb:46
 msgid "red"
 msgstr "красный"
 
@@ -44731,7 +44774,7 @@ msgstr "затоплен"
 msgid "surrendered"
 msgstr "сдался"
 
-#: games/ludo.rb:305 games/ludo_two_gates.rb:312
+#: games/ludo.rb:327
 msgid "switch between player names and colours"
 msgstr "переключить имена игроков и цвета"
 
@@ -44827,19 +44870,19 @@ msgstr "до %{score} очков"
 msgid "to %{score} points; %{variants}"
 msgstr "до %{score} очков; %{variants}"
 
-#: games/ludo.rb:428
+#: games/ludo.rb:534
 msgid "to home lane %{position}"
 msgstr "на домашнюю дорожку %{position}"
 
-#: games/ludo.rb:426
+#: games/ludo.rb:532
 msgid "to the base"
 msgstr "на базу"
 
-#: games/ludo.rb:427
+#: games/ludo.rb:533
 msgid "to the finish"
 msgstr "на финиш"
 
-#: games/ludo.rb:429
+#: games/ludo.rb:535
 msgid "to track %{position}"
 msgstr "на клетку общей дорожки %{position}"
 
@@ -44861,7 +44904,7 @@ msgstr "верхний борт"
 msgid "track"
 msgstr "общий путь"
 
-#: games/ludo.rb:783 games/ludo_two_gates.rb:821
+#: games/ludo.rb:998
 msgid "track %{position}"
 msgstr "общая дорожка %{position}"
 
@@ -45113,7 +45156,7 @@ msgstr "ввод ответов"
 msgid "yakuman"
 msgstr "якуман"
 
-#: games/ludo.rb:358 games/ludo_two_gates.rb:388 games/uno.rb:46
+#: games/ludo.rb:455 games/uno.rb:46
 msgid "yellow"
 msgstr "жёлтый"
 

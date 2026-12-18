@@ -28,7 +28,7 @@
           "es": "Una ficha no da la vuelta completa. Tras 52 casillas llega a tu otra puerta y entra en el pasillo de llegada que hay delante de ella. Por eso una ficha de la base 1 termina en el pasillo 2, y una de la base 2 en el pasillo 1. Cada pasillo tiene seis casillas, la última es la meta y los rivales no pueden entrar en él."
         },
         {
-          "es": "Así, cada grupo recorre su propia mitad del tablero: las fichas de la base 1 van de tu primera puerta a la segunda, y las de la base 2 de la segunda de vuelta a la primera. Tienes fichas por todo el recorrido, de modo que debes vigilar las dos mitades a la vez. Pulsa G para recordar dónde están tus puertas y tus pasillos."
+          "es": "Así, las fichas de la base 1 van de tu primera puerta a la segunda, y las de la base 2, de la segunda a la primera. Entre todas cubren el recorrido completo, así que vigila las dos mitades. Pulsa G para recordar dónde están tus puertas y tus pasillos."
         }
       ]
     },
@@ -62,10 +62,10 @@
           "es": "Si terminas un movimiento en una casilla normal ocupada por una sola ficha rival, la capturas. Esa ficha vuelve a la base de la que salió y tendrá que salir de nuevo."
         },
         {
-          "es": "Las ocho casillas de puerta son seguras: las fichas que están en ellas no se pueden capturar. Dos o más fichas de un mismo jugador en la misma casilla forman una barrera. Los rivales no pueden atravesarla ni detenerse en ella, ni siquiera en una casilla segura. Con ocho fichas, una barrera bien colocada frena mucho a quienes vienen detrás."
+          "es": "Las ocho casillas de puerta son seguras: las fichas que están en ellas no se pueden capturar. Dos o más fichas de un mismo jugador en la misma casilla forman un bloqueo. Los rivales no pueden atravesarlo ni detenerse en él, ni siquiera en una casilla segura. Con ocho fichas, un bloqueo bien colocado frena mucho a quienes vienen detrás."
         },
         {
-          "es": "Tus propias fichas nunca te bloquean. Hay además una excepción al salir de la base: la ficha puede colocarse en la casilla de su puerta aunque haya allí una barrera rival."
+          "es": "Tus propias fichas nunca te bloquean. Un bloqueo rival tampoco impide salir de la base: la ficha puede colocarse junto a él en la casilla de su puerta."
         }
       ]
     },
@@ -93,22 +93,19 @@
           "es": "Antes de la partida, en la configuración de la mesa puedes cambiar estas reglas:"
         },
         {
-          "es": "- Puedes desactivar la salida con un 1. Entonces necesitas un 6 para sacar una ficha."
-        },
-        {
-          "es": "- Si desactivas la opción de salir con un 6, puedes sacar una ficha con cualquier tirada."
+          "es": "- Puedes elegir con qué tiradas sale una ficha de la base: con un 1 o un 6, solo con un 6 o con cualquiera."
         },
         {
           "es": "- Puedes renunciar a la tirada extra después de un 6."
         },
         {
-          "es": "- La pérdida del turno tras tres seises seguidos se puede desactivar por separado."
+          "es": "- Si un 6 da otra tirada, puedes desactivar por separado la pérdida del turno tras tres seises seguidos."
         },
         {
           "es": "- Sin la exigencia de tirada exacta, una ficha también puede llegar a la meta con una tirada más alta de la que necesita."
         },
         {
-          "es": "- Sin barreras, un grupo de fichas de un jugador no detiene a los rivales. En una casilla normal se puede capturar entonces todo el grupo con un solo movimiento. Las casillas de puerta siguen siendo seguras."
+          "es": "- Sin bloqueos, un grupo de fichas de un jugador no detiene a los rivales. En una casilla normal se puede capturar entonces todo el grupo con un solo movimiento. Las casillas de puerta siguen siendo seguras."
         }
       ]
     },
@@ -137,7 +134,7 @@
           "es": "4: lee las fichas del último jugador en una mesa de cuatro."
         },
         {
-          "es": "G: lee dónde están tus puertas y tus pasillos de llegada."
+          "es": "G: lee dónde están tus puertas y tus pasillos; si observas la partida, los de todos los jugadores."
         },
         {
           "es": "C: lee el color de cada jugador."
@@ -149,16 +146,16 @@
           "es": "D: lee quién tiró por última vez y qué sacó."
         },
         {
-          "es": "V: recorre tus fichas."
+          "es": "V: recorre tus fichas cuando juegas."
         },
         {
-          "es": "Shift+V: recorre todas las fichas en el orden del recorrido, luego pasillos, bases y meta."
+          "es": "Shift+V: recorre todas las fichas en el orden del recorrido, luego pasillos, bases y meta. Las fichas de un jugador que están juntas forman una sola entrada con su número, y se indica si hay un bloqueo."
         },
         {
-          "es": "P: lee la posición de tus fichas que aún no han llegado a la meta, incluidas las de tus bases."
+          "es": "P: cuando juegas, lee la posición de tus fichas que aún no han llegado a la meta, incluidas las de tus bases."
         },
         {
-          "es": "Shift+P: lee la posición de las fichas rivales que aún no han llegado a la meta, incluidas las de sus bases."
+          "es": "Shift+P: lee la posición de las fichas rivales que aún no han llegado a la meta, incluidas las de sus bases; si observas la partida, las de todos los jugadores."
         },
         {
           "es": "S: lee cuántas fichas ha llevado cada jugador a la meta."
@@ -170,8 +167,7 @@
     }
   ],
   "option_chapters": {
-    "enter_on_six": "variants",
-    "enter_on_one": "variants",
+    "base_exit": "variants",
     "extra_on_six": "variants",
     "exact_finish": "variants",
     "three_sixes": "variants",

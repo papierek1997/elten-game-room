@@ -28,7 +28,7 @@
           "en": "A pawn does not go all the way round. After 52 squares it reaches your other gate and turns into the home lane in front of it. A pawn from base 1 therefore finishes in home lane 2, and a pawn from base 2 in home lane 1. Each home lane has six squares, the last of which is the finish, and opponents cannot enter it."
         },
         {
-          "en": "Each group therefore covers its own half of the board: pawns from base 1 run from your first gate to your second, and pawns from base 2 from your second gate back to your first. You have pawns all the way round, so you need to keep an eye on both halves. Press G to hear where your gates and home lanes are."
+          "en": "Pawns from base 1 therefore run from your first gate to your second, and pawns from base 2 from your second gate back to your first. Between them they cover the whole track, so keep an eye on both halves. Press G to hear where your gates and home lanes are."
         }
       ]
     },
@@ -65,7 +65,7 @@
           "en": "All eight gate squares are safe: pawns standing on them cannot be captured. Two or more pawns of one player on the same square form a blockade. Opponents can neither pass it nor land on it, not even on a safe square. With eight pawns each, a well-placed blockade is a strong way to hold back the players behind you."
         },
         {
-          "en": "Your own pawns never block you. There is one more exception: when a pawn leaves its base, it may stand on its gate square even if an opposing blockade is there."
+          "en": "Your own pawns never block you. An opposing blockade does not stop you from leaving a base either: the pawn may stand on its gate square beside it."
         }
       ]
     },
@@ -93,16 +93,13 @@
           "en": "Before the game, the table settings let you change the following rules:"
         },
         {
-          "en": "- You can turn off leaving a base with a 1. You then need a 6 to bring a pawn out."
-        },
-        {
-          "en": "- If you turn off “A 6 allows leaving the base”, any roll lets you bring a pawn out."
+          "en": "- Choose which rolls let a pawn leave its base: 1 or 6, only 6, or any roll."
         },
         {
           "en": "- You can give up the extra roll after a 6."
         },
         {
-          "en": "- Losing the turn after three sixes in a row can be turned off separately."
+          "en": "- While a 6 gives another roll, you can separately turn off losing your turn after three sixes in a row."
         },
         {
           "en": "- Without the exact-roll requirement, a pawn can also reach the finish with a higher roll than it needs."
@@ -137,7 +134,7 @@
           "en": "4: read the last player's pawns at a four-player table."
         },
         {
-          "en": "G: read where your gates and home lanes are."
+          "en": "G: read where your gates and home lanes are; when observing, read every player's."
         },
         {
           "en": "C: read each player's colour."
@@ -149,16 +146,16 @@
           "en": "D: read who rolled last and the result."
         },
         {
-          "en": "V: browse your pawns."
+          "en": "V: browse your pawns while you are playing."
         },
         {
-          "en": "Shift+V: browse all pawns in track order, then home lanes, bases and the finish."
+          "en": "Shift+V: browse all pawns in track order, then home lanes, bases and the finish. Pawns of one player standing together form one entry with their number, and a blockade is named."
         },
         {
-          "en": "P: read the positions of your unfinished pawns, including those in your bases."
+          "en": "P: while playing, read your unfinished pawns, including those in your bases."
         },
         {
-          "en": "Shift+P: read the positions of your opponents' unfinished pawns, including those in their bases."
+          "en": "Shift+P: read your opponents' unfinished pawns, including those in their bases; when observing, read every player's."
         },
         {
           "en": "S: read how many pawns each player has brought to the finish."
@@ -170,8 +167,7 @@
     }
   ],
   "option_chapters": {
-    "enter_on_six": "variants",
-    "enter_on_one": "variants",
+    "base_exit": "variants",
     "extra_on_six": "variants",
     "exact_finish": "variants",
     "three_sixes": "variants",

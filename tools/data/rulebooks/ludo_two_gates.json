@@ -10,7 +10,7 @@
       "paragraphs": [
         {
           "en": "This is Ludo for two to four players, but everyone has eight pawns instead of four. Your pawns wait in two bases of four, placed at your two gates on opposite sides of the board. The first player to bring all eight pawns to the finish wins.",
-          "pl": "To chińczyk dla dwóch do czterech osób, tyle że każdy ma osiem pionków zamiast czterech. Czekają one w dwóch bazach po cztery, ustawionych przy Twoich dwóch bramach, po przeciwnych stronach planszy. Wygrywa ten, kto pierwszy doprowadzi do mety wszystkie osiem."
+          "pl": "To chińczyk dla dwóch do czterech osób, tyle że każdy ma osiem pionków zamiast czterech. Czekają one w dwóch bazach po cztery, ustawionych przy Twoich dwóch bramach, po przeciwnych stronach planszy. Wygrywa ten, kto pierwszy doprowadzi do mety wszystkie swoje pionki."
         }
       ]
     },
@@ -34,8 +34,8 @@
           "pl": "Pionek nie okrąża całej planszy. Po 52 polach dociera do Twojej drugiej bramy i skręca na leżącą przed nią ścieżkę do domu. Pionek z bazy 1 kończy więc wędrówkę w domu 2, a pionek z bazy 2 w domu 1. Każda ścieżka do domu ma sześć pól, ostatnie z nich to meta, a przeciwnicy nie mogą na nią wejść."
         },
         {
-          "en": "Each group therefore covers its own half of the board: pawns from base 1 run from your first gate to your second, and pawns from base 2 from your second gate back to your first. You have pawns all the way round, so you need to keep an eye on both halves. Press G to hear where your gates and home lanes are.",
-          "pl": "Każda grupa przemierza więc własną połowę planszy: pionki z bazy 1 idą od Twojej pierwszej bramy do drugiej, a pionki z bazy 2 od drugiej z powrotem do pierwszej. Twoje pionki są rozsiane po całym torze, dlatego trzeba pilnować obu połówek naraz. Klawisz G przypomni Ci, gdzie leżą Twoje bramy i domy."
+          "en": "Pawns from base 1 therefore run from your first gate to your second, and pawns from base 2 from your second gate back to your first. Between them they cover the whole track, so keep an eye on both halves. Press G to hear where your gates and home lanes are.",
+          "pl": "Pionki z bazy 1 idą więc od Twojej pierwszej bramy do drugiej, a pionki z bazy 2 od drugiej z powrotem do pierwszej. Razem obejmują cały tor, dlatego pilnuj obu jego połówek. Klawisz G przypomni Ci, gdzie leżą Twoje bramy i domy."
         }
       ]
     },
@@ -80,8 +80,8 @@
           "pl": "Wszystkie osiem pól bram jest bezpiecznych: stojących na nich pionków nie można zbić. Dwa lub więcej pionków jednego gracza na tym samym polu tworzy blokadę. Przeciwnicy nie mogą jej przekroczyć ani na niej stanąć, również na bezpiecznym polu. Przy ośmiu pionkach dobrze ustawiona blokada skutecznie zatrzymuje graczy idących za Tobą."
         },
         {
-          "en": "Your own pawns never block you. There is one more exception: when a pawn leaves its base, it may stand on its gate square even if an opposing blockade is there.",
-          "pl": "Twoje pionki nie blokują Ci drogi. Jest też wyjątek przy wychodzeniu z bazy: pionek może stanąć na polu swojej bramy, nawet jeśli stoi tam blokada przeciwnika."
+          "en": "Your own pawns never block you. An opposing blockade does not stop you from leaving a base either: the pawn may stand on its gate square beside it.",
+          "pl": "Twoje pionki nie blokują Ci drogi. Blokada przeciwnika nie przeszkadza też w wyjściu z bazy: pionek może stanąć obok niej na polu swojej bramy."
         }
       ]
     },
@@ -114,20 +114,16 @@
           "pl": "W ustawieniach stołu przed grą można zmienić następujące zasady:"
         },
         {
-          "en": "- You can turn off leaving a base with a 1. You then need a 6 to bring a pawn out.",
-          "pl": "- Można wyłączyć wychodzenie z bazy po wyrzuceniu jedynki. Wtedy do wyjścia z bazy potrzebujesz szóstki."
-        },
-        {
-          "en": "- If you turn off “A 6 allows leaving the base”, any roll lets you bring a pawn out.",
-          "pl": "- Jeśli wyłączysz opcję „Szóstka pozwala wyjść z bazy”, możesz wyprowadzić pionek po dowolnym rzucie."
+          "en": "- Choose which rolls let a pawn leave its base: 1 or 6, only 6, or any roll.",
+          "pl": "- Możesz wybrać, po jakim rzucie pionek wychodzi z bazy: po jedynce lub szóstce, tylko po szóstce albo po dowolnym."
         },
         {
           "en": "- You can give up the extra roll after a 6.",
           "pl": "- Można zrezygnować z dodatkowego rzutu po szóstce."
         },
         {
-          "en": "- Losing the turn after three sixes in a row can be turned off separately.",
-          "pl": "- Osobno można wyłączyć utratę kolejki po trzech kolejnych szóstkach."
+          "en": "- While a 6 gives another roll, you can separately turn off losing your turn after three sixes in a row.",
+          "pl": "- Jeśli szóstka daje dodatkowy rzut, możesz osobno wyłączyć utratę kolejki po trzech szóstkach z rzędu."
         },
         {
           "en": "- Without the exact-roll requirement, a pawn can also reach the finish with a higher roll than it needs.",
@@ -171,8 +167,8 @@
           "pl": "4: odczytaj pionki ostatniego gracza przy czteroosobowym stole."
         },
         {
-          "en": "G: read where your gates and home lanes are.",
-          "pl": "G: odczytaj, gdzie leżą Twoje bramy i domy."
+          "en": "G: read where your gates and home lanes are; when observing, read every player's.",
+          "pl": "G: odczytaj, gdzie leżą Twoje bramy i domy; jeśli obserwujesz grę, bramy i domy wszystkich graczy."
         },
         {
           "en": "C: read each player's colour.",
@@ -187,20 +183,20 @@
           "pl": "D: odczytaj, kto rzucał ostatnio i jaki miał wynik."
         },
         {
-          "en": "V: browse your pawns.",
-          "pl": "V: przeglądaj swoje pionki."
+          "en": "V: browse your pawns while you are playing.",
+          "pl": "V: przejrzyj swoje pionki, gdy grasz."
         },
         {
-          "en": "Shift+V: browse all pawns in track order, then home lanes, bases and the finish.",
-          "pl": "Shift+V: przejrzyj wszystkie pionki w kolejności pól toru, następnie ścieżek do domu, baz i mety."
+          "en": "Shift+V: browse all pawns in track order, then home lanes, bases and the finish. Pawns of one player standing together form one entry with their number, and a blockade is named.",
+          "pl": "Shift+V: przejrzyj wszystkie pionki w kolejności pól toru, następnie ścieżek do domu, baz i mety. Pionki jednego gracza stojące razem tworzą jedną pozycję z podaną liczbą, a przy blokadzie jest to zaznaczone."
         },
         {
-          "en": "P: read the positions of your unfinished pawns, including those in your bases.",
-          "pl": "P: odczytaj pozycje swoich pionków, które nie dotarły do mety, także tych w bazach."
+          "en": "P: while playing, read your unfinished pawns, including those in your bases.",
+          "pl": "P: gdy grasz, odczytaj pozycje swoich pionków, które nie dotarły do mety, także tych w bazach."
         },
         {
-          "en": "Shift+P: read the positions of your opponents' unfinished pawns, including those in their bases.",
-          "pl": "Shift+P: odczytaj pozycje pionków przeciwników, które nie dotarły do mety, także tych w bazach."
+          "en": "Shift+P: read your opponents' unfinished pawns, including those in their bases; when observing, read every player's.",
+          "pl": "Shift+P: odczytaj pozycje pionków przeciwników, które nie dotarły do mety, także tych w bazach; jeśli obserwujesz grę, pionków wszystkich graczy."
         },
         {
           "en": "S: read how many pawns each player has brought to the finish.",

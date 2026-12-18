@@ -107,6 +107,18 @@ module GameRoomLayout
 
     private
 
+    # The host names only the top-row digits. Report a keypad digit under the
+    # same name when the game uses it, so every digit shortcut works on both.
+    def keyevents
+      events = super
+      GameRoomUI::KEYPAD_CODES.each do |digit, code|
+        next unless @game_shortcut_keys.to_a.include?(digit) && key_pressed?(code)
+        event = [:"key_#{digit}", digit.to_sym]
+        events << event unless events.include?(event)
+      end
+      events
+    end
+
     def editable_text_field?
       field = fields[index.to_i] if respond_to?(:fields) && respond_to?(:index)
       return false if !defined?(EditBox) || !field.is_a?(EditBox)

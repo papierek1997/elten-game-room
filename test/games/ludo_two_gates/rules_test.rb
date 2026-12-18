@@ -10,7 +10,22 @@ session = { "options" => "{}" }
 
 assert(game.id == "ludo_two_gates", "Wrong game ID")
 assert(game.minimum_players == 2 && game.maximum_players == 4, "Wrong player limits")
-assert(game.default_options == GameRoomGames::Ludo.new.default_options, "Two-gate Ludo should start from the classic rule defaults")
+assert(game.default_options.except("base_exit") == GameRoomGames::Ludo.new.default_options.except("enter_on_six", "enter_on_one"),
+  "Two-gate Ludo should start from the classic rule defaults")
+assert(game.session_history_capacity(game.default_options) == 32_768, "Long games do not request the larger history")
+
+# One list replaces the two base-exit checkboxes; the three-sixes rule is
+# offered only while a six grants another roll.
+{"one_or_six" => [1, 6], "six" => [6], "any" => [1, 2, 3, 4, 5, 6]}.each do |choice, rolls|
+  exits = (1..6).select do |roll|
+    game.replay({"options" => JSON.generate("base_exit" => choice)},
+      [{"id" => 1, "actor" => "Alice", "action" => "roll", "value" => roll.to_s}], repository).state[:phase] == :moving
+  end
+  assert(exits == rolls, "Base exit #{choice} allows #{exits}")
+end
+three = game.option_definitions.find { |option| option.key == "three_sixes" }
+assert(game.option_visible?(three, {"extra_on_six" => true}) && !game.option_visible?(three, {"extra_on_six" => false}),
+  "Three sixes stay visible without the extra roll")
 
 # Start: eight pawns per player, all in their bases.
 start = game.replay(session, [], repository)
@@ -20,10 +35,17 @@ assert(two_player.state[:pawns].length == 2, "Two-player start has the wrong ros
 own = game.game_shortcuts(start, "Alice").find { |s| s.key == "p" && s.modifiers.empty? }
 assert(own.message == "Alice: In base 1: 4; In base 2: 4.", "P does not report both bases: #{own.message}")
 gates = game.game_shortcuts(start, "Bob").find { |s| s.key == "g" }
-assert(gates.message == "Base 1: enters at track 14, finishes in home lane 2 before track 66; Base 2: enters at track 66, finishes in home lane 1 before track 14.",
+assert(gates.message == "Bob: Base 1: enters at track 14, finishes in home lane 2 before track 66; Base 2: enters at track 66, finishes in home lane 1 before track 14.",
   "G does not describe Bob's gates: #{gates.message}")
 all_list = game.game_shortcuts(start, "Alice").find { |s| s.key == "v" && s.modifiers == [:shift] }
-assert(all_list.choices.length == 32, "Shift+V does not list all 32 pawns")
+assert(all_list.choices.map(&:label) == players.flat_map { |name| ["#{name}, base 1, 4 pawns", "#{name}, base 2, 4 pawns"] },
+  "Shift+V does not group waiting pawns: #{all_list.choices.map(&:label).inspect}")
+
+# Spectators get everyone's gates and positions, not commands about own pawns.
+watching = game.game_shortcuts(start, "Watcher")
+assert(watching.none? { |s| %w[p v].include?(s.key) && s.modifiers.empty? }, "A spectator is offered commands for own pawns")
+assert(players.all? { |name| watching.find { |s| s.key == "g" }.message.include?("#{name}: Base 1") }, "A spectator cannot read every gate")
+assert(watching.find { |s| s.key == "p" && s.modifiers == [:shift] }.label == "read all players' pawn positions", "Shift+P mentions opponents to a spectator")
 
 # A six offers one exit per base, not eight identical choices.
 events = [{ "id" => 1, "actor" => "Alice", "action" => "roll", "value" => "6" }]
@@ -90,6 +112,17 @@ block[:pawns][0][0] = 18 # Alice on track 19 cannot pass track 21
 assert(!game.send(:legal_pawn_indices, block, 0).include?(0), "A blockade did not stop an opponent")
 block[:pawns][1][1] = -1
 assert(game.send(:legal_pawn_indices, block, 0).include?(0), "A single pawn blocked an opponent")
+
+# Grouped browsing names counts and blockades, also across both bases.
+grouped = game.send(:initial_state, players.first(2), game.default_options)
+grouped[:pawns][0] = [52, 52, 57, 57, 0, 0, 5, -1]
+grouped[:pawns][1][0] = 3
+labels = game.send(:all_pawn_browse_choices, grouped).map(&:label)
+assert(labels == ["Bob, track 17", "Alice, track 53, 2 pawns, blockade", "Alice, track 58",
+  "Alice, home lane 2, square 1 of 6, 2 pawns", "Alice, base 2", "Bob, base 1, 3 pawns", "Bob, base 2, 4 pawns",
+  "Alice, finish, 2 pawns"], "Wrong grouped pawn list: #{labels.inspect}")
+grouped[:options] = grouped[:options].merge("blockades" => false)
+assert(game.send(:all_pawn_browse_choices, grouped).none? { |choice| choice.label.include?("blockade") }, "Disabled blockades are still announced")
 
 # Two pawns of one base on the same square are offered once.
 same = game.send(:initial_state, players, game.default_options)
