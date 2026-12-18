@@ -131,7 +131,7 @@
       },
       "paragraphs": [
         {
-          "cs": "Při zakládání stolu zvol variantu „Věž slov“ a tabulátorem přejdi na položku „Režim Věže slov“. Vyber „Hra pro jednoho“, pokud chceš hádat sám, nebo „Společná hra“, pokud se chcete střídat. Po uhodnutí slova začne další kolo. V obou režimech mají slova 3 až 8 písmen a počet pokusů závisí na délce slova:"
+          "cs": "Při zakládání stolu vyber „Věž slov - hra pro jednoho“, pokud chceš hádat sám, nebo „Věž slov - společná hra“, pokud se chcete střídat. Po uhodnutí slova začne další kolo. V obou režimech mají slova 3 až 8 písmen a počet pokusů závisí na délce slova:"
         },
         {
           "cs": "- 3 písmena: 10 pokusů."
@@ -161,7 +161,7 @@
           "cs": "Když uložíš nebo dokončíš hru pro jednoho s více dokončenými koly, než kolik má tvůj nejlepší zveřejněný výsledek, hra se zeptá, zda ho chceš zveřejnit v žebříčku. Výsledek můžeš zveřejnit se seznamem pokusů i bez něj, nebo zveřejnění odmítnout. Po odmítnutí výsledek této hry nepůjde zveřejnit ani po jejím skončení. Pokud zveřejníš výsledek před koncem hry, v žebříčku se zobrazí stav „Rozehráno“."
         },
         {
-          "cs": "S nápadem na Věž slov pro jednoho přišel Peterman."
+          "cs": "S nápadem na Věž slov pro jednoho i na změny v počtu pokusů přišel Peterman."
         }
       ]
     },
@@ -238,7 +238,6 @@
   ],
   "option_chapters": {
     "variant": "variants",
-    "tower_mode": "tower",
     "length": "variants",
     "race_scoring": "race"
   }

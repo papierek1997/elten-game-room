@@ -508,7 +508,7 @@ historii stolu. Tyto záznamy uvidíte jen vy.
   Vyhledávat lze celé slovo i jeho část.
 - Denní Krowa má žebříček na každý den, také podle počtu pokusů.
   Dnešní slovo zůstává skryté; dřívější řešení jsou dostupná po skončení dne.
-- Slovní věž má samostatné žebříčky pro hru jednoho hráče a společnou hru.
+- Slovní věž pro jednoho hráče a společná Slovní věž mají své vlastní žebříčky.
   V žebříčku pro jednoho hráče jsou i zveřejněné rozehrané hry. Každý žebříček zobrazuje nejlepší výsledek od každého, kdo ho zveřejnil.
   Stisknutím Enteru na výsledku zobrazíte jeho kola.
 

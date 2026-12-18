@@ -53,6 +53,7 @@ module GameRoomGames
 
     def start
       prepare_local_services
+      @tower_notice_valid = GameRoomUI.login_scope(@program)
       true
     rescue StandardError => error
       Log.warning("Krowa services: #{error.class}") if defined?(Log)
@@ -163,6 +164,7 @@ module GameRoomGames
     end
 
     def after_events(replay, viewer, context:)
+      show_word_tower_notice(replay, viewer)
       record_daily_completion(replay, viewer)
       begin
         word = if replay.state[:options]["variant"] == "race"
@@ -191,13 +193,43 @@ module GameRoomGames
     def close; @audio.close; end
 
     def game_saved(replay, viewer)
-      options = replay.state[:options]
-      return unless options["variant"] == "tower" && options["tower_mode"] == "solo"
+      return unless replay.state[:options]["variant"] == "tower_solo"
 
       offer_tower_publication(replay, viewer, finished: false)
     end
 
     private
+
+    def show_word_tower_notice(replay, viewer)
+      return if @tower_notice_checked || !@profile || replay.state[:phase] != :active
+      return unless GameRoomParticipants.includes?(replay.players, viewer)
+      valid = @tower_notice_valid
+      return unless valid&.call
+
+      @tower_notice_checked = true
+      return if @profile.word_tower_notice_read?
+
+      title = _("New Krowa variant")
+      text = GameRoomUI::HelpText.new(title, text: word_tower_notice,
+        type: EditBox::Flags::ReadOnly | EditBox::Flags::MultiLine, quiet: true)
+      close = Button.new(_("Close"))
+      form = GameRoomUI::Form.new([text, close], program: @program, quiet: true)
+      form.close_unless(&valid)
+      form.accept_button = form.cancel_button = close
+      closed = false
+      close.on(:press) do
+        closed = true
+        form.resume
+      end
+      form.wait
+      @profile.mark_word_tower_notice_read if closed && valid.call
+    rescue IOError, SystemCallError => error
+      Log.warning("Krowa Word Tower notice: #{error.class}") if defined?(Log)
+    end
+
+    def word_tower_notice
+      _("A new variant is available. You can now play Word Tower on your own. The attempt limits have been rebalanced for each word length and are the same in solo and team play. The solo leaderboard has a few surprises that make this variant more dynamic. For details, open Krowa's help during a game.\nThank you to Peterman for carefully adjusting the attempt limits and coming up with the whole idea for Solo Word Tower. Have fun!")
+    end
 
     def gallery_unavailable
       alert(_("The gallery is available before the game starts and after it ends."))
@@ -402,7 +434,7 @@ module GameRoomGames
         end
       end
 
-      return unless variant == "tower" && replay.finished?
+      return unless @game.tower?(state) && replay.finished?
 
       offer_tower_publication(replay, viewer, finished: true)
     end
@@ -417,7 +449,7 @@ module GameRoomGames
       valid = GameRoomUI.login_scope(@program, user: viewer)
       completed = replay.state[:completed].length
       return if completed.zero?
-      if replay.state[:options]["tower_mode"] != "solo"
+      if replay.state[:options]["variant"] != "tower_solo"
         return offer_finished_team_tower(replay, run_id, valid) if finished
         return
       end
