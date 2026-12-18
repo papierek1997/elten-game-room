@@ -10293,6 +10293,10 @@ msgstr "Обе кости должны быть свободны: сверху �
 msgid "Bots never double. They play by simple rules too: the second player to a trick plays low unless it holds a sure winner, later players try to win the trick as cheaply as possible, and a defender leads partner's suit or a long suit."
 msgstr "Боты никогда не дают контру. Розыгрыш у них тоже простой: второй игрок во взятке кладёт младшую карту, если у него нет гарантированно старшей; следующие стараются взять взятку как можно дешевле, а защитник заходит в масть партнёра или в длинную масть."
 
+#: lib/game_room_changelog.rb:1037
+msgid "Bots play better in both Ludo games. Lists group pawns standing together and identify blockades; move choices indicate when a blockade is formed or broken."
+msgstr "Боты лучше играют в обеих версиях «Лудо». В списках фишки, стоящие вместе, объединены и отмечены блокады. При выборе хода сообщается, будет ли создана или снята блокада."
+
 #: lib/game_room_changelog.rb:689
 msgid "Bouillabaisse bots adapt their play to the scoring of each round, including All or Nothing."
 msgstr "Боты в Bouillabaisse лучше учитывают правила подсчёта очков в каждом раунде, в том числе в варианте «Всё или ничего»."
@@ -20591,6 +20595,10 @@ msgstr "В этом режиме игра по очереди читает сл�
 msgid "In this mode, you transcribe a selected text word by word, either using regular typing or by simulating a Braille keyboard layout. In multiplayer, everyone receives the same text."
 msgstr "В этом режиме вы перепечатываете выбранный текст слово за словом, используя обычный ввод или имитацию брайлевской клавиатуры. В сетевой игре все получают один и тот же текст."
 
+#: lib/game_room_changelog.rb:1038
+msgid "In three- and four-player Ludo tournament matches, the remaining players can finish the game after a disconnected player is eliminated."
+msgstr "В турнирных матчах «Лудо» на троих или четверых остальные игроки могут закончить партию после выбытия отключившегося участника."
+
 #: games/generated/rulebooks/duck_racing.rb:46
 msgid "In turn-based challenges, the starting player is chosen at random."
 msgstr "В пошаговых испытаниях начинающий игрок выбирается случайно."
@@ -23692,6 +23700,10 @@ msgstr "Розданы следующие карты."
 #: lib/tournaments/draft_screen.rb:21
 msgid "New draft"
 msgstr "Новый черновик"
+
+#: lib/game_room_changelog.rb:1036
+msgid "New game: Ludo: two gates, created by Lwica with a little help from Rogan. Each player races eight pawns from two bases to the opposite home lanes."
+msgstr "Новая игра — «Лудо: двое ворот». Её создала Lwica при небольшой помощи Rogan. Каждый игрок ведёт восемь фишек с двух баз к финишу у противоположных ворот."
 
 #: lib/game_room_changelog.rb:133
 msgid "New games are selected in the widget by default, while saved manual deselections are remembered. Older settings also enable Rummy, Domino, Mexican Train, Scrabble, Taboo and Biblios once."
@@ -35203,6 +35215,10 @@ msgstr "Начальное число жетонов настраивается,
 #: games/ninety_nine.rb:176
 msgid "The number of starting tokens must be greater than zero."
 msgstr "Начальное число жетонов должно быть больше нуля."
+
+#: lib/game_room_changelog.rb:1039
+msgid "The numeric keypad can now be used for game shortcuts assigned to digits."
+msgstr "Игровые сочетания клавиш с цифрами теперь работают и на цифровом блоке клавиатуры."
 
 #: games/dice_poker.rb:45
 msgid "The opener's throws limit the other players"

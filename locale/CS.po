@@ -10218,6 +10218,10 @@ msgstr ""
 msgid "Bots never double. They play by simple rules too: the second player to a trick plays low unless it holds a sure winner, later players try to win the trick as cheaply as possible, and a defender leads partner's suit or a long suit."
 msgstr ""
 
+#: lib/game_room_changelog.rb:1037
+msgid "Bots play better in both Ludo games. Lists group pawns standing together and identify blockades; move choices indicate when a blockade is formed or broken."
+msgstr "Boti hrají v obou verzích Člověče, nezlob se lépe. Seznamy seskupují figurky stojící spolu a označují blokády. Při výběru tahu se ozve, zda vytvoříš nebo zrušíš blokádu."
+
 #: lib/game_room_changelog.rb:689
 msgid "Bouillabaisse bots adapt their play to the scoring of each round, including All or Nothing."
 msgstr "Boti v Bouillabaisse lépe přizpůsobují hru bodování každého kola, včetně varianty Všechno, nebo nic."
@@ -20454,6 +20458,10 @@ msgstr ""
 msgid "In this mode, you transcribe a selected text word by word, either using regular typing or by simulating a Braille keyboard layout. In multiplayer, everyone receives the same text."
 msgstr ""
 
+#: lib/game_room_changelog.rb:1038
+msgid "In three- and four-player Ludo tournament matches, the remaining players can finish the game after a disconnected player is eliminated."
+msgstr "V turnajových zápasech Člověče, nezlob se pro tři a čtyři hráče mohou ostatní dokončit partii po vyřazení odpojeného hráče."
+
 #: games/generated/rulebooks/duck_racing.rb:46
 msgid "In turn-based challenges, the starting player is chosen at random."
 msgstr "Ve výzvách na tahy se začínající hráč losuje."
@@ -23513,6 +23521,10 @@ msgstr "Rozdány další karty."
 #: lib/tournaments/draft_screen.rb:21
 msgid "New draft"
 msgstr ""
+
+#: lib/game_room_changelog.rb:1036
+msgid "New game: Ludo: two gates, created by Lwica with a little help from Rogan. Each player races eight pawns from two bases to the opposite home lanes."
+msgstr "Nová hra — Člověče, nezlob se: dvě brány. Vytvořila ji Lwica s malou pomocí Rogana. Každý hráč vede osm figurek ze dvou základen do cílových drah u protilehlých bran."
 
 #: lib/game_room_changelog.rb:133
 msgid "New games are selected in the widget by default, while saved manual deselections are remembered. Older settings also enable Rummy, Domino, Mexican Train, Scrabble, Taboo and Biblios once."
@@ -34934,6 +34946,10 @@ msgstr ""
 #: games/ninety_nine.rb:176
 msgid "The number of starting tokens must be greater than zero."
 msgstr "Počáteční počet žetonů musí být větší než nula."
+
+#: lib/game_room_changelog.rb:1039
+msgid "The numeric keypad can now be used for game shortcuts assigned to digits."
+msgstr "Herní klávesové zkratky přiřazené číslicím nyní fungují také na numerické klávesnici."
 
 #: games/dice_poker.rb:45
 msgid "The opener's throws limit the other players"

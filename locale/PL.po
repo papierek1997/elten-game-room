@@ -10278,6 +10278,10 @@ msgstr ""
 msgid "Bots never double. They play by simple rules too: the second player to a trick plays low unless it holds a sure winner, later players try to win the trick as cheaply as possible, and a defender leads partner's suit or a long suit."
 msgstr ""
 
+#: lib/game_room_changelog.rb:1037
+msgid "Bots play better in both Ludo games. Lists group pawns standing together and identify blockades; move choices indicate when a blockade is formed or broken."
+msgstr "Boty lepiej grają w obu wersjach Chińczyka. Na listach pionki stojące razem są pogrupowane i oznaczane są blokady. Przy wyborze ruchu usłyszysz, czy utworzysz lub rozbijesz blokadę."
+
 #: lib/game_room_changelog.rb:689
 msgid "Bouillabaisse bots adapt their play to the scoring of each round, including All or Nothing."
 msgstr "Boty w Bouillabaisse lepiej dopasowują zagrania do punktacji danej rundy, także w wariancie „wszystko albo nic”."
@@ -20567,6 +20571,10 @@ msgstr ""
 msgid "In this mode, you transcribe a selected text word by word, either using regular typing or by simulating a Braille keyboard layout. In multiplayer, everyone receives the same text."
 msgstr ""
 
+#: lib/game_room_changelog.rb:1038
+msgid "In three- and four-player Ludo tournament matches, the remaining players can finish the game after a disconnected player is eliminated."
+msgstr "W trzy- i czteroosobowych meczach turniejowych Chińczyka pozostali gracze mogą dokończyć partię, gdy rozłączony gracz odpadnie."
+
 #: games/generated/rulebooks/duck_racing.rb:46
 msgid "In turn-based challenges, the starting player is chosen at random."
 msgstr "W wyzwaniach turowych gracz rozpoczynający jest losowany."
@@ -23666,6 +23674,10 @@ msgstr "Rozdano kolejne karty."
 #: lib/tournaments/draft_screen.rb:21
 msgid "New draft"
 msgstr "Nowy szkic"
+
+#: lib/game_room_changelog.rb:1036
+msgid "New game: Ludo: two gates, created by Lwica with a little help from Rogan. Each player races eight pawns from two bases to the opposite home lanes."
+msgstr "Nowa gra — Chińczyk: dwie bramy, autorstwa Lwicy, z niewielką pomocą Rogana. Każdy gracz prowadzi osiem pionków z dwóch baz do mety przy przeciwległych bramach."
 
 #: lib/game_room_changelog.rb:133
 msgid "New games are selected in the widget by default, while saved manual deselections are remembered. Older settings also enable Rummy, Domino, Mexican Train, Scrabble, Taboo and Biblios once."
@@ -35168,6 +35180,10 @@ msgstr "Liczbę żetonów początkowych można zmienić; domyślna wartość to 
 #: games/ninety_nine.rb:176
 msgid "The number of starting tokens must be greater than zero."
 msgstr "Liczba żetonów początkowych musi być większa od zera."
+
+#: lib/game_room_changelog.rb:1039
+msgid "The numeric keypad can now be used for game shortcuts assigned to digits."
+msgstr "Skrótów przypisanych do cyfr w grach można używać również na klawiaturze numerycznej."
 
 #: games/dice_poker.rb:45
 msgid "The opener's throws limit the other players"

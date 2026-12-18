@@ -10147,6 +10147,10 @@ msgstr ""
 msgid "Bots never double. They play by simple rules too: the second player to a trick plays low unless it holds a sure winner, later players try to win the trick as cheaply as possible, and a defender leads partner's suit or a long suit."
 msgstr ""
 
+#: lib/game_room_changelog.rb:1037
+msgid "Bots play better in both Ludo games. Lists group pawns standing together and identify blockades; move choices indicate when a blockade is formed or broken."
+msgstr "Los bots juegan mejor en ambas versiones de Ludo. Las listas agrupan las fichas que están juntas e indican las barreras. Al elegir un movimiento se anuncia si forma o rompe una barrera."
+
 #: lib/game_room_changelog.rb:689
 msgid "Bouillabaisse bots adapt their play to the scoring of each round, including All or Nothing."
 msgstr "Los bots de Bouillabaisse adaptan mejor su juego a la puntuación de cada ronda, incluida la variante Todo o nada."
@@ -20374,6 +20378,10 @@ msgstr ""
 msgid "In this mode, you transcribe a selected text word by word, either using regular typing or by simulating a Braille keyboard layout. In multiplayer, everyone receives the same text."
 msgstr ""
 
+#: lib/game_room_changelog.rb:1038
+msgid "In three- and four-player Ludo tournament matches, the remaining players can finish the game after a disconnected player is eliminated."
+msgstr "En las partidas de torneo de Ludo de tres o cuatro jugadores, los demás pueden terminar la partida si se elimina a un jugador desconectado."
+
 #: games/generated/rulebooks/duck_racing.rb:46
 msgid "In turn-based challenges, the starting player is chosen at random."
 msgstr "En los desafíos por turnos se sortea quién empieza."
@@ -23430,6 +23438,10 @@ msgstr "Se reparten más cartas."
 #: lib/tournaments/draft_screen.rb:21
 msgid "New draft"
 msgstr ""
+
+#: lib/game_room_changelog.rb:1036
+msgid "New game: Ludo: two gates, created by Lwica with a little help from Rogan. Each player races eight pawns from two bases to the opposite home lanes."
+msgstr "Nuevo juego: Ludo: dos puertas, creado por Lwica con una pequeña ayuda de Rogan. Cada jugador lleva ocho fichas desde dos bases hasta los pasillos de llegada de las puertas opuestas."
 
 #: lib/game_room_changelog.rb:133
 msgid "New games are selected in the widget by default, while saved manual deselections are remembered. Older settings also enable Rummy, Domino, Mexican Train, Scrabble, Taboo and Biblios once."
@@ -34842,6 +34854,10 @@ msgstr ""
 #: games/ninety_nine.rb:176
 msgid "The number of starting tokens must be greater than zero."
 msgstr "El número de fichas iniciales debe ser mayor que cero."
+
+#: lib/game_room_changelog.rb:1039
+msgid "The numeric keypad can now be used for game shortcuts assigned to digits."
+msgstr "Los atajos de juego asignados a cifras también funcionan ahora en el teclado numérico."
 
 #: games/dice_poker.rb:45
 msgid "The opener's throws limit the other players"
