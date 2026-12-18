@@ -13,6 +13,7 @@ require_relative "backgammon"
 require_relative "checkers"
 require_relative "reversi"
 require_relative "ludo"
+require_relative "ludo_two_gates"
 require_relative "spades"
 require_relative "bridge"
 require_relative "bouillabaisse"
@@ -74,6 +75,7 @@ module GameRoomGames
     GameRoomGames::Checkers,
     GameRoomGames::Reversi,
     GameRoomGames::Ludo,
+    GameRoomGames::LudoTwoGates,
     GameRoomGames::Spades,
     GameRoomGames::Bridge,
     GameRoomGames::Bouillabaisse,

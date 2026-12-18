@@ -152,6 +152,13 @@
     "three_sixes": "options",
     "blockades": "options"
   },
+  "ludo_two_gates": {
+    "base_exit": "variants",
+    "extra_on_six": "variants",
+    "exact_finish": "variants",
+    "three_sixes": "variants",
+    "blockades": "variants"
+  },
   "makao": {
     "allow_playable_draw": "matching",
     "profile": "profiles",

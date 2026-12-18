@@ -92,7 +92,7 @@ feedback.merge!(dice_feedback)
 # differs, including move metadata. Full state, moves, legal ordering and RNG agree.
 presentations.merge!(feedback)
 new_games += %w[kosciane balut french_tarot backgammon]
-(%w[bouillabaisse scopa mania_pisania] + new_games).each do |id|
+(%w[bouillabaisse scopa mania_pisania ludo_two_gates] + new_games).each do |id|
   if id == 'dice_poker'
     # The point-only variant was deliberately removed. This reviewed hidden
     # two-round trace retains the former chip game's moves, legal order and RNG.

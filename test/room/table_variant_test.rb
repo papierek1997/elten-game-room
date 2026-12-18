@@ -1,6 +1,6 @@
 require_relative "../support/table_watch_runtime"
 registry = EltenGameRoom::GAME_REGISTRY
-empty = %w[balut mexican_train war scientific_war battleship ludo reversi yahtzee biblios chess four_in_a_row tic_tac_toe cribbage hearts]
+empty = %w[balut mexican_train war scientific_war battleship ludo ludo_two_gates reversi yahtzee biblios chess four_in_a_row tic_tac_toe cribbage hearts]
 registry.ids.each do |id|
   game = registry.build(id)
   # Reader defaults may retain historical modes that new tables no longer offer.

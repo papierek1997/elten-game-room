@@ -1,0 +1,176 @@
+{
+  "source": "games/ludo_two_gates.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "pl": "Cel gry"
+      },
+      "paragraphs": [
+        {
+          "pl": "To chińczyk dla dwóch do czterech osób, tyle że każdy ma osiem pionków zamiast czterech. Czekają one w dwóch bazach po cztery, ustawionych przy Twoich dwóch bramach, po przeciwnych stronach planszy. Wygrywa ten, kto pierwszy doprowadzi do mety wszystkie swoje pionki."
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "title": {
+        "pl": "Plansza i Twoje dwie bramy"
+      },
+      "paragraphs": [
+        {
+          "pl": "Wspólny tor ma sto cztery pola, dwa razy więcej niż w zwykłym chińczyku. Pionki idą w stronę kolejnych numerów, a po polu 104 przechodzą na pole 1."
+        },
+        {
+          "pl": "Każdy gracz ma dwie bramy, oddalone od siebie dokładnie o pół toru. Według kolejności przy stole pierwsze bramy leżą na polach 1, 14, 27 i 40, a drugie na polach 53, 66, 79 i 92. Pionki z bazy 1 wchodzą na tor przy Twojej pierwszej bramie, a pionki z bazy 2 przy drugiej."
+        },
+        {
+          "pl": "Pionek nie okrąża całej planszy. Po 52 polach dociera do Twojej drugiej bramy i skręca na leżącą przed nią ścieżkę do domu. Pionek z bazy 1 kończy więc wędrówkę w domu 2, a pionek z bazy 2 w domu 1. Każda ścieżka do domu ma sześć pól, ostatnie z nich to meta, a przeciwnicy nie mogą na nią wejść."
+        },
+        {
+          "pl": "Pionki z bazy 1 idą więc od Twojej pierwszej bramy do drugiej, a pionki z bazy 2 od drugiej z powrotem do pierwszej. Razem obejmują cały tor, dlatego pilnuj obu jego połówek. Klawisz G przypomni Ci, gdzie leżą Twoje bramy i domy."
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "title": {
+        "pl": "Rzut i ruch"
+      },
+      "paragraphs": [
+        {
+          "pl": "Gdy nadejdzie Twoja kolej, naciśnij Enter, żeby rzucić kością. Jedynka lub szóstka pozwala wyprowadzić pionek z dowolnej bazy na pole jej bramy. Ten pionek zatrzymuje się tam i nie idzie dalej w tym samym rzucie."
+        },
+        {
+          "pl": "Zamiast wychodzić z bazy możesz przesunąć pionek, który jest już na torze, o tyle pól, ile wypadło. Cały wynik wykorzystujesz dla jednego pionka. Pionki czekające w tej samej bazie albo stojące razem na jednym polu niczym się nie różnią, dlatego lista ruchów pokazuje taką grupę tylko raz."
+        },
+        {
+          "pl": "Jeżeli możesz wykonać kilka ruchów, wybierz jeden strzałkami i zatwierdź Enterem. Gdy dozwolony ruch jest tylko jeden, gra wykonuje go sama. Jeśli żaden pionek nie może się ruszyć, Twoja kolej przepada."
+        },
+        {
+          "pl": "Po szóstce rzucasz ponownie, nawet jeśli nie udało się wykonać ruchu. Trzecia szóstka z rzędu kończy Twoją turę i tym razem nie przesuwasz pionka. Ruchy wykonane po dwóch poprzednich szóstkach zostają na planszy."
+        }
+      ]
+    },
+    {
+      "id": "captures",
+      "title": {
+        "pl": "Zbijanie i bezpieczne pola"
+      },
+      "paragraphs": [
+        {
+          "pl": "Jeżeli zakończysz ruch na zwykłym polu zajętym przez pojedynczy pionek przeciwnika, zbijesz go. Wraca on do bazy, z której wyszedł, i musi ponownie wyjść na tor."
+        },
+        {
+          "pl": "Wszystkie osiem pól bram jest bezpiecznych: stojących na nich pionków nie można zbić. Dwa lub więcej pionków jednego gracza na tym samym polu tworzy blokadę. Przeciwnicy nie mogą jej przekroczyć ani na niej stanąć, również na bezpiecznym polu. Przy ośmiu pionkach dobrze ustawiona blokada skutecznie zatrzymuje graczy idących za Tobą."
+        },
+        {
+          "pl": "Twoje pionki nie blokują Ci drogi. Blokada przeciwnika nie przeszkadza też w wyjściu z bazy: pionek może stanąć obok niej na polu swojej bramy."
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": {
+        "pl": "Dojście do mety"
+      },
+      "paragraphs": [
+        {
+          "pl": "Żeby dotrzeć do mety, trzeba wyrzucić dokładnie tyle oczek, ile pól zostało pionkowi. Jeśli wynik jest za duży, wybierz inny pionek, którym da się ruszyć. Pionek na mecie nie wykonuje już ruchów."
+        },
+        {
+          "pl": "Partia kończy się, gdy jeden gracz doprowadzi do mety wszystkie osiem pionków. Klawiszem S sprawdzisz, ile pionków każdego gracza jest już na mecie."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "pl": "Zmiany zasad"
+      },
+      "paragraphs": [
+        {
+          "pl": "W ustawieniach stołu przed grą można zmienić następujące zasady:"
+        },
+        {
+          "pl": "- Możesz wybrać, po jakim rzucie pionek wychodzi z bazy: po jedynce lub szóstce, tylko po szóstce albo po dowolnym."
+        },
+        {
+          "pl": "- Można zrezygnować z dodatkowego rzutu po szóstce."
+        },
+        {
+          "pl": "- Jeśli szóstka daje dodatkowy rzut, możesz osobno wyłączyć utratę kolejki po trzech szóstkach z rzędu."
+        },
+        {
+          "pl": "- Jeśli wyłączysz wymaganie dokładnego wyniku na mecie, pionek może zakończyć wędrówkę także po wyrzuceniu większej liczby oczek, niż potrzebuje."
+        },
+        {
+          "pl": "- Po wyłączeniu blokad grupa pionków jednego gracza nie zatrzymuje przeciwników. Na zwykłym polu można wtedy zbić całą stojącą tam grupę jednym ruchem. Pola bram nadal pozostają bezpieczne."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "pl": "Skróty klawiszowe"
+      },
+      "paragraphs": [
+        {
+          "pl": "Strzałki: wybierz dostępny ruch pionkiem."
+        },
+        {
+          "pl": "Enter: rzuć kością lub zatwierdź ruch."
+        },
+        {
+          "pl": "1: odczytaj swoje pionki; jeśli obserwujesz grę, pionki pierwszego gracza."
+        },
+        {
+          "pl": "2: odczytaj pionki następnego gracza według miejsc przy stole."
+        },
+        {
+          "pl": "3: odczytaj pionki kolejnego gracza, jeśli uczestniczy w partii."
+        },
+        {
+          "pl": "4: odczytaj pionki ostatniego gracza przy czteroosobowym stole."
+        },
+        {
+          "pl": "G: odczytaj, gdzie leżą Twoje bramy i domy; jeśli obserwujesz grę, bramy i domy wszystkich graczy."
+        },
+        {
+          "pl": "C: odczytaj, jaki kolor ma każdy gracz."
+        },
+        {
+          "pl": "Ctrl+C: przełącz nazwy graczy i kolory w komunikatach gry."
+        },
+        {
+          "pl": "D: odczytaj, kto rzucał ostatnio i jaki miał wynik."
+        },
+        {
+          "pl": "V: przejrzyj swoje pionki, gdy grasz. Pionki w jednym miejscu są pogrupowane."
+        },
+        {
+          "pl": "Shift+V: przejrzyj pionki wszystkich graczy według pól toru, następnie ścieżek do domu, baz i mety. Przy grupie usłyszysz liczbę pionków oraz informację, czy tworzą blokadę."
+        },
+        {
+          "pl": "P: gdy grasz, odczytaj pozycje swoich pionków oraz liczbę pionków w bazach i na mecie."
+        },
+        {
+          "pl": "Shift+P: odczytaj pozycje i liczbę pionków przeciwników; gdy obserwujesz grę, wszystkich graczy."
+        },
+        {
+          "pl": "S: odczytaj, ile pionków każdy gracz doprowadził do mety."
+        },
+        {
+          "pl": "T: odczytaj, czyja jest tura."
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "base_exit": "variants",
+    "extra_on_six": "variants",
+    "exact_finish": "variants",
+    "three_sixes": "variants",
+    "blockades": "variants"
+  }
+}
