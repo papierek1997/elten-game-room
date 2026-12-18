@@ -143,16 +143,16 @@
           "en": "D: read who rolled last and their result."
         },
         {
-          "en": "V: inspect your counters."
+          "en": "V: browse your pawns while playing, grouped by position."
         },
         {
-          "en": "Shift+V: inspect all counters in track order, then home lanes, bases and finished counters."
+          "en": "Shift+V: browse everyone's pawns by track square, then home lanes, bases and the finish. Groups give the number of pawns and indicate blockades."
         },
         {
-          "en": "P: read your unfinished counters, including those in base."
+          "en": "P: while playing, hear your pawns' positions and the numbers in your base and at the finish."
         },
         {
-          "en": "Shift+P: read opponents' unfinished counters, including those in base."
+          "en": "Shift+P: hear your opponents' pawn positions and counts; as a spectator, hear those of all players."
         },
         {
           "en": "S: read how many counters each player has finished."

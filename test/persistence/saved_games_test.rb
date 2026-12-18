@@ -2,7 +2,7 @@ require_relative "../support/native_live_sessions"
 require_relative "../../lib/saved_games"
 require_relative "../../lib/game_simulation"
 require_relative "../../content/monopoly_boards"
-%w[four_in_a_row tic_tac_toe chess checkers reversi ludo spades bridge farkle cat_head_tail ninety_nine mille_bornes tysiac three_five_eight monopoly yahtzee uno poker makao].each do |name|
+%w[four_in_a_row tic_tac_toe chess checkers reversi ludo ludo_two_gates spades bridge farkle cat_head_tail ninety_nine mille_bornes tysiac three_five_eight monopoly yahtzee uno poker makao].each do |name|
   require_relative "../../games/#{name}"
 end
 
@@ -65,7 +65,7 @@ invalid_storage = ArchiveStorage.new
 invalid_storage.instance_variable_set(:@state, { "games" => "broken" })
 expect_error("corrupt saved storage escaped validation") { SavedGames.new(invalid_storage, owner: "Alice").delete("missing") }
 
-types = %w[FourInARow TicTacToe Chess Checkers Reversi Ludo Spades Bridge Farkle CatHeadTail NinetyNine MilleBornes Tysiac ThreeFiveEight Monopoly Yahtzee Uno Poker Makao]
+types = %w[FourInARow TicTacToe Chess Checkers Reversi Ludo LudoTwoGates Spades Bridge Farkle CatHeadTail NinetyNine MilleBornes Tysiac ThreeFiveEight Monopoly Yahtzee Uno Poker Makao]
 # Optional class names allow a new game to run the same save assertions on its
 # own. The ordinary invocation still covers every game in the list.
 unless ARGV.empty?
@@ -93,8 +93,13 @@ types.each do |type|
       GameRoomRandom::SeededSource.new(42).roll(count:16, sides:256).values
   end
   env = NativeArchiveEnvironment.new(game:game, session:session, repository:repo, players:players)
+  if game.id == "ludo_two_gates"
+    # A recorded six gives the second gate a distinct legal pawn identity.
+    broker.endpoint('Alice').sessions.find { |view| view.id == table['__live_session_id'] }.next_random_values = [6]
+  end
   2.times do
-    action = env.legal_actions.first
+    actions = env.legal_actions
+    action = game.id == "ludo_two_gates" ? actions.last : actions.first
     break if action == nil || env.finished?
     assert(env.step(action) == :ok, "#{game.id} fixture action failed")
   end
@@ -117,6 +122,7 @@ types.each do |type|
   assert(snapshot.session["__frozen"], "#{game.id}: stale snapshot lost freeze boundary")
   before = game.replay(snapshot.session, snapshot.events, repo)
   assert(before.accepted_events.length == env.events.length, "#{game.id}: fixture replay rejected events")
+  assert(before.state[:pawns][0][4] == 0, "Ludo save did not use the second gate") if game.id == "ludo_two_gates"
   storage = ArchiveStorage.new
   saves = SavedGames.new(storage, owner: "Alice")
   row = saves.put(game: game, table: table, snapshot: snapshot, repository: repo, now: boundary.created_at)

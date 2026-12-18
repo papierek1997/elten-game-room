@@ -56,4 +56,7 @@ module GameRoomMusicManifest
     'war.opus' => [903335, '7b8623d0078900fbdb632a9d9f85d2a1ee4d82c0ecf47098ee886f948047eccf'].freeze,
     'yahtzee.opus' => [763975, '8652f0216cd5faa1edbd51060e219285d978be436f22438a443a87df5274a097'].freeze,
   }.freeze
+
+  # Variants that play a related game's track. No separate file is published.
+  SHARED_TRACKS = {'ludo_two_gates' => 'ludo'}.freeze
 end

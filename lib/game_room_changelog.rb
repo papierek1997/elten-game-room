@@ -1028,6 +1028,16 @@ module GameRoomChangelog
         "In Duck Racing, background music pauses during the Simon, Audio Ball and Axel Pong challenges.",
         "Thanks to paulinux for the changes to Typoholism, Krowa and the sound controls, and to Peterman for suggesting solo play in Word Tower!"
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.26",
+      build: 289,
+      changes: [
+        "New game: Ludo: two gates, created by Lwica with a little help from Rogan. Each player races eight pawns from two bases to the opposite home lanes.",
+        "Bots play better in both Ludo games. Lists group pawns standing together and identify blockades; move choices indicate when a blockade is formed or broken.",
+        "In three- and four-player Ludo tournament matches, the remaining players can finish the game after a disconnected player is eliminated.",
+        "The numeric keypad can now be used for game shortcuts assigned to digits."
+      ].freeze
     ).freeze
   ].freeze
 

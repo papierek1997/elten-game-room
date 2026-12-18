@@ -58,7 +58,7 @@ cases = JSON.parse(File.read(File.join(__dir__, '../fixtures/contracts/v1/histor
 cases.reject! { |item| item.fetch('game') == 'tysiac' }
 %w[v2/tysiac v1/mille_bornes v2/bridge v1/mahjong v1/bouillabaisse v1/scopa
   v1/bingo v1/blackjack v1/blackjack_dice v2/dice_poker_hidden v1/go v1/liars_dice v1/roulette v1/billiards v1/french_tarot v1/backgammon
-  v1/cribbage v1/belote v1/jass v1/hearts].each do |name|
+  v1/cribbage v1/belote v1/jass v1/hearts v1/ludo_two_gates].each do |name|
   cases << JSON.parse(File.read(File.join(__dir__, "../fixtures/contracts/#{name}.json"), encoding: 'UTF-8'))
 end
 
