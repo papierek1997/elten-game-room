@@ -1,0 +1,482 @@
+{
+  "game": "ludo_two_gates",
+  "seed": 137,
+  "players": [
+    "Alice",
+    "Bob"
+  ],
+  "options": {
+    "enter_on_six": true,
+    "enter_on_one": true,
+    "extra_on_six": true,
+    "exact_finish": true,
+    "three_sixes": true,
+    "blockades": true,
+    "bot_delay": 0
+  },
+  "steps": [
+    {
+      "events": 0,
+      "replay": "7624558fac54541e9cf00178d0ba1409c82a74503383b8f48bb72c2179b70b3d",
+      "actor": "Alice",
+      "legal": "e322fd0ad7a2edcc37f68287155c6355b3ddf5aef206b4368ae8cb32ad3c999d",
+      "rng": [
+        735,
+        295,
+        590,
+        148,
+        241,
+        332,
+        335,
+        130
+      ],
+      "action": {
+        "kind": "dice",
+        "action": "roll"
+      }
+    },
+    {
+      "events": 1,
+      "replay": "f88a8fd57cfa50c88dd8d3112ec19ec68b4a99b06417dcc9057da8989fcd7ce0",
+      "actor": "Alice",
+      "legal": "18ef81bdc694cef0ff63954d84eab09a729062c4f504273fb2897df9fd7fb4eb",
+      "rng": [
+        148,
+        241,
+        332,
+        335,
+        130,
+        746,
+        407,
+        311
+      ],
+      "action": {
+        "kind": "pawn",
+        "action": "move",
+        "pawn": "0"
+      }
+    },
+    {
+      "events": 2,
+      "replay": "bbecf3abb93aae03f1f4aa22ab1d36c779a67940a6b8d9fa657ed881fd3e7523",
+      "actor": "Alice",
+      "legal": "e322fd0ad7a2edcc37f68287155c6355b3ddf5aef206b4368ae8cb32ad3c999d",
+      "rng": [
+        148,
+        241,
+        332,
+        335,
+        130,
+        746,
+        407,
+        311
+      ],
+      "action": {
+        "kind": "dice",
+        "action": "roll"
+      }
+    },
+    {
+      "events": 3,
+      "replay": "dee154a653f419b8514b9b59b24dc4bd5e6ec23fd24ad842672327fc19aa0a1c",
+      "actor": "Bob",
+      "legal": "e322fd0ad7a2edcc37f68287155c6355b3ddf5aef206b4368ae8cb32ad3c999d",
+      "rng": [
+        241,
+        332,
+        335,
+        130,
+        746,
+        407,
+        311,
+        408
+      ],
+      "action": {
+        "kind": "dice",
+        "action": "roll"
+      }
+    },
+    {
+      "events": 4,
+      "replay": "ef157f2af8bdd074a2a10994beaa29a4d427a666814fbd30f1e464d2d2bcd1b3",
+      "actor": "Bob",
+      "legal": "18ef81bdc694cef0ff63954d84eab09a729062c4f504273fb2897df9fd7fb4eb",
+      "rng": [
+        332,
+        335,
+        130,
+        746,
+        407,
+        311,
+        408,
+        634
+      ],
+      "action": {
+        "kind": "pawn",
+        "action": "move",
+        "pawn": "0"
+      }
+    },
+    {
+      "events": 5,
+      "replay": "795f4159a1fd50cb5ce8896279582ae356029539ba7a8cc478425084786ec522",
+      "actor": "Alice",
+      "legal": "e322fd0ad7a2edcc37f68287155c6355b3ddf5aef206b4368ae8cb32ad3c999d",
+      "rng": [
+        332,
+        335,
+        130,
+        746,
+        407,
+        311,
+        408,
+        634
+      ],
+      "action": {
+        "kind": "dice",
+        "action": "roll"
+      }
+    },
+    {
+      "events": 6,
+      "replay": "076c086b3486464ccfb255fd89dc341747bf499dd4a8f96da7ba57f818681856",
+      "actor": "Bob",
+      "legal": "e322fd0ad7a2edcc37f68287155c6355b3ddf5aef206b4368ae8cb32ad3c999d",
+      "rng": [
+        335,
+        130,
+        746,
+        407,
+        311,
+        408,
+        634,
+        440
+      ],
+      "action": {
+        "kind": "dice",
+        "action": "roll"
+      }
+    },
+    {
+      "events": 7,
+      "replay": "c57d0995705aa4619911e7f655c8e091f7b6037e260f01cee2aa11e5b2e1ffd3",
+      "actor": "Alice",
+      "legal": "e322fd0ad7a2edcc37f68287155c6355b3ddf5aef206b4368ae8cb32ad3c999d",
+      "rng": [
+        746,
+        407,
+        311,
+        408,
+        634,
+        440,
+        634,
+        52
+      ],
+      "action": {
+        "kind": "dice",
+        "action": "roll"
+      }
+    },
+    {
+      "events": 8,
+      "replay": "aa6928e02062ecc3e185bbfdcbe8f9ddf06374845abaa153ed29a2352eea183b",
+      "actor": "Bob",
+      "legal": "e322fd0ad7a2edcc37f68287155c6355b3ddf5aef206b4368ae8cb32ad3c999d",
+      "rng": [
+        407,
+        311,
+        408,
+        634,
+        440,
+        634,
+        52,
+        444
+      ],
+      "action": {
+        "kind": "dice",
+        "action": "roll"
+      }
+    },
+    {
+      "events": 9,
+      "replay": "0a5ef45bc004e812e0974e0409401e7c65d90dbd8e39053675ac4a046f95b809",
+      "actor": "Alice",
+      "legal": "e322fd0ad7a2edcc37f68287155c6355b3ddf5aef206b4368ae8cb32ad3c999d",
+      "rng": [
+        440,
+        634,
+        52,
+        444,
+        294,
+        949,
+        329,
+        512
+      ],
+      "action": {
+        "kind": "dice",
+        "action": "roll"
+      }
+    },
+    {
+      "events": 10,
+      "replay": "fa8c3cf9a2aa94942f79d0c2c16c341aa881fe6e1c4b16c7eab9d3490a876a50",
+      "actor": "Bob",
+      "legal": "e322fd0ad7a2edcc37f68287155c6355b3ddf5aef206b4368ae8cb32ad3c999d",
+      "rng": [
+        52,
+        444,
+        294,
+        949,
+        329,
+        512,
+        285,
+        984
+      ],
+      "action": {
+        "kind": "dice",
+        "action": "roll"
+      }
+    },
+    {
+      "events": 11,
+      "replay": "de065958411f8f814fcbb0dde01975205680deb03419f322e6fcf74b13cbaee1",
+      "actor": "Alice",
+      "legal": "e322fd0ad7a2edcc37f68287155c6355b3ddf5aef206b4368ae8cb32ad3c999d",
+      "rng": [
+        444,
+        294,
+        949,
+        329,
+        512,
+        285,
+        984,
+        349
+      ],
+      "action": {
+        "kind": "dice",
+        "action": "roll"
+      }
+    },
+    {
+      "events": 12,
+      "replay": "0ef0d4b188bea29ca615d422c65a90a031c5fec5c56e7d4b2e443c4a3c311eb5",
+      "actor": "Bob",
+      "legal": "e322fd0ad7a2edcc37f68287155c6355b3ddf5aef206b4368ae8cb32ad3c999d",
+      "rng": [
+        294,
+        949,
+        329,
+        512,
+        285,
+        984,
+        349,
+        817
+      ],
+      "action": {
+        "kind": "dice",
+        "action": "roll"
+      }
+    },
+    {
+      "events": 13,
+      "replay": "d0278154fabec7b6c9cabff7a646be81eed968c2b2c83cf4bc466316e28ba27d",
+      "actor": "Bob",
+      "legal": "c5773b43ab4368cfb0317e94dc0b1e59e6768a94d6c5eabe7e550a4d3fa98042",
+      "rng": [
+        949,
+        329,
+        512,
+        285,
+        984,
+        349,
+        817,
+        736
+      ],
+      "action": {
+        "kind": "pawn",
+        "action": "move",
+        "pawn": "0"
+      }
+    },
+    {
+      "events": 14,
+      "replay": "2995f56123db2a257cd4dabd05333e1408625b728b5890f337ed3450fb30ddf7",
+      "actor": "Bob",
+      "legal": "e322fd0ad7a2edcc37f68287155c6355b3ddf5aef206b4368ae8cb32ad3c999d",
+      "rng": [
+        949,
+        329,
+        512,
+        285,
+        984,
+        349,
+        817,
+        736
+      ],
+      "action": {
+        "kind": "dice",
+        "action": "roll"
+      }
+    },
+    {
+      "events": 15,
+      "replay": "70fb4cf7cb6574355973d62ba6956b1f9104d695d7da005e326567fa1fbcc2f6",
+      "actor": "Alice",
+      "legal": "e322fd0ad7a2edcc37f68287155c6355b3ddf5aef206b4368ae8cb32ad3c999d",
+      "rng": [
+        329,
+        512,
+        285,
+        984,
+        349,
+        817,
+        736,
+        886
+      ],
+      "action": {
+        "kind": "dice",
+        "action": "roll"
+      }
+    }
+  ],
+  "final": {
+    "events": 16,
+    "replay": "37e3d849bb2a239456252015f24ac189b9bfb1ae8bcd1d97324c5096e72811e8",
+    "actor": "Alice",
+    "legal": "c5773b43ab4368cfb0317e94dc0b1e59e6768a94d6c5eabe7e550a4d3fa98042",
+    "rng": [
+      512,
+      285,
+      984,
+      349,
+      817,
+      736,
+      886,
+      525
+    ]
+  },
+  "session": {
+    "__id": 1,
+    "table_id": 1,
+    "game": "ludo_two_gates",
+    "options": "{\"enter_on_six\":true,\"enter_on_one\":true,\"extra_on_six\":true,\"exact_finish\":true,\"three_sixes\":true,\"blockades\":true,\"bot_delay\":0}",
+    "__players": [
+      "Alice",
+      "Bob"
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "sequence": 1,
+      "actor": "Alice",
+      "action": "roll",
+      "value": "6"
+    },
+    {
+      "id": 2,
+      "sequence": 2,
+      "actor": "Alice",
+      "action": "move_pawn",
+      "value": "0"
+    },
+    {
+      "id": 3,
+      "sequence": 3,
+      "actor": "Alice",
+      "action": "roll",
+      "value": "4"
+    },
+    {
+      "id": 4,
+      "sequence": 4,
+      "actor": "Bob",
+      "action": "roll",
+      "value": "1"
+    },
+    {
+      "id": 5,
+      "sequence": 5,
+      "actor": "Bob",
+      "action": "move_pawn",
+      "value": "0"
+    },
+    {
+      "id": 6,
+      "sequence": 6,
+      "actor": "Alice",
+      "action": "roll",
+      "value": "4"
+    },
+    {
+      "id": 7,
+      "sequence": 7,
+      "actor": "Bob",
+      "action": "roll",
+      "value": "2"
+    },
+    {
+      "id": 8,
+      "sequence": 8,
+      "actor": "Alice",
+      "action": "roll",
+      "value": "2"
+    },
+    {
+      "id": 9,
+      "sequence": 9,
+      "actor": "Bob",
+      "action": "roll",
+      "value": "2"
+    },
+    {
+      "id": 10,
+      "sequence": 10,
+      "actor": "Alice",
+      "action": "roll",
+      "value": "2"
+    },
+    {
+      "id": 11,
+      "sequence": 11,
+      "actor": "Bob",
+      "action": "roll",
+      "value": "4"
+    },
+    {
+      "id": 12,
+      "sequence": 12,
+      "actor": "Alice",
+      "action": "roll",
+      "value": "4"
+    },
+    {
+      "id": 13,
+      "sequence": 13,
+      "actor": "Bob",
+      "action": "roll",
+      "value": "6"
+    },
+    {
+      "id": 14,
+      "sequence": 14,
+      "actor": "Bob",
+      "action": "move_pawn",
+      "value": "0"
+    },
+    {
+      "id": 15,
+      "sequence": 15,
+      "actor": "Bob",
+      "action": "roll",
+      "value": "5"
+    },
+    {
+      "id": 16,
+      "sequence": 16,
+      "actor": "Alice",
+      "action": "roll",
+      "value": "1"
+    }
+  ]
+}

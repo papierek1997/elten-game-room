@@ -1,0 +1,180 @@
+{
+  "source": "games/ludo_two_gates.rb",
+  "sections": [
+    {
+      "id": "aim",
+      "title": {
+        "en": "Aim of the game"
+      },
+      "paragraphs": [
+        {
+          "en": "This is Ludo for two to four players, but everyone has eight pawns instead of four. Your pawns wait in two bases of four, placed at your two gates on opposite sides of the board. The first player to bring all eight pawns to the finish wins."
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "title": {
+        "en": "The board and your two gates"
+      },
+      "paragraphs": [
+        {
+          "en": "The shared track has 104 squares, twice as many as in ordinary Ludo. Pawns move towards higher numbers, and after square 104 they continue on square 1."
+        },
+        {
+          "en": "Every player has two gates, exactly half the track apart. In seating order, the first gates are on squares 1, 14, 27 and 40, and the second gates on squares 53, 66, 79 and 92. Pawns from base 1 come onto the track at your first gate, and pawns from base 2 at your second gate."
+        },
+        {
+          "en": "A pawn does not go all the way round. After 52 squares it reaches your other gate and turns into the home lane in front of it. A pawn from base 1 therefore finishes in home lane 2, and a pawn from base 2 in home lane 1. Each home lane has six squares, the last of which is the finish, and opponents cannot enter it."
+        },
+        {
+          "en": "Each group therefore covers its own half of the board: pawns from base 1 run from your first gate to your second, and pawns from base 2 from your second gate back to your first. You have pawns all the way round, so you need to keep an eye on both halves. Press G to hear where your gates and home lanes are."
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "title": {
+        "en": "Rolling and moving"
+      },
+      "paragraphs": [
+        {
+          "en": "When it is your turn, press Enter to roll the die. A 6 or a 1 lets you bring a pawn out of either base onto that base's gate. The pawn stops there and moves no further with that roll."
+        },
+        {
+          "en": "Instead of leaving a base, you can move a pawn that is already on the track by the number rolled. The whole result goes to a single pawn. Pawns waiting in the same base, or standing together on one square, are interchangeable, so the list offers each such group only once."
+        },
+        {
+          "en": "If several moves are possible, choose one with the arrow keys and confirm with Enter. When there is only one legal move, the game makes it for you. If no pawn can move, your turn passes."
+        },
+        {
+          "en": "After a 6 you roll again, even if no pawn could move. A third 6 in a row ends your turn without a move for that roll; moves made after the two previous sixes stay on the board."
+        }
+      ]
+    },
+    {
+      "id": "captures",
+      "title": {
+        "en": "Capturing and safe squares"
+      },
+      "paragraphs": [
+        {
+          "en": "If you finish a move on an ordinary square occupied by a single opposing pawn, you capture it. It goes back to the base it came from and has to come out again."
+        },
+        {
+          "en": "All eight gate squares are safe: pawns standing on them cannot be captured. Two or more pawns of one player on the same square form a blockade. Opponents can neither pass it nor land on it, not even on a safe square. With eight pawns each, a well-placed blockade is a strong way to hold back the players behind you."
+        },
+        {
+          "en": "Your own pawns never block you. There is one more exception: when a pawn leaves its base, it may stand on its gate square even if an opposing blockade is there."
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": {
+        "en": "Reaching the finish"
+      },
+      "paragraphs": [
+        {
+          "en": "To reach the finish you need exactly the number of squares the pawn has left. If the roll is too high, choose another pawn that can move. A pawn at the finish makes no further moves."
+        },
+        {
+          "en": "The game ends when one player has brought all eight pawns to the finish. Press S to hear how many pawns each player has finished."
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": {
+        "en": "Changing the rules"
+      },
+      "paragraphs": [
+        {
+          "en": "Before the game, the table settings let you change the following rules:"
+        },
+        {
+          "en": "- You can turn off leaving a base with a 1. You then need a 6 to bring a pawn out."
+        },
+        {
+          "en": "- If you turn off “A 6 allows leaving the base”, any roll lets you bring a pawn out."
+        },
+        {
+          "en": "- You can give up the extra roll after a 6."
+        },
+        {
+          "en": "- Losing the turn after three sixes in a row can be turned off separately."
+        },
+        {
+          "en": "- Without the exact-roll requirement, a pawn can also reach the finish with a higher roll than it needs."
+        },
+        {
+          "en": "- Without blockades, a group of one player's pawns does not stop opponents. On an ordinary square, a single move can then capture the whole group standing there. Gate squares stay safe."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "en": "Keyboard shortcuts"
+      },
+      "paragraphs": [
+        {
+          "en": "Arrows: choose an available pawn move."
+        },
+        {
+          "en": "Enter: roll the die or confirm a move."
+        },
+        {
+          "en": "1: read your pawns; when observing, read the first player's pawns."
+        },
+        {
+          "en": "2: read the next player's pawns in seating order."
+        },
+        {
+          "en": "3: read the following player's pawns, if they take part."
+        },
+        {
+          "en": "4: read the last player's pawns at a four-player table."
+        },
+        {
+          "en": "G: read where your gates and home lanes are."
+        },
+        {
+          "en": "C: read each player's colour."
+        },
+        {
+          "en": "Ctrl+C: switch between player names and colours in game messages."
+        },
+        {
+          "en": "D: read who rolled last and the result."
+        },
+        {
+          "en": "V: browse your pawns."
+        },
+        {
+          "en": "Shift+V: browse all pawns in track order, then home lanes, bases and the finish."
+        },
+        {
+          "en": "P: read the positions of your unfinished pawns, including those in your bases."
+        },
+        {
+          "en": "Shift+P: read the positions of your opponents' unfinished pawns, including those in their bases."
+        },
+        {
+          "en": "S: read how many pawns each player has brought to the finish."
+        },
+        {
+          "en": "T: read whose turn it is."
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "enter_on_six": "variants",
+    "enter_on_one": "variants",
+    "extra_on_six": "variants",
+    "exact_finish": "variants",
+    "three_sixes": "variants",
+    "blockades": "variants"
+  }
+}
