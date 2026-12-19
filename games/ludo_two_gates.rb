@@ -23,6 +23,15 @@ module GameRoomGames
     # A four-player game between bots can exceed the standard 4,096 records.
     def session_history_capacity(_options); 32_768; end
 
+    # Tables and saves made with "any" keep their rule, but new settings offer
+    # only the rolls of ordinary Ludo.
+    def option_editor_definitions(selected = {})
+      super.map do |definition|
+        next definition unless definition.key == "base_exit"
+        definition.dup.tap { |copy| copy.choices = definition.choices.reject { |choice| choice.value == "any" } }
+      end
+    end
+
     def options_summary(options)
       normalize_options(options) == default_options ? _("classic rules; eight pawns per player") : _("custom rules; eight pawns per player")
     end

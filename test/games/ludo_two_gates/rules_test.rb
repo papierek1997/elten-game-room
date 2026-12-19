@@ -23,6 +23,11 @@ assert(game.session_history_capacity(game.default_options) == 32_768, "Long game
   end
   assert(exits == rolls, "Base exit #{choice} allows #{exits}")
 end
+# New settings offer only ordinary Ludo rolls; "any" above stays readable for
+# tables and saves created while it was offered.
+offered = game.option_editor_definitions.find { |option| option.key == "base_exit" }
+assert(offered.choices.map(&:value) == %w[one_or_six six] && offered.default == "one_or_six", "New tables offer the wrong exit rolls")
+assert(game.options_from_json(JSON.generate("base_exit" => "any"))["base_exit"] == "any", "An existing any-roll table changed its rule")
 three = game.option_definitions.find { |option| option.key == "three_sixes" }
 assert(game.option_visible?(three, {"extra_on_six" => true}) && !game.option_visible?(three, {"extra_on_six" => false}),
   "Three sixes stay visible without the extra roll")
