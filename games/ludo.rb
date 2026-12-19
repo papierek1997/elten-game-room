@@ -585,6 +585,9 @@ module GameRoomGames
       end
       label = _("%{move}; safe field") % { move: label } if on_track?(after) && safe_progress?(player, pawn, after)
       if state[:options]["blockades"]
+        if before >= 0 && ((before + 1)...after).any? { |progress| opposing_blockade?(state, player, pawn, progress) }
+          label = _("%{move}; passes a blockade") % {move: label}
+        end
         if on_track?(before) && pawns_on_square(state, player, global_track_index(player, pawn, before)).length == 2
           label = _("%{move}; breaks a blockade") % {move: label}
         end
@@ -839,12 +842,19 @@ module GameRoomGames
 
     def blocked_path?(state, player, pawn, current, destination)
       return false if !state[:options]["blockades"] || current < 0
-      ((current + 1)..destination).any? do |progress|
-        next false unless on_track?(progress)
-        global = global_track_index(player, pawn, progress)
-        state[:pawns].each_index.any? { |other| other != player && pawns_on_square(state, other, global).length >= 2 }
-      end
+      first = passes_blockades?(state[:options], state[:roll]) ? destination : current + 1
+      (first..destination).any? { |progress| opposing_blockade?(state, player, pawn, progress) }
     end
+
+    def opposing_blockade?(state, player, pawn, progress)
+      return false unless on_track?(progress)
+      global = global_track_index(player, pawn, progress)
+      state[:pawns].each_index.any? { |other| other != player && pawns_on_square(state, other, global).length >= 2 }
+    end
+
+    # Whether this roll may cross an opposing blockade. Landing on one is
+    # never allowed.
+    def passes_blockades?(_options, _roll); false; end
 
     def pawns_on_square(state, player, global)
       state[:pawns][player].each_with_index.filter_map do |progress, pawn|
@@ -906,7 +916,8 @@ module GameRoomGames
 
         destination = current < 0 ? 0 : current + roll
         next unless on_track?(destination)
-        next if current >= 0 && ((current + 1)..destination).any? do |step|
+        first = passes_blockades?(state[:options], roll) ? destination : current + 1
+        next if current >= 0 && (first..destination).any? do |step|
           (blockades[global_track_index(player, pawn, step)] - [player]).any?
         end
         global_track_index(player, pawn, destination)

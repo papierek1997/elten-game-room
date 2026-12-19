@@ -6,6 +6,9 @@ module GameRoomGames
   # shared model derives the board from the base count; this class names the
   # bases, offers identical pawns once and keeps its own base-exit setting.
   class LudoTwoGates < Ludo
+    include RecordedRules
+    # Games recorded before this rule keep their impassable blockades.
+    RECORDED_RULES = %w[six_passes_blockades].freeze
     GameRoomServerRandom.register('ludo_two_gates', ['roll'])
 
     def id
@@ -24,7 +27,7 @@ module GameRoomGames
     def session_history_capacity(_options); 32_768; end
 
     def options_summary(options)
-      normalize_options(options) == default_options ? _("classic rules; eight pawns per player") : _("custom rules; eight pawns per player")
+      normalize_options(options).except(*RECORDED_RULES) == default_options ? _("classic rules; eight pawns per player") : _("custom rules; eight pawns per player")
     end
 
     def options_from_json(value)
@@ -48,6 +51,10 @@ module GameRoomGames
     def bases_per_player; 2; end
 
     def group_identical_pawns?; true; end
+
+    def passes_blockades?(options, roll)
+      roll == 6 && options["six_passes_blockades"] == true
+    end
 
     def base_exit_options
       [OptionDefinition.new(key: "base_exit", label: _("Rolls that let a pawn leave its base"), kind: :choice, default: "one_or_six", choices: [

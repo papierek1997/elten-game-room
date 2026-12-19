@@ -117,6 +117,36 @@ assert(!game.send(:legal_pawn_indices, block, 0).include?(0), "A blockade did no
 block[:pawns][1][1] = -1
 assert(game.send(:legal_pawn_indices, block, 0).include?(0), "A single pawn blocked an opponent")
 
+# In new games a six may cross a blockade, but nothing may land on it.
+current = game.new_game_options(game.default_options)
+assert(game.options_summary(current) == game.options_summary(game.default_options), "The recorded rule turned a default table into a custom one")
+assert(game.options_from_json("{}")["six_passes_blockades"] != true, "An older game received the new blockade rule")
+cross = game.send(:initial_state, players, current)
+cross[:phase] = :moving
+cross[:current_player] = "Alice"
+cross[:pawns][1][0] = cross[:pawns][1][1] = 7 # Bob's blockade, track 21
+can_move = lambda do |progress, roll, options = current|
+  cross[:pawns][0][0] = progress
+  cross[:roll] = roll
+  cross[:options] = options
+  game.send(:legal_pawn_indices, cross, 0).include?(0)
+end
+(1..5).each { |distance| assert(can_move.(20 - distance, 6), "A six did not cross a blockade #{distance} squares ahead") }
+assert(!can_move.(14, 6), "A six landed on a blockade")
+(2..5).each { |roll| assert(!can_move.(19, roll), "A #{roll} crossed a blockade") }
+assert(!can_move.(18, 6, game.default_options), "An older game let a six cross a blockade")
+assert(!can_move.(18, 6, game.options_from_json(JSON.generate(game.default_options))), "A stored older game changed its blockades")
+assert(can_move.(18, 6, game.options_from_json(JSON.generate(current))), "The new rule does not survive storage")
+assert(game.send(:move_choice_label, cross, 0, 0) == "Alice, track 19; will move to track 25; passes a blockade", "Crossing a blockade is not announced: #{game.send(:move_choice_label, cross, 0, 0)}")
+cross[:pawns][1][2] = cross[:pawns][1][3] = 9 # Bob's second blockade, track 23
+assert(can_move.(18, 6), "A six did not cross two blockades")
+cross[:pawns][1][2] = cross[:pawns][1][3] = 11 # track 25, the landing square
+assert(!can_move.(18, 6), "A six crossed one blockade to land on another")
+# The bot's danger estimate uses the same rule as legal moves.
+cross[:pawns] = [[18] + [-1] * 7, [7, 7, 11] + [-1] * 5, [-1] * 8, [-1] * 8]
+assert(game.send(:landing_squares, cross, 0, 6, game.send(:blockade_owners, cross)).include?(24), "The bot ignores a capture over its blockade")
+assert(!game.send(:landing_squares, cross, 0, 5, game.send(:blockade_owners, cross)).include?(23), "The bot expects a five to cross its blockade")
+
 # Grouped browsing names counts and blockades, also across both bases.
 grouped = game.send(:initial_state, players.first(2), game.default_options)
 grouped[:pawns][0] = [52, 52, 57, 57, 0, 0, 5, -1]
@@ -164,7 +194,8 @@ rng = Random.new(20261218)
 bot_players = %w[Alice Bob Carol]
 bot_repo = NewGamesRepository.new(bot_players)
 bot_events = []
-replay = game.replay(session, bot_events, bot_repo)
+bot_session = {"options" => JSON.generate(current)}
+replay = game.replay(bot_session, bot_events, bot_repo)
 steps = 0
 until replay.finished?
   steps += 1
@@ -182,11 +213,11 @@ until replay.finished?
   end
   bot_events << event
   # The live table appends accepted events incrementally; do the same here.
-  replay = game.incremental_replay(replay, session, [event], bot_repo)
+  replay = game.incremental_replay(replay, bot_session, [event], bot_repo)
 end
 assert(replay.winner && replay.state[:pawns][bot_players.index(replay.winner)].all? { |p| p == Game::FINISH_PROGRESS },
   "Bot game ended without eight finished pawns")
-again = game.replay(session, bot_events, bot_repo)
+again = game.replay(bot_session, bot_events, bot_repo)
 assert(again.winner == replay.winner && again.state[:pawns] == replay.state[:pawns], "Full game replay differs")
 
 # Rules explain the new board.

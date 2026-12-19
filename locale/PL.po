@@ -780,7 +780,7 @@ msgstr "od %{minimum} do %{maximum}"
 msgid "%{mode}: started %{started}, completed %{completed}"
 msgstr "%{mode}: rozpoczęte partie: %{started}, ukończone partie: %{completed}"
 
-#: games/ludo.rb:589
+#: games/ludo.rb:592
 msgid "%{move}; breaks a blockade"
 msgstr "%{move}; rozbija blokadę"
 
@@ -788,13 +788,17 @@ msgstr "%{move}; rozbija blokadę"
 msgid "%{move}; captures an opposing pawn"
 msgstr "%{move}; zbije pionek przeciwnika"
 
-#: games/ludo.rb:592
+#: games/ludo.rb:595
 msgid "%{move}; forms a blockade"
 msgstr "%{move}; tworzy blokadę"
 
 #: games/ludo.rb:584
 msgid "%{move}; opposing pawns captured: %{count}"
 msgstr "%{move}; zbije pionki przeciwników: %{count}"
+
+#: games/ludo.rb:589
+msgid "%{move}; passes a blockade"
+msgstr "%{move}; przechodzi przez blokadę"
 
 #: games/ludo.rb:586
 msgid "%{move}; safe field"
@@ -935,14 +939,14 @@ msgstr "%{piece} z pola %{from} na %{to}."
 msgid "%{piece}; %{cell}"
 msgstr "%{piece}; %{cell}"
 
-#: games/ludo.rb:653
+#: games/ludo.rb:656
 msgid "%{place}, %{count} pawn"
 msgid_plural "%{place}, %{count} pawns"
 msgstr[0] "%{place}, %{count} pionek"
 msgstr[1] "%{place}, %{count} pionki"
 msgstr[2] "%{place}, %{count} pionków"
 
-#: games/ludo.rb:655
+#: games/ludo.rb:658
 msgid "%{place}, blockade"
 msgstr "%{place}, blokada"
 
@@ -1704,7 +1708,7 @@ msgstr "%{player} nie ma już kart i odpada z gry."
 msgid "%{player} has no legal move; the turn is passed."
 msgstr "%{player} nie ma legalnego ruchu; kolejka zostaje przekazana."
 
-#: games/ludo.rb:719
+#: games/ludo.rb:722
 msgid "%{player} has no legal pawn move."
 msgstr "%{player} nie ma legalnego ruchu pionkiem."
 
@@ -2026,14 +2030,14 @@ msgstr "%{player} porusza figurę %{piece} z %{from} na %{to} i zbija figurę %{
 msgid "%{player} moved %{piece} from %{from} to %{to}."
 msgstr "%{player} porusza figurę %{piece} z %{from} na %{to}."
 
-#: games/ludo_two_gates.rb:111
+#: games/ludo_two_gates.rb:118
 msgid "%{player} moved a pawn from %{from} to %{to}."
 msgstr "%{player} przesuwa pionek: %{from}, teraz %{to}."
 
 msgid "%{player} moved from %{from} to %{to}."
 msgstr "%{player} porusza się z %{from} na %{to}."
 
-#: games/ludo.rb:793
+#: games/ludo.rb:796
 msgid "%{player} moved pawn %{pawn} from %{from} to %{to}."
 msgstr "%{player} przesuwa pionek %{pawn} z %{from} na %{to}."
 
@@ -2573,7 +2577,7 @@ msgctxt "cat_head_tail"
 msgid "%{player} rolled %{roll} and now has %{points} points in this turn."
 msgstr "%{player} wyrzuca %{roll}, ma %{points} pkt"
 
-#: games/ludo.rb:495 games/ludo.rb:704
+#: games/ludo.rb:495 games/ludo.rb:707
 msgid "%{player} rolled %{value}."
 msgstr "%{player} wyrzuca %{value}."
 
@@ -2742,7 +2746,7 @@ msgstr "%{player} sprzedaje wszystkie budynki z grupy: %{group}."
 msgid "%{player} sent %{count} opposing pawns back to their base."
 msgstr "%{player} odsyła do bazy pionki przeciwników: %{count}."
 
-#: games/ludo_two_gates.rb:115
+#: games/ludo_two_gates.rb:122
 msgid "%{player} sent a pawn belonging to %{opponent} back to base %{base}."
 msgstr "%{player} zbija pionek gracza %{opponent}. Pionek wraca do bazy %{base}."
 
@@ -2750,7 +2754,7 @@ msgstr "%{player} zbija pionek gracza %{opponent}. Pionek wraca do bazy %{base}.
 msgid "%{player} sent a pawn belonging to %{opponent} back to the base."
 msgstr "%{player} odsyła pionek gracza %{opponent} do bazy."
 
-#: games/ludo.rb:799
+#: games/ludo.rb:802
 msgid "%{player} sent pawn %{pawn} belonging to %{opponent} back to the base."
 msgstr "%{player} odsyła pionek %{pawn} gracza %{opponent} do bazy."
 
@@ -3231,7 +3235,7 @@ msgstr "%{player}, %{from} %{to}."
 msgid "%{player}, %{from}; will move to %{to}"
 msgstr "%{player}, %{from}; przejdzie na %{to}"
 
-#: games/ludo.rb:649
+#: games/ludo.rb:652
 msgid "%{player}, %{position}"
 msgstr "%{player}, %{position}"
 
@@ -3247,7 +3251,7 @@ msgstr "%{player}, zebrane %{collected}, przyznano %{points}."
 msgid "%{player}, collected %{collected}, lost %{points}."
 msgstr "%{player}, zebrane %{collected}, stracono %{points}."
 
-#: games/ludo_two_gates.rb:99
+#: games/ludo_two_gates.rb:106
 msgid "%{player}, from %{from} to %{to}."
 msgstr "%{player}, %{from}, teraz %{to}."
 
@@ -3412,11 +3416,11 @@ msgstr "%{player}: runda %{points}, łącznie %{total}."
 msgid "%{player}: %{points} tournament points"
 msgstr "%{player}: %{points} punktów turniejowych"
 
-#: games/ludo.rb:359 games/ludo.rb:676
+#: games/ludo.rb:359 games/ludo.rb:679
 msgid "%{player}: %{positions}"
 msgstr "%{player}: %{positions}"
 
-#: games/ludo.rb:320 games/ludo.rb:667 games/ludo_two_gates.rb:78
+#: games/ludo.rb:320 games/ludo.rb:670 games/ludo_two_gates.rb:85
 msgid "%{player}: %{positions}."
 msgstr "%{player}: %{positions}."
 
@@ -3498,7 +3502,7 @@ msgstr "%{player}: zbicie — %{opponent}, %{field}; powrót do bazy."
 msgid "%{player}: captured %{opponent}, %{from}; back to the base."
 msgstr "%{player}: zbicie — %{opponent}, %{from}; powrót do bazy."
 
-#: games/ludo_two_gates.rb:105
+#: games/ludo_two_gates.rb:112
 msgid "%{player}: captured a pawn of %{opponent} on %{field}; back to base %{base}."
 msgstr "%{player} zbija pionek gracza %{opponent}: %{field}. Pionek wraca do bazy %{base}."
 
@@ -5798,7 +5802,7 @@ msgstr "1 godzina przed rozpoczęciem"
 msgid "1 minute"
 msgstr "1 minuta"
 
-#: games/ludo_two_gates.rb:54
+#: games/ludo_two_gates.rb:61
 msgid "1 or 6"
 msgstr "jedynka lub szóstka"
 
@@ -8019,6 +8023,10 @@ msgstr "Wszystkie kombinacje"
 msgid "All eight gate squares are safe: pawns standing on them cannot be captured. Two or more pawns of one player on the same square form a blockade. Opponents can neither pass it nor land on it, not even on a safe square. With eight pawns each, a well-placed blockade is a strong way to hold back the players behind you."
 msgstr "Wszystkie osiem pól bram jest bezpiecznych: stojących na nich pionków nie można zbić. Dwa lub więcej pionków jednego gracza na tym samym polu tworzy blokadę. Przeciwnicy nie mogą jej przekroczyć ani na niej stanąć, również na bezpiecznym polu. Przy ośmiu pionkach dobrze ustawiona blokada skutecznie zatrzymuje graczy idących za Tobą."
 
+#: games/generated/rulebooks/ludo_two_gates.rb:23
+msgid "All eight gate squares are safe: pawns standing on them cannot be captured. Two or more pawns of one player on the same square form a blockade. Opponents cannot land on it, not even on a safe square, and they can pass it only with a 6. With eight pawns each, a well-placed blockade is a strong way to hold back the players behind you."
+msgstr "Wszystkie osiem pól bram jest bezpiecznych: stojących na nich pionków nie można zbić. Dwa lub więcej pionków jednego gracza na tym samym polu tworzy blokadę. Przeciwnicy nie mogą na niej stanąć, również na bezpiecznym polu, a przejść przez nią mogą tylko po wyrzuceniu szóstki. Przy ośmiu pionkach dobrze ustawiona blokada skutecznie zatrzymuje graczy idących za Tobą."
+
 #: games/cash_auction/presentation.rb:134
 msgid "All eligible players may bid now."
 msgstr "Wszyscy gracze, którzy mogą licytować, składają oferty jednocześnie."
@@ -8945,7 +8953,7 @@ msgstr "Na końcu każdy otwiera swoje skrzynki, również osoby wyeliminowane. 
 msgid "At the end, subtract each player's unused tile values. If someone emptied their rack with an empty bag, add the others' unused values to that player's score. With a blocked board there is no such bonus. Blanks cost zero. The highest adjusted score wins; equal highest scores share the result. Save only after submitting or cancelling the local draft."
 msgstr "Na końcu każdemu odejmuje się wartość płytek pozostałych na jego stojaku. Osoba, która opróżniła stojak przy pustym woreczku, dodatkowo otrzymuje sumę wartości płytek pozostałych innym graczom. Przy zablokowanej planszy tej premii nie ma. Blanki kosztują zero. Wygrywa najwyższy wynik po rozliczeniu; równe najwyższe wyniki oznaczają wspólne zwycięstwo. Zapis jest możliwy po zatwierdzeniu albo anulowaniu lokalnego szkicu."
 
-#: games/ludo.rb:609
+#: games/ludo.rb:612
 msgid "At the finish: %{count} of %{total} pawns"
 msgstr "Na mecie: %{count} z %{total} pionków"
 
@@ -9598,7 +9606,7 @@ msgstr "Banda: %{counts}."
 msgid "Barcelona board"
 msgstr "Plansza barcelońska"
 
-#: games/ludo_two_gates.rb:71
+#: games/ludo_two_gates.rb:78
 msgid "Base %{base}: enters at track %{entry}, finishes in home lane %{lane} before track %{turn}"
 msgstr "Baza %{base}: wejście na polu %{entry}, meta w domu %{lane} przed polem %{turn}"
 
@@ -20335,11 +20343,11 @@ msgstr "Na liście licytacji są pas oraz kolejne kwoty. Oferty przekraczające 
 msgid "In an ordinary deal the dealer's target is 3 tricks, the player to the dealer's right needs 5, and the chooser to the dealer's left needs 8. Your score for the deal is tricks won minus your target. The three changes therefore always total zero."
 msgstr "W zwykłym rozdaniu rozdający ma cel 3 lew, gracz po jego prawej stronie 5, a wybierający po lewej 8. Wynik rozdania to liczba zdobytych lew minus cel, dlatego suma trzech zmian zawsze wynosi zero."
 
-#: games/ludo_two_gates.rb:94
+#: games/ludo_two_gates.rb:101
 msgid "In base %{gate}: %{count}"
 msgstr "W bazie %{gate}: %{count}"
 
-#: games/ludo.rb:616
+#: games/ludo.rb:619
 msgid "In base: %{count}"
 msgstr "W bazie: %{count}"
 
@@ -22332,11 +22340,11 @@ msgstr "Chińczyk"
 msgid "Ludo is a race for two to four players. Everyone has four pawns waiting in a base. You roll a die to bring them onto the track and move them around the board. The first player to bring all four to the finish wins."
 msgstr "Chińczyk jest wyścigiem dla dwóch do czterech osób. Każda ma cztery pionki czekające w bazie. Rzuty kością pozwalają wyprowadzać je na tor i przesuwać po planszy. Wygrywa ten, kto jako pierwszy doprowadzi wszystkie cztery do mety."
 
-#: games/ludo_two_gates.rb:20
+#: games/ludo_two_gates.rb:23
 msgid "Ludo with eight pawns each: four start from each of your two gates on a doubled board and race to the home at the opposite gate."
 msgstr "Chińczyk z ośmioma pionkami: po cztery wychodzą z każdej z Twoich dwóch bram na podwójnej planszy i biegną do domu przy drugiej bramie."
 
-#: games/ludo_two_gates.rb:16
+#: games/ludo_two_gates.rb:19
 msgid "Ludo: two gates"
 msgstr "Chińczyk: dwie bramy"
 
@@ -29602,7 +29610,7 @@ msgstr "Rzut, wybór pionka i zbijanie"
 msgid "Rolling, keeping and banking"
 msgstr "Rzucanie, odkładanie i zapis"
 
-#: games/ludo_two_gates.rb:53
+#: games/ludo_two_gates.rb:60
 msgid "Rolls that let a pawn leave its base"
 msgstr "Rzut pozwalający wyjść z bazy"
 
@@ -37521,7 +37529,7 @@ msgstr "Trzy kolejne szóstki kończą kolejkę"
 msgid "Three consecutive sixes lose the turn is on by default. The third six ends your turn without a move for that roll. Moves made after the first two sixes stay on the board: they are not undone."
 msgstr "Trzy kolejne szóstki domyślnie powodują utratę tury. Po trzeciej szóstce nie wykonujesz już ruchu z tego rzutu. Ruchy wykonane po dwóch wcześniejszych szóstkach pozostają na planszy; program ich nie cofa."
 
-#: games/ludo.rb:709
+#: games/ludo.rb:712
 msgid "Three consecutive sixes; %{player}'s turn ends."
 msgstr "Trzy kolejne szóstki; kolejka gracza %{player} kończy się."
 
@@ -42576,7 +42584,7 @@ msgstr "odpowiadanie"
 msgid "ante %{ante}"
 msgstr "wpisowe %{ante}"
 
-#: games/ludo_two_gates.rb:56
+#: games/ludo_two_gates.rb:63
 msgid "any roll"
 msgstr "dowolny rzut"
 
@@ -42632,11 +42640,11 @@ msgstr "bankrut"
 msgid "bar"
 msgstr "banda"
 
-#: games/ludo.rb:1007
+#: games/ludo.rb:1018
 msgid "base"
 msgstr "baza"
 
-#: games/ludo_two_gates.rb:83
+#: games/ludo_two_gates.rb:90
 msgid "base %{gate}"
 msgstr "baza %{gate}"
 
@@ -42918,7 +42926,7 @@ msgstr "wybiera kategorię"
 msgid "claim bingo"
 msgstr "zgłoś bingo"
 
-#: games/ludo_two_gates.rb:27
+#: games/ludo_two_gates.rb:30
 msgid "classic rules; eight pawns per player"
 msgstr "klasyczne zasady; osiem pionków dla każdego gracza"
 
@@ -43023,7 +43031,7 @@ msgstr "korony"
 msgid "custom category pool"
 msgstr "własna pula kategorii"
 
-#: games/ludo_two_gates.rb:27
+#: games/ludo_two_gates.rb:30
 msgid "custom rules; eight pawns per player"
 msgstr "własne zasady; osiem pionków na gracza"
 
@@ -43213,7 +43221,7 @@ msgstr "wykrzyknik"
 msgid "fan"
 msgstr "fan"
 
-#: games/ludo.rb:1008
+#: games/ludo.rb:1019
 msgid "finish"
 msgstr "meta"
 
@@ -43399,11 +43407,11 @@ msgstr "trafiony"
 msgid "home lane"
 msgstr "droga do mety"
 
-#: games/ludo_two_gates.rb:86
+#: games/ludo_two_gates.rb:93
 msgid "home lane %{gate}, square %{position} of %{total}"
 msgstr "dom %{gate}, pole %{position} z %{total}"
 
-#: games/ludo.rb:1010
+#: games/ludo.rb:1021
 msgid "home lane %{position} of %{total}"
 msgstr "droga do mety, pole %{position} z %{total}"
 
@@ -43747,7 +43755,7 @@ msgstr "jedna linia"
 msgid "one pair"
 msgstr "para"
 
-#: games/ludo_two_gates.rb:55
+#: games/ludo_two_gates.rb:62
 msgid "only 6"
 msgstr "tylko szóstka"
 
@@ -43779,7 +43787,7 @@ msgstr "grupa pomarańczowa"
 msgid "out"
 msgstr "odpada"
 
-#: games/ludo.rb:359 games/ludo.rb:599
+#: games/ludo.rb:359 games/ludo.rb:602
 msgid "out of the game"
 msgstr "poza grą"
 
@@ -44018,7 +44026,7 @@ msgstr "odczytaj dora i swój stan Riichi"
 msgid "read dummy's hand"
 msgstr "odczytaj rękę dziadka"
 
-#: games/ludo_two_gates.rb:41
+#: games/ludo_two_gates.rb:44
 msgid "read every player's gates"
 msgstr "odczytaj bramy wszystkich graczy"
 
@@ -44422,7 +44430,7 @@ msgstr "odczytaj swoje wyłożone układy"
 msgid "read your fleet"
 msgstr "odczytaj stan swojej floty"
 
-#: games/ludo_two_gates.rb:41
+#: games/ludo_two_gates.rb:44
 msgid "read your gates"
 msgstr "odczytaj swoje bramy"
 
@@ -44911,7 +44919,7 @@ msgstr "górna banda"
 msgid "track"
 msgstr "tor"
 
-#: games/ludo.rb:1016
+#: games/ludo.rb:1027
 msgid "track %{position}"
 msgstr "tor %{position}"
 
