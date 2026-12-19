@@ -69,7 +69,9 @@ check.call("Ludo player digits, last roll author and spatial ordering") do
   labels = game.send(:all_pawn_browse_choices, state).map(&:label)
   assert(labels.first(3) == ["Alice, track 3", "Bob, track 4", "Alice, track 5"],
     "sort the shared track across players, without pawn numbers")
-  assert(labels.length == 12, "base/home/finished pawns lost")
+  # Pawns standing together share one entry, so count pawns rather than rows.
+  assert(labels.sum { |label| label[/, (\d+) pawns/, 1]&.to_i || 1 } == 12, "base/home/finished pawns lost: #{labels.inspect}")
+  assert(labels.include?("Bob, base, 3 pawns") && labels.include?("Carol, base, 4 pawns"), "pawns in a base are not grouped: #{labels.inspect}")
 end
 
 check.call("Yahtzee concise dice and numerical category bonus") do
