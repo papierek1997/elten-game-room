@@ -76,8 +76,8 @@
           "pl": "Jeżeli zakończysz ruch na zwykłym polu zajętym przez pojedynczy pionek przeciwnika, zbijesz go. Wraca on do bazy, z której wyszedł, i musi ponownie wyjść na tor."
         },
         {
-          "en": "All eight gate squares are safe: pawns standing on them cannot be captured. Two or more pawns of one player on the same square form a blockade. Opponents can neither pass it nor land on it, not even on a safe square. With eight pawns each, a well-placed blockade is a strong way to hold back the players behind you.",
-          "pl": "Wszystkie osiem pól bram jest bezpiecznych: stojących na nich pionków nie można zbić. Dwa lub więcej pionków jednego gracza na tym samym polu tworzy blokadę. Przeciwnicy nie mogą jej przekroczyć ani na niej stanąć, również na bezpiecznym polu. Przy ośmiu pionkach dobrze ustawiona blokada skutecznie zatrzymuje graczy idących za Tobą."
+          "en": "All eight gate squares are safe: pawns standing on them cannot be captured. Two or more pawns of one player on the same square form a blockade. Opponents cannot land on it, not even on a safe square, and they can pass it only with a 6. With eight pawns each, a well-placed blockade is a strong way to hold back the players behind you.",
+          "pl": "Wszystkie osiem pól bram jest bezpiecznych: stojących na nich pionków nie można zbić. Dwa lub więcej pionków jednego gracza na tym samym polu tworzy blokadę. Przeciwnicy nie mogą na niej stanąć, również na bezpiecznym polu, a przejść przez nią mogą tylko po wyrzuceniu szóstki. Przy ośmiu pionkach dobrze ustawiona blokada skutecznie zatrzymuje graczy idących za Tobą."
         },
         {
           "en": "Your own pawns never block you. An opposing blockade does not stop you from leaving a base either: the pawn may stand on its gate square beside it.",
