@@ -788,27 +788,27 @@ msgstr "От %{minimum} до %{maximum}"
 msgid "%{mode}: started %{started}, completed %{completed}"
 msgstr "%{mode}: начато %{started}, завершено %{completed}"
 
-#: games/ludo.rb:592
+#: games/ludo.rb:593
 msgid "%{move}; breaks a blockade"
 msgstr "%{move}; снимает блокаду"
 
-#: games/ludo.rb:582
+#: games/ludo.rb:583
 msgid "%{move}; captures an opposing pawn"
 msgstr "%{move}; сбивает фишку соперника"
 
-#: games/ludo.rb:595
+#: games/ludo.rb:596
 msgid "%{move}; forms a blockade"
 msgstr "%{move}; создаёт блокаду"
 
-#: games/ludo.rb:584
+#: games/ludo.rb:585
 msgid "%{move}; opposing pawns captured: %{count}"
 msgstr "%{move}; сбито фишек соперников: %{count}"
 
-#: games/ludo.rb:589
+#: games/ludo.rb:590
 msgid "%{move}; passes a blockade"
 msgstr "%{move}; проходит через блокаду"
 
-#: games/ludo.rb:586
+#: games/ludo.rb:587
 msgid "%{move}; safe field"
 msgstr "%{move}; безопасное поле"
 
@@ -947,14 +947,14 @@ msgstr "%{piece}: с %{from} на %{to}."
 msgid "%{piece}; %{cell}"
 msgstr "%{piece}; %{cell}"
 
-#: games/ludo.rb:656
+#: games/ludo.rb:657
 msgid "%{place}, %{count} pawn"
 msgid_plural "%{place}, %{count} pawns"
 msgstr[0] "%{place}, %{count} фишка"
 msgstr[1] "%{place}, %{count} фишки"
 msgstr[2] "%{place}, %{count} фишек"
 
-#: games/ludo.rb:658
+#: games/ludo.rb:659
 msgid "%{place}, blockade"
 msgstr "%{place}, блокада"
 
@@ -1716,7 +1716,7 @@ msgstr "У игрока %{player} не осталось карт; он выбы�
 msgid "%{player} has no legal move; the turn is passed."
 msgstr "%{player} не может сделать допустимый ход; ход передаётся дальше."
 
-#: games/ludo.rb:722
+#: games/ludo.rb:723
 msgid "%{player} has no legal pawn move."
 msgstr "%{player} не может сделать допустимый ход фишкой."
 
@@ -1929,7 +1929,7 @@ msgstr "%{player} вышел из тюрьмы."
 msgid "%{player} left the room."
 msgstr "%{player} вышел из комнаты."
 
-#: games/base/round_tournament.rb:61 games/categories/membership.rb:177 games/ludo.rb:448 games/ludo.rb:506 games/quiz_party/reduction.rb:262
+#: games/base/round_tournament.rb:61 games/categories/membership.rb:177 games/ludo.rb:448 games/ludo.rb:507 games/quiz_party/reduction.rb:262
 msgid "%{player} left this game."
 msgstr "%{player} покинул партию."
 
@@ -2045,7 +2045,7 @@ msgstr "%{player} передвинул фишку: %{from}, теперь %{to}."
 msgid "%{player} moved from %{from} to %{to}."
 msgstr "%{player} переместился с %{from} на %{to}."
 
-#: games/ludo.rb:796
+#: games/ludo.rb:803
 msgid "%{player} moved pawn %{pawn} from %{from} to %{to}."
 msgstr "%{player} переместил фишку %{pawn} с %{from} на %{to}."
 
@@ -2585,7 +2585,7 @@ msgctxt "cat_head_tail"
 msgid "%{player} rolled %{roll} and now has %{points} points in this turn."
 msgstr "У игрока %{player} выпало %{roll}; очков за ход: %{points}."
 
-#: games/ludo.rb:495 games/ludo.rb:707
+#: games/ludo.rb:495 games/ludo.rb:708
 msgid "%{player} rolled %{value}."
 msgstr "%{player} выбросил %{value}."
 
@@ -2762,7 +2762,7 @@ msgstr "%{player} сбивает фишку игрока %{opponent}; она в�
 msgid "%{player} sent a pawn belonging to %{opponent} back to the base."
 msgstr "%{player} отправил фишку игрока %{opponent} на базу."
 
-#: games/ludo.rb:802
+#: games/ludo.rb:809
 msgid "%{player} sent pawn %{pawn} belonging to %{opponent} back to the base."
 msgstr "%{player} отправил фишку %{pawn} игрока %{opponent} на базу."
 
@@ -3108,7 +3108,7 @@ msgstr "%{player} выиграл аукцион за %{property}, предлож
 msgid "%{player} won the game with %{points} points."
 msgstr "%{player} выиграл партию с результатом %{points} очков."
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:577 games/base.rb:700 games/categories.rb:989 games/dealt_card_game.rb:189 games/ludo.rb:222 games/ludo.rb:510 games/mille_bornes/presentation.rb:126 games/public_event_replay.rb:215 games/quiz_party.rb:838 games/rummy.rb:591
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:577 games/base.rb:700 games/categories.rb:989 games/dealt_card_game.rb:189 games/ludo.rb:222 games/ludo.rb:511 games/mille_bornes/presentation.rb:126 games/public_event_replay.rb:215 games/quiz_party.rb:838 games/rummy.rb:591
 msgid "%{player} won the game."
 msgstr "%{player} выиграл партию."
 
@@ -3235,15 +3235,15 @@ msgctxt "cat_head_tail"
 msgid "%{player}, %{dice}."
 msgstr "%{player}, %{dice}."
 
-#: games/ludo.rb:517
+#: games/ludo.rb:518
 msgid "%{player}, %{from} %{to}."
 msgstr "%{player}, %{from} %{to}."
 
-#: games/ludo.rb:575
+#: games/ludo.rb:576
 msgid "%{player}, %{from}; will move to %{to}"
 msgstr "%{player}, %{from}; перейдёт к %{to}"
 
-#: games/ludo.rb:652
+#: games/ludo.rb:653
 msgid "%{player}, %{position}"
 msgstr "%{player}, %{position}"
 
@@ -3424,11 +3424,11 @@ msgstr "%{player}: %{points} очков за раунд; всего %{total}."
 msgid "%{player}: %{points} tournament points"
 msgstr "%{player}: %{points} турнирных очков"
 
-#: games/ludo.rb:359 games/ludo.rb:679
+#: games/ludo.rb:359 games/ludo.rb:680
 msgid "%{player}: %{positions}"
 msgstr "%{player}: %{positions}"
 
-#: games/ludo.rb:320 games/ludo.rb:670 games/ludo_two_gates.rb:85
+#: games/ludo.rb:320 games/ludo.rb:671 games/ludo_two_gates.rb:85
 msgid "%{player}: %{positions}."
 msgstr "%{player}: %{positions}."
 
@@ -3506,7 +3506,7 @@ msgstr "%{player}: бинго, %{goal}!"
 msgid "%{player}: captured %{opponent} on %{field}; back to the base."
 msgstr "%{player}: сбивает %{opponent}, %{field}; обратно на базу."
 
-#: games/ludo.rb:522
+#: games/ludo.rb:523
 msgid "%{player}: captured %{opponent}, %{from}; back to the base."
 msgstr "%{player}: сбивает %{opponent}, %{from}; обратно на базу."
 
@@ -3917,12 +3917,16 @@ msgstr "%{team}. Очки: %{points}."
 msgid "%{team}: collected: %{collected}; recorded: %{awarded}."
 msgstr "%{team}: набрано: %{collected}; записано: %{awarded}."
 
-#: games/ludo.rb:504
+#: games/ludo.rb:505
 msgid "%{text} Capture %{index} of %{count}."
 msgstr "%{text} Взятие %{index} из %{count}."
 
 msgid "%{text} Declared: %{choice}."
 msgstr "%{text} Объявлено: %{choice}."
+
+#: games/ludo.rb:799
+msgid "%{text} Passed a blockade."
+msgstr "%{text} Пройдена блокада."
 
 #: games/checkers.rb:843
 msgid "%{text} Promoted to a king."
@@ -8968,7 +8972,7 @@ msgstr "В конце каждый открывает свои ящики, вк�
 msgid "At the end, subtract each player's unused tile values. If someone emptied their rack with an empty bag, add the others' unused values to that player's score. With a blocked board there is no such bonus. Blanks cost zero. The highest adjusted score wins; equal highest scores share the result. Save only after submitting or cancelling the local draft."
 msgstr "В конце вычтите значения неиспользованных плиток каждого игрока. Если кто-то очистил свою подставку при пустом мешке, добавьте неиспользованные значения других игроков к очкам этого игрока. При заблокированной доске такого бонуса нет. Пустые клетки стоят ноль. Побеждает игрок с наивысшим скорректированным счётом; при равных наивысших счётах результат разделяется. Сохраняйте только после отправки или отмены локального черновика."
 
-#: games/ludo.rb:612
+#: games/ludo.rb:613
 msgid "At the finish: %{count} of %{total} pawns"
 msgstr "На финише: %{count} из %{total} фишек"
 
@@ -20371,7 +20375,7 @@ msgstr "В обычной сдаче цель сдающего — 3 взятк�
 msgid "In base %{gate}: %{count}"
 msgstr "На базе %{gate}: %{count}"
 
-#: games/ludo.rb:619
+#: games/ludo.rb:620
 msgid "In base: %{count}"
 msgstr "На базе: %{count}"
 
@@ -29572,7 +29576,7 @@ msgstr "Сначала брось кости"
 msgid "Roll the dice, set aside scoring dice and decide whether to bank your points or risk another roll."
 msgstr "Бросай кости, откладывай те, что приносят очки, и решай, записать результат или рискнуть ещё одним броском."
 
-#: games/duck_racing_support/presentation.rb:209 games/ludo.rb:544
+#: games/duck_racing_support/presentation.rb:209 games/ludo.rb:545
 msgid "Roll the die"
 msgstr "Бросить кубик"
 
@@ -34701,7 +34705,7 @@ msgstr "Партия завершена. Доску по-прежнему мож
 msgid "The game includes the agreed international board list and a Polish board. Every board uses the same rules engine and differs only in names and presentation."
 msgstr "Игра включает согласованный список международных досок и польскую доску. Все используют общий движок правил и отличаются только названиями и представлением."
 
-#: games/base.rb:652 games/ludo.rb:542 games/ninety_nine.rb:918 games/scientific_war.rb:849 games/uno.rb:1474
+#: games/base.rb:652 games/ludo.rb:543 games/ninety_nine.rb:918 games/scientific_war.rb:849 games/uno.rb:1474
 msgid "The game is finished."
 msgstr "Партия завершена."
 
@@ -37570,7 +37574,7 @@ msgstr "Три шестёрки подряд завершают ход"
 msgid "Three consecutive sixes lose the turn is on by default. The third six ends your turn without a move for that roll. Moves made after the first two sixes stay on the board: they are not undone."
 msgstr "Правило трёх последовательных шестёрок включено по умолчанию. Третья шестёрка завершает ход, и её результат не используется. Перемещения после первых двух шестёрок остаются на доске и не отменяются."
 
-#: games/ludo.rb:712
+#: games/ludo.rb:713
 msgid "Three consecutive sixes; %{player}'s turn ends."
 msgstr "Три шестёрки подряд; ход игрока %{player} завершён."
 
@@ -38474,7 +38478,7 @@ msgstr "Превратите фишки соперника в свои собс�
 msgid "Turn-time settings are now consistent across UNO, Makao, Domino, Mexican Train, Rummy, Scrabble, 99 and Poker. The limit is off by default. Timeouts follow each game's rules and never choose and play a card for you."
 msgstr "Настройки времени хода теперь одинаковы для UNO, Makao, «Домино», «Мексиканский поезд», «Рамми», Scrabble, 99 и Poker. Лимит по умолчанию отключён. Тайм-ауты следуют правилам каждой игры и никогда не выбирают и не играют карту за вас."
 
-#: games/ludo.rb:211 games/ludo.rb:354 games/ludo.rb:508
+#: games/ludo.rb:211 games/ludo.rb:354 games/ludo.rb:509
 msgid "Turn: %{player}."
 msgstr "Ход: %{player}."
 
@@ -39784,7 +39788,7 @@ msgstr "Ожидание решения о покупке от игрока %{pl
 msgid "Waiting for %{player} to roll."
 msgstr "Ожидание броска игрока %{player}."
 
-#: games/ludo.rb:546
+#: games/ludo.rb:547
 msgid "Waiting for a move: %{player}"
 msgstr "Ожидание хода: %{player}"
 
@@ -41786,7 +41790,7 @@ msgstr "После разморозки вы получаете пять пер�
 msgid "You receive two private cards; press D to hear them. Five shared cards will appear during the hand. Use any combination of your cards and the shared cards to make the best five-card hand: both private cards, one, or neither."
 msgstr "Вы получаете две личные карты. Нажмите D, чтобы услышать их. Во время раздачи появятся пять общих карт. Составьте лучшую пятикарточную комбинацию из любых личных и общих карт. Можно использовать обе личные карты, одну или ни одной."
 
-#: games/ludo.rb:554
+#: games/ludo.rb:555
 msgid "You rolled %{value}. Choose a pawn to move"
 msgstr "Вы выбросили %{value}. Выберите фишку для хода"
 
@@ -42689,7 +42693,7 @@ msgstr "банкрот"
 msgid "bar"
 msgstr "бар"
 
-#: games/ludo.rb:1018
+#: games/ludo.rb:1030
 msgid "base"
 msgstr "база"
 
@@ -43270,7 +43274,7 @@ msgstr "восклицательный знак"
 msgid "fan"
 msgstr "фань"
 
-#: games/ludo.rb:1019
+#: games/ludo.rb:1031
 msgid "finish"
 msgstr "финиш"
 
@@ -43325,19 +43329,19 @@ msgstr "четыре угла"
 msgid "four of a kind"
 msgstr "каре"
 
-#: games/ludo.rb:529
+#: games/ludo.rb:530
 msgid "from home lane %{position}"
 msgstr "с домашней дорожки %{position}"
 
-#: games/ludo.rb:527
+#: games/ludo.rb:528
 msgid "from the base"
 msgstr "с базы"
 
-#: games/ludo.rb:528
+#: games/ludo.rb:529
 msgid "from the finish"
 msgstr "с финиша"
 
-#: games/ludo.rb:530
+#: games/ludo.rb:531
 msgid "from track %{position}"
 msgstr "с клетки общей дорожки %{position}"
 
@@ -43460,7 +43464,7 @@ msgstr "домашняя дорожка"
 msgid "home lane %{gate}, square %{position} of %{total}"
 msgstr "дом %{gate}, клетка %{position} из %{total}"
 
-#: games/ludo.rb:1021
+#: games/ludo.rb:1033
 msgid "home lane %{position} of %{total}"
 msgstr "домашняя дорожка %{position} из %{total}"
 
@@ -43836,7 +43840,7 @@ msgstr "оранжевая группа"
 msgid "out"
 msgstr "выбыл"
 
-#: games/ludo.rb:359 games/ludo.rb:602
+#: games/ludo.rb:359 games/ludo.rb:603
 msgid "out of the game"
 msgstr "вне игры"
 
@@ -44934,19 +44938,19 @@ msgstr "до %{score} очков"
 msgid "to %{score} points; %{variants}"
 msgstr "до %{score} очков; %{variants}"
 
-#: games/ludo.rb:536
+#: games/ludo.rb:537
 msgid "to home lane %{position}"
 msgstr "на домашнюю дорожку %{position}"
 
-#: games/ludo.rb:534
+#: games/ludo.rb:535
 msgid "to the base"
 msgstr "на базу"
 
-#: games/ludo.rb:535
+#: games/ludo.rb:536
 msgid "to the finish"
 msgstr "на финиш"
 
-#: games/ludo.rb:537
+#: games/ludo.rb:538
 msgid "to track %{position}"
 msgstr "на клетку общей дорожки %{position}"
 
@@ -44968,7 +44972,7 @@ msgstr "верхний борт"
 msgid "track"
 msgstr "общий путь"
 
-#: games/ludo.rb:1027
+#: games/ludo.rb:1039
 msgid "track %{position}"
 msgstr "общая дорожка %{position}"
 

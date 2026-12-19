@@ -747,27 +747,27 @@ msgstr "de %{minimum} a %{maximum}"
 msgid "%{mode}: started %{started}, completed %{completed}"
 msgstr ""
 
-#: games/ludo.rb:592
+#: games/ludo.rb:593
 msgid "%{move}; breaks a blockade"
 msgstr "%{move}; rompe una barrera"
 
-#: games/ludo.rb:582
+#: games/ludo.rb:583
 msgid "%{move}; captures an opposing pawn"
 msgstr "%{move}; captura una ficha rival"
 
-#: games/ludo.rb:595
+#: games/ludo.rb:596
 msgid "%{move}; forms a blockade"
 msgstr "%{move}; forma una barrera"
 
-#: games/ludo.rb:584
+#: games/ludo.rb:585
 msgid "%{move}; opposing pawns captured: %{count}"
 msgstr "%{move}; fichas rivales capturadas: %{count}"
 
-#: games/ludo.rb:589
+#: games/ludo.rb:590
 msgid "%{move}; passes a blockade"
 msgstr "%{move}; atraviesa una barrera"
 
-#: games/ludo.rb:586
+#: games/ludo.rb:587
 msgid "%{move}; safe field"
 msgstr "%{move}; casilla segura"
 
@@ -906,13 +906,13 @@ msgstr "%{piece} de %{from} a %{to}."
 msgid "%{piece}; %{cell}"
 msgstr "%{piece}; %{cell}"
 
-#: games/ludo.rb:656
+#: games/ludo.rb:657
 msgid "%{place}, %{count} pawn"
 msgid_plural "%{place}, %{count} pawns"
 msgstr[0] "%{place}, %{count} ficha"
 msgstr[1] "%{place}, %{count} fichas"
 
-#: games/ludo.rb:658
+#: games/ludo.rb:659
 msgid "%{place}, blockade"
 msgstr "%{place}, bloqueo"
 
@@ -1653,7 +1653,7 @@ msgstr ""
 msgid "%{player} has no legal move; the turn is passed."
 msgstr "%{player} no tiene ningún movimiento válido; pasa el turno."
 
-#: games/ludo.rb:722
+#: games/ludo.rb:723
 msgid "%{player} has no legal pawn move."
 msgstr "%{player} no puede mover ninguna ficha."
 
@@ -1861,7 +1861,7 @@ msgstr "%{player} ha salido de la cárcel."
 msgid "%{player} left the room."
 msgstr "%{player} ha salido de la sala."
 
-#: games/base/round_tournament.rb:61 games/categories/membership.rb:177 games/ludo.rb:448 games/ludo.rb:506 games/quiz_party/reduction.rb:262
+#: games/base/round_tournament.rb:61 games/categories/membership.rb:177 games/ludo.rb:448 games/ludo.rb:507 games/quiz_party/reduction.rb:262
 msgid "%{player} left this game."
 msgstr "%{player} abandona la partida."
 
@@ -1967,7 +1967,7 @@ msgstr "%{player} ha movido una ficha de %{from} a %{to}."
 msgid "%{player} moved from %{from} to %{to}."
 msgstr "%{player} se ha movido de %{from} a %{to}."
 
-#: games/ludo.rb:796
+#: games/ludo.rb:803
 msgid "%{player} moved pawn %{pawn} from %{from} to %{to}."
 msgstr "%{player} ha movido la ficha %{pawn} de %{from} a %{to}."
 
@@ -2496,7 +2496,7 @@ msgctxt "cat_head_tail"
 msgid "%{player} rolled %{roll} and now has %{points} points in this turn."
 msgstr "%{player} ha sacado %{roll} y ahora tiene %{points} puntos en este turno."
 
-#: games/ludo.rb:495 games/ludo.rb:707
+#: games/ludo.rb:495 games/ludo.rb:708
 msgid "%{player} rolled %{value}."
 msgstr "%{player} ha sacado %{value}."
 
@@ -2670,7 +2670,7 @@ msgstr "%{player} ha enviado una ficha de %{opponent} de vuelta a la base %{base
 msgid "%{player} sent a pawn belonging to %{opponent} back to the base."
 msgstr "%{player} ha enviado una ficha de %{opponent} de vuelta a la base."
 
-#: games/ludo.rb:802
+#: games/ludo.rb:809
 msgid "%{player} sent pawn %{pawn} belonging to %{opponent} back to the base."
 msgstr "%{player} ha enviado la ficha %{pawn} de %{opponent} de vuelta a la base."
 
@@ -2990,7 +2990,7 @@ msgstr "%{player} ha ganado la subasta de %{property} por %{amount}."
 msgid "%{player} won the game with %{points} points."
 msgstr "%{player} ha ganado la partida con %{points} puntos."
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:577 games/base.rb:700 games/categories.rb:989 games/dealt_card_game.rb:189 games/ludo.rb:222 games/ludo.rb:510 games/mille_bornes/presentation.rb:126 games/public_event_replay.rb:215 games/quiz_party.rb:838 games/rummy.rb:591
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:577 games/base.rb:700 games/categories.rb:989 games/dealt_card_game.rb:189 games/ludo.rb:222 games/ludo.rb:511 games/mille_bornes/presentation.rb:126 games/public_event_replay.rb:215 games/quiz_party.rb:838 games/rummy.rb:591
 msgid "%{player} won the game."
 msgstr "%{player} ha ganado la partida."
 
@@ -3117,15 +3117,15 @@ msgctxt "cat_head_tail"
 msgid "%{player}, %{dice}."
 msgstr "%{player}, %{dice}."
 
-#: games/ludo.rb:517
+#: games/ludo.rb:518
 msgid "%{player}, %{from} %{to}."
 msgstr "%{player}, %{from} %{to}."
 
-#: games/ludo.rb:575
+#: games/ludo.rb:576
 msgid "%{player}, %{from}; will move to %{to}"
 msgstr "%{player}, %{from}; pasará a %{to}"
 
-#: games/ludo.rb:652
+#: games/ludo.rb:653
 msgid "%{player}, %{position}"
 msgstr "%{player}, %{position}"
 
@@ -3304,11 +3304,11 @@ msgstr "%{player}: %{points} puntos en esta ronda; total %{total}."
 msgid "%{player}: %{points} tournament points"
 msgstr "%{player}: %{points} puntos del torneo"
 
-#: games/ludo.rb:359 games/ludo.rb:679
+#: games/ludo.rb:359 games/ludo.rb:680
 msgid "%{player}: %{positions}"
 msgstr "%{player}: %{positions}"
 
-#: games/ludo.rb:320 games/ludo.rb:670 games/ludo_two_gates.rb:85
+#: games/ludo.rb:320 games/ludo.rb:671 games/ludo_two_gates.rb:85
 msgid "%{player}: %{positions}."
 msgstr "%{player}: %{positions}."
 
@@ -3382,7 +3382,7 @@ msgstr "%{player}: ¡bingo para %{goal}!"
 msgid "%{player}: captured %{opponent} on %{field}; back to the base."
 msgstr "%{player}: captura a %{opponent} en %{field}; vuelve a la base."
 
-#: games/ludo.rb:522
+#: games/ludo.rb:523
 msgid "%{player}: captured %{opponent}, %{from}; back to the base."
 msgstr "%{player}: captura a %{opponent}, %{from}; vuelve a la base."
 
@@ -3787,12 +3787,16 @@ msgstr "%{team}. Puntos: %{points}."
 msgid "%{team}: collected: %{collected}; recorded: %{awarded}."
 msgstr "%{team}: conseguidos: %{collected}; anotados: %{awarded}."
 
-#: games/ludo.rb:504
+#: games/ludo.rb:505
 msgid "%{text} Capture %{index} of %{count}."
 msgstr "%{text} Captura %{index} de %{count}."
 
 msgid "%{text} Declared: %{choice}."
 msgstr "%{text} Declaración: %{choice}."
+
+#: games/ludo.rb:799
+msgid "%{text} Passed a blockade."
+msgstr "%{text} Ha atravesado una barrera."
 
 #: games/checkers.rb:843
 msgid "%{text} Promoted to a king."
@@ -8823,7 +8827,7 @@ msgstr "Al final todos abren sus cofres, incluso los jugadores eliminados. Usa A
 msgid "At the end, subtract each player's unused tile values. If someone emptied their rack with an empty bag, add the others' unused values to that player's score. With a blocked board there is no such bonus. Blanks cost zero. The highest adjusted score wins; equal highest scores share the result. Save only after submitting or cancelling the local draft."
 msgstr ""
 
-#: games/ludo.rb:612
+#: games/ludo.rb:613
 msgid "At the finish: %{count} of %{total} pawns"
 msgstr "En la meta: %{count} de %{total} fichas"
 
@@ -20154,7 +20158,7 @@ msgstr ""
 msgid "In base %{gate}: %{count}"
 msgstr "En la base %{gate}: %{count}"
 
-#: games/ludo.rb:619
+#: games/ludo.rb:620
 msgid "In base: %{count}"
 msgstr "En la base: %{count}"
 
@@ -29247,7 +29251,7 @@ msgstr "Lanza primero los dados"
 msgid "Roll the dice, set aside scoring dice and decide whether to bank your points or risk another roll."
 msgstr "Lanza los dados, aparta los que dan puntos y decide si guardas lo ganado o te arriesgas a lanzar otra vez."
 
-#: games/duck_racing_support/presentation.rb:209 games/ludo.rb:544
+#: games/duck_racing_support/presentation.rb:209 games/ludo.rb:545
 msgid "Roll the die"
 msgstr "Tirar el dado"
 
@@ -34345,7 +34349,7 @@ msgstr "La partida ha terminado. Puedes seguir examinando el tablero."
 msgid "The game includes the agreed international board list and a Polish board. Every board uses the same rules engine and differs only in names and presentation."
 msgstr ""
 
-#: games/base.rb:652 games/ludo.rb:542 games/ninety_nine.rb:918 games/scientific_war.rb:849 games/uno.rb:1474
+#: games/base.rb:652 games/ludo.rb:543 games/ninety_nine.rb:918 games/scientific_war.rb:849 games/uno.rb:1474
 msgid "The game is finished."
 msgstr "La partida está terminada."
 
@@ -37192,7 +37196,7 @@ msgstr "Tres seises consecutivos hacen perder el turno"
 msgid "Three consecutive sixes lose the turn is on by default. The third six ends your turn without a move for that roll. Moves made after the first two sixes stay on the board: they are not undone."
 msgstr ""
 
-#: games/ludo.rb:712
+#: games/ludo.rb:713
 msgid "Three consecutive sixes; %{player}'s turn ends."
 msgstr "Tres seises consecutivos; termina el turno de %{player}."
 
@@ -38094,7 +38098,7 @@ msgstr ""
 msgid "Turn-time settings are now consistent across UNO, Makao, Domino, Mexican Train, Rummy, Scrabble, 99 and Poker. The limit is off by default. Timeouts follow each game's rules and never choose and play a card for you."
 msgstr "Los ajustes del tiempo por turno son ahora uniformes en UNO, Makao, Dominó, Tren mexicano, Rummy, Scrabble, 99 y Póquer. El límite está desactivado por defecto. Las consecuencias de agotar el tiempo dependen de las reglas de cada juego y nunca se elige ni se juega una carta por ti."
 
-#: games/ludo.rb:211 games/ludo.rb:354 games/ludo.rb:508
+#: games/ludo.rb:211 games/ludo.rb:354 games/ludo.rb:509
 msgid "Turn: %{player}."
 msgstr "Turno: %{player}."
 
@@ -39399,7 +39403,7 @@ msgstr "Esperando a que %{player} decida si compra."
 msgid "Waiting for %{player} to roll."
 msgstr "Esperando a que %{player} tire los dados."
 
-#: games/ludo.rb:546
+#: games/ludo.rb:547
 msgid "Waiting for a move: %{player}"
 msgstr "Esperando el movimiento de %{player}"
 
@@ -41387,7 +41391,7 @@ msgstr ""
 msgid "You receive two private cards; press D to hear them. Five shared cards will appear during the hand. Use any combination of your cards and the shared cards to make the best five-card hand: both private cards, one, or neither."
 msgstr ""
 
-#: games/ludo.rb:554
+#: games/ludo.rb:555
 msgid "You rolled %{value}. Choose a pawn to move"
 msgstr "Has sacado %{value}. Elige una ficha para moverla"
 
@@ -42277,7 +42281,7 @@ msgstr "en bancarrota"
 msgid "bar"
 msgstr "barra"
 
-#: games/ludo.rb:1018
+#: games/ludo.rb:1030
 msgid "base"
 msgstr "base"
 
@@ -42848,7 +42852,7 @@ msgstr "signo de exclamación"
 msgid "fan"
 msgstr "fan"
 
-#: games/ludo.rb:1019
+#: games/ludo.rb:1031
 msgid "finish"
 msgstr "meta"
 
@@ -42898,19 +42902,19 @@ msgstr "cuatro esquinas"
 msgid "four of a kind"
 msgstr "póquer"
 
-#: games/ludo.rb:529
+#: games/ludo.rb:530
 msgid "from home lane %{position}"
 msgstr "del pasillo de meta %{position}"
 
-#: games/ludo.rb:527
+#: games/ludo.rb:528
 msgid "from the base"
 msgstr "de la base"
 
-#: games/ludo.rb:528
+#: games/ludo.rb:529
 msgid "from the finish"
 msgstr "de la meta"
 
-#: games/ludo.rb:530
+#: games/ludo.rb:531
 msgid "from track %{position}"
 msgstr "del recorrido %{position}"
 
@@ -43033,7 +43037,7 @@ msgstr "pasillo de meta"
 msgid "home lane %{gate}, square %{position} of %{total}"
 msgstr "pasillo %{gate}, casilla %{position} de %{total}"
 
-#: games/ludo.rb:1021
+#: games/ludo.rb:1033
 msgid "home lane %{position} of %{total}"
 msgstr "pasillo de meta, %{position} de %{total}"
 
@@ -43408,7 +43412,7 @@ msgstr "grupo naranja"
 msgid "out"
 msgstr "fuera"
 
-#: games/ludo.rb:359 games/ludo.rb:602
+#: games/ludo.rb:359 games/ludo.rb:603
 msgid "out of the game"
 msgstr "fuera de la partida"
 
@@ -44506,19 +44510,19 @@ msgstr "a %{score} puntos"
 msgid "to %{score} points; %{variants}"
 msgstr "hasta %{score} puntos; %{variants}"
 
-#: games/ludo.rb:536
+#: games/ludo.rb:537
 msgid "to home lane %{position}"
 msgstr "al pasillo de meta %{position}"
 
-#: games/ludo.rb:534
+#: games/ludo.rb:535
 msgid "to the base"
 msgstr "a la base"
 
-#: games/ludo.rb:535
+#: games/ludo.rb:536
 msgid "to the finish"
 msgstr "a la meta"
 
-#: games/ludo.rb:537
+#: games/ludo.rb:538
 msgid "to track %{position}"
 msgstr "al recorrido %{position}"
 
@@ -44540,7 +44544,7 @@ msgstr "banda superior"
 msgid "track"
 msgstr "recorrido"
 
-#: games/ludo.rb:1027
+#: games/ludo.rb:1039
 msgid "track %{position}"
 msgstr "recorrido %{position}"
 
