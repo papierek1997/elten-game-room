@@ -1,5 +1,6 @@
 require_relative '../../lib/background_music'
 require_relative '../../lib/game_sound_output'
+require_relative '../../lib/mania_pisania/settings'
 require_relative '../../lib/mania_pisania/survival_music'
 
 class BackgroundSoundProbe
@@ -168,17 +169,45 @@ timed_sound = Class.new(BackgroundSoundProbe) do
   def playing?; played; end
 end.new
 timed_program = Object.new
-music_gain = 0.5
+sound_settings = GameRoomPreferences.normalize({}, [])
 timed_program.define_singleton_method(:create_sound_from_asset) { |*, **| timed_sound }
 timed_program.define_singleton_method(:manage) { |_| }
 timed_program.define_singleton_method(:release) { |sound, close:| sound.close if close }
-timed_program.define_singleton_method(:game_room_music_gain) { music_gain }
-timed = GameRoomTyping::SurvivalMusic.new(timed_program, difficulty: 'easy', settings: {'music_volume' => 80})
+timed_program.define_singleton_method(:read_json) { |_path, default:| default }
+timed_program.define_singleton_method(:write_json) { |_path, _values| true }
+timed_program.define_singleton_method(:game_room_sound_volume) do |asset|
+  GameRoomPreferences.sound_volume(sound_settings, asset)
+end
+timed_program.define_singleton_method(:game_room_music_gain) do
+  GameRoomPreferences.music_enabled?(sound_settings) ? sound_settings.fetch('sound_volumes').fetch('music') / 100.0 : 0.0
+end
+typing_settings = GameRoomTyping::Settings.new(timed_program)
+timed = GameRoomTyping::SurvivalMusic.new(timed_program, difficulty: 'easy', settings: typing_settings)
 timed.start(rate: 1.25, position: 2.0)
-raise 'Survival music ignored the common volume' unless timed_sound.volume == 0.4
-music_gain = 0
+raise 'Survival timer was silent with the default settings' unless timed_sound.volume == 1.0
+
+sound_settings['music_enabled'] = true
+sound_settings['sound_volumes']['music'] = 25
+timed.update_volume
+raise 'The soundtrack slider changed the Survival timer' unless timed_sound.volume == 1.0
+sound_settings['music_enabled'] = false
+timed.update_volume
+raise 'The soundtrack switch muted the Survival timer' unless timed_sound.volume == 1.0
+sound_settings['sound_volumes']['game'] = 25
+timed.update_volume
+raise 'Survival timer ignored the game sound level' unless timed_sound.volume == 0.25
+sound_settings['sound_volumes']['game'] = 100
+
+typing_settings.save('music_volume' => 80)
+sound_settings['sound_volumes']['all'] = 50
+timed.update_volume
+raise 'Survival timer ignored its volume or the master level' unless timed_sound.volume == 0.4
+sound_settings['sounds_muted'] = true
 timed.update_volume
 raise 'Muting Survival music altered round timing' unless timed_sound.volume.zero? && timed_sound.playing? &&
   timed_sound.position == 2.0 && timed_sound.frequency_attribute.value == 55_125.0
+sound_settings['sounds_muted'] = false
+timed.update_volume
+raise 'Unmuting did not restore the Survival timer volume' unless timed_sound.volume == 0.4
 timed.close
 puts 'Background music: local loops, nested forms, game transition, volume, cleanup and unavailable file passed.'
