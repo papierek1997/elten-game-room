@@ -20152,6 +20152,10 @@ msgstr "В Kalah вы сеяете в свой собственный магаз
 msgid "In Krowa, Ctrl+B proposes the word from the answer field for the Polish dictionary. Ctrl+Shift+B proposes the last word rejected as unknown. Proposals go to the Power Games forum for review. The Polish noun list has also been expanded."
 msgstr "В Krowa сочетание Ctrl+B позволяет предложить для польского словаря слово из поля ответа. Ctrl+Shift+B предлагает последнее слово, отклонённое как неизвестное. Предложения отправляются на форум Power Games для проверки. Польский список существительных также расширен."
 
+#: lib/game_room_changelog.rb:1046
+msgid "In Krowa, solo and team Word Tower are now separate choices when creating a table. Both use the same attempt limits for each word length."
+msgstr "При создании стола в игре «Крова» одиночная и совместная игра в «Башню слов» теперь доступны как два отдельных варианта. Для слов одной длины в обоих вариантах даётся одинаковое число попыток."
+
 #: games/generated/rulebooks/krowa.rb:10
 msgid "In Krowa, your task is to guess a Polish noun. At the very beginning, a word is drawn and you are told how many letters it has. You enter guesses with the same number of letters as the secret word. After each attempt, you hear how many letters occupy the same positions in both words. If the answer is kot and you enter sok, you get 1 out of 3: only the middle letter matches. K is not counted because it is the first letter in kot but the third in sok."
 msgstr "В Krowa нужно угадать польское существительное. В начале выбирается слово и сообщается его длина. Каждая попытка должна содержать столько же букв. После неё игра сообщает, сколько букв стоят на тех же позициях, что и в загаданном слове. Например, если загадано kot, а введено sok, результат равен 1 из 3: совпадает только средняя буква. Буква k не учитывается, поскольку в kot она первая, а в sok — третья."
@@ -20305,6 +20309,10 @@ msgstr "В режиме выживания в Typoholism для каждого �
 msgid "In Typoholism Survival, personal records and leaderboards now count correctly typed words. Old scores used a different scale and do not appear in the new rankings."
 msgstr "В режиме выживания Клавомании личные рекорды и места в рейтинге теперь определяются числом правильно набранных слов. Старые результаты считались иначе и в новый рейтинг не входят."
 
+#: lib/game_room_changelog.rb:1047
+msgid "In Typoholism's Survival mode, you can now hear the music that times each word even when background music is off."
+msgstr "В режиме «Выживание» в «Клавомании» музыка, которая отмеряет время на ввод каждого слова, теперь слышна даже при выключенной фоновой музыке."
+
 #: lib/game_room_changelog.rb:983
 msgid "In Typoholism, improved how the game saves your place in books, resumes exercises and transfers texts when the host changes."
 msgstr "В Клавомании исправлены ошибки при сохранении позиции в книге, возобновлении упражнений и передаче текстов при смене хозяина стола."
@@ -20390,6 +20398,10 @@ msgstr "На базе %{gate}: %{count}"
 #: games/ludo.rb:633
 msgid "In base: %{count}"
 msgstr "На базе: %{count}"
+
+#: lib/game_room_changelog.rb:1048
+msgid "In both Ludo games, new tables offer two ways to leave the base: on a 1 or 6, or only on a 6."
+msgstr "В обеих версиях «Лудо» при создании стола можно выбрать, когда фишки выходят с базы: при выпадении единицы или шестёрки либо только шестёрки."
 
 #: lib/game_room_changelog.rb:138
 msgid "In both Poker variants, exceeding the time limit folds your hand. During the draw, an all-in player instead keeps their cards and remains in the showdown. Side pots are also settled correctly when players fold during the draw."
@@ -20480,6 +20492,10 @@ msgstr "В многопользовательской Клавомании вс�
 #: games/generated/rulebooks/mania_pisania.rb:37
 msgid "In multiplayer, the results appear once everyone has finished. The player with the highest score wins. If two or more players have exactly the same score, it's a tie."
 msgstr "В сетевой игре результаты появляются после завершения печати всеми игроками. Побеждает игрок с наибольшим результатом. Если два или более игрока набрали одинаковое число очков, объявляется ничья."
+
+#: lib/game_room_changelog.rb:1049
+msgid "In new games of Ludo: two gates, a 6 lets you pass an opponent's blockade, but not land on it. The game announces when you pass a blockade."
+msgstr "В новых партиях «Лудо: двое ворот» при выпадении шестёрки можно пройти через блокаду соперника, но нельзя остановиться на ней. Игра сообщает о прохождении через блокаду."
 
 msgid "In normal mode you score cards you place on the table. Taking a card subtracts its old table value from your score; laying it down again adds its new value. Replacing a joker with an equal natural card gives no artificial extra points. The round winner also receives the value of all opponents' remaining cards."
 msgstr "В нормальном режиме вы зарабатываете очки за карты, которые кладёте на стол. Взятие карты вычитает её старое значение со стола из вашего счёта; повторная её постановка добавляет новое значение. Замена джокера на равную натуральную карту не даёт дополнительных искусственных очков. Победитель раунда также получает стоимость всех оставшихся карт соперников."

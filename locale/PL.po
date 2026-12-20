@@ -20128,6 +20128,10 @@ msgstr "W Kalah wkładasz kamień także do własnego magazynu, kiedy mijasz go 
 msgid "In Krowa, Ctrl+B proposes the word from the answer field for the Polish dictionary. Ctrl+Shift+B proposes the last word rejected as unknown. Proposals go to the Power Games forum for review. The Polish noun list has also been expanded."
 msgstr "W Krowie Ctrl+B pozwala zaproponować do polskiego słownika słowo z pola odpowiedzi, a Ctrl+Shift+B — ostatnie słowo odrzucone jako nieznane. Propozycje trafiają do oceny na forum Power Games. Rozszerzono też polską listę rzeczowników."
 
+#: lib/game_room_changelog.rb:1046
+msgid "In Krowa, solo and team Word Tower are now separate choices when creating a table. Both use the same attempt limits for each word length."
+msgstr "W Krowie gra solo i gra zespołowa w Wieży Słów to teraz dwie osobne pozycje na liście wariantów. Dla słów tej samej długości w obu trybach masz tyle samo prób."
+
 #: games/generated/rulebooks/krowa.rb:10
 msgid "In Krowa, your task is to guess a Polish noun. At the very beginning, a word is drawn and you are told how many letters it has. You enter guesses with the same number of letters as the secret word. After each attempt, you hear how many letters occupy the same positions in both words. If the answer is kot and you enter sok, you get 1 out of 3: only the middle letter matches. K is not counted because it is the first letter in kot but the third in sok."
 msgstr "W grze Krowa Twoim zadaniem jest odgadnięcie polskiego rzeczownika. Na samym początku gry losuje się słowo i otrzymujesz informację, na ile jest liter. Wpisujesz swoje propozycje na taką samą liczbę liter, jak słowo do odgadnięcia i po każdej próbie słyszysz liczbę liter stojących na tych samych miejscach w obydwu słowach. Gdy rozwiązaniem jest kot, a wpiszesz sok, dostaniesz wynik 1 z 3: pasuje tylko środkowa litera. K nie jest uwzględnione, ponieważ w słowie kot jest na pierwszym miejscu, a w słowie sok - na trzecim."
@@ -20281,6 +20285,10 @@ msgstr "W trybie Przetrwanie w Manii pisania każdy poziom trudności ma osobny 
 msgid "In Typoholism Survival, personal records and leaderboards now count correctly typed words. Old scores used a different scale and do not appear in the new rankings."
 msgstr "W trybie przetrwania Manii pisania o rekordzie osobistym i miejscu w rankingu decyduje teraz liczba poprawnie wpisanych słów. Dawne wyniki liczono inaczej, więc nie są wyświetlane w nowym rankingu."
 
+#: lib/game_room_changelog.rb:1047
+msgid "In Typoholism's Survival mode, you can now hear the music that times each word even when background music is off."
+msgstr "W trybie Przetrwanie w Manii pisania muzykę odmierzającą czas na wpisanie słowa słychać także wtedy, gdy muzyka w tle jest wyłączona."
+
 #: lib/game_room_changelog.rb:983
 msgid "In Typoholism, improved how the game saves your place in books, resumes exercises and transfers texts when the host changes."
 msgstr "W Manii pisania poprawiono zapamiętywanie miejsca w książce, wznawianie ćwiczeń i przekazywanie tekstów po zmianie gospodarza."
@@ -20366,6 +20374,10 @@ msgstr "W bazie %{gate}: %{count}"
 #: games/ludo.rb:633
 msgid "In base: %{count}"
 msgstr "W bazie: %{count}"
+
+#: lib/game_room_changelog.rb:1048
+msgid "In both Ludo games, new tables offer two ways to leave the base: on a 1 or 6, or only on a 6."
+msgstr "W obu wersjach Chińczyka przy tworzeniu stołu wybierzesz jedną z dwóch zasad wyjścia z bazy: po jedynce lub szóstce albo tylko po szóstce."
 
 #: lib/game_room_changelog.rb:138
 msgid "In both Poker variants, exceeding the time limit folds your hand. During the draw, an all-in player instead keeps their cards and remains in the showdown. Side pots are also settled correctly when players fold during the draw."
@@ -20456,6 +20468,10 @@ msgstr "W wieloosobowej Manii pisania wszyscy dostają ten sam tekst wklejony lu
 #: games/generated/rulebooks/mania_pisania.rb:37
 msgid "In multiplayer, the results appear once everyone has finished. The player with the highest score wins. If two or more players have exactly the same score, it's a tie."
 msgstr ""
+
+#: lib/game_room_changelog.rb:1049
+msgid "In new games of Ludo: two gates, a 6 lets you pass an opponent's blockade, but not land on it. The game announces when you pass a blockade."
+msgstr "W nowych partiach gry „Chińczyk: dwie bramy” po wyrzuceniu szóstki można przejść przez blokadę przeciwnika, ale nie można na niej stanąć. Gra informuje o przejściu przez blokadę."
 
 msgid "In normal mode you score cards you place on the table. Taking a card subtracts its old table value from your score; laying it down again adds its new value. Replacing a joker with an equal natural card gives no artificial extra points. The round winner also receives the value of all opponents' remaining cards."
 msgstr "W zwykłym trybie zdobywasz punkty za wykładane karty. Zabranie karty odejmuje jej dotychczasową wartość na stole od twojego wyniku, a ponowne wyłożenie dodaje nową wartość. Zastąpienie jokera równoważną zwykłą kartą nie daje dodatkowych punktów. Zwycięzca rozdania otrzymuje też wartość wszystkich kart pozostałych w rękach przeciwników."

@@ -20015,6 +20015,10 @@ msgstr ""
 msgid "In Krowa, Ctrl+B proposes the word from the answer field for the Polish dictionary. Ctrl+Shift+B proposes the last word rejected as unknown. Proposals go to the Power Games forum for review. The Polish noun list has also been expanded."
 msgstr "Ve hře Krowa můžete pomocí Ctrl+B navrhnout do polského slovníku slovo z pole odpovědi. Ctrl+Shift+B navrhne poslední slovo odmítnuté jako neznámé. Návrhy se odesílají k posouzení na fórum Power Games. Rozšířen byl i polský seznam podstatných jmen."
 
+#: lib/game_room_changelog.rb:1046
+msgid "In Krowa, solo and team Word Tower are now separate choices when creating a table. Both use the same attempt limits for each word length."
+msgstr "Při zakládání stolu ve hře Krowa teď najdeš Věž slov pro jednoho a společnou hru jako dvě samostatné možnosti. Pro stejně dlouhá slova máš v obou režimech stejný počet pokusů."
+
 #: games/generated/rulebooks/krowa.rb:10
 msgid "In Krowa, your task is to guess a Polish noun. At the very beginning, a word is drawn and you are told how many letters it has. You enter guesses with the same number of letters as the secret word. After each attempt, you hear how many letters occupy the same positions in both words. If the answer is kot and you enter sok, you get 1 out of 3: only the middle letter matches. K is not counted because it is the first letter in kot but the third in sok."
 msgstr ""
@@ -20168,6 +20172,10 @@ msgstr "V režimu Přežití ve hře Typoholism má každá obtížnost vlastní
 msgid "In Typoholism Survival, personal records and leaderboards now count correctly typed words. Old scores used a different scale and do not appear in the new rankings."
 msgstr "V režimu přežití v Psanománii rozhoduje o osobním rekordu i umístění v žebříčku počet správně napsaných slov. Starší výsledky se počítaly jinak, proto v novém žebříčku nejsou."
 
+#: lib/game_room_changelog.rb:1047
+msgid "In Typoholism's Survival mode, you can now hear the music that times each word even when background music is off."
+msgstr "V režimu Přežití ve hře Psanománie uslyšíš hudbu odměřující čas na napsání každého slova i tehdy, když vypneš hudbu na pozadí."
+
 #: lib/game_room_changelog.rb:983
 msgid "In Typoholism, improved how the game saves your place in books, resumes exercises and transfers texts when the host changes."
 msgstr "V Psanománii jsme vylepšili ukládání pozice v knihách, pokračování ve cvičeních a předávání textů po změně hostitele."
@@ -20253,6 +20261,10 @@ msgstr "Na základně %{gate}: %{count}"
 #: games/ludo.rb:633
 msgid "In base: %{count}"
 msgstr "Na základně: %{count}"
+
+#: lib/game_room_changelog.rb:1048
+msgid "In both Ludo games, new tables offer two ways to leave the base: on a 1 or 6, or only on a 6."
+msgstr "V obou verzích hry Člověče, nezlob se si při zakládání stolu můžeš vybrat, jestli budou figurky opouštět základnu po jedničce nebo šestce, nebo jen po šestce."
 
 #: lib/game_room_changelog.rb:138
 msgid "In both Poker variants, exceeding the time limit folds your hand. During the draw, an all-in player instead keeps their cards and remains in the showdown. Side pots are also settled correctly when players fold during the draw."
@@ -20343,6 +20355,10 @@ msgstr "V Psanománii pro více hráčů dostanou všichni stejný text, ať už
 #: games/generated/rulebooks/mania_pisania.rb:37
 msgid "In multiplayer, the results appear once everyone has finished. The player with the highest score wins. If two or more players have exactly the same score, it's a tie."
 msgstr ""
+
+#: lib/game_room_changelog.rb:1049
+msgid "In new games of Ludo: two gates, a 6 lets you pass an opponent's blockade, but not land on it. The game announces when you pass a blockade."
+msgstr "V nových partiích hry Člověče, nezlob se: dvě brány můžeš po hodu šestkou přeskočit soupeřovu blokádu, ale nesmíš na ní zastavit. Hra ti oznámí, když blokádu přeskočíš."
 
 msgid "In normal mode you score cards you place on the table. Taking a card subtracts its old table value from your score; laying it down again adds its new value. Replacing a joker with an equal natural card gives no artificial extra points. The round winner also receives the value of all opponents' remaining cards."
 msgstr ""
