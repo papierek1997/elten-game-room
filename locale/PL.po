@@ -494,7 +494,7 @@ msgstr[0] "%{count} piechur"
 msgstr[1] "%{count} piechurów"
 msgstr[2] "%{count} piechurów"
 
-#: games/krowa.rb:247 games/krowa.rb:61
+#: games/krowa.rb:243 games/krowa.rb:61
 msgid "%{count} letters"
 msgstr "%{count} liter"
 
@@ -890,7 +890,7 @@ msgstr "%{left} plus %{right}."
 msgid "%{left} times %{right}."
 msgstr "%{left} razy %{right}."
 
-#: games/krowa.rb:547
+#: games/krowa.rb:549
 msgid "%{length} letters."
 msgstr "%{length} liter."
 
@@ -965,23 +965,27 @@ msgstr "%{mission} — ukończono"
 msgid "%{mode}: started %{started}, completed %{completed}"
 msgstr "%{mode}: rozpoczęte partie: %{started}, ukończone partie: %{completed}"
 
-#: games/ludo.rb:589
+#: games/ludo.rb:606
 msgid "%{move}; breaks a blockade"
 msgstr "%{move}; rozbija blokadę"
 
-#: games/ludo.rb:582
+#: games/ludo.rb:596
 msgid "%{move}; captures an opposing pawn"
 msgstr "%{move}; zbije pionek przeciwnika"
 
-#: games/ludo.rb:592
+#: games/ludo.rb:609
 msgid "%{move}; forms a blockade"
 msgstr "%{move}; tworzy blokadę"
 
-#: games/ludo.rb:584
+#: games/ludo.rb:598
 msgid "%{move}; opposing pawns captured: %{count}"
 msgstr "%{move}; zbije pionki przeciwników: %{count}"
 
-#: games/ludo.rb:586
+#: games/ludo.rb:603
+msgid "%{move}; passes a blockade"
+msgstr "%{move}; przechodzi przez blokadę"
+
+#: games/ludo.rb:600
 msgid "%{move}; safe field"
 msgstr "%{move}; bezpieczne pole"
 
@@ -1180,14 +1184,14 @@ msgstr "%{place} zdobyte. Łącznie zneutralizowano: %{units}."
 msgid "%{place} under repeated attack."
 msgstr "%{place} nękane ciągłymi atakami."
 
-#: games/ludo.rb:653
+#: games/ludo.rb:670
 msgid "%{place}, %{count} pawn"
 msgid_plural "%{place}, %{count} pawns"
 msgstr[0] "%{place}, %{count} pionek"
 msgstr[1] "%{place}, %{count} pionki"
 msgstr[2] "%{place}, %{count} pionków"
 
-#: games/ludo.rb:655
+#: games/ludo.rb:672
 msgid "%{place}, blockade"
 msgstr "%{place}, blokada"
 
@@ -1298,7 +1302,7 @@ msgstr "%{player} dodał komputer przy stole gracza %{owner} do gry %{game}."
 msgid "%{player} added a computer."
 msgstr "%{player} dodaje komputer."
 
-#: games/krowa.rb:541
+#: games/krowa.rb:543
 msgid "%{player} adds a noun: %{word}."
 msgstr "%{player} dodaje rzeczownik: %{word}."
 
@@ -1961,7 +1965,7 @@ msgstr "%{player} nie ma już kart i odpada z gry."
 msgid "%{player} has no legal move; the turn is passed."
 msgstr "%{player} nie ma legalnego ruchu; kolejka zostaje przekazana."
 
-#: games/ludo.rb:719
+#: games/ludo.rb:736
 msgid "%{player} has no legal pawn move."
 msgstr "%{player} nie ma legalnego ruchu pionkiem."
 
@@ -2174,7 +2178,7 @@ msgstr "%{player} wychodzi z więzienia."
 msgid "%{player} left the room."
 msgstr "%{player} opuścił pokój."
 
-#: games/base/round_tournament.rb:61 games/categories/membership.rb:177 games/ludo.rb:448 games/ludo.rb:506 games/quiz_party/reduction.rb:262
+#: games/base/round_tournament.rb:61 games/categories/membership.rb:177 games/ludo.rb:461 games/ludo.rb:520 games/quiz_party/reduction.rb:262
 msgid "%{player} left this game."
 msgstr "%{player} opuszcza partię."
 
@@ -2283,14 +2287,14 @@ msgstr "%{player} porusza figurę %{piece} z %{from} na %{to} i zbija figurę %{
 msgid "%{player} moved %{piece} from %{from} to %{to}."
 msgstr "%{player} porusza figurę %{piece} z %{from} na %{to}."
 
-#: games/ludo_two_gates.rb:111
+#: games/ludo_two_gates.rb:133
 msgid "%{player} moved a pawn from %{from} to %{to}."
 msgstr "%{player} przesuwa pionek: %{from}, teraz %{to}."
 
 msgid "%{player} moved from %{from} to %{to}."
 msgstr "%{player} porusza się z %{from} na %{to}."
 
-#: games/ludo.rb:793
+#: games/ludo.rb:817
 msgid "%{player} moved pawn %{pawn} from %{from} to %{to}."
 msgstr "%{player} przesuwa pionek %{pawn} z %{from} na %{to}."
 
@@ -2830,7 +2834,7 @@ msgctxt "cat_head_tail"
 msgid "%{player} rolled %{roll} and now has %{points} points in this turn."
 msgstr "%{player} wyrzuca %{roll}, ma %{points} pkt"
 
-#: games/ludo.rb:495 games/ludo.rb:704
+#: games/ludo.rb:508 games/ludo.rb:721
 msgid "%{player} rolled %{value}."
 msgstr "%{player} wyrzuca %{value}."
 
@@ -2999,7 +3003,7 @@ msgstr "%{player} sprzedaje wszystkie budynki z grupy: %{group}."
 msgid "%{player} sent %{count} opposing pawns back to their base."
 msgstr "%{player} odsyła do bazy pionki przeciwników: %{count}."
 
-#: games/ludo_two_gates.rb:115
+#: games/ludo_two_gates.rb:137
 msgid "%{player} sent a pawn belonging to %{opponent} back to base %{base}."
 msgstr "%{player} zbija pionek gracza %{opponent}. Pionek wraca do bazy %{base}."
 
@@ -3007,7 +3011,7 @@ msgstr "%{player} zbija pionek gracza %{opponent}. Pionek wraca do bazy %{base}.
 msgid "%{player} sent a pawn belonging to %{opponent} back to the base."
 msgstr "%{player} odsyła pionek gracza %{opponent} do bazy."
 
-#: games/ludo.rb:799
+#: games/ludo.rb:823
 msgid "%{player} sent pawn %{pawn} belonging to %{opponent} back to the base."
 msgstr "%{player} odsyła pionek %{pawn} gracza %{opponent} do bazy."
 
@@ -3094,7 +3098,7 @@ msgstr "%{player} wysyła odpowiedzi."
 msgid "%{player} surrendered the deal at a contract of %{contract}."
 msgstr "%{player} poddał rozdanie przy kontrakcie %{contract}."
 
-#: games/krowa.rb:596
+#: games/krowa.rb:598
 msgid "%{player} surrenders."
 msgstr "%{player} poddaje grę."
 
@@ -3266,7 +3270,7 @@ msgstr[2] "%{player} wygrywa bitwę i zabiera %{count} kart."
 msgid "%{player} wins the challenge."
 msgstr "%{player} wygrywa wyzwanie."
 
-#: games/ludo.rb:351
+#: games/ludo.rb:364
 msgid "%{player} wins the game."
 msgstr "%{player} wygrywa grę."
 
@@ -3353,7 +3357,7 @@ msgstr "%{player} wygrywa aukcję nieruchomości %{property} za %{amount}."
 msgid "%{player} won the game with %{points} points."
 msgstr "%{player} wygrywa grę z wynikiem %{points} punktów."
 
-#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:577 games/base.rb:700 games/categories.rb:989 games/dealt_card_game.rb:189 games/ludo.rb:222 games/ludo.rb:510 games/mille_bornes/presentation.rb:126 games/public_event_replay.rb:215 games/quiz_party.rb:838 games/rummy.rb:591 games/sound_rts.rb:151
+#: games/audio_ball.rb:230 games/axel_pong.rb:143 games/base.rb:577 games/base.rb:700 games/categories.rb:989 games/dealt_card_game.rb:189 games/ludo.rb:235 games/ludo.rb:524 games/mille_bornes/presentation.rb:126 games/public_event_replay.rb:215 games/quiz_party.rb:838 games/rummy.rb:591 games/sound_rts.rb:151
 msgid "%{player} won the game."
 msgstr "%{player} wygrywa grę."
 
@@ -3471,7 +3475,7 @@ msgctxt "cat_head_tail"
 msgid "%{player}, %{dice}, %{points} points."
 msgstr ""
 
-#: games/cat_head_tail.rb:466 games/ludo.rb:366
+#: games/cat_head_tail.rb:466 games/ludo.rb:379
 msgid "%{player}, %{dice}."
 msgstr "%{player}, %{dice}."
 
@@ -3480,15 +3484,15 @@ msgctxt "cat_head_tail"
 msgid "%{player}, %{dice}."
 msgstr ""
 
-#: games/ludo.rb:517
+#: games/ludo.rb:531
 msgid "%{player}, %{from} %{to}."
 msgstr "%{player}, %{from} %{to}."
 
-#: games/ludo.rb:575
+#: games/ludo.rb:589
 msgid "%{player}, %{from}; will move to %{to}"
 msgstr "%{player}, %{from}; przejdzie na %{to}"
 
-#: games/ludo.rb:649
+#: games/ludo.rb:666
 msgid "%{player}, %{position}"
 msgstr "%{player}, %{position}"
 
@@ -3504,7 +3508,7 @@ msgstr "%{player}, zebrane %{collected}, przyznano %{points}."
 msgid "%{player}, collected %{collected}, lost %{points}."
 msgstr "%{player}, zebrane %{collected}, stracono %{points}."
 
-#: games/ludo_two_gates.rb:99
+#: games/ludo_two_gates.rb:121
 msgid "%{player}, from %{from} to %{to}."
 msgstr "%{player}, %{from}, teraz %{to}."
 
@@ -3599,7 +3603,7 @@ msgstr "%{player}: %{chips}"
 msgid "%{player}: %{count}"
 msgstr "%{player}: %{count}"
 
-#: games/ludo.rb:361
+#: games/ludo.rb:374
 msgid "%{player}: %{count} at the finish"
 msgstr "%{player}: %{count} na mecie"
 
@@ -3669,11 +3673,11 @@ msgstr "%{player}: runda %{points}, łącznie %{total}."
 msgid "%{player}: %{points} tournament points"
 msgstr "%{player}: %{points} punktów turniejowych"
 
-#: games/ludo.rb:359 games/ludo.rb:676
+#: games/ludo.rb:372 games/ludo.rb:693
 msgid "%{player}: %{positions}"
 msgstr "%{player}: %{positions}"
 
-#: games/ludo.rb:320 games/ludo.rb:667 games/ludo_two_gates.rb:78
+#: games/ludo.rb:333 games/ludo.rb:684 games/ludo_two_gates.rb:100
 msgid "%{player}: %{positions}."
 msgstr "%{player}: %{positions}."
 
@@ -3755,11 +3759,11 @@ msgstr "%{player}: bingo, %{goal}!"
 msgid "%{player}: captured %{opponent} on %{field}; back to the base."
 msgstr "%{player}: zbicie — %{opponent}, %{field}; powrót do bazy."
 
-#: games/ludo.rb:522
+#: games/ludo.rb:536
 msgid "%{player}: captured %{opponent}, %{from}; back to the base."
 msgstr "%{player}: zbicie — %{opponent}, %{from}; powrót do bazy."
 
-#: games/ludo_two_gates.rb:105
+#: games/ludo_two_gates.rb:127
 msgid "%{player}: captured a pawn of %{opponent} on %{field}; back to base %{base}."
 msgstr "%{player} zbija pionek gracza %{opponent}: %{field}. Pionek wraca do bazy %{base}."
 
@@ -3810,7 +3814,7 @@ msgstr "%{player}: okrążenie %{lap} z %{laps}, pole %{square}, pióra: %{feath
 msgid "%{player}: lap %{lap} of %{laps}, square %{square}, feathers: %{feathers}, cards: %{cards}."
 msgstr "%{player}: okrążenie %{lap} z %{laps}, pole %{square}, pióra: %{feathers}, karty: %{cards}."
 
-#: games/ludo.rb:499
+#: games/ludo.rb:512
 msgid "%{player}: no legal move."
 msgstr "%{player}: brak możliwego ruchu."
 
@@ -3874,7 +3878,7 @@ msgstr "%{player}: trzecie zero."
 msgid "%{player}: this deal: %{points}; total: %{total}."
 msgstr "%{player}: w rozdaniu: %{points}; łącznie: %{total}."
 
-#: games/ludo.rb:497
+#: games/ludo.rb:510
 msgid "%{player}: three consecutive sixes; end of turn."
 msgstr "%{player}: trzy szóstki z rzędu; koniec tury."
 
@@ -4174,12 +4178,16 @@ msgstr "%{team}. Punkty: %{points}."
 msgid "%{team}: collected: %{collected}; recorded: %{awarded}."
 msgstr "%{team}: zdobyte punkty: %{collected}; zapisane: %{awarded}."
 
-#: games/ludo.rb:504
+#: games/ludo.rb:518
 msgid "%{text} Capture %{index} of %{count}."
 msgstr "%{text} Zbicie %{index} z %{count}."
 
 msgid "%{text} Declared: %{choice}."
 msgstr "%{text} Deklaracja: %{choice}."
+
+#: games/ludo.rb:813
+msgid "%{text} Passed a blockade."
+msgstr "%{text} Przejście przez blokadę."
 
 #: games/checkers.rb:843
 msgid "%{text} Promoted to a king."
@@ -4332,11 +4340,11 @@ msgstr "%{variant}; kamieni w każdym dołku: %{seeds}"
 msgid "%{variant}; 3 to 8 letters; %{count} attempts per letter"
 msgstr "%{variant}; 3–8 liter; %{count} prób na literę"
 
-#: games/krowa.rb:250
+#: games/krowa.rb:246
 msgid "%{variant}; 3 to 8 letters; attempt limit depends on word length"
 msgstr "%{variant}; od 3 do 8 liter; limit prób zależy od długości słowa"
 
-#: games/krowa.rb:249
+#: games/krowa.rb:245
 msgid "%{variant}; 3 to 9 letters"
 msgstr "%{variant}; 3–9 liter"
 
@@ -4356,7 +4364,7 @@ msgstr "Słów: %{words}, błędów: %{errors}, %{wpm} słów na minutę."
 msgid "%{words}: %{points} potential points."
 msgstr "%{words}: %{points} możliwych punktów."
 
-#: games/krowa_support/client.rb:320
+#: games/krowa_support/client.rb:354
 msgid ""
 "%{word}\r\n"
 "\r\n"
@@ -4389,7 +4397,7 @@ msgstr "%{word}, %{matches} z %{length}"
 msgid "%{word}. %{matches}"
 msgstr "%{word}. %{matches}"
 
-#: games/krowa_support/client.rb:221
+#: games/krowa_support/client.rb:255
 msgid "%{word}: %{attempts}"
 msgstr "%{word}: %{attempts}"
 
@@ -4844,6 +4852,10 @@ msgstr ""
 #: games/generated/rulebooks/ludo_two_gates.rb:30
 msgid "- Choose which rolls let a pawn leave its base: 1 or 6, only 6, or any roll."
 msgstr "- Możesz wybrać, po jakim rzucie pionek wychodzi z bazy: po jedynce lub szóstce, tylko po szóstce albo po dowolnym."
+
+#: games/generated/rulebooks/ludo_two_gates.rb:30
+msgid "- Choose which rolls let a pawn leave its base: 1 or 6, or only 6."
+msgstr "- Możesz wybrać, po jakim rzucie pionek wychodzi z bazy: po jedynce lub szóstce albo tylko po szóstce."
 
 #: games/generated/rulebooks/mahjong.rb:29
 msgid "- Chow: three consecutive numbers in one suit, such as bamboo 3, 4 and 5."
@@ -6111,7 +6123,7 @@ msgstr "1 godzina przed rozpoczęciem"
 msgid "1 minute"
 msgstr "1 minuta"
 
-#: games/ludo_two_gates.rb:54
+#: games/ludo_two_gates.rb:76
 msgid "1 or 6"
 msgstr "jedynka lub szóstka"
 
@@ -6540,7 +6552,7 @@ msgstr "A / Shift+A: Przeglądaj rozkazy w obu kierunkach. Przy niedostępnych u
 msgid "A / Shift+A: next or previous troop group."
 msgstr "A / Shift+A: następne lub poprzednie zgrupowanie wojska."
 
-#: games/ludo.rb:399
+#: games/ludo.rb:412
 msgid "A 1 allows leaving the base"
 msgstr "Jedynka pozwala wyjść z bazy"
 
@@ -6553,7 +6565,7 @@ msgstr "Karta 2 podwaja sumę, z wyjątkiem parzystej sumy powyżej 49, która z
 msgid "A 2 may take your banked score to the limit without ending your turn. The check still waits until you finish the turn, by banking or rolling 1. If you bank a negative turn total and fall below the limit before that check, you have not triggered the final circuit."
 msgstr "Dwójka może podnieść zapisany wynik do limitu, nie kończąc tury. Sprawdzenie nadal nastąpi dopiero wtedy, gdy zakończysz turę zapisem albo jedynką. Jeśli zapiszesz ujemny wynik tury i przez to spadniesz poniżej limitu, nie uruchomisz ostatniego okrążenia."
 
-#: games/ludo.rb:398
+#: games/ludo.rb:411
 msgid "A 6 allows leaving the base"
 msgstr "Szóstka pozwala wyjść z bazy"
 
@@ -8431,6 +8443,10 @@ msgstr "Wszystkie kombinacje"
 msgid "All eight gate squares are safe: pawns standing on them cannot be captured. Two or more pawns of one player on the same square form a blockade. Opponents can neither pass it nor land on it, not even on a safe square. With eight pawns each, a well-placed blockade is a strong way to hold back the players behind you."
 msgstr "Wszystkie osiem pól bram jest bezpiecznych: stojących na nich pionków nie można zbić. Dwa lub więcej pionków jednego gracza na tym samym polu tworzy blokadę. Przeciwnicy nie mogą jej przekroczyć ani na niej stanąć, również na bezpiecznym polu. Przy ośmiu pionkach dobrze ustawiona blokada skutecznie zatrzymuje graczy idących za Tobą."
 
+#: games/generated/rulebooks/ludo_two_gates.rb:23
+msgid "All eight gate squares are safe: pawns standing on them cannot be captured. Two or more pawns of one player on the same square form a blockade. Opponents cannot land on it, not even on a safe square, and they can pass it only with a 6. With eight pawns each, a well-placed blockade is a strong way to hold back the players behind you."
+msgstr "Wszystkie osiem pól bram jest bezpiecznych: stojących na nich pionków nie można zbić. Dwa lub więcej pionków jednego gracza na tym samym polu tworzy blokadę. Przeciwnicy nie mogą na niej stanąć, również na bezpiecznym polu, a przejść przez nią mogą tylko po wyrzuceniu szóstki. Przy ośmiu pionkach dobrze ustawiona blokada skutecznie zatrzymuje graczy idących za Tobą."
+
 #: games/cash_auction/presentation.rb:134
 msgid "All eligible players may bid now."
 msgstr "Wszyscy gracze, którzy mogą licytować, składają oferty jednocześnie."
@@ -8509,7 +8525,7 @@ msgstr "Domyślnie działa zasada „Wszystko albo nic”: jeżeli zbierzesz wsz
 msgid "All or nothing: taking every scoring item reverses your round score"
 msgstr "Wszystko albo nic: zebranie wszystkiego, co punktuje, zmienia znak wyniku rundy"
 
-#: games/ludo.rb:342
+#: games/ludo.rb:355
 msgid "All pawns"
 msgstr "Wszystkie pionki"
 
@@ -8825,7 +8841,7 @@ msgstr "Ten użytkownik ma już oczekujące zaproszenie do tego stołu."
 msgid "An object ball had to leave the restricted corner zone."
 msgstr "Bila obiektowa musiała opuścić zakazaną strefę narożną."
 
-#: games/krowa.rb:371
+#: games/krowa.rb:367
 msgid "An observer does not take part in the game."
 msgstr "Obserwator nie bierze udziału w grze."
 
@@ -8931,7 +8947,7 @@ msgstr "Głośność lektora"
 msgid "Another building is required first."
 msgstr "Najpierw postaw wymagany budynek."
 
-#: games/krowa.rb:370
+#: games/krowa.rb:366
 msgid "Another person is playing now."
 msgstr "Teraz gra inna osoba."
 
@@ -8939,7 +8955,7 @@ msgstr "Teraz gra inna osoba."
 msgid "Another player is creating this match's table. Accept their invitation or try again shortly."
 msgstr "Inny gracz tworzy właśnie stół tego meczu. Przyjmij jego zaproszenie albo spróbuj za chwilę."
 
-#: games/krowa.rb:374
+#: games/krowa.rb:370
 msgid "Another word has already started."
 msgstr "Rozpoczęto już inne słowo."
 
@@ -9479,7 +9495,7 @@ msgstr "Na końcu każdy otwiera swoje skrzynki, również osoby wyeliminowane. 
 msgid "At the end, subtract each player's unused tile values. If someone emptied their rack with an empty bag, add the others' unused values to that player's score. With a blocked board there is no such bonus. Blanks cost zero. The highest adjusted score wins; equal highest scores share the result. Save only after submitting or cancelling the local draft."
 msgstr "Na końcu każdemu odejmuje się wartość płytek pozostałych na jego stojaku. Osoba, która opróżniła stojak przy pustym woreczku, dodatkowo otrzymuje sumę wartości płytek pozostałych innym graczom. Przy zablokowanej planszy tej premii nie ma. Blanki kosztują zero. Wygrywa najwyższy wynik po rozliczeniu; równe najwyższe wyniki oznaczają wspólne zwycięstwo. Zapis jest możliwy po zatwierdzeniu albo anulowaniu lokalnego szkicu."
 
-#: games/ludo.rb:609
+#: games/ludo.rb:626
 msgid "At the finish: %{count} of %{total} pawns"
 msgstr "Na mecie: %{count} z %{total} pionków"
 
@@ -9538,7 +9554,7 @@ msgstr "Cel ataku: %{name}"
 msgid "Attempt list"
 msgstr "Lista prób"
 
-#: games/krowa_support/client.rb:451 games/krowa_support/leaderboards.rb:120 games/krowa_support/leaderboards.rb:145 games/krowa_support/leaderboards.rb:99
+#: games/krowa_support/client.rb:485 games/krowa_support/leaderboards.rb:120 games/krowa_support/leaderboards.rb:145 games/krowa_support/leaderboards.rb:99
 msgid "Attempt lists are not enabled on the server yet. You can publish the result without the list."
 msgstr "Serwer nie obsługuje jeszcze list prób. Możesz opublikować wynik bez listy."
 
@@ -10193,7 +10209,7 @@ msgctxt "Sound RTS map"
 msgid "Barracks"
 msgstr "Koszary"
 
-#: games/ludo_two_gates.rb:71
+#: games/ludo_two_gates.rb:93
 msgid "Base %{base}: enters at track %{entry}, finishes in home lane %{lane} before track %{turn}"
 msgstr "Baza %{base}: wejście na polu %{entry}, meta w domu %{lane} przed polem %{turn}"
 
@@ -10868,7 +10884,7 @@ msgstr "Opóźnienie bota jest osobnym ustawieniem: zero nie dodaje celowej pauz
 msgid "Bot move delay"
 msgstr "Opóźnienie bota"
 
-#: games/base/options.rb:304
+#: games/base/options.rb:310
 msgid "Bot move delay cannot exceed thinking time."
 msgstr "Opóźnienie ruchu komputera nie może przekraczać czasu na myślenie."
 
@@ -10890,7 +10906,7 @@ msgstr "Opóźnienie ruchu bota daje krótką pauzę przed jego działaniem, aby
 msgid "Bot move delay lets the table pause briefly before a computer acts, so people can follow the play. Choose 0 to 5 seconds. Zero removes the deliberate pause; it does not disable the bot or change its playing strength. UNO and Makao start at one second, other games at zero."
 msgstr "Opóźnienie ruchu bota daje krótką pauzę przed jego działaniem, aby ludzie mogli śledzić rozgrywkę. Wybierz od 0 do 5 sekund. Zero usuwa celową pauzę, nie wyłącza bota ani nie zmienia jego umiejętności. W UNO i Makao początkowo jest jedna sekunda, w pozostałych grach zero."
 
-#: games/base/options.rb:299
+#: games/base/options.rb:305
 msgid "Bot move delay must be from 0 to 5 seconds."
 msgstr "Opóźnienie bota musi wynosić od 0 do 5 sekund."
 
@@ -11263,6 +11279,10 @@ msgid "By default the table plays rubber bridge. A rubber ends when one pair has
 msgstr ""
 
 #: games/generated/rulebooks/ludo.rb:16
+msgid "By default, a 6 or a 1 lets you bring a pawn out of the base onto its entry square, with no further movement. A 1 does not grant another roll. Turn off the option for a 1 to require a 6. This choice never forces you to leave the base if another pawn can move."
+msgstr "Domyślnie po szóstce lub jedynce możesz wyprowadzić pionek z bazy na pole wejściowe, bez dodatkowego przesuwania. Jedynka nie daje kolejnego rzutu. Wyłącz opcję wyjścia po jedynce, jeśli chcesz wychodzić tylko po szóstce. Nie musisz wyprowadzać pionka z bazy, jeżeli masz inny legalny ruch."
+
+#: games/generated/rulebooks/ludo.rb:16
 msgid "By default, a 6 or a 1 lets you bring a pawn out of the base onto its entry square, with no further movement. A 1 does not grant another roll. Turn off the option for a 1 to require a 6; turn off the restriction on leaving the base to allow any roll. These choices never force you to leave the base if another pawn can move."
 msgstr "Domyślnie po szóstce lub jedynce możesz wyprowadzić pionek z bazy na pole wejściowe, bez dodatkowego przesuwania. Jedynka nie daje kolejnego rzutu. Wyłącz opcję wyjścia po jedynce, jeśli chcesz wychodzić tylko po szóstce. Wyłączenie ograniczenia wyników pozwala wychodzić po dowolnym rzucie. Nie musisz wyprowadzać pionka z bazy, jeżeli masz inny legalny ruch."
 
@@ -11498,7 +11518,7 @@ msgstr "Misje kampanii"
 msgid "Campaign progress could not be saved."
 msgstr "Nie udało się zapisać postępu kampanii."
 
-#: __app.rb:1461 __app.rb:2570 __app.rb:4078 games/krowa_support/client.rb:252 games/krowa_support/client.rb:528 games/krowa_support/leaderboards.rb:248 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_option_editor.rb:73 lib/game_room_screens.rb:408 lib/game_room_ui.rb:159 lib/game_screen.rb:782 lib/game_screen.rb:831 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:401 lib/mania_pisania/client.rb:888 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/sound_rts/building_menu.rb:74 lib/sound_rts/client.rb:155 lib/table_voice_screen.rb:202 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:32
+#: __app.rb:1461 __app.rb:2570 __app.rb:4078 games/krowa_support/client.rb:286 games/krowa_support/client.rb:562 games/krowa_support/leaderboards.rb:248 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_option_editor.rb:73 lib/game_room_screens.rb:408 lib/game_room_ui.rb:159 lib/game_screen.rb:782 lib/game_screen.rb:831 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:401 lib/mania_pisania/client.rb:888 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/sound_rts/building_menu.rb:74 lib/sound_rts/client.rb:155 lib/table_voice_screen.rb:202 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:32
 msgid "Cancel"
 msgstr "Anuluj"
 
@@ -12374,7 +12394,7 @@ msgstr "Zdjętych pionków nie można już przesuwać."
 msgid "Checkers move toward lower-numbered points."
 msgstr "Pionki przesuwają się w stronę pól o niższych numerach."
 
-#: games/krowa_support/client.rb:491
+#: games/krowa_support/client.rb:525
 msgid "Checking Word Tower publication"
 msgstr "Sprawdzanie ustawień publikacji Wieży Słów"
 
@@ -12531,7 +12551,7 @@ msgstr "Żetony z licytacją przed rzutami i po nich"
 msgid "Chips, blinds and time"
 msgstr ""
 
-#: games/krowa_support/client.rb:528
+#: games/krowa_support/client.rb:562
 msgid "Choose"
 msgstr "Wybierz"
 
@@ -12657,6 +12677,10 @@ msgstr "Przy tworzeniu stołu wybierz Singiel albo Debel bezpośrednio po opcji 
 
 msgid "Choose Single or Doubles immediately after Game mode when creating the table. Doubles requires four players. Before starting, the table master assigns two players to each team in the standard team selection window. Each player has their own paddle and can reposition at any time. Partners must return alternately: if A serves to C, the rally continues C, B, D, A, C. Only the designated player can return, including automatic returns and shield returns. Your teammate uses the same footstep sound as you; both opponents use the other footstep sound. Each step is positioned at the paddle of the player who moved."
 msgstr "Przy tworzeniu stołu wybierz Single albo Doubles bezpośrednio po opcji Tryb gry. Debel wymaga czterech graczy. Przed startem właściciel stołu przydziela po dwie osoby do drużyny w standardowym oknie wyboru zespołów. Każdy ma własną rakietkę i może ją przesuwać w dowolnym momencie. Partnerzy odbijają na zmianę: jeśli A serwuje do C, dalej odbijają C, B, D, A, C. Odbić może wyłącznie wyznaczony gracz; dotyczy to także automatycznego odbijania i odbicia tarczą. Partner ma taki sam dźwięk kroków jak Ty, a obaj przeciwnicy drugi rodzaj kroków. Położenie każdego kroku odpowiada rakietce gracza, który się poruszył."
+
+#: games/generated/rulebooks/krowa.rb:17
+msgid "Choose Word Tower - solo play to guess words on your own or Word Tower - team play to take turns with others."
+msgstr "Wybierz „Wieża Słów - gra solo”, by odgadywać słowa samodzielnie, lub „Wieża Słów - gra zespołowa”, by grać na zmianę z innymi."
 
 #: games/generated/rulebooks/krowa.rb:17
 msgid "Choose Word Tower and press Tab to reach Word Tower mode. Select Play solo to guess words on your own or Play as a team to take turns with others."
@@ -13556,7 +13580,7 @@ msgstr ""
 msgid "Clearing the table with your play earns a scopa worth 1 point, including on the last play of the round. Receiving leftover cards at the end is not a scopa."
 msgstr ""
 
-#: games/krowa_support/client.rb:233 games/krowa_support/client.rb:286 games/krowa_support/client.rb:323 games/krowa_support/leaderboards.rb:349 games/krowa_support/leaderboards.rb:350 lib/darts/rankings/screen.rb:66 lib/game_room_screens.rb:66 lib/game_room_screens.rb:82 lib/game_room_ui.rb:482 lib/game_surfaces/billiards_surface.rb:454 lib/mania_pisania/survival_rankings_screen.rb:44 lib/mania_pisania/text_library_dialog.rb:21 lib/quiz_contributions/views.rb:122 lib/recordings/ui.rb:190 lib/recordings/ui.rb:263 lib/sound_rts/campaign_screen.rb:133 lib/sound_rts/recording_player.rb:93
+#: games/krowa_support/client.rb:217 games/krowa_support/client.rb:267 games/krowa_support/client.rb:320 games/krowa_support/client.rb:357 games/krowa_support/leaderboards.rb:349 games/krowa_support/leaderboards.rb:350 lib/darts/rankings/screen.rb:66 lib/game_room_screens.rb:66 lib/game_room_screens.rb:82 lib/game_room_ui.rb:482 lib/game_surfaces/billiards_surface.rb:454 lib/mania_pisania/survival_rankings_screen.rb:44 lib/mania_pisania/text_library_dialog.rb:21 lib/quiz_contributions/views.rb:122 lib/recordings/ui.rb:190 lib/recordings/ui.rb:263 lib/sound_rts/campaign_screen.rb:133 lib/sound_rts/recording_player.rb:93
 msgid "Close"
 msgstr "Zamknij"
 
@@ -14136,7 +14160,7 @@ msgstr "Koszty i wymagania"
 msgid "Cosy nest"
 msgstr "Przytulne gniazdo"
 
-#: games/krowa_support/client.rb:499
+#: games/krowa_support/client.rb:533
 msgid "Could not check or save the Word Tower publication choice."
 msgstr "Nie udało się sprawdzić lub zapisać wyboru publikacji Wieży Słów."
 
@@ -14160,7 +14184,7 @@ msgstr "Nie udało się rozłączyć rozmowy głosowej. Aby ją opuścić, otwó
 msgid "Could not import the text: %{reason}"
 msgstr "Nie udało się zaimportować tekstu: %{reason}"
 
-#: games/krowa_support/client.rb:59
+#: games/krowa_support/client.rb:60
 msgid "Could not load Krowa settings. Please try again."
 msgstr "Nie udało się wczytać ustawień Krowy. Spróbuj ponownie."
 
@@ -14204,26 +14228,26 @@ msgstr "Nie udało się zlecić usunięcia Twoich publicznych wyników Dartsa."
 msgid "Could not record opening Daily Krowa on the server. Please try again."
 msgstr "Nie udało się zapisać otwarcia Dziennej Krowy na serwerze. Spróbuj ponownie."
 
-#: games/krowa_support/client.rb:352
+#: games/krowa_support/client.rb:386
 msgid "Could not retrieve the definition from SJP."
 msgstr "Nie udało się pobrać znaczenia z SJP."
 
-#: games/krowa.rb:374
+#: games/krowa.rb:370
 msgid "Could not retrieve the server time."
 msgstr "Nie można pobrać czasu serwera."
 
 msgid "Could not retrieve the server time. Please try again."
 msgstr "Nie można pobrać czasu serwera. Spróbuj ponownie."
 
-#: games/krowa_support/client.rb:374 games/krowa_support/client.rb:379
+#: games/krowa_support/client.rb:408 games/krowa_support/client.rb:413
 msgid "Could not save Daily Krowa completion on the server. The program will try again when the game is reopened."
 msgstr "Nie udało się zapisać ukończenia Dziennej Krowy na serwerze. Program spróbuje ponownie po ponownym otwarciu gry."
 
-#: games/krowa_support/client.rb:307
+#: games/krowa_support/client.rb:341
 msgid "Could not save changes to your dictionary."
 msgstr "Nie udało się zapisać zmian we własnym słowniku."
 
-#: games/krowa_support/client.rb:113
+#: games/krowa_support/client.rb:114
 msgid "Could not save the local gallery or dictionary."
 msgstr "Nie udało się zapisać lokalnej galerii lub słownika."
 
@@ -15102,7 +15126,7 @@ msgstr "Własne zasady udostępniają wszystkie opisane przełączniki: jokery, 
 msgid "Custom words can be added only in a single-player Daily Krowa or Random word game."
 msgstr "Własne słowa można dodawać tylko w jednoosobowej Dziennej Krowie lub Losowym słowie."
 
-#: games/krowa.rb:375
+#: games/krowa.rb:371
 msgid "Custom words can be added only in a single-player Random word game."
 msgstr "Własne słowa można dodawać tylko w grze solo z losowym słowem."
 
@@ -16202,7 +16226,7 @@ msgstr "Nie wyciszaj"
 msgid "Do not pay"
 msgstr "Nie płać"
 
-#: games/krowa_support/client.rb:521
+#: games/krowa_support/client.rb:555
 msgid "Do not publish"
 msgstr "Nie publikuj"
 
@@ -16245,7 +16269,7 @@ msgstr "Czy chcesz opuścić obecny stół i dołączyć do stołu z zaproszenia
 msgid "Do you want to play this match?"
 msgstr "Czy chcesz rozegrać ten mecz?"
 
-#: games/krowa_support/client.rb:437
+#: games/krowa_support/client.rb:471
 msgid "Do you want to publish the progress of this game on the leaderboard? Publishing also shares future saves and the final result. Choosing Do not publish disables publication for this game."
 msgstr "Czy chcesz publikować status obecnej gry w rankingu? Jeśli wybierzesz publikację, wpis będzie aktualizowany przy kolejnych zapisach i po zakończeniu gry. Wybranie „Nie publikuj” wyłącza publikację tej partii również po jej zakończeniu."
 
@@ -16589,7 +16613,7 @@ msgstr "Dobieranie i pomijanie tury"
 msgid "Drawing and responses to penalties"
 msgstr "Dobieranie i odpowiedzi na kary"
 
-#: games/krowa.rb:603
+#: games/krowa.rb:605
 msgid "Drawing another word. Attempts start over."
 msgstr "Losowanie nowego słowa. Próby liczymy od początku."
 
@@ -20126,11 +20150,11 @@ msgstr "Aktualizacje gry i pokoju są odbierane również podczas naciskania kla
 msgid "Game announcements and sounds also reach you while another window covers the game. This includes the waiting room: participants joining and leaving, the start of a game and the table closing."
 msgstr "Komunikaty i dźwięki z takiej partii docierają także wtedy, gdy jej okno jest przykryte. Dotyczy to również poczekalni: dołączania i wychodzenia uczestników, rozpoczęcia rozgrywki oraz zamknięcia stołu."
 
-#: games/base/options.rb:419
+#: games/base/options.rb:425
 msgid "Game content language"
 msgstr "Język zawartości gry"
 
-#: games/base/options.rb:428
+#: games/base/options.rb:434
 msgid "Game content set"
 msgstr "Zestaw zawartości gry"
 
@@ -20261,7 +20285,7 @@ msgstr "Szybkość rozgrywki"
 msgid "Game started: %{first} versus %{second}."
 msgstr "Rozpoczęto grę: %{first} kontra %{second}."
 
-#: games/base.rb:683 games/ludo.rb:493 lib/game_table_background.rb:129
+#: games/base.rb:683 games/ludo.rb:506 lib/game_table_background.rb:129
 msgid "Game started: %{players}."
 msgstr "Rozpoczęto grę. Gracze: %{players}."
 
@@ -20666,7 +20690,7 @@ msgstr "Odgadnięte"
 msgid "Guessed."
 msgstr "Odgadnięto."
 
-#: games/krowa.rb:180
+#: games/krowa.rb:178
 msgid "Guessing time"
 msgstr "Czas odgadnięcia"
 
@@ -21865,6 +21889,10 @@ msgstr "W Kalah wkładasz kamień także do własnego magazynu, kiedy mijasz go 
 msgid "In Krowa, Ctrl+B proposes the word from the answer field for the Polish dictionary. Ctrl+Shift+B proposes the last word rejected as unknown. Proposals go to the Power Games forum for review. The Polish noun list has also been expanded."
 msgstr "W Krowie Ctrl+B pozwala zaproponować do polskiego słownika słowo z pola odpowiedzi, a Ctrl+Shift+B — ostatnie słowo odrzucone jako nieznane. Propozycje trafiają do oceny na forum Power Games. Rozszerzono też polską listę rzeczowników."
 
+#: lib/game_room_changelog.rb:1046
+msgid "In Krowa, solo and team Word Tower are now separate choices when creating a table. Both use the same attempt limits for each word length."
+msgstr "W Krowie gra solo i gra zespołowa w Wieży Słów to teraz dwie osobne pozycje na liście wariantów. Dla słów tej samej długości w obu trybach masz tyle samo prób."
+
 #: games/generated/rulebooks/krowa.rb:10
 msgid "In Krowa, your task is to guess a Polish noun. At the very beginning, a word is drawn and you are told how many letters it has. You enter guesses with the same number of letters as the secret word. After each attempt, you hear how many letters occupy the same positions in both words. If the answer is kot and you enter sok, you get 1 out of 3: only the middle letter matches. K is not counted because it is the first letter in kot but the third in sok."
 msgstr "W grze Krowa Twoim zadaniem jest odgadnięcie polskiego rzeczownika. Na samym początku gry losuje się słowo i otrzymujesz informację, na ile jest liter. Wpisujesz swoje propozycje na taką samą liczbę liter, jak słowo do odgadnięcia i po każdej próbie słyszysz liczbę liter stojących na tych samych miejscach w obydwu słowach. Gdy rozwiązaniem jest kot, a wpiszesz sok, dostaniesz wynik 1 z 3: pasuje tylko środkowa litera. K nie jest uwzględnione, ponieważ w słowie kot jest na pierwszym miejscu, a w słowie sok - na trzecim."
@@ -22018,6 +22046,10 @@ msgstr "W trybie Przetrwanie w Manii pisania każdy poziom trudności ma osobny 
 msgid "In Typoholism Survival, personal records and leaderboards now count correctly typed words. Old scores used a different scale and do not appear in the new rankings."
 msgstr "W trybie przetrwania Manii pisania o rekordzie osobistym i miejscu w rankingu decyduje teraz liczba poprawnie wpisanych słów. Dawne wyniki liczono inaczej, więc nie są wyświetlane w nowym rankingu."
 
+#: lib/game_room_changelog.rb:1047
+msgid "In Typoholism's Survival mode, you can now hear the music that times each word even when background music is off."
+msgstr "W trybie Przetrwanie w Manii pisania muzykę odmierzającą czas na wpisanie słowa słychać także wtedy, gdy muzyka w tle jest wyłączona."
+
 #: lib/game_room_changelog.rb:983
 msgid "In Typoholism, improved how the game saves your place in books, resumes exercises and transfers texts when the host changes."
 msgstr "W Manii pisania poprawiono zapamiętywanie miejsca w książce, wznawianie ćwiczeń i przekazywanie tekstów po zmianie gospodarza."
@@ -22112,13 +22144,17 @@ msgstr "Na liście licytacji są pas oraz kolejne kwoty. Oferty przekraczające 
 msgid "In an ordinary deal the dealer's target is 3 tricks, the player to the dealer's right needs 5, and the chooser to the dealer's left needs 8. Your score for the deal is tricks won minus your target. The three changes therefore always total zero."
 msgstr "W zwykłym rozdaniu rozdający ma cel 3 lew, gracz po jego prawej stronie 5, a wybierający po lewej 8. Wynik rozdania to liczba zdobytych lew minus cel, dlatego suma trzech zmian zawsze wynosi zero."
 
-#: games/ludo_two_gates.rb:94
+#: games/ludo_two_gates.rb:116
 msgid "In base %{gate}: %{count}"
 msgstr "W bazie %{gate}: %{count}"
 
-#: games/ludo.rb:616
+#: games/ludo.rb:633
 msgid "In base: %{count}"
 msgstr "W bazie: %{count}"
+
+#: lib/game_room_changelog.rb:1048
+msgid "In both Ludo games, new tables offer two ways to leave the base: on a 1 or 6, or only on a 6."
+msgstr "W obu wersjach Chińczyka przy tworzeniu stołu wybierzesz jedną z dwóch zasad wyjścia z bazy: po jedynce lub szóstce albo tylko po szóstce."
 
 #: lib/game_room_changelog.rb:138
 msgid "In both Poker variants, exceeding the time limit folds your hand. During the draw, an all-in player instead keeps their cards and remains in the showdown. Side pots are also settled correctly when players fold during the draw."
@@ -22209,6 +22245,10 @@ msgstr "W wieloosobowej Manii pisania wszyscy dostają ten sam tekst wklejony lu
 #: games/generated/rulebooks/mania_pisania.rb:37
 msgid "In multiplayer, the results appear once everyone has finished. The player with the highest score wins. If two or more players have exactly the same score, it's a tie."
 msgstr ""
+
+#: lib/game_room_changelog.rb:1049
+msgid "In new games of Ludo: two gates, a 6 lets you pass an opponent's blockade, but not land on it. The game announces when you pass a blockade."
+msgstr "W nowych partiach gry „Chińczyk: dwie bramy” po wyrzuceniu szóstki można przejść przez blokadę przeciwnika, ale nie można na niej stanąć. Gra informuje o przejściu przez blokadę."
 
 msgid "In normal mode you score cards you place on the table. Taking a card subtracts its old table value from your score; laying it down again adds its new value. Replacing a joker with an equal natural card gives no artificial extra points. The round winner also receives the value of all opponents' remaining cards."
 msgstr "W zwykłym trybie zdobywasz punkty za wykładane karty. Zabranie karty odejmuje jej dotychczasową wartość na stole od twojego wyniku, a ponowne wyłożenie dodaje nową wartość. Zastąpienie jokera równoważną zwykłą kartą nie daje dodatkowych punktów. Zwycięzca rozdania otrzymuje też wartość wszystkich kart pozostałych w rękach przeciwników."
@@ -22774,7 +22814,7 @@ msgstr "To nie twoja kolej."
 msgid "It is your birthday: collect 25 from every other player."
 msgstr "Masz urodziny: otrzymujesz po 25 od każdego innego gracza."
 
-#: games/base.rb:429 games/bridge/presentation.rb:51 games/ludo.rb:210
+#: games/base.rb:429 games/bridge/presentation.rb:51 games/ludo.rb:223
 msgid "It is your turn."
 msgstr "Twoja kolej."
 
@@ -23210,7 +23250,7 @@ msgstr "Krowa"
 msgid "Krowa explanations from SJP now choose the appropriate base noun and meaning more accurately when looking up inflected words."
 msgstr "Wyjaśnienia z SJP w Krowie trafniej dobierają formę podstawową rzeczownika i jego znaczenie przy wyszukiwaniu odmienionych słów."
 
-#: games/krowa.rb:388 games/krowa_support/client.rb:210
+#: games/krowa.rb:384 games/krowa_support/client.rb:244
 msgid "Krowa gallery"
 msgstr "Galeria Krowy"
 
@@ -24049,7 +24089,7 @@ msgstr "To tylko podgląd lokalnego planu. Nie zapisuje ani nie publikuje spotka
 msgid "Local readiness operation in progress. Back discards its presentation, not its durable intent."
 msgstr "Trwa lokalna operacja gotowości. Wstecz odrzuca jej prezentację, a nie trwały zamiar."
 
-#: __app.rb:3295 __app.rb:3635 games/krowa_support/client.rb:267
+#: __app.rb:3295 __app.rb:3635 games/krowa_support/client.rb:301
 msgid "Local settings could not be saved."
 msgstr "Nie udało się zapisać ustawień lokalnych."
 
@@ -24217,11 +24257,11 @@ msgstr "Chińczyk"
 msgid "Ludo is a race for two to four players. Everyone has four pawns waiting in a base. You roll a die to bring them onto the track and move them around the board. The first player to bring all four to the finish wins."
 msgstr "Chińczyk jest wyścigiem dla dwóch do czterech osób. Każda ma cztery pionki czekające w bazie. Rzuty kością pozwalają wyprowadzać je na tor i przesuwać po planszy. Wygrywa ten, kto jako pierwszy doprowadzi wszystkie cztery do mety."
 
-#: games/ludo_two_gates.rb:20
+#: games/ludo_two_gates.rb:23
 msgid "Ludo with eight pawns each: four start from each of your two gates on a doubled board and race to the home at the opposite gate."
 msgstr "Chińczyk z ośmioma pionkami: po cztery wychodzą z każdej z Twoich dwóch bram na podwójnej planszy i biegną do domu przy drugiej bramie."
 
-#: games/ludo_two_gates.rb:16
+#: games/ludo_two_gates.rb:19
 msgid "Ludo: two gates"
 msgstr "Chińczyk: dwie bramy"
 
@@ -25521,7 +25561,7 @@ msgstr "Dobieranie składów wieloosobowych"
 msgid "Multiple discard shows the pile with the newest card first. Choosing a card also takes every newer card above it: the third item takes the third, second and first cards. You may retain discarded cards in your hand; drawing one does not require immediate use. When the stock runs out, older discards can be shuffled into it while the top discard remains on the table."
 msgstr "Wielokrotny odrzut pokazuje stos od najnowszej karty. Wybierając kartę, zabierasz też wszystkie nowsze, które leżą nad nią: trzecia pozycja dobiera trzecią, drugą i pierwszą kartę. Dobraną kartę odrzuconą można zachować w ręce; nie trzeba od razu jej używać. Po wyczerpaniu stosu zakrytego starsze odrzuty mogą zostać przetasowane, a wierzchni pozostaje na stole."
 
-#: games/krowa_support/client.rb:247
+#: games/krowa_support/client.rb:281
 msgid "Music"
 msgstr "Muzyka"
 
@@ -25544,7 +25584,7 @@ msgstr "Muzyka w Power Games jest teraz domyślnie wyłączona. Aby ją ponownie
 msgid "Music is now off by default. Press Shift+F7 to turn it on or off, and Shift+F5 or Shift+F6 to adjust its volume."
 msgstr "Muzyka jest teraz domyślnie wyłączona. Skrótem Shift+F7 włączysz ją lub wyłączysz, a klawiszami Shift+F5 i Shift+F6 zmienisz jej głośność."
 
-#: games/krowa_support/client.rb:248 lib/mania_pisania/client.rb:398
+#: games/krowa_support/client.rb:282 lib/mania_pisania/client.rb:398
 msgid "Music volume"
 msgstr "Głośność muzyki"
 
@@ -25568,11 +25608,11 @@ msgstr "Wycisz mikrofon"
 msgid "Mute or unmute the conference microphone"
 msgstr "Wycisz lub włącz mikrofon konferencji"
 
-#: games/krowa_support/client.rb:251
+#: games/krowa_support/client.rb:285
 msgid "My dictionary"
 msgstr "Własny słownik"
 
-#: games/krowa_support/client.rb:283
+#: games/krowa_support/client.rb:317
 msgid "My dictionary - select words to remove with Space"
 msgstr "Własny słownik — zaznacz spacją słowa do usunięcia"
 
@@ -25706,6 +25746,10 @@ msgstr "W Cribbage osobne dźwięki sygnalizują zdobycie punktów za zagranie, 
 msgid "New English, Czech, Spanish and Russian rulebooks for every game."
 msgstr "Przygotowano nowe zasady wszystkich gier po angielsku, czesku, hiszpańsku i rosyjsku."
 
+#: games/krowa_support/client.rb:214
+msgid "New Krowa variant"
+msgstr "Nowy tryb Krowy"
+
 #: lib/game_room_changelog.rb:591
 msgid "New Tic Tac Toe games randomly choose who starts. The starting player uses X."
 msgstr "W nowych partiach kółka i krzyżyka osoba rozpoczynająca jest losowana i gra krzyżykami."
@@ -25801,7 +25845,7 @@ msgstr "Powiadomienia o nowych stołach mają teraz osobny dźwięk o głośnoś
 msgid "New-table subscriptions are unavailable without access to server settings. Other settings can still be changed."
 msgstr "Subskrypcje nowych stołów są niedostępne bez dostępu do ustawień serwerowych. Pozostałe ustawienia możesz nadal zmieniać."
 
-#: games/krowa_support/client.rb:228
+#: games/krowa_support/client.rb:262
 msgid "Newest"
 msgstr "Najnowsze"
 
@@ -26146,11 +26190,11 @@ msgstr "Brak wyników dziennych"
 msgid "No deal has been played yet."
 msgstr "Nie rozegrano jeszcze żadnego rozdania."
 
-#: games/krowa_support/client.rb:350
+#: games/krowa_support/client.rb:384
 msgid "No definition in SJP."
 msgstr "Brak znaczenia w SJP."
 
-#: games/krowa_support/client.rb:348
+#: games/krowa_support/client.rb:382
 msgid "No definition was retrieved."
 msgstr "Nie pobrano znaczenia."
 
@@ -26210,7 +26254,7 @@ msgstr "Nie rozegrano jeszcze żadnej gry"
 msgid "No green light"
 msgstr "Brak zielonego światła"
 
-#: games/krowa_support/client.rb:210
+#: games/krowa_support/client.rb:244
 msgid "No guessed words"
 msgstr "Brak odgadniętych słów"
 
@@ -26389,7 +26433,7 @@ msgstr "Brak przejścia w tym kierunku."
 msgid "No pawns on the board."
 msgstr "Brak pionków na planszy."
 
-#: games/ludo.rb:177
+#: games/ludo.rb:190
 msgid "No pawns to display"
 msgstr "Brak pionków do wyświetlenia"
 
@@ -26810,7 +26854,7 @@ msgstr "Liczba od 1 do 100."
 msgid "Number from 1 to 999."
 msgstr "Liczba od 1 do 999."
 
-#: games/krowa.rb:180 games/krowa_support/client.rb:228
+#: games/krowa.rb:178 games/krowa_support/client.rb:262
 msgid "Number of attempts"
 msgstr "Liczba prób"
 
@@ -26834,7 +26878,7 @@ msgstr "Liczba kości"
 msgid "Number of groups"
 msgstr "Liczba grup"
 
-#: games/krowa.rb:176 games/krowa_support/client.rb:228
+#: games/krowa.rb:174 games/krowa_support/client.rb:262
 msgid "Number of letters"
 msgstr "Liczba liter"
 
@@ -27253,7 +27297,7 @@ msgstr "ELTEN przeszukał tylko część wiadomości. W tej części nie znalezi
 msgid "Only the application owner can review submissions."
 msgstr "Tylko właściciel aplikacji może rozpatrywać zgłoszenia."
 
-#: games/krowa.rb:371
+#: games/krowa.rb:367
 msgid "Only the host can do this."
 msgstr "Tylko gospodarz może to zrobić."
 
@@ -28707,11 +28751,11 @@ msgstr "Gracz %{player}: rozegrane %{played}, wygrane %{wins}, remisy %{draws}, 
 msgid "Player %{player}: tournament points %{points}, played %{played}, wins %{wins}, draws %{draws}, losses %{losses}"
 msgstr "Gracz %{player}: punkty turniejowe %{points}, mecze %{played}, wygrane %{wins}, remisy %{draws}, przegrane %{losses}"
 
-#: games/ludo.rb:329
+#: games/ludo.rb:342
 msgid "Player colours."
 msgstr "Kolory graczy."
 
-#: games/ludo.rb:329
+#: games/ludo.rb:342
 msgid "Player names."
 msgstr "Nazwy graczy."
 
@@ -30012,7 +30056,7 @@ msgstr "Publikacje i zapisy korzystają z osobnej aplikacji testowej na serwerze
 msgid "Publications, registrations and candidate match plans use the separate server test application. Invitations and results are not shared yet. No virtual players are available here."
 msgstr "Publikacje, zapisy i wstępne plany meczów korzystają z osobnej aplikacji testowej na serwerze. Zaproszenia i wyniki nie są jeszcze współdzielone. W tym trybie nie ma wirtualnych graczy."
 
-#: games/krowa_support/client.rb:521 lib/tournaments/local_test_dialogs.rb:181
+#: games/krowa_support/client.rb:555 lib/tournaments/local_test_dialogs.rb:181
 msgid "Publish"
 msgstr "Opublikuj"
 
@@ -30048,7 +30092,7 @@ msgstr "Opublikować wynik Wieży: %{rounds} ukończonych rund?"
 msgid "Publish the result for %{word}: %{attempts} attempts?"
 msgstr "Opublikować wynik: %{word}, prób: %{attempts}?"
 
-#: games/krowa_support/client.rb:394
+#: games/krowa_support/client.rb:428
 msgid "Publish the result for %{word}: %{attempts}?"
 msgstr "Opublikować wynik dla słowa „%{word}”: %{attempts}?"
 
@@ -30056,7 +30100,7 @@ msgstr "Opublikować wynik dla słowa „%{word}”: %{attempts}?"
 msgid "Publish tournament"
 msgstr "Opublikuj turniej"
 
-#: games/krowa_support/client.rb:521
+#: games/krowa_support/client.rb:555
 msgid "Publish without attempt list"
 msgstr "Opublikuj bez listy prób"
 
@@ -30064,11 +30108,11 @@ msgstr "Opublikuj bez listy prób"
 msgid "Publish your Daily Krowa result: %{attempts} attempts?"
 msgstr "Opublikować wynik dziennej krowy: %{attempts} prób?"
 
-#: games/krowa_support/client.rb:393
+#: games/krowa_support/client.rb:427
 msgid "Publish your Daily Krowa result: %{attempts}?"
 msgstr "Opublikować wynik Dziennej Krowy: %{attempts}?"
 
-#: games/krowa_support/client.rb:475
+#: games/krowa_support/client.rb:509
 msgid "Publish your Word Tower result? Completed rounds: %{rounds}."
 msgstr "Czy opublikować wynik Wieży Słów? Liczba ukończonych rund: %{rounds}."
 
@@ -30458,7 +30502,7 @@ msgstr "README"
 msgid "README now includes a detailed tournament guide in all interface languages, covering controls, formats, scoring, partners and organizer options. Thank you to guliwer for the idea and implementation of tournaments!"
 msgstr "README zawiera teraz szczegółowy opis turniejów we wszystkich językach interfejsu: obsługę, skróty, formaty rozgrywek, punktację, dobieranie partnerów i możliwości organizatora. Dziękujemy guliwerowi za pomysł i wdrożenie turniejów!"
 
-#: games/krowa.rb:171
+#: games/krowa.rb:172
 msgid "Race"
 msgstr "Wyścig"
 
@@ -30551,7 +30595,7 @@ msgstr "Podbij; łączna wpłata %{amount}"
 msgid "Raising an army"
 msgstr "Szkolenie i dowodzenie"
 
-#: games/krowa.rb:177
+#: games/krowa.rb:175
 msgid "Random"
 msgstr "Losowa"
 
@@ -30563,7 +30607,7 @@ msgstr ""
 msgid "Random Words challenges you to type words presented by the game one at a time. You can use a regular keyboard, Braille input or a mixed mode that changes the input method from word to word."
 msgstr ""
 
-#: games/krowa.rb:170
+#: games/krowa.rb:172
 msgid "Random word"
 msgstr "Losowe słowo"
 
@@ -30883,7 +30927,7 @@ msgstr "Dostajesz 7 piór i zostawiasz kartę na swoim polu. Kaczka, która na n
 msgid "Receiving new-table notifications no longer waits for disk writes, removing one source of temporary interface stalls. The occasional record of a handled table is saved in the background."
 msgstr "Odbiór powiadomień o nowych stołach nie czeka już na zapis na dysku, co usuwa jedną z przyczyn chwilowego przycinania interfejsu. Sporadyczny zapis informacji o obsłużonym stole odbywa się w tle."
 
-#: games/krowa_support/client.rb:170
+#: games/krowa_support/client.rb:172
 msgid "Receiving the private solution"
 msgstr "Odbieranie prywatnego rozwiązania"
 
@@ -31270,7 +31314,7 @@ msgstr "Usunąć uczestnika %{player}?"
 msgid "Remove question"
 msgstr "Usuń pytanie"
 
-#: games/krowa_support/client.rb:285
+#: games/krowa_support/client.rb:319
 msgid "Remove selected"
 msgstr "Usuń zaznaczone"
 
@@ -31282,7 +31326,7 @@ msgstr "Usuń wybranego uczestnika"
 msgid "Remove spin"
 msgstr "Wyłącz rotację"
 
-#: games/krowa_support/client.rb:300
+#: games/krowa_support/client.rb:334
 msgid "Remove the selected words from your dictionary?"
 msgstr "Usunąć zaznaczone słowa z własnego słownika?"
 
@@ -31342,7 +31386,7 @@ msgstr "Usunięto początkowy szelest ze standardowego dźwięku górnej piłki 
 msgid "Removed withdrawal from Cash Auction. The penalty applies after three consecutive auctions without a bid; any accepted bid resets the count, even if it loses."
 msgstr "Usunięto wycofywanie się z licytacji w Awanturze o kasę. Kara obowiązuje po trzech kolejnych licytacjach bez własnej oferty. Każda przyjęta oferta zeruje licznik, nawet jeśli przegrasz licytację."
 
-#: games/krowa_support/client.rb:303
+#: games/krowa_support/client.rb:337
 msgid "Removed words: %{words}."
 msgstr "Usunięto słowa: %{words}."
 
@@ -32174,7 +32218,7 @@ msgstr "Najpierw rzuć kośćmi"
 msgid "Roll the dice, set aside scoring dice and decide whether to bank your points or risk another roll."
 msgstr "Rzucaj kośćmi, odkładaj te dające punkty i zdecyduj, czy zapisać wynik, czy zaryzykować kolejny rzut."
 
-#: games/duck_racing_support/presentation.rb:209 games/ludo.rb:544
+#: games/duck_racing_support/presentation.rb:209 games/ludo.rb:558
 msgid "Roll the die"
 msgstr "Rzuć kością"
 
@@ -32242,7 +32286,7 @@ msgstr "Rzut, wybór pionka i zbijanie"
 msgid "Rolling, keeping and banking"
 msgstr "Rzucanie, odkładanie i zapis"
 
-#: games/ludo_two_gates.rb:53
+#: games/ludo_two_gates.rb:75
 msgid "Rolls that let a pawn leave its base"
 msgstr "Rzut pozwalający wyjść z bazy"
 
@@ -32370,7 +32414,7 @@ msgstr "Rozdano rundę %{round}. Rozdaje %{dealer}."
 msgid "Round %{round}."
 msgstr "Runda %{round}."
 
-#: games/krowa.rb:547
+#: games/krowa.rb:549
 msgid "Round %{round}. %{length} letters."
 msgstr "Runda %{round}. %{length} liter."
 
@@ -32840,7 +32884,7 @@ msgstr "Kanapka"
 msgid "Sarajevo Railway Station"
 msgstr "Dworzec w Sarajewie"
 
-#: games/krowa_support/client.rb:252 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_room_screens.rb:407 lib/mania_pisania/client.rb:401 lib/quiz_contributions/controller.rb:192 lib/quiz_contributions/views.rb:173
+#: games/krowa_support/client.rb:286 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_room_screens.rb:407 lib/mania_pisania/client.rb:401 lib/quiz_contributions/controller.rb:192 lib/quiz_contributions/views.rb:173
 msgid "Save"
 msgstr "Zapisz"
 
@@ -32965,7 +33009,7 @@ msgstr "Zapisany mecz %{match}, spotkanie %{leg}; wynik: %{result}"
 msgid "Saved match %{match}, leg %{leg}; winner: %{winner}"
 msgstr "Zapisany mecz %{match}, spotkanie %{leg}; zwycięzca: %{winner}"
 
-#: games/krowa_support/client.rb:367
+#: games/krowa_support/client.rb:401
 msgid "Saving Daily Krowa"
 msgstr "Zapisywanie Dziennej Krowy"
 
@@ -33254,7 +33298,7 @@ msgstr "Kombinacje punktujące z ostatniego rzutu: %{dice}"
 msgid "Scoring combinations in this implementation"
 msgstr "Układy punktujące w tej implementacji"
 
-#: games/krowa.rb:179
+#: games/krowa.rb:177
 msgid "Scoring criterion"
 msgstr "Kryterium wyniku"
 
@@ -33466,7 +33510,7 @@ msgstr "Wybierz co najmniej jedną kość do ponownego rzutu albo otwórz katego
 msgid "Select at least one person."
 msgstr "Zaznacz przynajmniej jedną osobę."
 
-#: games/krowa_support/client.rb:297
+#: games/krowa_support/client.rb:331
 msgid "Select at least one word."
 msgstr "Zaznacz co najmniej jedno słowo."
 
@@ -34935,7 +34979,7 @@ msgstr "Gra solo"
 msgid "Solo Word Tower"
 msgstr "Wieża Słów solo"
 
-#: games/krowa.rb:235
+#: games/krowa.rb:231
 msgid "Solo Word Tower is for exactly one player. Other people may observe."
 msgstr "W Wieżę Słów solo gra jedna osoba. Pozostałe osoby mogą obserwować."
 
@@ -34947,11 +34991,11 @@ msgstr "Ranking Wieży Słów solo"
 msgid "Solo practice"
 msgstr "Trening samodzielny"
 
-#: games/krowa_support/client.rb:319
+#: games/krowa_support/client.rb:353
 msgid "Solution"
 msgstr "Rozwiązanie"
 
-#: games/krowa.rb:615 games/krowa_support/client.rb:176
+#: games/krowa.rb:617 games/krowa_support/client.rb:178
 msgid "Solution: %{word}."
 msgstr "Rozwiązanie: %{word}."
 
@@ -35006,11 +35050,11 @@ msgstr "Tabletka nasenna"
 msgid "Sound %{position}"
 msgstr "Dźwięk %{position}"
 
-#: games/krowa_support/client.rb:249
+#: games/krowa_support/client.rb:283
 msgid "Sound effects"
 msgstr "Efekty dźwiękowe"
 
-#: games/krowa_support/client.rb:250
+#: games/krowa_support/client.rb:284
 msgid "Sound effects volume"
 msgstr "Głośność efektów"
 
@@ -36508,7 +36552,7 @@ msgstr "Członkowie drużyny mają wspólny dystans, przeszkody, ochronę i punk
 msgid "Teams"
 msgstr "Drużyny"
 
-#: games/base/options.rb:345
+#: games/base/options.rb:351
 msgid "Teams in seating order: %{teams}"
 msgstr "Drużyny według kolejności miejsc: %{teams}"
 
@@ -36936,7 +36980,7 @@ msgstr "Załącznik zawiera pytania w formatach TXT i JSON do sprawdzenia i reda
 msgid "The attachment exceeds 4 MB. Split the proposal into smaller drafts."
 msgstr "Załącznik przekracza 4 MB. Podziel propozycję na mniejsze szkice."
 
-#: games/krowa.rb:369
+#: games/krowa.rb:365
 msgid "The attempt is waiting to be checked."
 msgstr "Próba czeka na sprawdzenie."
 
@@ -37418,7 +37462,7 @@ msgstr "Opisujący naciska Enter, gdy wszyscy są gotowi. Po trzech sekundach pr
 msgid "The describing player presses Enter when everyone is ready. After three seconds, a sound starts the turn and reveals the card. Enter marks a correct guess; P skips. An opponent presses B for a violation. The next card appears immediately without restarting the clock. Guessers do not press anything. The deck is shuffled; no card repeats until exhaustion, and reshuffling avoids an immediate repeat."
 msgstr "Osoba opisująca naciska Enter, gdy wszyscy są gotowi. Po trzech sekundach dźwięk rozpoczyna turę i pojawia się karta. Enter zatwierdza odgadnięcie, P pomija kartę. Przeciwnik naciska B przy naruszeniu zasad. Następna karta pojawia się od razu, bez zerowania zegara. Zgadujący niczego nie naciskają. Zestaw jest tasowany; karty nie powtarzają się do jego wyczerpania, a ponowne tasowanie zapobiega natychmiastowej powtórce."
 
-#: games/cat_head_tail.rb:458 games/ludo.rb:366 games/yahtzee.rb:607 lib/game_surfaces/roll_and_score.rb:188
+#: games/cat_head_tail.rb:458 games/ludo.rb:379 games/yahtzee.rb:607 lib/game_surfaces/roll_and_score.rb:188
 msgid "The dice have not been rolled."
 msgstr "Kości nie zostały jeszcze rzucone."
 
@@ -37738,7 +37782,7 @@ msgstr ""
 msgid "The further ahead you are of the last duck, the longer you freeze. The distance includes complete laps and is checked when you freeze:"
 msgstr ""
 
-#: games/krowa_support/client.rb:203
+#: games/krowa_support/client.rb:237
 msgid "The gallery is available before the game starts and after it ends."
 msgstr "Galeria jest dostępna przed rozpoczęciem partii i po jej zakończeniu."
 
@@ -37833,7 +37877,7 @@ msgstr "Partia jest zakończona. Możesz nadal przeglądać planszę."
 msgid "The game includes the agreed international board list and a Polish board. Every board uses the same rules engine and differs only in names and presentation."
 msgstr "Gra zawiera uzgodnioną listę plansz międzynarodowych oraz planszę polską. Wszystkie korzystają z tych samych zasad, a różnią się nazwami i prezentacją."
 
-#: games/base.rb:652 games/ludo.rb:542 games/ninety_nine.rb:918 games/scientific_war.rb:849 games/uno.rb:1474
+#: games/base.rb:652 games/ludo.rb:556 games/ninety_nine.rb:918 games/scientific_war.rb:849 games/uno.rb:1474
 msgid "The game is finished."
 msgstr "Gra jest zakończona."
 
@@ -37848,7 +37892,7 @@ msgstr "Partia ma dwie fazy. W fazie darów otrzymujecie karty bezpłatnie. W fa
 msgid "The game reads out the words you need to type. Depending on the mode, it may also read entire sentences or ask you to recall words you heard earlier."
 msgstr ""
 
-#: games/base/options.rb:242
+#: games/base/options.rb:248
 msgid "The game settings are invalid."
 msgstr "Ustawienia gry są nieprawidłowe."
 
@@ -37954,7 +37998,7 @@ msgstr "Nie udało się otworzyć lub zapisać historii albo powtórki. Istniej�
 msgid "The host can save Race or Word Tower after the current word is ready and all submitted attempts have been checked. The local save includes the private solution and can be resumed with the same players in a new table. The table closes only after the save is verified. Daily Krowa and Random word cannot be saved for later."
 msgstr "Założyciel może zapisać Wyścig lub Wieżę Słów, gdy bieżące słowo jest gotowe i wszystkie zgłoszone próby zostały sprawdzone. Lokalny zapis zawiera także prywatne rozwiązanie i pozwala wznowić partię z tymi samymi graczami przy nowym stole. Stół zamyka się dopiero po sprawdzeniu zapisu. Dziennej Krowy i Losowego słowa nie można zapisać na później."
 
-#: games/krowa.rb:603
+#: games/krowa.rb:605
 msgid "The host changes the word. Race attempts and time start over."
 msgstr "Gospodarz zmienia słowo. Próby i czas wyścigu zaczynają się od nowa."
 
@@ -37997,11 +38041,11 @@ msgstr ""
 msgid "The inner roads"
 msgstr "Drogi wewnętrzne"
 
-#: games/base/options.rb:508
+#: games/base/options.rb:514
 msgid "The installed game content pack does not match the table."
 msgstr "Zainstalowany pakiet zawartości gry nie jest zgodny z pakietem stołu."
 
-#: games/base/options.rb:505
+#: games/base/options.rb:511
 msgid "The installed game content pack has a different version."
 msgstr "Zainstalowany pakiet zawartości gry ma inną wersję."
 
@@ -38891,7 +38935,7 @@ msgstr "Zapisane gry są uszkodzone lub niezgodne z tą wersją programu."
 msgid "The saved mission could not be read. Choose Restart mission to play from the beginning."
 msgstr "Nie udało się odczytać zapisu. Aby zagrać od początku, wybierz „Zacznij misję od początku”."
 
-#: games/krowa.rb:372
+#: games/krowa.rb:368
 msgid "The saved secret is unavailable. The game cannot check attempts until it is restored."
 msgstr "Zapisane rozwiązanie jest niedostępne. Gra nie może sprawdzać prób, dopóki nie zostanie przywrócone."
 
@@ -38976,7 +39020,7 @@ msgstr ""
 msgid "The second player's pieces are at the bottom."
 msgstr "Figury drugiego gracza są na dole."
 
-#: games/krowa.rb:373
+#: games/krowa.rb:369
 msgid "The secret could not be saved locally. The word has not been started; please try again."
 msgstr "Nie udało się zapisać rozwiązania na tym komputerze. Nowe słowo nie zostało rozpoczęte; spróbuj ponownie."
 
@@ -38999,14 +39043,14 @@ msgstr "Wybrane karty nie tworzą prawidłowej paczki."
 msgid "The selected category pool is not supported."
 msgstr "Wybrana pula kategorii nie jest obsługiwana."
 
-#: games/base/options.rb:502
+#: games/base/options.rb:508
 msgid "The selected content pack does not match the set and language."
 msgstr "Wybrany pakiet zawartości nie odpowiada zestawowi i językowi."
 
 msgid "The selected content pack is not compatible with this game."
 msgstr "Wybrany pakiet zawartości nie jest zgodny z tą grą."
 
-#: games/base/options.rb:489
+#: games/base/options.rb:495
 msgid "The selected content set is not compatible with this game."
 msgstr "Wybrany zestaw zawartości nie jest zgodny z tą grą."
 
@@ -39014,15 +39058,15 @@ msgstr "Wybrany zestaw zawartości nie jest zgodny z tą grą."
 msgid "The selected dice do not form a scoring combination."
 msgstr "Wybrane kości nie tworzą kombinacji punktującej."
 
-#: games/base/options.rb:500
+#: games/base/options.rb:506
 msgid "The selected game content pack is not installed."
 msgstr "Wybrany pakiet zawartości gry nie jest zainstalowany."
 
-#: games/base/options.rb:487
+#: games/base/options.rb:493
 msgid "The selected game content set is not installed."
 msgstr "Wybrany zestaw zawartości gry nie jest zainstalowany."
 
-#: games/base/options.rb:497
+#: games/base/options.rb:503
 msgid "The selected language is not available for this content set."
 msgstr "Wybrany język nie jest dostępny dla tego zestawu zawartości."
 
@@ -39066,7 +39110,7 @@ msgstr "Trwa ulepszanie zaznaczonej jednostki."
 msgid "The selected word dictionary is missing or damaged."
 msgstr "Wybrany słownik wyrazów jest niedostępny lub uszkodzony."
 
-#: games/base/options.rb:271
+#: games/base/options.rb:277
 msgid "The selection for %{option} contains an unavailable choice."
 msgstr "W ustawieniu „%{option}” wybrano niedostępną opcję."
 
@@ -40072,14 +40116,14 @@ msgstr "Rzecz"
 msgid "Think of answers that fit the chosen letter and categories."
 msgstr "Wymyślaj odpowiedzi pasujące do wylosowanej litery i kategorii."
 
-#: games/base/options.rb:283
+#: games/base/options.rb:289
 msgid "Thinking time"
 msgstr "Czas na ruch"
 
 msgid "Thinking time defaults to zero, meaning unlimited. At its expiry draw one tile and pass, without playing it. If you already drew, drawing is forbidden or the boneyard is empty, only pass. Drawing does not restart the clock. The timer is not automatically read aloud."
 msgstr "Czas na ruch domyślnie wynosi zero, czyli bez limitu. Po jego upływie gracz dobiera jedną kostkę i traci turę, bez możliwości jej zagrania. Jeżeli już dobierał, dobieranie jest zabronione albo stos jest pusty, następuje sam koniec tury. Dobieranie nie odnawia czasu. Odliczanie nie jest samoczynnie odczytywane."
 
-#: games/base/options.rb:282
+#: games/base/options.rb:288
 msgid "Thinking time in seconds; zero means no limit"
 msgstr "Czas na ruch w sekundach; zero oznacza brak limitu"
 
@@ -40136,7 +40180,7 @@ msgstr "Czas na ruch musi wynosić od 0 do 300 sekund."
 msgid "Thinking time must be from 0 to 600 seconds."
 msgstr "Czas na ruch musi wynosić od 0 do 600 sekund."
 
-#: games/base/options.rb:291
+#: games/base/options.rb:297
 msgid "Thinking time must be zero or from %{minimum} to %{maximum} seconds."
 msgstr "Czas na ruch musi wynosić zero lub od %{minimum} do %{maximum} sekund."
 
@@ -40529,7 +40573,7 @@ msgstr "Do tego ruchu potrzebujesz wyniku %{die}, a na pozostałych kościach ma
 msgid "This move would leave your king in check."
 msgstr "Ten ruch pozostawiłby Twojego króla pod szachem."
 
-#: games/krowa.rb:368
+#: games/krowa.rb:364
 msgid "This noun is not in the dictionary."
 msgstr "Nie ma tego rzeczownika w słowniku."
 
@@ -40555,7 +40599,7 @@ msgstr "Ta osoba nie może zastąpić wybranego gracza."
 msgid "This partner invitation is still pending."
 msgstr "To zaproszenie do pary nadal oczekuje na odpowiedź."
 
-#: games/ludo.rb:251
+#: games/ludo.rb:264
 msgid "This pawn cannot move after the current roll."
 msgstr "Tego pionka nie można przesunąć po obecnym rzucie."
 
@@ -40689,7 +40733,7 @@ msgstr "Ten stół jest pełny."
 msgid "This table is no longer available."
 msgstr "Ten stół nie jest już dostępny."
 
-#: games/base/options.rb:347
+#: games/base/options.rb:353
 msgid "This table uses fixed rules with no configurable additions."
 msgstr "Ten stół korzysta ze stałych zasad, bez dodatkowych ustawień."
 
@@ -40756,7 +40800,7 @@ msgstr "Ta wartość jest niedozwolona."
 msgid "This variant deals five private cards and has no community cards. The first betting round is followed by one exchange phase, a second betting round and showdown. Keep all five or exchange up to three selected cards. Allow exchanging all five cards is off by default; enabling it raises the exchange limit to five, not the number of exchange phases. Folded players do not exchange; all-in players still do."
 msgstr "Ten wariant rozdaje pięć prywatnych kart, bez kart wspólnych. Po pierwszej licytacji następuje jedna wymiana, druga licytacja i odkrycie. Możesz zachować wszystkie karty albo wymienić najwyżej trzy zaznaczone. Wymiana wszystkich pięciu jest domyślnie wyłączona; włączenie podnosi limit wymienianych kart do pięciu, nie liczbę wymian. Gracze, którzy spasowali, nie wymieniają; gracze all-in nadal mogą."
 
-#: games/krowa.rb:236
+#: games/krowa.rb:232
 msgid "This variant is for exactly one player. Other people may only observe Random word."
 msgstr "Ten wariant jest przeznaczony dokładnie dla jednego gracza. Pozostałe osoby mogą tylko obserwować Losowe słowo."
 
@@ -40764,7 +40808,7 @@ msgstr "Ten wariant jest przeznaczony dokładnie dla jednego gracza. Pozostałe 
 msgid "This variant requires %{count} players."
 msgstr "Ta odmiana wymaga %{count} graczy."
 
-#: games/krowa.rb:241
+#: games/krowa.rb:237
 msgid "This variant requires %{minimum} to %{maximum} players."
 msgstr "Ten wariant wymaga od %{minimum} do %{maximum} graczy."
 
@@ -40785,7 +40829,7 @@ msgstr "Ta wersja używa klasycznych szachów bez opcjonalnych wariantów."
 msgid "This version uses the classic 8 by 8 rules without additional variants."
 msgstr "Ta wersja używa klasycznych zasad 8 na 8 bez dodatkowych wariantów."
 
-#: games/krowa.rb:369
+#: games/krowa.rb:365
 msgid "This word has already been tried."
 msgstr "To słowo już było."
 
@@ -40828,7 +40872,7 @@ msgstr "Trzy kolejne szóstki kończą kolejkę"
 msgid "Three consecutive sixes lose the turn is on by default. The third six ends your turn without a move for that roll. Moves made after the first two sixes stay on the board: they are not undone."
 msgstr "Trzy kolejne szóstki domyślnie powodują utratę tury. Po trzeciej szóstce nie wykonujesz już ruchu z tego rzutu. Ruchy wykonane po dwóch wcześniejszych szóstkach pozostają na planszy; program ich nie cofa."
 
-#: games/ludo.rb:709
+#: games/ludo.rb:726
 msgid "Three consecutive sixes; %{player}'s turn ends."
 msgstr "Trzy kolejne szóstki; kolejka gracza %{player} kończy się."
 
@@ -41732,7 +41776,7 @@ msgstr ""
 msgid "Try all the positions, then press Enter or Space to start your own attempt. Five targets appear in turn, with three seconds to answer each."
 msgstr ""
 
-#: games/krowa_support/client.rb:459
+#: games/krowa_support/client.rb:493
 msgid "Try publishing the Word Tower score again?"
 msgstr "Czy ponowić próbę publikacji wyniku Wieży Słów?"
 
@@ -41788,7 +41832,7 @@ msgstr "Zamieniaj pionki przeciwnika na swoje"
 msgid "Turn-time settings are now consistent across UNO, Makao, Domino, Mexican Train, Rummy, Scrabble, 99 and Poker. The limit is off by default. Timeouts follow each game's rules and never choose and play a card for you."
 msgstr "Ujednolicono ustawienie czasu na ruch w UNO, Makao, Domino, Mexican Train, Rummy, Scrabble, 99 i Pokerze. Limit jest domyślnie wyłączony. Skutki przekroczenia czasu zależą od zasad gry; program nie wybiera i nie zagrywa za Ciebie karty."
 
-#: games/ludo.rb:211 games/ludo.rb:354 games/ludo.rb:508
+#: games/ludo.rb:224 games/ludo.rb:367 games/ludo.rb:522
 msgid "Turn: %{player}."
 msgstr "Ruch: %{player}."
 
@@ -43152,7 +43196,7 @@ msgstr "UWAGA: to wyłącznie lokalna próba, a nie zatwierdzenie przez serwer. 
 msgid "WPM counts correctly entered words and their typing time. Listening before the first key of a word is excluded. Solo source-text progress is also remembered locally when you finish or leave; you can reset it in Local texts and progress."
 msgstr ""
 
-#: games/krowa.rb:370
+#: games/krowa.rb:366
 msgid "Wait for the round to start."
 msgstr "Poczekaj na rozpoczęcie rundy."
 
@@ -43206,7 +43250,7 @@ msgstr "%{player} podejmuje decyzję o zakupie."
 msgid "Waiting for %{player} to roll."
 msgstr "Oczekiwanie na rzut gracza %{player}."
 
-#: games/ludo.rb:546
+#: games/ludo.rb:560
 msgid "Waiting for a move: %{player}"
 msgstr "Oczekiwanie na ruch: %{player}"
 
@@ -43397,7 +43441,7 @@ msgstr "Oczekiwanie, aż gracze zakończą odpowiadanie."
 msgid "Waiting for the point to be saved."
 msgstr "Oczekiwanie na zapis punktu."
 
-#: games/krowa_support/client.rb:121
+#: games/krowa_support/client.rb:122
 msgid "Waiting for the private solution."
 msgstr "Oczekiwanie na prywatne przesłanie rozwiązania."
 
@@ -44235,6 +44279,14 @@ msgstr "Słowo"
 msgid "Word Tower"
 msgstr "Wieża Słów"
 
+#: games/krowa.rb:171
+msgid "Word Tower - solo play"
+msgstr "Wieża Słów - gra solo"
+
+#: games/krowa.rb:171
+msgid "Word Tower - team play"
+msgstr "Wieża Słów - gra zespołowa"
+
 #: games/krowa_support/presentation.rb:157
 msgid "Word Tower ended. Completed rounds: %{count}."
 msgstr "Wieża zakończona. Ukończone rundy: %{count}."
@@ -44275,7 +44327,7 @@ msgstr "Słowo przyjęte."
 msgid "Word board"
 msgstr "Plansza słów"
 
-#: games/krowa_support/client.rb:316 games/krowa_support/leaderboards.rb:360 games/krowa_support/presentation.rb:62 games/krowa_support/presentation.rb:64
+#: games/krowa_support/client.rb:350 games/krowa_support/leaderboards.rb:360 games/krowa_support/presentation.rb:62 games/krowa_support/presentation.rb:64
 msgid "Word definition"
 msgstr "Znaczenie słowa"
 
@@ -44401,7 +44453,7 @@ msgstr "Błędna odpowiedź 3"
 msgid "Wrong ball first."
 msgstr "Najpierw trafiono niewłaściwą bilę."
 
-#: games/krowa.rb:368
+#: games/krowa.rb:364
 msgid "Wrong number of letters."
 msgstr "Zła liczba liter."
 
@@ -44685,6 +44737,10 @@ msgstr "Możesz ograniczyć widget i powiadomienia o nowych stołach do swoich k
 #: lib/game_room_changelog.rb:249
 msgid "You can now choose Game Room's interface language independently of ELTEN in Settings > Language. Choose your main language and additional languages to use when a translation is missing. Restart ELTEN after saving the change."
 msgstr "W Ustawieniach → Język można teraz wybrać język interfejsu Game Roomu niezależnie od ELTEN-a. Wybierz język główny i dodatkowe języki używane przy brakujących tłumaczeniach. Po zapisaniu zmiany uruchom ponownie ELTEN-a."
+
+#: games/krowa_support/client.rb:233
+msgid "You can now choose solo or team play for Word Tower when creating a table. In both modes, the number of attempts depends on the word length. In solo play, you can publish a new personal best even when you save an unfinished game. See the Krowa rules for details."
+msgstr "Przy tworzeniu stołu możesz teraz wybrać grę solo lub zespołową w Wieży Słów. W obu trybach liczba prób zależy od długości słowa. W grze solo możesz opublikować nowy rekord także przy zapisywaniu niedokończonej partii. Szczegóły znajdziesz w zasadach Krowy."
 
 #: lib/game_room_changelog.rb:506
 msgid "You can now follow more Duck Racing challenges without taking part. Spectators and racers outside the challenge hear the relevant public actions or final results, without readiness prompts or countdown sounds meant for the participants."
@@ -45325,7 +45381,7 @@ msgstr ""
 msgid "You receive two private cards; press D to hear them. Five shared cards will appear during the hand. Use any combination of your cards and the shared cards to make the best five-card hand: both private cards, one, or neither."
 msgstr ""
 
-#: games/ludo.rb:554
+#: games/ludo.rb:568
 msgid "You rolled %{value}. Choose a pawn to move"
 msgstr "Wyrzuciłeś %{value}. Wybierz pionek do ruchu"
 
@@ -45584,7 +45640,7 @@ msgstr "Twoje kości: %{dice}."
 msgid "Your dice: %{dice}. %{hand}."
 msgstr "Twoje kości: %{dice}. %{hand}."
 
-#: games/krowa_support/client.rb:278
+#: games/krowa_support/client.rb:312
 msgid "Your dictionary is empty."
 msgstr "Własny słownik jest pusty."
 
@@ -45822,7 +45878,7 @@ msgstr "Twój partner: %{player}"
 msgid "Your partnership with %{player} in %{name} has ended."
 msgstr "Twoja para z %{player} w turnieju %{name} została rozwiązana."
 
-#: games/ludo.rb:425
+#: games/ludo.rb:438
 msgid "Your pawns"
 msgstr "Twoje pionki"
 
@@ -46232,7 +46288,7 @@ msgstr "odpowiadanie"
 msgid "ante %{ante}"
 msgstr "wpisowe %{ante}"
 
-#: games/ludo_two_gates.rb:56
+#: games/ludo_two_gates.rb:78
 msgid "any roll"
 msgstr "dowolny rzut"
 
@@ -46293,11 +46349,11 @@ msgstr "bankrut"
 msgid "bar"
 msgstr "banda"
 
-#: games/ludo.rb:1007
+#: games/ludo.rb:1045
 msgid "base"
 msgstr "baza"
 
-#: games/ludo_two_gates.rb:83
+#: games/ludo_two_gates.rb:105
 msgid "base %{gate}"
 msgstr "baza %{gate}"
 
@@ -46366,7 +46422,7 @@ msgstr "zablokowana"
 msgid "blocked on both sides"
 msgstr "zablokowany z obu stron"
 
-#: games/ludo.rb:457 games/uno.rb:46
+#: games/ludo.rb:470 games/uno.rb:46
 msgid "blue"
 msgstr "niebieski"
 
@@ -46398,7 +46454,7 @@ msgstr "dziób"
 msgid "brown group"
 msgstr "grupa brązowa"
 
-#: games/ludo.rb:341
+#: games/ludo.rb:354
 msgid "browse all pawns"
 msgstr "przeglądaj wszystkie pionki"
 
@@ -46454,7 +46510,7 @@ msgstr "przeglądaj swoje posiadłości"
 msgid "browse your library"
 msgstr "pozwala przeglądać Twoją bibliotekę"
 
-#: games/ludo.rb:424
+#: games/ludo.rb:437
 msgid "browse your pawns"
 msgstr "przeglądaj swoje pionki"
 
@@ -46474,11 +46530,11 @@ msgstr "zgłoszenie naruszenia brzęczykiem"
 msgid "buzzer"
 msgstr "brzęczyk"
 
-#: games/krowa.rb:248
+#: games/krowa.rb:244
 msgid "by number of attempts"
 msgstr "na liczbę prób"
 
-#: games/krowa.rb:248
+#: games/krowa.rb:244
 msgid "by time"
 msgstr "na czas"
 
@@ -46589,11 +46645,11 @@ msgstr "wybiera kategorię"
 msgid "claim bingo"
 msgstr "zgłoś bingo"
 
-#: games/ludo_two_gates.rb:27
+#: games/ludo_two_gates.rb:45
 msgid "classic rules; eight pawns per player"
 msgstr "klasyczne zasady; osiem pionków dla każdego gracza"
 
-#: games/ludo.rb:86
+#: games/ludo.rb:99
 msgid "classic rules; four pawns per player"
 msgstr "klasyczne zasady; cztery pionki dla każdego gracza"
 
@@ -46667,7 +46723,7 @@ msgstr "konflikt"
 msgid "conflict; no further submission"
 msgstr "konflikt; bez ponownego wysyłania"
 
-#: games/base/options.rb:519
+#: games/base/options.rb:525
 msgid "content: %{title}; language: %{language}"
 msgstr "zawartość: %{title}; język: %{language}"
 
@@ -46694,11 +46750,11 @@ msgstr "korony"
 msgid "custom category pool"
 msgstr "własna pula kategorii"
 
-#: games/ludo_two_gates.rb:27
+#: games/ludo_two_gates.rb:45
 msgid "custom rules; eight pawns per player"
 msgstr "własne zasady; osiem pionków na gracza"
 
-#: games/ludo.rb:86
+#: games/ludo.rb:99
 msgid "custom rules; four pawns per player"
 msgstr "własne zasady; cztery pionki na gracza"
 
@@ -46899,7 +46955,7 @@ msgstr "wykrzyknik"
 msgid "fan"
 msgstr "fan"
 
-#: games/ludo.rb:1008
+#: games/ludo.rb:1046
 msgid "finish"
 msgstr "meta"
 
@@ -46954,19 +47010,19 @@ msgstr "cztery narożniki"
 msgid "four of a kind"
 msgstr "kareta"
 
-#: games/ludo.rb:529
+#: games/ludo.rb:543
 msgid "from home lane %{position}"
 msgstr "z pola domowego %{position}"
 
-#: games/ludo.rb:527
+#: games/ludo.rb:541
 msgid "from the base"
 msgstr "z bazy"
 
-#: games/ludo.rb:528
+#: games/ludo.rb:542
 msgid "from the finish"
 msgstr "z mety"
 
-#: games/ludo.rb:530
+#: games/ludo.rb:544
 msgid "from track %{position}"
 msgstr "z toru %{position}"
 
@@ -47030,7 +47086,7 @@ msgstr "grupa szara"
 msgid "greater-than sign"
 msgstr "znak większości"
 
-#: games/ludo.rb:457 games/uno.rb:46
+#: games/ludo.rb:470 games/uno.rb:46
 msgid "green"
 msgstr "zielony"
 
@@ -47090,11 +47146,11 @@ msgstr "trafiony"
 msgid "home lane"
 msgstr "droga do mety"
 
-#: games/ludo_two_gates.rb:86
+#: games/ludo_two_gates.rb:108
 msgid "home lane %{gate}, square %{position} of %{total}"
 msgstr "dom %{gate}, pole %{position} z %{total}"
 
-#: games/ludo.rb:1010
+#: games/ludo.rb:1048
 msgid "home lane %{position} of %{total}"
 msgstr "droga do mety, pole %{position} z %{total}"
 
@@ -47453,7 +47509,7 @@ msgstr "jedna linia"
 msgid "one pair"
 msgstr "para"
 
-#: games/ludo_two_gates.rb:55
+#: games/ludo_two_gates.rb:77
 msgid "only 6"
 msgstr "tylko szóstka"
 
@@ -47495,7 +47551,7 @@ msgstr "orkowi robotnicy"
 msgid "out"
 msgstr "odpada"
 
-#: games/ludo.rb:359 games/ludo.rb:599
+#: games/ludo.rb:372 games/ludo.rb:616
 msgid "out of the game"
 msgstr "poza grą"
 
@@ -47695,7 +47751,7 @@ msgstr "kolej"
 msgid "raise"
 msgstr "podbij"
 
-#: games/krowa.rb:247
+#: games/krowa.rb:243
 msgid "random length"
 msgstr "losowa długość"
 
@@ -47715,7 +47771,7 @@ msgstr "odczytaj aktywnych i pasujących graczy"
 msgid "read active shields and invisible ball"
 msgstr "odczytaj działające tarcze i niewidzialność piłki"
 
-#: games/ludo.rb:334
+#: games/ludo.rb:347
 msgid "read all players' pawn positions"
 msgstr "odczytaj pozycje pionków wszystkich graczy"
 
@@ -47739,7 +47795,7 @@ msgstr "odczytaj dora i swój stan Riichi"
 msgid "read dummy's hand"
 msgstr "odczytaj rękę dziadka"
 
-#: games/ludo_two_gates.rb:41
+#: games/ludo_two_gates.rb:59
 msgid "read every player's gates"
 msgstr "odczytaj bramy wszystkich graczy"
 
@@ -47767,7 +47823,7 @@ msgstr "odczytaj czas trwania rundy"
 msgid "read how many cards each player owns"
 msgstr "odczytaj, ile kart ma każdy gracz"
 
-#: games/ludo.rb:357
+#: games/ludo.rb:370
 msgid "read how many pawns each player has at the finish"
 msgstr "odczytaj liczbę pionków każdego gracza na mecie"
 
@@ -47783,7 +47839,7 @@ msgstr "odczytaj stosy innych graczy"
 msgid "read player positions"
 msgstr "odczytaj pozycje graczy"
 
-#: games/ludo.rb:326
+#: games/ludo.rb:339
 msgid "read players' colours"
 msgstr "odczytaj kolory graczy"
 
@@ -47791,7 +47847,7 @@ msgstr "odczytaj kolory graczy"
 msgid "read points and sets"
 msgstr "odczyt punktów i setów"
 
-#: games/ludo.rb:319
+#: games/ludo.rb:332
 msgid "read positions: %{player}"
 msgstr "odczytaj pozycje: %{player}"
 
@@ -47955,7 +48011,7 @@ msgstr "odczytaj liczbę kamieni pozostałych w murze"
 msgid "read the observed player's paddle position"
 msgstr "odczytaj pozycję rakietki obserwowanego gracza"
 
-#: games/ludo.rb:334
+#: games/ludo.rb:347
 msgid "read the opponents' pawn positions"
 msgstr "odczytaj pozycje pionków przeciwników"
 
@@ -48143,7 +48199,7 @@ msgstr "odczytaj swoje wyłożone układy"
 msgid "read your fleet"
 msgstr "odczytaj stan swojej floty"
 
-#: games/ludo_two_gates.rb:41
+#: games/ludo_two_gates.rb:59
 msgid "read your gates"
 msgstr "odczytaj swoje bramy"
 
@@ -48175,7 +48231,7 @@ msgstr "odczytaj swój dystans, przeszkody i zabezpieczenia"
 msgid "read your paddle position"
 msgstr "odczytaj pozycję swojej rakietki"
 
-#: games/ludo.rb:419
+#: games/ludo.rb:432
 msgid "read your pawn positions"
 msgstr "odczytaj pozycje swoich pionków"
 
@@ -48231,7 +48287,7 @@ msgstr "otrzymaj %{amount}"
 msgid "receive %{property}"
 msgstr "otrzymaj %{property}"
 
-#: games/ludo.rb:457 games/uno.rb:46
+#: games/ludo.rb:470 games/uno.rb:46
 msgid "red"
 msgstr "czerwony"
 
@@ -48522,7 +48578,7 @@ msgstr "zatopiony"
 msgid "surrendered"
 msgstr "poddano"
 
-#: games/ludo.rb:328
+#: games/ludo.rb:341
 msgid "switch between player names and colours"
 msgstr "przełącz nazwy graczy i kolory"
 
@@ -48618,19 +48674,19 @@ msgstr "do %{score} punktów"
 msgid "to %{score} points; %{variants}"
 msgstr "do %{score} punktów; %{variants}"
 
-#: games/ludo.rb:536
+#: games/ludo.rb:550
 msgid "to home lane %{position}"
 msgstr "na pole domowe %{position}"
 
-#: games/ludo.rb:534
+#: games/ludo.rb:548
 msgid "to the base"
 msgstr "do bazy"
 
-#: games/ludo.rb:535
+#: games/ludo.rb:549
 msgid "to the finish"
 msgstr "na metę"
 
-#: games/ludo.rb:537
+#: games/ludo.rb:551
 msgid "to track %{position}"
 msgstr "na tor %{position}"
 
@@ -48652,7 +48708,7 @@ msgstr "górna banda"
 msgid "track"
 msgstr "tor"
 
-#: games/ludo.rb:1016
+#: games/ludo.rb:1054
 msgid "track %{position}"
 msgstr "tor %{position}"
 
@@ -48914,7 +48970,7 @@ msgstr "pisze"
 msgid "yakuman"
 msgstr "yakuman"
 
-#: games/ludo.rb:457 games/uno.rb:46
+#: games/ludo.rb:470 games/uno.rb:46
 msgid "yellow"
 msgstr "żółty"
 

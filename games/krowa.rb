@@ -51,7 +51,7 @@ module GameRoomGames
     def notification_option_keys(options)
       case options["variant"]
       when "random", "race" then %w[variant length]
-      when "tower", "tower_solo" then %w[variant tower_mode]
+      when "tower" then %w[variant tower_mode]
       else %w[variant]
       end
     end
@@ -59,7 +59,7 @@ module GameRoomGames
       options = normalize_options(options) if %w[tower tower_solo].include?(options["variant"])
       length = notification_choice(options, "length") if notification_option_keys(options).include?("length")
       length = options["length"].to_i.zero? ? _("random word length") : (_("%{count} letters") % {count: options["length"]}) if length
-      [notification_choice(options, "variant"), notification_choice(options, "tower_mode"), length].compact.join(", ")
+      [notification_choice(options, "variant"), length].compact.join(", ")
     end
     def controller_change_phase_error(_replay)
       _("The current game contains private data that cannot be transferred at this stage.")
@@ -167,12 +167,10 @@ module GameRoomGames
     def option_definitions
       [
         choice("variant", _("Krowa variant"), "daily", [
-          ["daily", _("Daily Krowa")], ["random", _("Random word")],
-          ["race", _("Race")], ["tower", _("Word Tower")]
+          ["daily", _("Daily Krowa")],
+          ["tower_solo", _("Word Tower - solo play")], ["tower", _("Word Tower - team play")],
+          ["random", _("Random word")], ["race", _("Race")]
         ]),
-        choice("tower_mode", _("Word Tower mode"), "team", [
-          ["team", _("Play as a team")], ["solo", _("Play solo")]
-        ], visible_if: {"variant" => "tower"}),
         choice("length", _("Number of letters"), 0,
           [[0, _("Random")]] + (3..13).map { |size| [size, size.to_s] },
           visible_if: ->(options) { %w[random race].include?(options["variant"]) }),
@@ -187,6 +185,8 @@ module GameRoomGames
       limits.fetch(length.to_i)
     end
 
+    def tower?(state); %w[tower tower_solo].include?(state[:options]["variant"]); end
+
     def save_game_error(replay)
       variant = replay.state.to_h.dig(:options, "variant").to_s
       return _("Saving is available only in Race and Word Tower.") if %w[daily random].include?(variant)
@@ -200,9 +200,7 @@ module GameRoomGames
     end
 
     def normalize_options(values)
-      values = values.merge("variant" => "tower", "tower_mode" => "solo") if option_source_value(values, "variant") == "tower_solo"
-      super(values).tap do |options|
-        options.delete("tower_mode") unless options["variant"] == "tower"
+      super(legacy_tower_options(values)).tap do |options|
         day = values.to_h["__daily_day"]
         options["__daily_day"] = day if options["variant"] == "daily" && /\A\d{4}-\d{2}-\d{2}\z/.match?(day.to_s)
         assignment = values.to_h["__daily_assignment"]
@@ -213,9 +211,7 @@ module GameRoomGames
     end
 
     def remembered_table_creation_options(values)
-      return super unless option_source_value(values, "variant") == "tower_solo"
-
-      super(values.merge("variant" => "tower", "tower_mode" => "solo"))
+      super(legacy_tower_options(values))
     end
 
     def new_game_options(values)
@@ -248,8 +244,8 @@ module GameRoomGames
       score = options["race_scoring"] == "time" ? _("by time") : _("by number of attempts")
       return _("%{variant}; 3 to 9 letters") % {variant: label} if options["variant"] == "daily"
       return _("%{variant}; 3 to 8 letters; attempt limit depends on word length") % {
-        variant: notification_variant(options)
-      } if options["variant"] == "tower"
+        variant: label
+      } if %w[tower tower_solo].include?(options["variant"])
       options["variant"] == "race" ? "#{label}; #{length}; #{score}" : "#{label}; #{length}"
     end
 
@@ -388,12 +384,18 @@ module GameRoomGames
       [GameSurfaces::Command.new(id: "krowa_gallery", label: _("Krowa gallery"))]
     end
 
-    def tower?(state); state[:options]["variant"] == "tower"; end
+    def legacy_tower_options(values)
+      return values unless option_source_value(values, "variant") == "tower" && solo_tower?(values)
+
+      values.merge("variant" => "tower_solo")
+    end
+
     def single_player_mode?(options)
       %w[daily random].include?(options["variant"]) || solo_tower?(options)
     end
     def solo_tower?(options)
-      options["variant"] == "tower_solo" || (options["variant"] == "tower" && options["tower_mode"] == "solo")
+      variant = option_source_value(options, "variant")
+      variant == "tower_solo" || (variant == "tower" && option_source_value(options, "tower_mode") == "solo")
     end
     def owner?(state, actor); same_user?(state[:players].first, actor); end
     def user_vocabulary_allowed?(state)
@@ -448,7 +450,7 @@ module GameRoomGames
       return :wrong_length if word.length != state[:length]
       # Only the already recorded attempt may use the retired list. Do not
       # add its word to the live vocabulary or expose the private answer.
-      historical = archived && %w[race tower].include?(state[:options]["variant"]) &&
+      historical = archived && (state[:options]["variant"] == "race" || tower?(state)) &&
         @bank.normalize(word) == word && @bank.historical?(word)
       return :unknown_noun unless historical || known_word?(state, word) || extra.include?(word)
       return :duplicate if attempts_for(state, player).any? { |item| item[:word] == word }

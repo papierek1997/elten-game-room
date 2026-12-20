@@ -65,11 +65,12 @@ check.call("Ludo player digits, last roll author and spatial ordering") do
   assert(digits[0].message.start_with?("Bob:") && digits[1].message.start_with?("Carol:") && digits[2].message.start_with?("Alice:"), "viewer-relative seating")
   observed = game.custom_game_shortcuts(replay, "Visitor").find { |s| s.key == "1" }
   assert(observed.message.start_with?("Alice:"), "spectator starts from first seat")
-  state[:pawns] = [[4, 2, -1, 57], [42, -1, -1, -1], [-1, -1, -1, -1]]
+  state[:pawns] = [[4, 2, game.class::LAP_LENGTH, 57], [42, -1, -1, -1], [-1, -1, -1, -1]]
   labels = game.send(:all_pawn_browse_choices, state).map(&:label)
   assert(labels.first(3) == ["Alice, track 3", "Bob, track 4", "Alice, track 5"],
     "sort the shared track across players, without pawn numbers")
-  assert(labels.length == 12, "base/home/finished pawns lost")
+  assert(labels.drop(3) == ["Alice, home lane 1 of 6", "Bob, base, 3 pawns", "Carol, base, 4 pawns", "Alice, finish"],
+    "grouped bases, private lanes or finished pawns lost: #{labels.inspect}")
 end
 
 check.call("Yahtzee concise dice and numerical category bonus") do

@@ -131,7 +131,7 @@
       },
       "paragraphs": [
         {
-          "pl": "Przy tworzeniu stołu wybierz wariant „Wieża Słów”, a potem przejdź Tabem do pola „Tryb Wieży Słów”. Wybierz „Gra solo”, by odgadywać słowa samodzielnie, lub „Gra zespołowa”, by grać na zmianę z innymi. Każde odgadnięte słowo rozpoczyna kolejną rundę. W obu trybach słowa mają od 3 do 8 liter, a limit prób zależy od długości słowa:"
+          "pl": "Przy tworzeniu stołu wybierz „Wieża Słów - gra solo”, by odgadywać słowa samodzielnie, lub „Wieża Słów - gra zespołowa”, by grać na zmianę z innymi. Każde odgadnięte słowo rozpoczyna kolejną rundę. W obu trybach słowa mają od 3 do 8 liter, a limit prób zależy od długości słowa:"
         },
         {
           "pl": "- 3 litery: 10 prób."
@@ -161,7 +161,7 @@
           "pl": "Jeśli gra, którą zapiszesz lub ukończysz ma więcej rozegranych rund, niż Twój najlepszy wynik, w trybie solo zostanie Ci zadane pytanie, czy chcesz opublikować ją w rankingu. Możesz się zgodzić na publikację z listą prób lub bez niej a także nie zgodzić, ale niezgoda spowoduje, że nawet jeśli gra nie została ukończona, to jej wyniku nie będziesz mógł opublikować później, nawet po jej zakończeniu. Jeśli zapiszesz w rankingu nieukończoną grę, na liście będzie o tym stosowna informacja."
         },
         {
-          "pl": "Pomysłodawcą Wieży Słów solo jest Peterman."
+          "pl": "Pomysłodawcą Wieży Słów solo oraz zmian w balansie jest Peterman."
         }
       ]
     },
@@ -238,7 +238,6 @@
   ],
   "option_chapters": {
     "variant": "variants",
-    "tower_mode": "tower",
     "length": "variants",
     "race_scoring": "race"
   }

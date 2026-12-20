@@ -345,15 +345,18 @@ Stáhnout ji můžete i později v nabídce Nastavení → Zvuky tlačítkem „
 hudbu do her“. Po stažení se tlačítko změní na „Odstranit staženou hudbu do her“.
 Pokud se stahování přeruší až po uložení některých skladeb, můžete ve stahování
 pokračovat nebo už stažené skladby odstranit.
-Hudba je ve výchozím nastavení vypnutá. Zapnete ji zkratkou Shift+F7 nebo
+Hudba na pozadí je ve výchozím nastavení vypnutá. Zapnete ji zkratkou Shift+F7 nebo
 volbou „Přehrávat hudbu v Power Games“ v nastavení zvuků. Zkratky Shift+F7
 a Ctrl+F7 zachovají nastavenou hlasitost.
 V nastavení obě zkratky mění stav zaškrtávacích polí. Změny uložte
 tlačítkem „Uložit“ nebo zrušte klávesou Escape.
 Pokud si zapnete vlastní soubor pro hru, má přednost. Nastavení „Hlasitost
 hudby do her“ platí pro oba druhy hudby. U obou ovladačů hudby hlasitost
-zvýšíte šipkou nahoru a snížíte šipkou dolů. V režimu Přežití ve hře
-Psanománie odměřuje čas kola hudba.
+zvýšíte šipkou nahoru a snížíte šipkou dolů.
+
+V režimu Přežití ve hře Psanománie hudba odměřuje čas na napsání slova.
+Ve výchozím nastavení hraje i při vypnuté hudbě na pozadí. Její hlasitost
+nastavíte přímo v Psanománii.
 
 3D zvuk (HRTF) je ve výchozím stavu zapnutý. V podporovaných hrách pomáhá
 rozlišovat hráče podle směru jejich tahů: sebe slyšíte uprostřed,
@@ -510,19 +513,19 @@ historii stolu. Tyto záznamy uvidíte jen vy.
   Vyhledávat lze celé slovo i jeho část.
 - Denní Krowa má žebříček na každý den, také podle počtu pokusů.
   Dnešní slovo zůstává skryté; dřívější řešení jsou dostupná po skončení dne.
-- Slovní věž má samostatné žebříčky pro hru jednoho hráče a společnou hru.
+- Věž slov má samostatné žebříčky pro hru jednoho hráče a pro společnou hru.
   V žebříčku pro jednoho hráče jsou i zveřejněné rozehrané hry. Každý žebříček zobrazuje nejlepší výsledek od každého, kdo ho zveřejnil.
   Stisknutím Enteru na výsledku zobrazíte jeho kola.
 
 Po uhodnutí náhodného slova nebo slova denní Krowy můžete vybrat „Zveřejnit“,
 „Zveřejnit bez seznamu pokusů“ nebo „Nezveřejňovat“. Stejné volby jsou
-při zveřejňování výsledku Slovní věže.
+při zveřejňování výsledku Věže slov.
 Seznam obsahuje vyhodnocené pokusy v pořadí zadání.
 Předvoleno je „Zveřejnit“; šipky vlevo a vpravo mění výběr,
 Enter ho potvrdí a Escape zavře okno bez zveřejnění.
 
 V žebříčku slova nebo dne vyberte výsledek hráče a stiskněte Tab:
-zobrazí se jeho pokusy i počet shodných písmen. V podrobnostech Slovní věže
+zobrazí se jeho pokusy i počet shodných písmen. V podrobnostech Věže slov
 nejprve vyberte kolo. Seznamy pokusů denní Krowy jsou veřejné až následující
 den podle data serveru v Polsku. U výsledků bez uloženého seznamu
 se zobrazí odpovídající informace.

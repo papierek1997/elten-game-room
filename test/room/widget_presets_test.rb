@@ -8,6 +8,18 @@ registry.ids.each do |id|
   entry = presets.build(game, {game_options: game.default_options, private_table: false})
   assert(presets.valid?(entry, game), "default preset invalid: #{id}")
 end
+[['ludo', 'enter_on_six', false, true], ['ludo_two_gates', 'base_exit', 'any', 'one_or_six']].each do |id, key, old, current|
+  game = registry.build(id)
+  entry = presets.build(game, {game_options: game.default_options, private_table: true})
+  entry['options'][key] = old
+  assert(!presets.valid?(entry, game), "#{id} could create a new any-roll table")
+  initial = game.table_preset_options(entry['options'])
+  assert(initial[key] == current && entry['options'][key] == old, "#{id} mutated the preset before Save")
+  fixed = presets.build(game, {game_options: initial, private_table: true})
+  assert(presets.valid?(fixed, game) && fixed['options'][key] == current, "#{id} could not repair the preset")
+  recorded = game.options_from_json(JSON.generate(entry['options']))
+  assert(game.game_start_options(recorded, players: %w[Alice Bob], fixed: true)[key] == old, "#{id} changed a fixed match")
+end
 game = registry.build("makao")
 entry = presets.build(game, {game_options: game.normalize_options("profile" => "custom", "allow_playable_draw" => false), private_table: true}, name: "Makao prywatne")
 assert(presets.valid?(entry, game), "custom preset invalid")

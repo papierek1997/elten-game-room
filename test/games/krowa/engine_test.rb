@@ -79,7 +79,7 @@ assert(tower.surrender("Bob") == :not_host, "non-host ended tower")
 tower.surrender("Alice"); tower.automatic
 assert(tower.replay.finished?, "tower surrender")
 
-solo = KrowaTestGame.new(variant: 'tower', tower_mode: 'solo')
+solo = KrowaTestGame.new(variant: 'tower_solo')
 %w[daily random tower_solo tower race].each do |variant|
   options = solo.game.normalize_options('variant' => variant)
   bounds = [solo.game.minimum_players_for_options(options), solo.game.maximum_players_for_options(options)]
@@ -154,15 +154,16 @@ again = retrying.game.action_for(selection, retrying.replay, "Alice", context: r
 assert(first.last.events.map(&:value) == again.last.events.map(&:value), "retry changed committed word")
 
 expected = {"daily" => %w[variant], "random" => %w[variant length], "race" => %w[variant length race_scoring],
-  "tower" => %w[variant tower_mode], "tower_solo" => %w[variant tower_mode]}
+  "tower" => %w[variant], "tower_solo" => %w[variant]}
 expected.each do |variant, keys|
   options = daily.game.normalize_options("variant" => variant)
   visible = daily.game.effective_option_definitions(options).select { |definition| daily.game.option_visible?(definition, options) }.map(&:key)
   assert(visible == keys, "irrelevant options for #{variant}: #{visible}")
 end
-assert(daily.game.normalize_options(variant: "tower_solo").values_at("variant", "tower_mode") == %w[tower solo],
-  "Legacy Solo Tower was not loaded")
-assert(daily.game.remembered_table_creation_options("variant" => "tower_solo").values_at("variant", "tower_mode") == %w[tower solo],
-  "Legacy solo preference was not migrated in the editor")
-assert(daily.game.normalize_options("variant" => "tower")["tower_mode"] == "team", "Legacy team Tower was not loaded")
+assert(daily.game.normalize_options(variant: "tower", tower_mode: "solo").values_at("variant", "tower_mode") == ["tower_solo", nil],
+  "Solo Tower saved with the combined settings was not loaded")
+assert(daily.game.remembered_table_creation_options(solo_options)["variant"] == "tower_solo",
+  "The combined solo preference was not migrated in the editor")
+assert(daily.game.normalize_options("variant" => "tower", "tower_mode" => "team")["variant"] == "tower",
+  "Team Tower saved with the combined settings was not loaded")
 puts "Krowa: Tower modes, announcements, versioned limits, loss cue, milliseconds, membership, storage and options OK"

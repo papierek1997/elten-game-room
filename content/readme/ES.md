@@ -362,7 +362,7 @@ partidas (unos 84 MB). También puedes hacerlo más tarde con «Descargar músic
 para las partidas», en Ajustes → Sonidos. Tras la descarga, el botón
 pasa a llamarse «Eliminar la música descargada para las partidas». Si la descarga
 se interrumpe cuando ya se han guardado algunas pistas, puedes reanudarla o
-eliminar esas pistas. La música está desactivada de forma predeterminada.
+eliminar esas pistas. La música de fondo está desactivada de forma predeterminada.
 Actívala con Shift+F7 o con «Reproducir música en Power Games», en Sonidos.
 Shift+F7 y Ctrl+F7 conservan los niveles de volumen.
 En Ajustes, ambos atajos marcan o desmarcan las casillas correspondientes.
@@ -370,8 +370,11 @@ Pulsa «Guardar» para aplicar los cambios o Escape para descartarlos.
 Si activas un archivo propio para las partidas, este tiene prioridad. El
 «Volumen de la música de las partidas» se aplica a ambos tipos de música.
 En los dos controles de música de fondo, la flecha arriba sube el volumen y
-la flecha abajo lo baja. En el modo Supervivencia de Teclamanía, la música
-marca la duración de la ronda.
+la flecha abajo lo baja.
+
+En el modo Supervivencia de Teclamanía, la música marca el tiempo que tienes
+para escribir cada palabra. Suena de forma predeterminada aunque la música de
+fondo esté desactivada. Puedes ajustar su volumen en las opciones de Teclamanía.
 
 El sonido 3D (HRTF) está activado por defecto. En los juegos compatibles,
 ayuda a distinguir a los jugadores por la dirección de sus jugadas:
@@ -543,7 +546,7 @@ en el historial de la mesa. Solo tú verás esas entradas.
 - Krowa diaria tiene una clasificación por día, también por número
   de intentos. La palabra de hoy sigue oculta; las soluciones anteriores
   se pueden consultar cuando acaba su día.
-- La Torre de palabras tiene clasificaciones separadas para las partidas en solitario y en equipo.
+- Las variantes de la Torre de palabras en solitario y en equipo tienen clasificaciones separadas.
   La clasificación en solitario incluye las partidas en curso que se hayan publicado. Cada clasificación muestra el mejor resultado de cada persona que haya publicado alguno.
   Pulsa Enter sobre un resultado para ver sus rondas.
 

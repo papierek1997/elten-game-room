@@ -131,7 +131,7 @@
       },
       "paragraphs": [
         {
-          "es": "Al crear la mesa, elige «Torre de palabras» y pulsa Tab para ir a «Modalidad de la Torre de palabras». Selecciona «Jugar en solitario» para adivinar por tu cuenta o «Jugar en equipo» para turnarte con los demás. Cada palabra acertada da paso a otra ronda. En ambas modalidades las palabras tienen entre 3 y 8 letras y el límite de intentos depende de su longitud:"
+          "es": "Al crear la mesa, elige «Torre de palabras - en solitario» para adivinar por tu cuenta o «Torre de palabras - en equipo» para turnarte con los demás. Cada palabra acertada da paso a otra ronda. En ambas modalidades las palabras tienen entre 3 y 8 letras y el límite de intentos depende de su longitud:"
         },
         {
           "es": "- 3 letras: 10 intentos."
@@ -161,7 +161,7 @@
           "es": "Si guardas o terminas una partida en solitario con más rondas completadas que tu mejor resultado publicado, el juego te pregunta si quieres publicarla en la clasificación. Puedes publicarla con o sin la lista de intentos, o rechazar la publicación. Si la rechazas, el resultado de esa partida no se podrá publicar más adelante, ni siquiera al terminarla. Una partida que publiques antes de terminar figurará como «En curso»."
         },
         {
-          "es": "La idea de la Torre de palabras en solitario fue de Peterman."
+          "es": "Peterman propuso tanto la Torre de palabras en solitario como los cambios en el límite de intentos."
         }
       ]
     },
@@ -238,7 +238,6 @@
   ],
   "option_chapters": {
     "variant": "variants",
-    "tower_mode": "tower",
     "length": "variants",
     "race_scoring": "race"
   }

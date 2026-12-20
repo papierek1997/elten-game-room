@@ -3,8 +3,8 @@
   "id": "c24d98cc-9ccd-4d50-b801-459da324ff60",
   "name": "Power Games",
   "description": "Accessible multiplayer games for ELTEN users.",
-  "version": "2.0.6.26",
-  "build_id": "289",
+  "version": "2.0.6.27",
+  "build_id": "290",
   "EltenAPIVersion": "3.0.5",
   "main_language": "en",
   "supported_languages": ["en", "pl", "cs", "es", "ru"],
@@ -276,8 +276,8 @@ class EltenGameRoom < Program
   extend GameRoomAnalyticsRuntime
   extend GameRoomSportsRankings::Runtime
   extend GameRoomDartsRankings::Runtime
-  GAME_ROOM_VERSION = "2.0.6.26".freeze
-  GAME_ROOM_BUILD_ID = 289
+  GAME_ROOM_VERSION = "2.0.6.27".freeze
+  GAME_ROOM_BUILD_ID = 290
   GAME_ROOM_CAPABILITIES = ["invitations", "live_sessions", "live_session_stack"].freeze
   LOBBY_ACTIVITY_POLL_INTERVAL = 5.0
 
@@ -3579,7 +3579,7 @@ class EltenGameRoom < Program
       initial = initial.except(GameRoomTeams::OPTION_KEY, GameRoomTeams::PLAYERS_KEY)
     end
     configuration = configure_game_options(game,
-      initial_options: initial.is_a?(Hash) ? initial : game.table_creation_options,
+      initial_options: initial.is_a?(Hash) ? game.table_preset_options(initial) : game.table_creation_options,
       initial_private_table: previous["private_table"],
       submit_label: _("Save preset"), creating_table: true)
     return unless configuration

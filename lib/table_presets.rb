@@ -22,7 +22,7 @@ module GameRoomTablePresets
   end
 
   def build(game, configuration, name: nil)
-    options = game.new_game_options(configuration.fetch(:game_options))
+    options = game.new_game_options(game.table_preset_options(configuration.fetch(:game_options)))
     {"game" => game.id, "name" => GameRoomContent.utf8(name || game.name).strip,
       "options" => options,
       "private_table" => configuration.fetch(:private_table) == true || game.private_table_required?(options)}
@@ -31,7 +31,7 @@ module GameRoomTablePresets
   def valid?(entry, game)
     return false unless entry.is_a?(Hash) && game && entry["game"] == game.id
     return false unless entry["options"].is_a?(Hash) && [true, false].include?(entry["private_table"])
-    options = game.new_game_options(entry["options"])
+    options = game.new_game_options(game.table_preset_options(entry["options"]))
     options == entry["options"] && game.validation_error(options) == nil
   rescue ArgumentError, TypeError, NoMethodError
     false

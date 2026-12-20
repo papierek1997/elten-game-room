@@ -62,7 +62,7 @@
           "pl": "Jeżeli zakończysz ruch na zwykłym polu zajętym przez pojedynczy pionek przeciwnika, zbijesz go. Wraca on do bazy, z której wyszedł, i musi ponownie wyjść na tor."
         },
         {
-          "pl": "Wszystkie osiem pól bram jest bezpiecznych: stojących na nich pionków nie można zbić. Dwa lub więcej pionków jednego gracza na tym samym polu tworzy blokadę. Przeciwnicy nie mogą jej przekroczyć ani na niej stanąć, również na bezpiecznym polu. Przy ośmiu pionkach dobrze ustawiona blokada skutecznie zatrzymuje graczy idących za Tobą."
+          "pl": "Wszystkie osiem pól bram jest bezpiecznych: stojących na nich pionków nie można zbić. Dwa lub więcej pionków jednego gracza na tym samym polu tworzy blokadę. Przeciwnicy nie mogą na niej stanąć, również na bezpiecznym polu, a przejść przez nią mogą tylko po wyrzuceniu szóstki. Przy ośmiu pionkach dobrze ustawiona blokada skutecznie zatrzymuje graczy idących za Tobą."
         },
         {
           "pl": "Twoje pionki nie blokują Ci drogi. Blokada przeciwnika nie przeszkadza też w wyjściu z bazy: pionek może stanąć obok niej na polu swojej bramy."
@@ -93,7 +93,7 @@
           "pl": "W ustawieniach stołu przed grą można zmienić następujące zasady:"
         },
         {
-          "pl": "- Możesz wybrać, po jakim rzucie pionek wychodzi z bazy: po jedynce lub szóstce, tylko po szóstce albo po dowolnym."
+          "pl": "- Możesz wybrać, po jakim rzucie pionek wychodzi z bazy: po jedynce lub szóstce albo tylko po szóstce."
         },
         {
           "pl": "- Można zrezygnować z dodatkowego rzutu po szóstce."
