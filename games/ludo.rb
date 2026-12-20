@@ -82,6 +82,19 @@ module GameRoomGames
       ]
     end
 
+    # Turning off exit on a six allows any roll. Tables and saves made that way
+    # keep their rule, but new settings no longer offer it. An existing table
+    # still shows the checkbox so its owner can restore the ordinary rule.
+    def option_editor_definitions(selected = {})
+      super.reject { |definition| definition.key == "enter_on_six" && selected["enter_on_six"] != false }
+    end
+
+    def table_preset_options(values)
+      return values unless values["enter_on_six"] == false
+
+      values.merge("enter_on_six" => true)
+    end
+
     def options_summary(options)
       normalize_options(options) == default_options ? _("classic rules; four pawns per player") : _("custom rules; four pawns per player")
     end

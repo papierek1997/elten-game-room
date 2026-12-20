@@ -167,6 +167,12 @@ module GameRoomGames
         normalize_options(values)
       end
 
+      # A widget preset creates a new table. A game can retire a choice here
+      # without changing the options of existing tables, saves or tournaments.
+      def table_preset_options(values)
+        values
+      end
+
       # Published tournament options already belong to a fixed match identity.
       # New-game defaults must not silently upgrade that accepted document.
       # Games drawing new setup values can use an optional block (exclusive

@@ -3522,7 +3522,7 @@ class EltenGameRoom < Program
       initial = initial.except(GameRoomTeams::OPTION_KEY, GameRoomTeams::PLAYERS_KEY)
     end
     configuration = configure_game_options(game,
-      initial_options: initial.is_a?(Hash) ? initial : game.table_creation_options,
+      initial_options: initial.is_a?(Hash) ? game.table_preset_options(initial) : game.table_creation_options,
       initial_private_table: previous["private_table"],
       submit_label: _("Save preset"), creating_table: true)
     return unless configuration

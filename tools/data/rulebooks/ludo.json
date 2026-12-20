@@ -43,8 +43,8 @@
       },
       "paragraphs": [
         {
-          "en": "By default, a 6 or a 1 lets you bring a pawn out of the base onto its entry square, with no further movement. A 1 does not grant another roll. Turn off the option for a 1 to require a 6; turn off the restriction on leaving the base to allow any roll. These choices never force you to leave the base if another pawn can move.",
-          "pl": "Domyślnie po szóstce lub jedynce możesz wyprowadzić pionek z bazy na pole wejściowe, bez dodatkowego przesuwania. Jedynka nie daje kolejnego rzutu. Wyłącz opcję wyjścia po jedynce, jeśli chcesz wychodzić tylko po szóstce. Wyłączenie ograniczenia wyników pozwala wychodzić po dowolnym rzucie. Nie musisz wyprowadzać pionka z bazy, jeżeli masz inny legalny ruch."
+          "en": "By default, a 6 or a 1 lets you bring a pawn out of the base onto its entry square, with no further movement. A 1 does not grant another roll. Turn off the option for a 1 to require a 6. This choice never forces you to leave the base if another pawn can move.",
+          "pl": "Domyślnie po szóstce lub jedynce możesz wyprowadzić pionek z bazy na pole wejściowe, bez dodatkowego przesuwania. Jedynka nie daje kolejnego rzutu. Wyłącz opcję wyjścia po jedynce, jeśli chcesz wychodzić tylko po szóstce. Nie musisz wyprowadzać pionka z bazy, jeżeli masz inny legalny ruch."
         },
         {
           "en": "Roll again after a 6 is on by default. After resolving a six you get another roll, even if that six could not move a pawn. Turning it off makes a six end the turn like any other result.",
