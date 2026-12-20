@@ -17,7 +17,7 @@ validate = lambda do |id, options, source = registry|
   settings.fetch('game_options')
 end
 
-%w[tic_tac_toe tysiac categories mania_pisania blackjack blackjack_dice farkle].each do |id|
+%w[tic_tac_toe tysiac categories mania_pisania blackjack blackjack_dice farkle ludo_two_gates].each do |id|
   game = registry.build(id)
   created = game.new_game_options(game.table_creation_options({}))
   assert_equal(created, validate.call(id, created))
@@ -37,6 +37,8 @@ end
     validate.call('tic_tac_toe', registry.build('tic_tac_toe').default_options.merge('random_start' => value))
   end.code)
 end
+gates = registry.build('ludo_two_gates')
+assert_raises(T::Publication::Invalid) {validate.call(gates.id, gates.default_options.merge('six_passes_blockades' => 1))}
 monopoly = registry.build('monopoly')
 old_auction = monopoly.normalize_options('auction_unsold' => true)
 new_auction = monopoly.new_game_options(old_auction)
