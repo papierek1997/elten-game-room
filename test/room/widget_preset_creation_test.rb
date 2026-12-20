@@ -59,4 +59,32 @@ end
 edited = app.send(:edit_table_preset, entry)
 assert(edited == entry.merge("name" => game.name) && forms == 1, "preset edit silently changes options")
 assert(app.remembered.empty? && app.lobby.creations.empty?, "preset editing has live/remembered side effects")
+
+# A retired base-exit rule must be repaired in the form, not silently at start.
+game = GameRoomGames::Ludo.new
+app = CreationFormApp.new(game)
+entry = GameRoomTablePresets.build(game, {game_options: game.default_options, private_table: true})
+entry['options']['enter_on_six'] = false
+entry['options']['enter_on_one'] = false
+app.define_singleton_method(:prepare_widget_program) { true }
+app.define_singleton_method(:game_room_settings) { |**_| {'table_presets' => [entry]} }
+saved = nil
+app.define_singleton_method(:save_table_preset) { |slot, fixed| saved = fixed if slot.zero? }
+[:cancel, :confirm].each do |step|
+  Form.driver = lambda do |form|
+    boxes = form.fields.grep(CheckBox)
+    assert(boxes.none? { |box| box.header == 'A 6 allows leaving the base' }, 'Retired preset choice still offered')
+    one = boxes.find { |box| box.header == 'A 1 allows leaving the base' }
+    assert(one && !form.hidden_controls.include?(one) && !one.checked, 'Repair lost the saved one setting')
+    (step == :cancel ? form.cancel_button : form.accept_button).trigger(:press)
+  end
+  app.send(:create_table_from_widget, 0)
+  if step == :cancel
+    assert(saved.nil? && app.lobby.creations.empty?, 'Cancel saved or started a repaired preset')
+  else
+    assert(saved && saved['private_table'] && saved['options']['enter_on_six'], 'Repair lost privacy or base rule')
+    assert(app.lobby.creations.size == 1 && JSON.parse(app.lobby.creations.first[:game_options]) == saved['options'],
+      'Created table differs from the accepted preset')
+  end
+end
 puts "Preset creation integration: common lobby, fresh public/private requests, editor/focus and no automatic game start OK"

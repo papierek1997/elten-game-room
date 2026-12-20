@@ -62,7 +62,7 @@
           "cs": "Když ukončíš tah na obyčejném poli, kde stojí jediná soupeřova figurka, vyhodíš ji. Vrátí se do základny, ze které vyšla, a musí být nasazena znovu."
         },
         {
-          "cs": "Všech osm polí bran je bezpečných: figurky na nich vyhodit nelze. Dvě nebo více figurek jednoho hráče na stejném poli tvoří blokádu. Soupeři ji nemohou přeskočit ani na ni vstoupit, a to ani na bezpečném poli. S osmi figurkami dokáže dobře postavená blokáda účinně zdržet hráče, kteří jdou za tebou."
+          "cs": "Všech osm polí bran je bezpečných: figurky na nich vyhodit nelze. Dvě nebo více figurek jednoho hráče na stejném poli tvoří blokádu. Soupeři na ni nemohou vstoupit, a to ani na bezpečném poli, a přeskočit ji mohou jen tehdy, když hodí šestku. S osmi figurkami dokáže dobře postavená blokáda účinně zdržet hráče, kteří jdou za tebou."
         },
         {
           "cs": "Vlastní figurky ti cestu neblokují. Soupeřova blokáda nebrání ani nasazení ze základny: figurka se může postavit vedle ní na pole své brány."
@@ -93,7 +93,7 @@
           "cs": "V nastavení stolu před hrou lze změnit tato pravidla:"
         },
         {
-          "cs": "- Můžeš zvolit, po jakém hodu figurka opouští základnu: po jedničce nebo šestce, jen po šestce, nebo po jakémkoli."
+          "cs": "- Můžeš zvolit, po jakém hodu figurka opouští základnu: po jedničce nebo šestce, nebo jen po šestce."
         },
         {
           "cs": "- Lze se vzdát dalšího hodu po šestce."

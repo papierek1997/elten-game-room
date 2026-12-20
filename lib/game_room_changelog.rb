@@ -1038,6 +1038,16 @@ module GameRoomChangelog
         "In three- and four-player Ludo tournament matches, the remaining players can finish the game after a disconnected player is eliminated.",
         "The numeric keypad can now be used for game shortcuts assigned to digits."
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.6.27",
+      build: 290,
+      changes: [
+        "In Krowa, solo and team Word Tower are now separate choices when creating a table. Both use the same attempt limits for each word length.",
+        "In Typoholism's Survival mode, you can now hear the music that times each word even when background music is off.",
+        "In both Ludo games, new tables offer two ways to leave the base: on a 1 or 6, or only on a 6.",
+        "In new games of Ludo: two gates, a 6 lets you pass an opponent's blockade, but not land on it. The game announces when you pass a blockade."
+      ].freeze
     ).freeze
   ].freeze
 

@@ -240,12 +240,19 @@ download today's or future payloads. The local solo gallery retains its
 own best-result attempts independently of public sharing. Match state and
 saved games remain based exclusively on the existing accepted event log.
 
-Word Tower has a single variant with a solo or team mode. Replay normalizes
-the former standalone solo variant. Both modes share a reducer. The round event pins its attempt
-limit revision so imported or resumed historical rounds keep their original
-limits. A confirmed save delivers its frozen, validated public replay to the
-client only after persistence and table closure. The first accepted word
-commitment identifies the run across saves, restores and seat remapping.
+The variant list offers solo and team Word Tower as separate choices. Replay
+and remembered table settings map the old combined variant's solo setting to
+the solo variant. Both modes share a reducer. The round event pins its
+attempt limit revision so imported or resumed rounds keep their original
+limits. A confirmed save delivers its frozen, validated replay to the client
+after persistence and table closure. The first accepted word commitment
+identifies the run across saves, restores and seat remapping.
+
+The Krowa client shows the solo introduction once per local ELTEN account
+when the account first enters active play outside Race. The Race clock is
+already running when a word appears, so the notice waits for a different
+variant. Closing the read-only dialog records a local acknowledgement
+for that account.
 
 The surrender confirmation is bound to the displayed round. On a solved
 reveal, the local presenter queues an SJP lookup ahead of the next round

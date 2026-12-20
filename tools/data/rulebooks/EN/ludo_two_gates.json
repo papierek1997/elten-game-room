@@ -62,7 +62,7 @@
           "en": "If you finish a move on an ordinary square occupied by a single opposing pawn, you capture it. It goes back to the base it came from and has to come out again."
         },
         {
-          "en": "All eight gate squares are safe: pawns standing on them cannot be captured. Two or more pawns of one player on the same square form a blockade. Opponents can neither pass it nor land on it, not even on a safe square. With eight pawns each, a well-placed blockade is a strong way to hold back the players behind you."
+          "en": "All eight gate squares are safe: pawns standing on them cannot be captured. Two or more pawns of one player on the same square form a blockade. Opponents cannot land on it, not even on a safe square, and they can pass it only with a 6. With eight pawns each, a well-placed blockade is a strong way to hold back the players behind you."
         },
         {
           "en": "Your own pawns never block you. An opposing blockade does not stop you from leaving a base either: the pawn may stand on its gate square beside it."
@@ -93,7 +93,7 @@
           "en": "Before the game, the table settings let you change the following rules:"
         },
         {
-          "en": "- Choose which rolls let a pawn leave its base: 1 or 6, only 6, or any roll."
+          "en": "- Choose which rolls let a pawn leave its base: 1 or 6, or only 6."
         },
         {
           "en": "- You can give up the extra roll after a 6."

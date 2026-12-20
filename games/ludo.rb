@@ -82,6 +82,19 @@ module GameRoomGames
       ]
     end
 
+    # Turning off exit on a six allows any roll. Tables and saves made that way
+    # keep their rule, but new settings no longer offer it. An existing table
+    # still shows the checkbox so its owner can restore the ordinary rule.
+    def option_editor_definitions(selected = {})
+      super.reject { |definition| definition.key == "enter_on_six" && selected["enter_on_six"] != false }
+    end
+
+    def table_preset_options(values)
+      return values unless values["enter_on_six"] == false
+
+      values.merge("enter_on_six" => true)
+    end
+
     def options_summary(options)
       normalize_options(options) == default_options ? _("classic rules; four pawns per player") : _("custom rules; four pawns per player")
     end
@@ -498,7 +511,8 @@ module GameRoomGames
       when :pass
         _("%{player}: no legal move.") % {player: player}
       when :move
-        displayed_move(player, data)
+        text = displayed_move(player, data)
+        data[:passed_blockade] ? with_passed_blockade(text) : text
       when :capture
         text = displayed_capture(player, historical_player(data[:opponent], data[:opponent_seat], presentation), data)
         data[:count] > 1 ? _("%{text} Capture %{index} of %{count}.") % {text: text, index: data[:index], count: data[:count]} : text
@@ -585,6 +599,9 @@ module GameRoomGames
       end
       label = _("%{move}; safe field") % { move: label } if on_track?(after) && safe_progress?(player, pawn, after)
       if state[:options]["blockades"]
+        if passed_blockade?(state, player, pawn, before, after)
+          label = _("%{move}; passes a blockade") % {move: label}
+        end
         if on_track?(before) && pawns_on_square(state, player, global_track_index(player, pawn, before)).length == 2
           label = _("%{move}; breaks a blockade") % {move: label}
         end
@@ -757,13 +774,16 @@ module GameRoomGames
       previous = state[:pawns][player][pawn]
       destination = destination_progress(state, player, pawn)
       captured = capture_targets(state, player, pawn, destination)
+      move = {ludo_seat: player, from: previous, to: destination, **recorded_pawn(pawn)}
+      move[:passed_blockade] = true if passed_blockade?(state, player, pawn, previous, destination)
       state[:pawns][player][pawn] = destination
       captured.each { |other, index| state[:pawns][other][index] = -1 }
       text = recorded_move(actor, pawn, progress_label(player, pawn, previous), progress_label(player, pawn, destination))
+      text = with_passed_blockade(text) if move[:passed_blockade]
       history << HistoryEntry.new(
         key: "move:#{event_id}", text: text, event_id: event_id, actor: actor,
         kind: :move, field: progress_label(player, pawn, destination),
-        value: {ludo_seat: player, from: previous, to: destination, **recorded_pawn(pawn)}.freeze
+        value: move.freeze
       )
       captured.each_with_index do |(other, captured_pawn), index|
         history << HistoryEntry.new(
@@ -787,6 +807,10 @@ module GameRoomGames
       else
         advance_turn!(state, actor)
       end
+    end
+
+    def with_passed_blockade(text)
+      _("%{text} Passed a blockade.") % {text: text}
     end
 
     def recorded_move(actor, pawn, from, to)
@@ -837,14 +861,30 @@ module GameRoomGames
       current < 0 ? 0 : [current + state[:roll].to_i, FINISH_PROGRESS].min
     end
 
-    def blocked_path?(state, player, pawn, current, destination)
+    def blocked_path?(state, player, pawn, current, destination, roll: state[:roll], blockades: nil)
       return false if !state[:options]["blockades"] || current < 0
-      ((current + 1)..destination).any? do |progress|
-        next false unless on_track?(progress)
-        global = global_track_index(player, pawn, progress)
-        state[:pawns].each_index.any? { |other| other != player && pawns_on_square(state, other, global).length >= 2 }
-      end
+      first = passes_blockades?(state[:options], roll) ? destination : current + 1
+      (first..destination).any? { |progress| opposing_blockade?(state, player, pawn, progress, blockades) }
     end
+
+    def opposing_blockade?(state, player, pawn, progress, blockades = nil)
+      return false unless on_track?(progress)
+      global = global_track_index(player, pawn, progress)
+      return blockades[global].any? { |other| other != player } if blockades
+
+      state[:pawns].each_index.any? { |other| other != player && pawns_on_square(state, other, global).length >= 2 }
+    end
+
+    def passed_blockade?(state, player, pawn, before, after)
+      return false if !state[:options]["blockades"] || before < 0
+      return false unless passes_blockades?(state[:options], state[:roll])
+
+      ((before + 1)...after).any? { |progress| opposing_blockade?(state, player, pawn, progress) }
+    end
+
+    # Crossing never allows a move to end on a blockade. Leaving the base
+    # for the pawn's own safe entry square is a separate rule.
+    def passes_blockades?(_options, _roll); false; end
 
     def pawns_on_square(state, player, global)
       state[:pawns][player].each_with_index.filter_map do |progress, pawn|
@@ -906,9 +946,7 @@ module GameRoomGames
 
         destination = current < 0 ? 0 : current + roll
         next unless on_track?(destination)
-        next if current >= 0 && ((current + 1)..destination).any? do |step|
-          (blockades[global_track_index(player, pawn, step)] - [player]).any?
-        end
+        next if blocked_path?(state, player, pawn, current, destination, roll: roll, blockades: blockades)
         global_track_index(player, pawn, destination)
       end.uniq
     end

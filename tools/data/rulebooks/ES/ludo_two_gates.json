@@ -62,7 +62,7 @@
           "es": "Si terminas un movimiento en una casilla normal ocupada por una sola ficha rival, la capturas. Esa ficha vuelve a la base de la que salió y tendrá que salir de nuevo."
         },
         {
-          "es": "Las ocho casillas de puerta son seguras: las fichas que están en ellas no se pueden capturar. Dos o más fichas de un mismo jugador en la misma casilla forman un bloqueo. Los rivales no pueden atravesarlo ni detenerse en él, ni siquiera en una casilla segura. Con ocho fichas, un bloqueo bien colocado frena mucho a quienes vienen detrás."
+          "es": "Las ocho casillas de puerta son seguras: las fichas que están en ellas no se pueden capturar. Dos o más fichas de un mismo jugador en la misma casilla forman un bloqueo. Los rivales no pueden detenerse en él, ni siquiera en una casilla segura, y solo pueden atravesarlo si sacan un 6. Con ocho fichas, un bloqueo bien colocado frena mucho a quienes vienen detrás."
         },
         {
           "es": "Tus propias fichas nunca te bloquean. Un bloqueo rival tampoco impide salir de la base: la ficha puede colocarse junto a él en la casilla de su puerta."
@@ -93,7 +93,7 @@
           "es": "Antes de la partida, en la configuración de la mesa puedes cambiar estas reglas:"
         },
         {
-          "es": "- Puedes elegir con qué tiradas sale una ficha de la base: con un 1 o un 6, solo con un 6 o con cualquiera."
+          "es": "- Puedes elegir con qué tiradas sale una ficha de la base: con un 1 o un 6, o solo con un 6."
         },
         {
           "es": "- Puedes renunciar a la tirada extra después de un 6."

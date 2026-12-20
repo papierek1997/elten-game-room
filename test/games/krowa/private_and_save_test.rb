@@ -76,9 +76,9 @@ bob_view.receive_private(NativeLiveSessionsBroker::Participant.new(user: "Alice"
   NativeLiveSessionsBroker::View::Message.new("Carol"))
 assert(!transports["Bob"].private_game_messages_pending?(table["__id"], 10), "wrong recipient accepted")
 
-%w[race tower tower_solo].each do |variant|
-  players = variant == 'tower_solo' ? ['Alice'] : %w[Alice Bob]
-  case_run = KrowaTestGame.new(variant: variant, players: players)
+[['race', nil], ['tower', nil], ['tower_solo', nil], ['tower', 'solo']].each do |variant, mode|
+  players = variant == 'tower_solo' || mode == 'solo' ? ['Alice'] : %w[Alice Bob]
+  case_run = KrowaTestGame.new(variant: variant, tower_mode: mode, players: players)
   case_run.automatic
   case_run.guess("Alice", "las"); case_run.automatic
   storage = case_run.program

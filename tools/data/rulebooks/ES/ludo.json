@@ -93,9 +93,6 @@
           "es": "- Si desactivas la salida con un 1, hará falta un 6 para salir de la base."
         },
         {
-          "es": "- Desactivar la opción que exige un 6 para salir elimina la restricción del dado: se podrá salir con cualquier resultado."
-        },
-        {
           "es": "- Puedes quitar la tirada adicional por sacar un 6."
         },
         {

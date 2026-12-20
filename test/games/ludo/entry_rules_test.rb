@@ -10,6 +10,9 @@ catalog = GameRoomLocalization::Catalog.new(File.binread(File.expand_path("../..
 assert(exit_options.map { |option| catalog.translate(option.label) } == ["Szóstka pozwala wyjść z bazy", "Jedynka pozwala wyjść z bazy"], "Exit checkboxes did not receive the requested Polish names")
 assert(defaults["enter_on_one"] == true, "New tables do not default to exit on one")
 assert(!game.option_visible?(exit_options.last, {"enter_on_six" => false}), "Irrelevant exit-on-one checkbox stays visible")
+editor_keys = ->(options) { game.option_editor_definitions(options).map(&:key) }
+assert(editor_keys.call(defaults).first == "enter_on_one" && !editor_keys.call(defaults).include?("enter_on_six"), "New tables can still allow any roll")
+assert(editor_keys.call(defaults.merge("enter_on_six" => false)).first(2) == %w[enter_on_six enter_on_one], "An existing any-roll table cannot restore the ordinary rule")
 [{}, {"enter_on_one" => false}, {"enter_on_one" => true}, {"enter_on_six" => false, "enter_on_one" => false}].each do |options|
   session = {"options" => JSON.generate(options)}
   [1, 2, 6].each do |roll|

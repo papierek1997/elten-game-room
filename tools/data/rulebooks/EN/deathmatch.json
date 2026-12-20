@@ -1,5 +1,12 @@
 {
   "source": "games/deathmatch.rb",
+  "option_chapters": {
+    "mode": "match",
+    "map": "maps",
+    "frag_limit": "match",
+    "team_frag_limit": "match",
+    "round_limit": "match"
+  },
   "sections": [
     {
       "id": "match",
