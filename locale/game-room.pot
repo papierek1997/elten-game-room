@@ -401,7 +401,7 @@ msgid_plural "%{count} hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: games/krowa.rb:247 games/krowa.rb:61
+#: games/krowa.rb:243 games/krowa.rb:61
 msgid "%{count} letters"
 msgstr ""
 
@@ -693,7 +693,7 @@ msgstr ""
 msgid "%{left} times %{right}."
 msgstr ""
 
-#: games/krowa.rb:547
+#: games/krowa.rb:549
 msgid "%{length} letters."
 msgstr ""
 
@@ -1024,7 +1024,7 @@ msgstr ""
 msgid "%{player} added a computer."
 msgstr ""
 
-#: games/krowa.rb:541
+#: games/krowa.rb:543
 msgid "%{player} adds a noun: %{word}."
 msgstr ""
 
@@ -2782,7 +2782,7 @@ msgstr ""
 msgid "%{player} surrendered the deal at a contract of %{contract}."
 msgstr ""
 
-#: games/krowa.rb:596
+#: games/krowa.rb:598
 msgid "%{player} surrenders."
 msgstr ""
 
@@ -3974,11 +3974,11 @@ msgstr ""
 msgid "%{variant}; 3 to 8 letters; %{count} attempts per letter"
 msgstr ""
 
-#: games/krowa.rb:250
+#: games/krowa.rb:246
 msgid "%{variant}; 3 to 8 letters; attempt limit depends on word length"
 msgstr ""
 
-#: games/krowa.rb:249
+#: games/krowa.rb:245
 msgid "%{variant}; 3 to 9 letters"
 msgstr ""
 
@@ -3998,7 +3998,7 @@ msgstr ""
 msgid "%{words}: %{points} potential points."
 msgstr ""
 
-#: games/krowa_support/client.rb:320
+#: games/krowa_support/client.rb:354
 msgid ""
 "%{word}\r\n"
 "\r\n"
@@ -4025,7 +4025,7 @@ msgstr ""
 msgid "%{word}. %{matches}"
 msgstr ""
 
-#: games/krowa_support/client.rb:221
+#: games/krowa_support/client.rb:255
 msgid "%{word}: %{attempts}"
 msgstr ""
 
@@ -8245,7 +8245,7 @@ msgstr ""
 msgid "An object ball had to leave the restricted corner zone."
 msgstr ""
 
-#: games/krowa.rb:371
+#: games/krowa.rb:367
 msgid "An observer does not take part in the game."
 msgstr ""
 
@@ -8347,7 +8347,7 @@ msgstr ""
 msgid "Announcer volume"
 msgstr ""
 
-#: games/krowa.rb:370
+#: games/krowa.rb:366
 msgid "Another person is playing now."
 msgstr ""
 
@@ -8355,7 +8355,7 @@ msgstr ""
 msgid "Another player is creating this match's table. Accept their invitation or try again shortly."
 msgstr ""
 
-#: games/krowa.rb:374
+#: games/krowa.rb:370
 msgid "Another word has already started."
 msgstr ""
 
@@ -8906,7 +8906,7 @@ msgstr ""
 msgid "Attempt list"
 msgstr ""
 
-#: games/krowa_support/client.rb:451 games/krowa_support/leaderboards.rb:120 games/krowa_support/leaderboards.rb:145 games/krowa_support/leaderboards.rb:99
+#: games/krowa_support/client.rb:485 games/krowa_support/leaderboards.rb:120 games/krowa_support/leaderboards.rb:145 games/krowa_support/leaderboards.rb:99
 msgid "Attempt lists are not enabled on the server yet. You can publish the result without the list."
 msgstr ""
 
@@ -10663,7 +10663,7 @@ msgstr ""
 msgid "Calza: exact calls can recover a die"
 msgstr ""
 
-#: __app.rb:1417 __app.rb:2518 __app.rb:4021 games/krowa_support/client.rb:252 games/krowa_support/client.rb:528 games/krowa_support/leaderboards.rb:248 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_option_editor.rb:73 lib/game_room_screens.rb:408 lib/game_room_ui.rb:159 lib/game_screen.rb:774 lib/game_screen.rb:823 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:401 lib/mania_pisania/client.rb:888 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/table_voice_screen.rb:202 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:32
+#: __app.rb:1417 __app.rb:2518 __app.rb:4021 games/krowa_support/client.rb:286 games/krowa_support/client.rb:562 games/krowa_support/leaderboards.rb:248 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_option_editor.rb:73 lib/game_room_screens.rb:408 lib/game_room_ui.rb:159 lib/game_screen.rb:774 lib/game_screen.rb:823 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:401 lib/mania_pisania/client.rb:888 lib/mania_pisania/text_import_dialog.rb:18 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/table_voice_screen.rb:202 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:32
 msgid "Cancel"
 msgstr ""
 
@@ -11467,7 +11467,7 @@ msgstr ""
 msgid "Checkers move toward lower-numbered points."
 msgstr ""
 
-#: games/krowa_support/client.rb:491
+#: games/krowa_support/client.rb:525
 msgid "Checking Word Tower publication"
 msgstr ""
 
@@ -11620,7 +11620,7 @@ msgstr ""
 msgid "Chips, blinds and time"
 msgstr ""
 
-#: games/krowa_support/client.rb:528
+#: games/krowa_support/client.rb:562
 msgid "Choose"
 msgstr ""
 
@@ -11741,6 +11741,10 @@ msgid "Choose Single or Doubles immediately after Game mode when creating the ta
 msgstr ""
 
 msgid "Choose Single or Doubles immediately after Game mode when creating the table. Doubles requires four players. Before starting, the table master assigns two players to each team in the standard team selection window. Each player has their own paddle and can reposition at any time. Partners must return alternately: if A serves to C, the rally continues C, B, D, A, C. Only the designated player can return, including automatic returns and shield returns. Your teammate uses the same footstep sound as you; both opponents use the other footstep sound. Each step is positioned at the paddle of the player who moved."
+msgstr ""
+
+#: games/generated/rulebooks/krowa.rb:17
+msgid "Choose Word Tower - solo play to guess words on your own or Word Tower - team play to take turns with others."
 msgstr ""
 
 #: games/generated/rulebooks/krowa.rb:17
@@ -12612,7 +12616,7 @@ msgstr ""
 msgid "Clearing the table with your play earns a scopa worth 1 point, including on the last play of the round. Receiving leftover cards at the end is not a scopa."
 msgstr ""
 
-#: games/krowa_support/client.rb:233 games/krowa_support/client.rb:286 games/krowa_support/client.rb:323 games/krowa_support/leaderboards.rb:349 games/krowa_support/leaderboards.rb:350 lib/darts/rankings/screen.rb:66 lib/game_room_screens.rb:66 lib/game_room_screens.rb:82 lib/game_room_ui.rb:482 lib/game_surfaces/billiards_surface.rb:454 lib/mania_pisania/survival_rankings_screen.rb:44 lib/mania_pisania/text_library_dialog.rb:21 lib/quiz_contributions/views.rb:122 lib/recordings/ui.rb:186 lib/recordings/ui.rb:259
+#: games/krowa_support/client.rb:217 games/krowa_support/client.rb:267 games/krowa_support/client.rb:320 games/krowa_support/client.rb:357 games/krowa_support/leaderboards.rb:349 games/krowa_support/leaderboards.rb:350 lib/darts/rankings/screen.rb:66 lib/game_room_screens.rb:66 lib/game_room_screens.rb:82 lib/game_room_ui.rb:482 lib/game_surfaces/billiards_surface.rb:454 lib/mania_pisania/survival_rankings_screen.rb:44 lib/mania_pisania/text_library_dialog.rb:21 lib/quiz_contributions/views.rb:122 lib/recordings/ui.rb:186 lib/recordings/ui.rb:259
 msgid "Close"
 msgstr ""
 
@@ -13156,7 +13160,7 @@ msgstr ""
 msgid "Cosy nest"
 msgstr ""
 
-#: games/krowa_support/client.rb:499
+#: games/krowa_support/client.rb:533
 msgid "Could not check or save the Word Tower publication choice."
 msgstr ""
 
@@ -13180,7 +13184,7 @@ msgstr ""
 msgid "Could not import the text: %{reason}"
 msgstr ""
 
-#: games/krowa_support/client.rb:59
+#: games/krowa_support/client.rb:60
 msgid "Could not load Krowa settings. Please try again."
 msgstr ""
 
@@ -13224,26 +13228,26 @@ msgstr ""
 msgid "Could not record opening Daily Krowa on the server. Please try again."
 msgstr ""
 
-#: games/krowa_support/client.rb:352
+#: games/krowa_support/client.rb:386
 msgid "Could not retrieve the definition from SJP."
 msgstr ""
 
-#: games/krowa.rb:374
+#: games/krowa.rb:370
 msgid "Could not retrieve the server time."
 msgstr ""
 
 msgid "Could not retrieve the server time. Please try again."
 msgstr ""
 
-#: games/krowa_support/client.rb:374 games/krowa_support/client.rb:379
+#: games/krowa_support/client.rb:408 games/krowa_support/client.rb:413
 msgid "Could not save Daily Krowa completion on the server. The program will try again when the game is reopened."
 msgstr ""
 
-#: games/krowa_support/client.rb:307
+#: games/krowa_support/client.rb:341
 msgid "Could not save changes to your dictionary."
 msgstr ""
 
-#: games/krowa_support/client.rb:113
+#: games/krowa_support/client.rb:114
 msgid "Could not save the local gallery or dictionary."
 msgstr ""
 
@@ -13941,7 +13945,7 @@ msgstr ""
 msgid "Custom words can be added only in a single-player Daily Krowa or Random word game."
 msgstr ""
 
-#: games/krowa.rb:375
+#: games/krowa.rb:371
 msgid "Custom words can be added only in a single-player Random word game."
 msgstr ""
 
@@ -14920,7 +14924,7 @@ msgstr ""
 msgid "Do not pay"
 msgstr ""
 
-#: games/krowa_support/client.rb:521
+#: games/krowa_support/client.rb:555
 msgid "Do not publish"
 msgstr ""
 
@@ -14963,7 +14967,7 @@ msgstr ""
 msgid "Do you want to play this match?"
 msgstr ""
 
-#: games/krowa_support/client.rb:437
+#: games/krowa_support/client.rb:471
 msgid "Do you want to publish the progress of this game on the leaderboard? Publishing also shares future saves and the final result. Choosing Do not publish disables publication for this game."
 msgstr ""
 
@@ -15288,7 +15292,7 @@ msgstr ""
 msgid "Drawing and responses to penalties"
 msgstr ""
 
-#: games/krowa.rb:603
+#: games/krowa.rb:605
 msgid "Drawing another word. Attempts start over."
 msgstr ""
 
@@ -18920,7 +18924,7 @@ msgstr ""
 msgid "Guessed."
 msgstr ""
 
-#: games/krowa.rb:180
+#: games/krowa.rb:178
 msgid "Guessing time"
 msgstr ""
 
@@ -21275,7 +21279,7 @@ msgstr ""
 msgid "Krowa explanations from SJP now choose the appropriate base noun and meaning more accurately when looking up inflected words."
 msgstr ""
 
-#: games/krowa.rb:388 games/krowa_support/client.rb:210
+#: games/krowa.rb:384 games/krowa_support/client.rb:244
 msgid "Krowa gallery"
 msgstr ""
 
@@ -22073,7 +22077,7 @@ msgstr ""
 msgid "Local readiness operation in progress. Back discards its presentation, not its durable intent."
 msgstr ""
 
-#: __app.rb:3238 __app.rb:3578 games/krowa_support/client.rb:267
+#: __app.rb:3238 __app.rb:3578 games/krowa_support/client.rb:301
 msgid "Local settings could not be saved."
 msgstr ""
 
@@ -23376,7 +23380,7 @@ msgstr ""
 msgid "Multiple discard shows the pile with the newest card first. Choosing a card also takes every newer card above it: the third item takes the third, second and first cards. You may retain discarded cards in your hand; drawing one does not require immediate use. When the stock runs out, older discards can be shuffled into it while the top discard remains on the table."
 msgstr ""
 
-#: games/krowa_support/client.rb:247
+#: games/krowa_support/client.rb:281
 msgid "Music"
 msgstr ""
 
@@ -23399,7 +23403,7 @@ msgstr ""
 msgid "Music is now off by default. Press Shift+F7 to turn it on or off, and Shift+F5 or Shift+F6 to adjust its volume."
 msgstr ""
 
-#: games/krowa_support/client.rb:248 lib/mania_pisania/client.rb:398
+#: games/krowa_support/client.rb:282 lib/mania_pisania/client.rb:398
 msgid "Music volume"
 msgstr ""
 
@@ -23423,11 +23427,11 @@ msgstr ""
 msgid "Mute or unmute the conference microphone"
 msgstr ""
 
-#: games/krowa_support/client.rb:251
+#: games/krowa_support/client.rb:285
 msgid "My dictionary"
 msgstr ""
 
-#: games/krowa_support/client.rb:283
+#: games/krowa_support/client.rb:317
 msgid "My dictionary - select words to remove with Space"
 msgstr ""
 
@@ -23552,6 +23556,10 @@ msgstr ""
 msgid "New English, Czech, Spanish and Russian rulebooks for every game."
 msgstr ""
 
+#: games/krowa_support/client.rb:214
+msgid "New Krowa variant"
+msgstr ""
+
 #: lib/game_room_changelog.rb:591
 msgid "New Tic Tac Toe games randomly choose who starts. The starting player uses X."
 msgstr ""
@@ -23647,7 +23655,7 @@ msgstr ""
 msgid "New-table subscriptions are unavailable without access to server settings. Other settings can still be changed."
 msgstr ""
 
-#: games/krowa_support/client.rb:228
+#: games/krowa_support/client.rb:262
 msgid "Newest"
 msgstr ""
 
@@ -23956,11 +23964,11 @@ msgstr ""
 msgid "No deal has been played yet."
 msgstr ""
 
-#: games/krowa_support/client.rb:350
+#: games/krowa_support/client.rb:384
 msgid "No definition in SJP."
 msgstr ""
 
-#: games/krowa_support/client.rb:348
+#: games/krowa_support/client.rb:382
 msgid "No definition was retrieved."
 msgstr ""
 
@@ -24016,7 +24024,7 @@ msgstr ""
 msgid "No green light"
 msgstr ""
 
-#: games/krowa_support/client.rb:210
+#: games/krowa_support/client.rb:244
 msgid "No guessed words"
 msgstr ""
 
@@ -24547,7 +24555,7 @@ msgstr ""
 msgid "Number from 1 to 999."
 msgstr ""
 
-#: games/krowa.rb:180 games/krowa_support/client.rb:228
+#: games/krowa.rb:178 games/krowa_support/client.rb:262
 msgid "Number of attempts"
 msgstr ""
 
@@ -24571,7 +24579,7 @@ msgstr ""
 msgid "Number of groups"
 msgstr ""
 
-#: games/krowa.rb:176 games/krowa_support/client.rb:228
+#: games/krowa.rb:174 games/krowa_support/client.rb:262
 msgid "Number of letters"
 msgstr ""
 
@@ -24957,7 +24965,7 @@ msgstr ""
 msgid "Only the application owner can review submissions."
 msgstr ""
 
-#: games/krowa.rb:371
+#: games/krowa.rb:367
 msgid "Only the host can do this."
 msgstr ""
 
@@ -27489,7 +27497,7 @@ msgstr ""
 msgid "Publications, registrations and candidate match plans use the separate server test application. Invitations and results are not shared yet. No virtual players are available here."
 msgstr ""
 
-#: games/krowa_support/client.rb:521 lib/tournaments/local_test_dialogs.rb:181
+#: games/krowa_support/client.rb:555 lib/tournaments/local_test_dialogs.rb:181
 msgid "Publish"
 msgstr ""
 
@@ -27525,7 +27533,7 @@ msgstr ""
 msgid "Publish the result for %{word}: %{attempts} attempts?"
 msgstr ""
 
-#: games/krowa_support/client.rb:394
+#: games/krowa_support/client.rb:428
 msgid "Publish the result for %{word}: %{attempts}?"
 msgstr ""
 
@@ -27533,7 +27541,7 @@ msgstr ""
 msgid "Publish tournament"
 msgstr ""
 
-#: games/krowa_support/client.rb:521
+#: games/krowa_support/client.rb:555
 msgid "Publish without attempt list"
 msgstr ""
 
@@ -27541,11 +27549,11 @@ msgstr ""
 msgid "Publish your Daily Krowa result: %{attempts} attempts?"
 msgstr ""
 
-#: games/krowa_support/client.rb:393
+#: games/krowa_support/client.rb:427
 msgid "Publish your Daily Krowa result: %{attempts}?"
 msgstr ""
 
-#: games/krowa_support/client.rb:475
+#: games/krowa_support/client.rb:509
 msgid "Publish your Word Tower result? Completed rounds: %{rounds}."
 msgstr ""
 
@@ -27899,7 +27907,7 @@ msgstr ""
 msgid "README now includes a detailed tournament guide in all interface languages, covering controls, formats, scoring, partners and organizer options. Thank you to guliwer for the idea and implementation of tournaments!"
 msgstr ""
 
-#: games/krowa.rb:171
+#: games/krowa.rb:172
 msgid "Race"
 msgstr ""
 
@@ -27979,7 +27987,7 @@ msgstr ""
 msgid "Raise; total payment %{amount}"
 msgstr ""
 
-#: games/krowa.rb:177
+#: games/krowa.rb:175
 msgid "Random"
 msgstr ""
 
@@ -27991,7 +27999,7 @@ msgstr ""
 msgid "Random Words challenges you to type words presented by the game one at a time. You can use a regular keyboard, Braille input or a mixed mode that changes the input method from word to word."
 msgstr ""
 
-#: games/krowa.rb:170
+#: games/krowa.rb:172
 msgid "Random word"
 msgstr ""
 
@@ -28277,7 +28285,7 @@ msgstr ""
 msgid "Receiving new-table notifications no longer waits for disk writes, removing one source of temporary interface stalls. The occasional record of a handled table is saved in the background."
 msgstr ""
 
-#: games/krowa_support/client.rb:170
+#: games/krowa_support/client.rb:172
 msgid "Receiving the private solution"
 msgstr ""
 
@@ -28639,7 +28647,7 @@ msgstr ""
 msgid "Remove question"
 msgstr ""
 
-#: games/krowa_support/client.rb:285
+#: games/krowa_support/client.rb:319
 msgid "Remove selected"
 msgstr ""
 
@@ -28651,7 +28659,7 @@ msgstr ""
 msgid "Remove spin"
 msgstr ""
 
-#: games/krowa_support/client.rb:300
+#: games/krowa_support/client.rb:334
 msgid "Remove the selected words from your dictionary?"
 msgstr ""
 
@@ -28711,7 +28719,7 @@ msgstr ""
 msgid "Removed withdrawal from Cash Auction. The penalty applies after three consecutive auctions without a bid; any accepted bid resets the count, even if it loses."
 msgstr ""
 
-#: games/krowa_support/client.rb:303
+#: games/krowa_support/client.rb:337
 msgid "Removed words: %{words}."
 msgstr ""
 
@@ -29621,7 +29629,7 @@ msgstr ""
 msgid "Round %{round}."
 msgstr ""
 
-#: games/krowa.rb:547
+#: games/krowa.rb:549
 msgid "Round %{round}. %{length} letters."
 msgstr ""
 
@@ -30073,7 +30081,7 @@ msgstr ""
 msgid "Sarajevo Railway Station"
 msgstr ""
 
-#: games/krowa_support/client.rb:252 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_room_screens.rb:407 lib/mania_pisania/client.rb:401 lib/quiz_contributions/controller.rb:192 lib/quiz_contributions/views.rb:173
+#: games/krowa_support/client.rb:286 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_room_screens.rb:407 lib/mania_pisania/client.rb:401 lib/quiz_contributions/controller.rb:192 lib/quiz_contributions/views.rb:173
 msgid "Save"
 msgstr ""
 
@@ -30182,7 +30190,7 @@ msgstr ""
 msgid "Saved match %{match}, leg %{leg}; winner: %{winner}"
 msgstr ""
 
-#: games/krowa_support/client.rb:367
+#: games/krowa_support/client.rb:401
 msgid "Saving Daily Krowa"
 msgstr ""
 
@@ -30466,7 +30474,7 @@ msgstr ""
 msgid "Scoring combinations in this implementation"
 msgstr ""
 
-#: games/krowa.rb:179
+#: games/krowa.rb:177
 msgid "Scoring criterion"
 msgstr ""
 
@@ -30612,7 +30620,7 @@ msgstr ""
 msgid "Select at least one person."
 msgstr ""
 
-#: games/krowa_support/client.rb:297
+#: games/krowa_support/client.rb:331
 msgid "Select at least one word."
 msgstr ""
 
@@ -31889,7 +31897,7 @@ msgstr ""
 msgid "Solo Word Tower"
 msgstr ""
 
-#: games/krowa.rb:235
+#: games/krowa.rb:231
 msgid "Solo Word Tower is for exactly one player. Other people may observe."
 msgstr ""
 
@@ -31901,11 +31909,11 @@ msgstr ""
 msgid "Solo practice"
 msgstr ""
 
-#: games/krowa_support/client.rb:319
+#: games/krowa_support/client.rb:353
 msgid "Solution"
 msgstr ""
 
-#: games/krowa.rb:615 games/krowa_support/client.rb:176
+#: games/krowa.rb:617 games/krowa_support/client.rb:178
 msgid "Solution: %{word}."
 msgstr ""
 
@@ -31956,11 +31964,11 @@ msgstr ""
 msgid "Sound %{position}"
 msgstr ""
 
-#: games/krowa_support/client.rb:249
+#: games/krowa_support/client.rb:283
 msgid "Sound effects"
 msgstr ""
 
-#: games/krowa_support/client.rb:250
+#: games/krowa_support/client.rb:284
 msgid "Sound effects volume"
 msgstr ""
 
@@ -33702,7 +33710,7 @@ msgstr ""
 msgid "The attachment exceeds 4 MB. Split the proposal into smaller drafts."
 msgstr ""
 
-#: games/krowa.rb:369
+#: games/krowa.rb:365
 msgid "The attempt is waiting to be checked."
 msgstr ""
 
@@ -34447,7 +34455,7 @@ msgstr ""
 msgid "The further ahead you are of the last duck, the longer you freeze. The distance includes complete laps and is checked when you freeze:"
 msgstr ""
 
-#: games/krowa_support/client.rb:203
+#: games/krowa_support/client.rb:237
 msgid "The gallery is available before the game starts and after it ends."
 msgstr ""
 
@@ -34659,7 +34667,7 @@ msgstr ""
 msgid "The host can save Race or Word Tower after the current word is ready and all submitted attempts have been checked. The local save includes the private solution and can be resumed with the same players in a new table. The table closes only after the save is verified. Daily Krowa and Random word cannot be saved for later."
 msgstr ""
 
-#: games/krowa.rb:603
+#: games/krowa.rb:605
 msgid "The host changes the word. Race attempts and time start over."
 msgstr ""
 
@@ -35530,7 +35538,7 @@ msgstr ""
 msgid "The saved game storage is damaged or incompatible."
 msgstr ""
 
-#: games/krowa.rb:372
+#: games/krowa.rb:368
 msgid "The saved secret is unavailable. The game cannot check attempts until it is restored."
 msgstr ""
 
@@ -35615,7 +35623,7 @@ msgstr ""
 msgid "The second player's pieces are at the bottom."
 msgstr ""
 
-#: games/krowa.rb:373
+#: games/krowa.rb:369
 msgid "The secret could not be saved locally. The word has not been started; please try again."
 msgstr ""
 
@@ -37103,7 +37111,7 @@ msgstr ""
 msgid "This move would leave your king in check."
 msgstr ""
 
-#: games/krowa.rb:368
+#: games/krowa.rb:364
 msgid "This noun is not in the dictionary."
 msgstr ""
 
@@ -37330,7 +37338,7 @@ msgstr ""
 msgid "This variant deals five private cards and has no community cards. The first betting round is followed by one exchange phase, a second betting round and showdown. Keep all five or exchange up to three selected cards. Allow exchanging all five cards is off by default; enabling it raises the exchange limit to five, not the number of exchange phases. Folded players do not exchange; all-in players still do."
 msgstr ""
 
-#: games/krowa.rb:236
+#: games/krowa.rb:232
 msgid "This variant is for exactly one player. Other people may only observe Random word."
 msgstr ""
 
@@ -37338,7 +37346,7 @@ msgstr ""
 msgid "This variant requires %{count} players."
 msgstr ""
 
-#: games/krowa.rb:241
+#: games/krowa.rb:237
 msgid "This variant requires %{minimum} to %{maximum} players."
 msgstr ""
 
@@ -37359,7 +37367,7 @@ msgstr ""
 msgid "This version uses the classic 8 by 8 rules without additional variants."
 msgstr ""
 
-#: games/krowa.rb:369
+#: games/krowa.rb:365
 msgid "This word has already been tried."
 msgstr ""
 
@@ -38248,7 +38256,7 @@ msgstr ""
 msgid "Try all the positions, then press Enter or Space to start your own attempt. Five targets appear in turn, with three seconds to answer each."
 msgstr ""
 
-#: games/krowa_support/client.rb:459
+#: games/krowa_support/client.rb:493
 msgid "Try publishing the Word Tower score again?"
 msgstr ""
 
@@ -39559,7 +39567,7 @@ msgstr ""
 msgid "WPM counts correctly entered words and their typing time. Listening before the first key of a word is excluded. Solo source-text progress is also remembered locally when you finish or leave; you can reset it in Local texts and progress."
 msgstr ""
 
-#: games/krowa.rb:370
+#: games/krowa.rb:366
 msgid "Wait for the round to start."
 msgstr ""
 
@@ -39788,7 +39796,7 @@ msgstr ""
 msgid "Waiting for the point to be saved."
 msgstr ""
 
-#: games/krowa_support/client.rb:121
+#: games/krowa_support/client.rb:122
 msgid "Waiting for the private solution."
 msgstr ""
 
@@ -40573,6 +40581,14 @@ msgstr ""
 msgid "Word Tower"
 msgstr ""
 
+#: games/krowa.rb:171
+msgid "Word Tower - solo play"
+msgstr ""
+
+#: games/krowa.rb:171
+msgid "Word Tower - team play"
+msgstr ""
+
 #: games/krowa_support/presentation.rb:157
 msgid "Word Tower ended. Completed rounds: %{count}."
 msgstr ""
@@ -40613,7 +40629,7 @@ msgstr ""
 msgid "Word board"
 msgstr ""
 
-#: games/krowa_support/client.rb:316 games/krowa_support/leaderboards.rb:360 games/krowa_support/presentation.rb:62 games/krowa_support/presentation.rb:64
+#: games/krowa_support/client.rb:350 games/krowa_support/leaderboards.rb:360 games/krowa_support/presentation.rb:62 games/krowa_support/presentation.rb:64
 msgid "Word definition"
 msgstr ""
 
@@ -40717,7 +40733,7 @@ msgstr ""
 msgid "Wrong ball first."
 msgstr ""
 
-#: games/krowa.rb:368
+#: games/krowa.rb:364
 msgid "Wrong number of letters."
 msgstr ""
 
@@ -40988,6 +41004,10 @@ msgstr ""
 
 #: lib/game_room_changelog.rb:249
 msgid "You can now choose Game Room's interface language independently of ELTEN in Settings > Language. Choose your main language and additional languages to use when a translation is missing. Restart ELTEN after saving the change."
+msgstr ""
+
+#: games/krowa_support/client.rb:233
+msgid "You can now choose solo or team play for Word Tower when creating a table. In both modes, the number of attempts depends on the word length. In solo play, you can publish a new personal best even when you save an unfinished game. See the Krowa rules for details."
 msgstr ""
 
 #: lib/game_room_changelog.rb:506
@@ -41863,7 +41883,7 @@ msgstr ""
 msgid "Your dice: %{dice}. %{hand}."
 msgstr ""
 
-#: games/krowa_support/client.rb:278
+#: games/krowa_support/client.rb:312
 msgid "Your dictionary is empty."
 msgstr ""
 
@@ -42679,11 +42699,11 @@ msgstr ""
 msgid "buzzer"
 msgstr ""
 
-#: games/krowa.rb:248
+#: games/krowa.rb:244
 msgid "by number of attempts"
 msgstr ""
 
-#: games/krowa.rb:248
+#: games/krowa.rb:244
 msgid "by time"
 msgstr ""
 
@@ -43841,7 +43861,7 @@ msgstr ""
 msgid "raise"
 msgstr ""
 
-#: games/krowa.rb:247
+#: games/krowa.rb:243
 msgid "random length"
 msgstr ""
 

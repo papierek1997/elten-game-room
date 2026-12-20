@@ -545,7 +545,7 @@ en el historial de la mesa. Solo tú verás esas entradas.
 - Krowa diaria tiene una clasificación por día, también por número
   de intentos. La palabra de hoy sigue oculta; las soluciones anteriores
   se pueden consultar cuando acaba su día.
-- La Torre de palabras tiene clasificaciones separadas para las partidas en solitario y en equipo.
+- Las variantes de la Torre de palabras en solitario y en equipo tienen clasificaciones separadas.
   La clasificación en solitario incluye las partidas en curso que se hayan publicado. Cada clasificación muestra el mejor resultado de cada persona que haya publicado alguno.
   Pulsa Enter sobre un resultado para ver sus rondas.
 

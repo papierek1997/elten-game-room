@@ -534,7 +534,7 @@ wpisy zobaczysz tylko Ty.
 - Dzienna Krowa ma osobny ranking na każdy dzień, również według liczby
   prób. Dzisiejsze słowo pozostaje ukryte; wcześniejsze rozwiązania można
   sprawdzać po zakończeniu danego dnia.
-- Wieża Słów ma osobne rankingi solo i zespołowy. Ranking solo uwzględnia też opublikowane gry w toku.
+- Warianty solo i zespołowy Wieży Słów mają osobne rankingi. Ranking solo uwzględnia też opublikowane gry w toku.
   W każdym rankingu widoczny jest najlepszy wynik każdej osoby, która go opublikowała.
   Więcej odgadniętych słów daje wyższe miejsce. Enter na wyniku pokazuje rundy.
 

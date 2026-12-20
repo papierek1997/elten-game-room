@@ -10,7 +10,9 @@ module GameRoomGames
 
     def initialize(program, user:)
       @program, @user = program, user.to_s
-      @path = "krowa/accounts/#{Digest::SHA256.hexdigest(@user.downcase)}/profile.json"
+      directory = "krowa/accounts/#{Digest::SHA256.hexdigest(@user.downcase)}"
+      @path = "#{directory}/profile.json"
+      @tower_notice_path = "#{directory}/word-tower-notice.json"
       stored = program.read_json(@path, default: {})
       @data = {"dictionary" => [], "dictionary_events" => {}, "gallery" => {}, "daily" => []}.merge(stored.is_a?(Hash) ? stored : {})
       # Retain every processed addition, not just the most recent one per
@@ -39,6 +41,14 @@ module GameRoomGames
       remaining = original.reject { |word| removed.include?(word.to_s.downcase) }
       return false if remaining.size == original.size
       persist("dictionary" => remaining)
+    end
+
+    def word_tower_notice_read?
+      @program.read_json(@tower_notice_path, default: {}) == {"read" => true}
+    end
+
+    def mark_word_tower_notice_read
+      raise IOError, "Cannot save Word Tower notice preference" if @program.write_json(@tower_notice_path, {"read" => true}) == false
     end
 
     private
