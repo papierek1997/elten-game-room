@@ -3,7 +3,7 @@ require_relative "game_room_key_modifiers"
 
 module GameRoomHistory
   using GameRoomLocalization::Translations
-  Entry = Struct.new(:text, :category, keyword_init: true)
+  Entry = Struct.new(:text, :category, :order_key, keyword_init: true)
 
   def self.bind(form, &handler)
     keys = { 'comma' => -1, ',' => -1, '<' => -1, 'period' => 1, '.' => 1, '>' => 1 }

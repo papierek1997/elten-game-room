@@ -100,7 +100,7 @@ module GameRoomRecordings
 
     def awaiting_first_frame?
       return false if @error
-      @meta['game']=='sound_rts' ? !@field_opened : !@last_frame_at.finite?
+      @meta['game']=='power_empires' ? !@field_opened : !@last_frame_at.finite?
     end
 
     def audio(method,args,kwargs)
@@ -124,7 +124,7 @@ module GameRoomRecordings
 
     def pump
       return if @closed
-      @last_t=[elapsed_ms,@last_t].max unless @finished_at && (@meta['game']=='sound_rts' || @clock.call>@finished_at+10)
+      @last_t=[elapsed_ms,@last_t].max unless @finished_at && (@meta['game']=='power_empires' || @clock.call>@finished_at+10)
       return if @error || (!@batch && @queue.size<BATCH)
       if @batch && (outcome=@work.take)
         written,problem=outcome
@@ -186,7 +186,7 @@ module GameRoomRecordings
         @leases+=1
         meta=Document.copy(@meta).merge('duration_ms'=>@last_t)
         if @finished_at
-          meta['duration_ms']=[[@last_t,((@finished_at-@started)*1000).round+(@meta['game']=='sound_rts' ? 0 : 10_000)].max,Document::MAX_DURATION].min
+          meta['duration_ms']=[[@last_t,((@finished_at-@started)*1000).round+(@meta['game']=='power_empires' ? 0 : 10_000)].max,Document::MAX_DURATION].min
         end
         Snapshot.new(header:Document.header(meta),paths:@paths.dup.freeze,
           tail:Document.copy(Array(@batch)+@queue),error:@error,owner:self,lock:Mutex.new)

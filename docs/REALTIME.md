@@ -117,7 +117,7 @@ sender, match/epoch, sequence and delivery checks during recovery. Regression:
 `test/realtime/channel_roster_history_test.rb`.
 
 An addressed `send` or `send_event` takes `only: account`; a missing
-recipient must never turn a private packet into a broadcast. Sound RTS uses
+recipient must never turn a private packet into a broadcast. Power Empires uses
 this for each seat's fog-limited observations and sounds. Its event dialect
 opts into `membership_sequences: true`: a restarted sequence belongs to the
 authenticated returning account only when the native member identity has
@@ -125,9 +125,9 @@ actually changed. The seat's independent order receipt and client
 correlation still apply; a delayed reply cannot purchase a unit again.
 Default Pong and Audio Ball dialects keep their original watermarks.
 Regressions: `test/realtime/private_recipient_test.rb` and
-`test/games/sound_rts/radio_test.rb`.
+`test/games/power_empires/radio_test.rb`.
 
-Sound RTS exposes late-join map access through the `spectator_view` table
+Power Empires exposes late-join map access through the `spectator_view` table
 choice, off by default. The shared table-variant presenter supplies the
 widget and invitation labels. An admitted observer has no player seat or
 order sequence. `watch` replies contain bounded sector pages and transient
@@ -149,36 +149,36 @@ the same read-only projection as a guest. Regressions:
 `spectator_protocol_test.rb`, `spectator_transport_test.rb`,
 `spectator_native_test.rb`, and the shared `table_variant_labels_test.rb`.
 
-Sound RTS keeps table departure and army surrender separate. Alt+F10 belongs
+Power Empires keeps table departure and army surrender separate. Alt+F10 belongs
 only to the active skirmish map and opens the ending picker; chat keeps its
 ordinary shortcuts. A confirmed surrender uses the existing seat order for
 hosts and guests alike, without leaving or aborting the table. The other
 armies continue until the normal victory condition is met. Revalidate the
 army after each modal, because simulation continues behind the picker.
-Regression: `test/games/sound_rts/surrender_menu_native_test.rb` covers native
+Regression: `test/games/power_empires/surrender_menu_native_test.rb` covers native
 input, cancellation, guest surrender, observation and return to the same map.
 
-Sound RTS handover journal version 6 stores human commands and a streaming
+Power Empires handover journal version 16 stores human commands and a streaming
 SHA-256 digest of computer commands. Recovery runs the same planners at the
 same ticks and verifies their digest before resuming; it does not trust a
-restored planner object. Versions 4 and 5 remain readable and select the old
-planner; version 6 selects the development-aware skirmish planner. The 2 MiB transfer,
+restored planner object. Versions 4 through 15 retain their historical
+planner and elimination rules. The 2 MiB transfer,
 16,384 retained orders and bounded replay clock limits remain unchanged.
 Ordinary computer movement no longer consumes the retained-order budget.
 Regressions: `handover_test.rb` and `session_handover_test.rb`.
 
-Sound RTS dialect `pg-rts-private-7` separates this simulation and roster
-contract from earlier clients. Mission saves use format 5; older saves are
-rejected rather than replayed under the changed boarding and AI rules.
+Power Empires uses pg-power-empires-private-17 for the private simulation
+and pg-power-empires-handoff-5 when changing the referee. New missions use
+format 10 and carry the game ID. Older supported saves are validated on load.
 Campaign progress is separate and is not reset.
 
-Sound RTS private presentation preferences live in `sound_rts_presentation.json`.
+Power Empires private presentation preferences live in `power_empires_presentation.json`.
 F10's building-order grouping uses the shared native choice helper and atomic
 Program JSON writes; it does not change table options or simulation state.
 The saved choice applies to skirmishes and campaigns. Building-menu acceptance
 rechecks the selected workers, sector and available order after the modal.
 
-Sound RTS boarding reservations belong to the simulation, keyed by carrier
+Power Empires boarding reservations belong to the simulation, keyed by carrier
 and passenger. Until physical arrival, passengers remain attackable in their
 land sector. Capacity uses transport volume, not passenger count. Retasking,
 death and capture release reservations. Owned roster pages include bounded

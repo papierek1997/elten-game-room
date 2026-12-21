@@ -146,8 +146,8 @@ cases << JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v1/billiard
 end
 # The RTS world advances on its own clock, like Pong. Its lobby, match and
 # referee-handoff contracts exercise that clock rather than scripted turns.
-assert_equal(:realtime, GameRoomGames::CATALOG.build('sound_rts').tournament_execution_kind)
-expected_ids = GameRoomGames::CATALOG.ids.reject { |id| %w[axel_pong audio_ball sound_rts].include?(id) }.sort
+assert_equal(:realtime, GameRoomGames::CATALOG.build('power_empires').tournament_execution_kind)
+expected_ids = GameRoomGames::CATALOG.ids.reject { |id| %w[axel_pong audio_ball power_empires].include?(id) }.sort
 # Classic Cribbage and four-seat Tarot: replay the original inputs and keep
 # every actor, legal-action digest, RNG value and serialized event. The
 # multiplayer state and presentation add fields to the full-replay hash only.

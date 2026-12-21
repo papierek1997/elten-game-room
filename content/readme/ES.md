@@ -87,7 +87,7 @@ y los reflejos.
 - Palabras y conocimientos: Subasta por el bote, Krowa, Teclamanía, Países y ciudades, Quiz Party,
   Scrabble y Tabú.
 - Acción: Billar, Axel Pong, Audio Ball y Dardos.
-- Estrategia en tiempo real: SoundRTS. Desarrolla un asentamiento y dirige tu ejército en una campaña individual o en una escaramuza en una mesa.
+- Estrategia en tiempo real: Power Empires. Desarrolla un asentamiento y dirige tu ejército en una campaña individual o en una escaramuza en una mesa.
 
 Las fichas de los juegos son solo virtuales.
 
@@ -380,7 +380,7 @@ El sonido 3D (HRTF) está activado por defecto. En los juegos compatibles,
 ayuda a distinguir a los jugadores por la dirección de sus jugadas:
 tú te oyes en el centro y los demás delante, de izquierda a derecha según
 sus asientos. La lista bajo el interruptor permite elegir los juegos
-a los que se aplica, incluido el Billar. Axel Pong, Audio Ball, Dardos y SoundRTS
+a los que se aplica, incluido el Billar. Axel Pong, Audio Ball, Dardos y Power Empires
 tienen su propia distribución del sonido, independiente de este ajuste.
 Los efectos comunes, como ganar o barajar, permanecen en el centro.
 
@@ -390,7 +390,7 @@ En Ajustes → General puedes elegir por separado:
 - si se leen los avisos de la mesa fuera de su ventana;
 - si suena la señal de tu turno;
 - si al cambiar de ventana se silencian todos los juegos, solo los de audio
-  (Axel Pong, Audio Ball, Dardos y SoundRTS) o ninguno.
+  (Axel Pong, Audio Ball, Dardos y Power Empires) o ninguno.
 
 Por defecto no se silencian los sonidos de las partidas. Silenciarlos
 en segundo plano no desactiva la señal de turno independiente ni los sonidos

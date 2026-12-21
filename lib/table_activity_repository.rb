@@ -320,7 +320,7 @@ class TableActivityRepository
 
   def interruption_text(entry, player)
     return _("The game was interrupted because fewer than two participants remain.") if entry.reason == 'not_enough_players'
-    return _('The battle was interrupted. No winner was declared.') if entry.reason == 'rts_authority_lost'
+    return _('The battle was interrupted. No winner was declared.') if entry.reason == 'power_empires_authority_lost'
     if entry.reason == 'tournament_absence'
       return _("%{player} loses by forfeit after five minutes of absence.") % {
         player: GameRoomContent.utf8(GameRoomParticipants.display_name(entry.subject)) }

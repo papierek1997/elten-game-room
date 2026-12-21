@@ -83,7 +83,7 @@ games, typing practice and games built around listening and quick reactions.
 - Words and knowledge: Cash Auction, Krowa, Typoholism, Countries and cities, Quiz Party,
   Scrabble and Taboo.
 - Action games: Billiards, Axel Pong, Audio Ball and Darts.
-- Real-time strategy: SoundRTS. Build a settlement and command your army in a solo campaign or a skirmish at the table.
+- Real-time strategy: Power Empires. Build a settlement and command your army in a solo campaign or a skirmish at the table.
 
 Games use virtual chips only.
 
@@ -364,7 +364,7 @@ Typoholism settings.
 players by the direction of their moves: you hear yourself in the centre
 and others in front of you, from left to right according to their seats.
 Use the list below the switch to choose which games use HRTF, including
-Billiards. Axel Pong, Audio Ball, Darts and SoundRTS have their own sound layout
+Billiards. Axel Pong, Audio Ball, Darts and Power Empires have their own sound layout
 and are not affected by this setting.
 Shared effects, such as winning or shuffling, stay in the centre.
 
@@ -374,7 +374,7 @@ In Settings → General, choose separately:
 - whether table announcements are spoken outside the table window;
 - whether to play your turn signal;
 - whether switching windows mutes all games, only audio games
-  (Axel Pong, Audio Ball, Darts and SoundRTS) or none.
+  (Axel Pong, Audio Ball, Darts and Power Empires) or none.
 
 Game sounds are not muted by default. Background muting does not silence
 the separate turn signal, chat, invitations or people joining and leaving.

@@ -85,7 +85,7 @@ hry, procvičování psaní i hry založené na sluchu a postřehu.
 - Slova a vědomosti: Aukce o peníze, Krowa, Psanománie, Státy a města, Quiz Party,
   Scrabble a Taboo.
 - Akční hry: Kulečník, Axel Pong, Audio Ball a Šipky.
-- Strategie v reálném čase: SoundRTS. Rozvíjej osadu a vel svému vojsku v kampani nebo v bitvě u stolu.
+- Strategie v reálném čase: Power Empires. Rozvíjej osadu a vel svému vojsku v kampani nebo v bitvě u stolu.
 
 Žetony ve hrách jsou pouze virtuální.
 
@@ -362,7 +362,7 @@ nastavíte přímo v Psanománii.
 rozlišovat hráče podle směru jejich tahů: sebe slyšíte uprostřed,
 ostatní před sebou zleva doprava podle míst u stolu. V seznamu pod
 přepínačem vyberete hry, ve kterých má HRTF fungovat, včetně Kulečníku.
-Axel Pong, Audio Ball, Šipky a SoundRTS mají vlastní rozmístění zvuků nezávislé
+Axel Pong, Audio Ball, Šipky a Power Empires mají vlastní rozmístění zvuků nezávislé
 na této volbě. Společné efekty, například výhra nebo míchání, zůstávají uprostřed.
 
 Přechod do zpráv, konference nebo jiného programu partii nepozastaví.
@@ -371,7 +371,7 @@ V Nastavení → Obecné vyberete samostatně:
 - zda předčítat zprávy stolu i mimo jeho okno;
 - zda přehrávat upozornění na váš tah;
 - zda při změně okna ztlumit všechny hry, jen zvukové hry
-  (Axel Pong, Audio Ball, Šipky a SoundRTS), nebo žádné.
+  (Axel Pong, Audio Ball, Šipky a Power Empires), nebo žádné.
 
 Ve výchozím stavu se hry neztlumují. Ztlumení na pozadí nevypíná samostatné
 upozornění na tah ani zvuky chatu, pozvánek a změn účastníků.

@@ -74,6 +74,14 @@ module GameRoomPreferences
     end
 
     allowed_games = normalized_game_ids(game_ids)
+    if allowed_games.include?('power_empires') && result['table_presets'].is_a?(Array)
+      result['table_presets'].map! do |slot|
+        next slot unless slot.is_a?(Hash) && slot['game']=='sound_rts'
+        migrated=slot.merge('game'=>'power_empires')
+        migrated['name']='Power Empires' if ['SoundRTS','Sound RTS'].include?(slot['name'])
+        migrated
+      end
+    end
     result["lobby_games"], result["lobby_known_games"] = game_selection(
       source, allowed_games, "lobby_games", "lobby_known_games", LEGACY_LOBBY_GAME_IDS
     )
@@ -254,6 +262,14 @@ module GameRoomPreferences
   private_class_method :selected_games
 
   def game_selection(source, allowed, selected_key, known_key, legacy_games)
+    if allowed.include?('power_empires')
+      # Migrate both lists together so a deliberate opt-out survives a rename.
+      [selected_key,known_key].each do |key|
+        ids=source[key]
+        next unless ids.is_a?(Array) && ids.include?('sound_rts')
+        source=source.merge(key=>ids.map { |id| id=='sound_rts' ? 'power_empires' : id }.uniq)
+      end
+    end
     known = if source[known_key].is_a?(Array)
       normalized_game_ids(source[known_key])
     elsif source.key?(selected_key)
