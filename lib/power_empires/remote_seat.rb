@@ -310,22 +310,7 @@ module GameRoomPowerEmpires
         if @group_scan && (slot=slots.getbyte(i)-48)>0
           (@group_scan[slot]||=[]) << r[0]
         end
-        mode=Array(data['modes'])[i]
-        if mode.is_a?(Array) && [3,4,5,7].include?(mode.size)
-          (@modes||={})[r[0]]=[mode[0]==true,mode[1]==true,mode[2]=='defensive' ? :defensive : :offensive,mode[3]==true]
-          if row[1]==:dragon
-            stage=DragonGrowth.valid_stage?(mode[5]) ? mode[5] : 0
-            @modes[r[0]].push(mode[4]==true,stage,mode[6]==true)
-          elsif (TowerAssembly::LIMIT.key?(row[1]) || TowerAssembly::WORK.key?(row[1])) &&
-              mode[4].is_a?(Array) && mode[4].size==4
-            guard,cannon,progress,crew=mode[4]
-            if [guard,cannon].all? { |n| n.is_a?(Integer) && n.between?(0,4) } && guard+cannon<=4 &&
-                (progress.nil? || progress.is_a?(Integer) && progress.between?(0,100)) &&
-                (crew.nil? || crew.is_a?(Integer) && crew.between?(0,2))
-              @modes[r[0]]<<mode[4]
-            end
-          end
-        end
+        apply_roster_mode(r[0],row[1],Array(data['modes'])[i])
         mana=Array(data['mana'])[i]
         if mana.is_a?(Array) && mana.size==2 && mana.all? { |n| n.is_a?(Integer) && n.between?(0,1_000_000) } && mana[0]<=mana[1]
           @mana[r[0]]=mana.dup
@@ -376,6 +361,25 @@ module GameRoomPowerEmpires
         @factory_focus=nil unless live.key?(@factory_focus)
       elsif !data['rows'].empty?
         @after,@ceiling=data['rows'].last.first,data['ceiling']
+      end
+    end
+
+    # Per-unit flags from a roster page: automation, dragon stage, tower crew.
+    def apply_roster_mode(id,kind,mode)
+      if mode.is_a?(Array) && [3,4,5,7].include?(mode.size)
+        (@modes||={})[id]=[mode[0]==true,mode[1]==true,mode[2]=='defensive' ? :defensive : :offensive,mode[3]==true]
+        if kind==:dragon
+          stage=DragonGrowth.valid_stage?(mode[5]) ? mode[5] : 0
+          @modes[id].push(mode[4]==true,stage,mode[6]==true)
+        elsif (TowerAssembly::LIMIT.key?(kind) || TowerAssembly::WORK.key?(kind)) &&
+            mode[4].is_a?(Array) && mode[4].size==4
+          guard,cannon,progress,crew=mode[4]
+          if [guard,cannon].all? { |n| n.is_a?(Integer) && n.between?(0,4) } && guard+cannon<=4 &&
+              (progress.nil? || progress.is_a?(Integer) && progress.between?(0,100)) &&
+              (crew.nil? || crew.is_a?(Integer) && crew.between?(0,2))
+            @modes[id]<<mode[4]
+          end
+        end
       end
     end
 

@@ -918,6 +918,7 @@ module GameRoomPowerEmpires
       _,what,sector,kind,amount=item
       place=@grid.coordinate_label(sector % @seat.width,sector / @seat.width)
       return fleet_alert(what,kind,place) if %i[retrofitted fire panic retreat spell_failed].include?(what)
+      return combat_alert_text(what,kind,place) if %i[offensive siege_alert attack under_attack].include?(what)
       case what
       when :army_claimed then _('%{place}. Neutral army %{number} joined you.') % {place:place,number:kind}
       when :conversion_attempt,:conversion_started
@@ -933,28 +934,6 @@ module GameRoomPowerEmpires
       when :defeat
         return _('No way to fight or rebuild. You lose this match.') if kind==:no_recovery
         _('All your units have been defeated. You lose this match. You can still watch the remaining commanders fight.')
-      when :offensive
-        text=case kind
-        when :dragon then _('Your troops: dragon attack at %{place}')
-        when :ranged then _('Your troops: ranged attack at %{place}')
-        when :melee then _('Your troops: melee at %{place}')
-        else _('Your troops: attack at %{place}')
-        end
-        text % {place:place}
-      when :siege_alert
-        type,number,origin=kind
-        source=@grid.coordinate_label(origin%@seat.width,origin/@seat.width)
-        _('Siege. %{building} %{number}, %{place}. Under fire from %{source}.') %
-          {building:label(type.to_sym),number:number,place:place,source:source}
-      when :attack
-        text=case kind
-        when :dragon then _('Dragon attack at %{place}')
-        when :ranged then _('Ranged attack at %{place}')
-        when :melee then _('Melee at %{place}')
-        else _('Attack %{place}')
-        end
-        text % {place:place}
-      when :under_attack then _('Attack %{place}') % {place:place}
       when :surrender,:eliminated
         name=@participant_name&.call(kind) || (_('Player %{number}') % {number:kind.to_i+1})
         (what==:surrender ? _('%{player} capitulates.') : _('%{player} defeated.')) % {player:name}
@@ -1001,6 +980,33 @@ module GameRoomPowerEmpires
           _('%{name} is ready at %{place}.') % {name:label(kind),place:place}
         end
       when :trained then _('Recruited: %{name}, %{place}.') % {name:label(kind),place:place}
+      end
+    end
+    # Attack and siege alerts, split out of alert_text.
+    def combat_alert_text(what,kind,place)
+      case what
+      when :offensive
+        text=case kind
+        when :dragon then _('Your troops: dragon attack at %{place}')
+        when :ranged then _('Your troops: ranged attack at %{place}')
+        when :melee then _('Your troops: melee at %{place}')
+        else _('Your troops: attack at %{place}')
+        end
+        text % {place:place}
+      when :siege_alert
+        type,number,origin=kind
+        source=@grid.coordinate_label(origin%@seat.width,origin/@seat.width)
+        _('Siege. %{building} %{number}, %{place}. Under fire from %{source}.') %
+          {building:label(type.to_sym),number:number,place:place,source:source}
+      when :attack
+        text=case kind
+        when :dragon then _('Dragon attack at %{place}')
+        when :ranged then _('Ranged attack at %{place}')
+        when :melee then _('Melee at %{place}')
+        else _('Attack %{place}')
+        end
+        text % {place:place}
+      when :under_attack then _('Attack %{place}') % {place:place}
       end
     end
     # Category names follow the total count, so they do not carry object IDs.

@@ -779,16 +779,7 @@ module GameRoomPowerEmpires
       combat
       resolve_entry_claims if @claim_presence&.any?
       report_secured_sectors
-      @local_activity.each do |(square,_cue,hidden_owner,_zone,hidden_kind),pair|
-        observation_effect(nil,pair)
-        @public_seats.times do |seat|
-          next unless visible?(seat,square)
-          hidden=hidden_owner && !allied?(hidden_owner,seat) && hidden_kind
-          next unless @observing[seat] || point_in_sight?(@teams[seat],square,pair[2],hidden)
-          record_sound(seat,pair)
-        end
-      end
-      @local_activity.clear
+      broadcast_local_activity
       living = @owned.each_index.select { |seat| !@owned[seat].empty? && !@abandoned_teams&.key?(@teams[seat]) }.map { |s| @teams[s] }.uniq
       if @scripts
         check_survival
@@ -802,6 +793,20 @@ module GameRoomPowerEmpires
     end
 
     private
+
+    # Let every seat that can see or hear it record this tick's local activity.
+    def broadcast_local_activity
+      @local_activity.each do |(square,_cue,hidden_owner,_zone,hidden_kind),pair|
+        observation_effect(nil,pair)
+        @public_seats.times do |seat|
+          next unless visible?(seat,square)
+          hidden=hidden_owner && !allied?(hidden_owner,seat) && hidden_kind
+          next unless @observing[seat] || point_in_sight?(@teams[seat],square,pair[2],hidden)
+          record_sound(seat,pair)
+        end
+      end
+      @local_activity.clear
+    end
 
     def initialize_unit_state(objective)
       @entities = {}

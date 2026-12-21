@@ -271,14 +271,7 @@ module GameRoomPowerEmpires
         if safe && improved
           op[:state]=:gather
         else
-          cover=[]
-          if @level==:hard && !safe && contact.positive? && units.size>=4
-            wounded=units.select { |u| u[3]<@seat.tree.property(u[1],'hp_max',1).to_f*0.6 && u[2]!=home }
-            if wounded.any?
-              cover=units.select { |u| u[3]>=@seat.tree.property(u[1],'hp_max',1).to_f*0.8 && World::TROOPS[u[1]][2]>=2 && @enemy.key?(u[2]) }.first([units.size/4,3].min)
-              cover.each { |u| @seat.order(:hold,[u[0]]) unless u[5]&.first==:hold }
-            end
-          end
+          cover=retreat_cover(units,home,safe,contact)
           retreat_to(units-cover,home)
           op[:state]=:waiting if safe
           return
@@ -313,6 +306,20 @@ module GameRoomPowerEmpires
         op[:stages]=nil
       end
       advance_operation(turn,medium,units,goal,operation:op)
+    end
+
+    # On hard, healthy fighters hold the line while the wounded fall back.
+    # Returns the units ordered to hold; the rest retreat.
+    def retreat_cover(units,home,safe,contact)
+      cover=[]
+      if @level==:hard && !safe && contact.positive? && units.size>=4
+        wounded=units.select { |u| u[3]<@seat.tree.property(u[1],'hp_max',1).to_f*0.6 && u[2]!=home }
+        if wounded.any?
+          cover=units.select { |u| u[3]>=@seat.tree.property(u[1],'hp_max',1).to_f*0.8 && World::TROOPS[u[1]][2]>=2 && @enemy.key?(u[2]) }.first([units.size/4,3].min)
+          cover.each { |u| @seat.order(:hold,[u[0]]) unless u[5]&.first==:hold }
+        end
+      end
+      cover
     end
 
     def retreat_threat_reduced?(op,medium)

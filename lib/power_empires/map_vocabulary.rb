@@ -9,6 +9,7 @@ module GameRoomPowerEmpires
     def label(kind)
       return fleet_label(kind) if kind==:earthwork || FleetRules::TECHNOLOGIES.key?(kind)
       return magic_label(kind) if %i[rune_circle magic_protection summon_dragon].include?(kind)
+      return map_terrain_label(kind) if TERRAIN_LABELS.include?(kind)
       case kind
       when :worker then p_('Power Empires map', 'Worker')
       when :infantry then p_('Power Empires map', 'Infantry')
@@ -55,20 +56,6 @@ module GameRoomPowerEmpires
       when :great_hall then p_('Power Empires map', 'Great hall')
       when :orc_barracks then p_('Power Empires map', 'Orc barracks')
       when :pig_farm then p_('Power Empires map', 'Pig farm')
-      when :meadow then p_('Power Empires map', 'Meadow')
-      when :dense_forest then p_('Power Empires map', 'Dense forest')
-      when :ocean then p_('Power Empires map', 'Ocean')
-      when :plain then p_('Power Empires map', 'Plain')
-      when :forest then p_('Power Empires map', 'Forest')
-      when :cave then _('Cave')
-      when :mountain then p_('Power Empires map', 'Mountain')
-      when :pass then p_('Power Empires map', 'Pass')
-      when :bridge then p_('Power Empires map', 'Bridge')
-      when :ford then p_('Power Empires map', 'Ford')
-      when :marsh then p_('Power Empires map', 'Marsh')
-      when :lake then p_('Power Empires map', 'Lake')
-      when :sea then p_('Power Empires map', 'Sea')
-      when :river then p_('Power Empires map', 'River')
       when :steel then p_('Power Empires map', 'Steel weapons')
       when :mail then p_('Power Empires map', 'Mail armour')
       when :shafts then p_('Power Empires map', 'Reinforced arrows')
@@ -85,6 +72,25 @@ module GameRoomPowerEmpires
       when :conversion then p_('Power Empires map', 'Conversion')
       when :leathers then p_('Power Empires map', 'Archer armour')
       else raise KeyError, "unknown Power Empires label: #{kind.inspect}"
+      end
+    end
+    TERRAIN_LABELS=%i[meadow dense_forest ocean plain forest cave mountain pass bridge ford marsh lake sea river].freeze
+    def map_terrain_label(kind)
+      case kind
+      when :meadow then p_('Power Empires map', 'Meadow')
+      when :dense_forest then p_('Power Empires map', 'Dense forest')
+      when :ocean then p_('Power Empires map', 'Ocean')
+      when :plain then p_('Power Empires map', 'Plain')
+      when :forest then p_('Power Empires map', 'Forest')
+      when :cave then _('Cave')
+      when :mountain then p_('Power Empires map', 'Mountain')
+      when :pass then p_('Power Empires map', 'Pass')
+      when :bridge then p_('Power Empires map', 'Bridge')
+      when :ford then p_('Power Empires map', 'Ford')
+      when :marsh then p_('Power Empires map', 'Marsh')
+      when :lake then p_('Power Empires map', 'Lake')
+      when :sea then p_('Power Empires map', 'Sea')
+      when :river then p_('Power Empires map', 'River')
       end
     end
     def magic_label(kind)

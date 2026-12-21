@@ -426,28 +426,7 @@ module GameRoomPowerEmpires
           end
           raise Invalid unless int?(owner,1-check['neutrals'],players.size) && allowed.include?(type) &&
             int?(n,1,MAX_UNITS) && int?(hp,1,100)
-          if row.size==6
-            info=row[5]
-            raise Invalid unless Hash===info && (info.keys-%w[posts key]).empty? &&
-              n==1 && STRUCTURES.include?(type.to_sym)
-            if info.key?('key')
-              id=info['key']
-              raise Invalid unless int?(id,1,1_000_000) && !targets[id]
-              targets[id]=true
-            end
-            if info.key?('posts')
-              groups=info['posts']
-              capacity=World::TRANSPORT[type.to_sym]
-              raise Invalid unless capacity && Array===groups && groups.size<=capacity
-              groups.each do |group|
-                raise Invalid unless Array===group && group.size==3 && String===group[0] &&
-                  garrison_kinds(type).include?(group[0].to_sym) &&
-                  int?(group[1],1,capacity) && int?(group[2],1,100)
-                count+=group[1]
-              end
-              raise Invalid if used_posts(row)>capacity
-            end
-          end
+          count+=validate_structure_info!(row,type,n,targets) if row.size==6
           count+=n
         end
       end
@@ -456,6 +435,32 @@ module GameRoomPowerEmpires
     end
 
     private
+    # Checks the optional sixth field of a structure row (trigger key and
+    # garrison posts). Returns how many garrisoned units it adds.
+    def validate_structure_info!(row,type,n,targets)
+      added=0
+      info=row[5]
+      raise Invalid unless Hash===info && (info.keys-%w[posts key]).empty? &&
+        n==1 && STRUCTURES.include?(type.to_sym)
+      if info.key?('key')
+        id=info['key']
+        raise Invalid unless int?(id,1,1_000_000) && !targets[id]
+        targets[id]=true
+      end
+      if info.key?('posts')
+        groups=info['posts']
+        capacity=World::TRANSPORT[type.to_sym]
+        raise Invalid unless capacity && Array===groups && groups.size<=capacity
+        groups.each do |group|
+          raise Invalid unless Array===group && group.size==3 && String===group[0] &&
+            garrison_kinds(type).include?(group[0].to_sym) &&
+            int?(group[1],1,capacity) && int?(group[2],1,100)
+          added+=group[1]
+        end
+        raise Invalid if used_posts(row)>capacity
+      end
+      added
+    end
     def valid_claim?(r)
       return false unless Array===r && int?(r[0],1-@data['neutrals'],0) && sector?(r[1])
       return true if r.size==2

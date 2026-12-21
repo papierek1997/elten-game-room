@@ -275,12 +275,7 @@ module GameRoomPowerEmpires
         worker && sites[r]&.any? { |v| v[0]==s } && (@strategy<4 || economic_route_safe?(worker[2],s,escaping:true))
       end
       roles=quarry_roles(turn,sites) if turn.quarries
-      assigned=Hash.new(0)
-      turn.gatherers.each do |u|
-        job=u[5]
-        assigned[[job[1],job[2]]]+=1 if job&.first==:gather
-        assigned[@worker_destinations[u[0]]]+=1 if @worker_destinations.key?(u[0])
-      end
+      assigned=assigned_gatherers(turn)
       priority=if turn.economy[:wood]>turn.economy[:gold]*2+30 && sites[0].any?
         0
       elsif turn.economy[:gold]>turn.economy[:wood]*2+40 && sites[1].any?
@@ -329,6 +324,17 @@ module GameRoomPowerEmpires
           @seat.order(:scout,[u[0]],turn.home)
         end
       end
+    end
+
+    # Gatherers already working or heading to each [sector, resource].
+    def assigned_gatherers(turn)
+      assigned=Hash.new(0)
+      turn.gatherers.each do |u|
+        job=u[5]
+        assigned[[job[1],job[2]]]+=1 if job&.first==:gather
+        assigned[@worker_destinations[u[0]]]+=1 if @worker_destinations.key?(u[0])
+      end
+      assigned
     end
 
     def worker_resource_goal(unit,sites,assigned,resource,reach)
