@@ -29,7 +29,8 @@ tx.parts.times do |i|
   assert_equal(:duplicate,bad.accept(sender:'Alice',confirmed_owner:'Bob',packet:tx.part(i)))
 end
 assert_raises(K::Invalid) { bad.recover(**opts.merge(match_id:'next-round'),confirmed_owner:'Bob') }
-b=bad.recover(**opts,confirmed_owner:'Bob')
+# The successor cannot derive the private board seed; the journal carries it.
+b=bad.recover(**opts.merge(seed:7),confirmed_owner:'Bob')
 assert_equal(:paused,b.seat(1).order(:train,[5],:worker))
 assert_equal(false,b.restore_step(budget:1))
 steps=0

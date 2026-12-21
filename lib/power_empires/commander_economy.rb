@@ -141,7 +141,7 @@ module GameRoomPowerEmpires
     def needs_worker?(turn)
       pending=turn.units.sum do |u|
         next 0 unless [turn.hall,:keep,:castle].include?(u[1]) && !u[4]
-        @seat.factory(u[0])[:recruitment].to_h.fetch(turn.worker,0)
+        @seat.factory(u[0])&.dig(:recruitment).to_h.fetch(turn.worker,0)
       end
       idle=turn.workers.count { |u| u[5].nil? && !@scouts.key?(u[0]) }
       turn.workers.size+pending<worker_target(turn) && (idle<2 || turn.workers.size<2) && (!turn.saving || turn.workers.size<2)
@@ -252,7 +252,7 @@ module GameRoomPowerEmpires
       gold_jobs=economy_sites(turn,0)
       turn.exhausted=turn.economy[:gold]<Training::UNITS.fetch(turn.foot)[0] && gold_jobs.empty?
       turn.exhausted=false if turn.quarries && (!turn.quarries.empty? || turn.economy[:stone]>=GOLEM_STONE)
-      last_stand=turn.exhausted && turn.army.empty? && turn.tick>=@pace.first && !turn.sea_plan && !turn.isolated
+      last_stand=turn.exhausted && turn.army.empty? && (!@pace || turn.tick>=@pace.first) && !turn.sea_plan && !turn.isolated
       turn.workers.each { |u| @scouts.delete(u[0]) } if last_stand
       turn.gatherers=turn.workers.reject do |u|
         u==turn.builder || @scouts.key?(u[0]) || %i[build embark aboard repair repair_all].include?(u[5]&.first)

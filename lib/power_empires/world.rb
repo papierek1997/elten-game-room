@@ -116,8 +116,14 @@ module GameRoomPowerEmpires
     attr_reader :map, :tick, :outcome, :seats
     attr_reader :tree, :opening_ticks
     def opening_truce?; @tick<@opening_ticks; end
-    def legacy_march!; @legacy_march=true; end
-    def legacy_opening!; @opening_ticks=0; end
+    def legacy_march!
+      raise ArgumentError, 'march rules already in use' unless @tick.zero?
+      @legacy_march=true
+    end
+    def legacy_opening!
+      raise ArgumentError, 'opening already in use' unless @tick.zero?
+      @opening_ticks=0
+    end
 
     def initialize(map:, starts:, deposits:, gold: 20, wood: 18, workers: 3, teams: nil, garrisons: nil, objective: nil,
       board:nil,sides:nil,public_seats:nil,seed:0,opening_ticks:0)
@@ -337,15 +343,6 @@ module GameRoomPowerEmpires
     def roster(seat)
       return [] unless valid_seat?(seat)
       @owned[seat].each_value.map { |e| roster_row(e) }
-    end
-
-    def roster_page(seat,page)
-      return unless valid_seat?(seat) && page.is_a?(Integer) && page >= 0
-      ids=@roster_indexes[seat] ||= @owned[seat].keys.sort
-      last=[(ids.size-1).div(8),0].max
-      page=[page,last].min
-      {'page'=>page,'last'=>last,'revision'=>@roster_versions[seat],
-        'rows'=>ids.slice(page*8,8).map { |id| roster_row(@owned[seat].fetch(id)) }}
     end
 
     # Monotonic IDs, with a fixed high-water mark for this sweep. Deaths
@@ -980,7 +977,7 @@ module GameRoomPowerEmpires
         # Choose gold or wood explicitly when both exist in one sector.
         return :deposit unless resource_target?(seat,target)
         sq, resource = target
-        return :workers unless list.all? { |u| [:worker,:peon].include?(u.kind) }
+        return :workers unless list.all? { |u| WORKERS.include?(u.kind) }
         return :deposit unless visible?(seat, sq) && @stock[sq] && visible_stock(seat,sq)[resource].positive?
         return :route unless list.all? { |u| map.next_step(u.sector, sq, :land,@teams[seat]) }
         list.each { |u| set_order(u, [:gather,*target]) }
@@ -1600,7 +1597,7 @@ module GameRoomPowerEmpires
     end
 
     def damaged_building?(site)
-      site && !site.unfinished && BUILDINGS.key?(site.kind) && site.hp<BUILDINGS.fetch(site.kind)[3]
+      site && !site.unfinished && BUILDINGS.key?(site.kind) && site.hp<maximum_health(site)
     end
     def repair_target(unit,sites)
       sites.select { |v| damaged_building?(v) && map.next_step(unit.sector,v.sector,:land,@teams[unit.seat]) }.
@@ -1696,11 +1693,34 @@ module GameRoomPowerEmpires
 
 
 
+    # A lost post sets its garrison down; a lost transport takes its
+    # passengers with it.
+    def release_passengers(u,killer)
+      @passengers.delete(u.id)&.each_key do |id|
+        rider=@entities[id]
+        next unless rider
+        if (TROOPS[u.kind]&.last || :land)==:land
+          leave_rune(rider,u)
+          # As in an ordinary unload: stand where the post stood and wait one
+          # tick. A fixed post never left the sector, so no claim entry.
+          rider.aboard,rider.embarked_at,rider.sector,rider.plot,rider.ready=nil,nil,u.sector,u.plot,@tick+1
+          @sites[u.sector][id]=rider
+          @sector_dirty[u.sector]=true if @sector_dirty
+          visibility(rider.seat,u.sector,1,rider.kind)
+          unit_detector(rider,1)
+        else
+          rider.sector,rider.plot=u.sector,u.plot
+          kill(rider,killer:killer,passenger_loss:true)
+        end
+      end
+    end
+
     def kill(u,cancelled:false,killer:nil,passenger_loss:false,silent:false)
       return unless @entities.key?(u.id)
       claim_casualty(u) if @claim_watch && !cancelled
       stop_assembly(u.id)
       @mounted.delete(u.id)
+      @unpaid_sites&.delete(u.id)
       forget_conversion(u)
       forget_abandonment(u)
       detach_search(u)
@@ -1753,21 +1773,7 @@ module GameRoomPowerEmpires
         visibility(u.seat,u.sector,-1,u.kind,u.medium)
         unit_detector(u,-1)
       end
-      passengers = @passengers.delete(u.id)
-      passengers&.each_key do |id|
-        rider=@entities[id]
-        next unless rider
-        if (TROOPS[u.kind]&.last || :land)==:land
-          leave_rune(rider,u)
-          rider.aboard,rider.embarked_at,rider.sector=nil,nil,u.sector
-          @sites[u.sector][id]=rider
-          visibility(rider.seat,u.sector,1,rider.kind)
-          unit_detector(rider,1)
-        else
-          rider.sector,rider.plot=u.sector,u.plot
-          kill(rider,killer:killer,passenger_loss:true)
-        end
-      end
+      release_passengers(u,killer)
       if BUILDINGS.key?(u.kind)
         decommission(u) unless u.unfinished
       else

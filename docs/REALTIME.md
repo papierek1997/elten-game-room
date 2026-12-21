@@ -158,18 +158,26 @@ army after each modal, because simulation continues behind the picker.
 Regression: `test/games/power_empires/surrender_menu_native_test.rb` covers native
 input, cancellation, guest surrender, observation and return to the same map.
 
-Power Empires handover journal version 16 stores human commands and a streaming
-SHA-256 digest of computer commands. Recovery runs the same planners at the
+Power Empires writes handover journal version 23
+(`HostedMatch`, `lib/power_empires/hosted_match.rb`). It stores human commands
+and a streaming SHA-256 digest of computer commands; from version 17 the header
+also carries the opening-truce tick. Recovery runs the same planners at the
 same ticks and verifies their digest before resuming; it does not trust a
-restored planner object. Versions 4 through 15 retain their historical
-planner and elimination rules. The 2 MiB transfer,
-16,384 retained orders and bounded replay clock limits remain unchanged.
-Ordinary computer movement no longer consumes the retained-order budget.
+restored planner object. Restore accepts versions 4 through 23; versions 4
+through 22 select their recorded planner strategy and earlier rule set from
+the version number. The 2 MiB transfer, 16,384 retained orders and bounded
+replay clock limits apply to every version. Computer commands are not retained
+as rows (version 5 onwards), so they do not consume the retained-order budget.
+The board seed mixes the public boot token with a secret held only by the
+first host, so guests cannot recompute enemy starts from table data. The
+journal header carries the seed, and a successor referee takes it from the
+journal it was handed rather than deriving it.
 Regressions: `handover_test.rb` and `session_handover_test.rb`.
 
 Power Empires uses pg-power-empires-private-17 for the private simulation
 and pg-power-empires-handoff-5 when changing the referee. New missions use
-format 10 and carry the game ID. Older supported saves are validated on load.
+format 11 (`MissionJournal`, `lib/power_empires/mission_journal.rb`) and carry
+the game ID; formats 5 through 11 are validated and accepted on load.
 Campaign progress is separate and is not reset.
 
 Power Empires private presentation preferences live in `power_empires_presentation.json`.

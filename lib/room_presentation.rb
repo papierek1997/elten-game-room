@@ -67,7 +67,7 @@ module RoomPresentation
       details: game.respond_to?(:bot_difficulty_choices) ?
         GameRoomParticipants.unique(room.bots.to_a + listed_players).select { |who| GameRoomParticipants.bot?(who) }.to_h do |who|
           level = game.bot_difficulty_choices.to_h.fetch(game.bot_difficulty(options, who))
-          [who, _("Difficulty level") + ': ' + level]
+          [who, _("Difficulty level: %{level}") % {level: level}]
         end : {}
     )
   end

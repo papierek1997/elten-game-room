@@ -301,7 +301,7 @@ module GameRoomPowerEmpires
           options << [grounded ? :spread_wings : :fold_wings,nil,ids]
         end
         options << [:search,nil,ids]
-        options << [:repeat_search,!(flags && flags.first[3]),ids]
+        options << [:repeat_search,!flags&.first&.[](3),ids]
         if rows.all? { |u| !u[5] || %i[move advance].include?(u[5][0]) } &&
             rows.any? { |u| (u[5]&.[](3) || u[5]&.[](1) || u[2])!=@sector }
           options << [:waypoint,@sector,ids]

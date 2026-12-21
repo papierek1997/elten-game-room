@@ -108,7 +108,9 @@ In the table list or widget, you can check a table before joining:
 At a table, Ctrl+I lets you invite someone who is online; Ctrl+Shift+I lets
 you choose a contact. Accept invitations through an ELTEN notification,
 the context menu or Ctrl+J. Ctrl+J works throughout Power Games,
-including the widget.
+including the widget. The exception is the Power Empires map, where Ctrl+J
+selects catapults. There, accept invitations from the context menu, or move
+to chat and press Ctrl+J.
 
 Where spectators are supported, you can watch without taking a player's
 seat. Watching does not give you access to hidden cards or answers.

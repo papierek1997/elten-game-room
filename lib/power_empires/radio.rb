@@ -16,7 +16,7 @@ module GameRoomPowerEmpires
     # replayed here. Parts belong to a pending, privately addressed reply.
     PART_CHARS = 600
     MAX_PARTS = 48
-    REQUESTS = %w[hello sector landmark roster units factory technology alerts order watch ally_units ally_factory ally_technology].freeze
+    REQUESTS = %w[hello sector landmark units factory technology alerts order watch ally_units ally_factory ally_technology].freeze
     REPLY_TIMEOUT = GameRoomRealtime::Operation::TIMEOUT * 3
     attr_reader :ready,:responses,:epoch
     def initialize(channel,match_key:,owner:,viewer:,authority:nil,clock:-> {Process.clock_gettime(Process::CLOCK_MONOTONIC)})

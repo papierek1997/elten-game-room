@@ -5,6 +5,7 @@ module GameRoomPowerEmpires
   # participates in the result. In an ordinary economy this is two key lookups.
   module Survival
     def legacy_survival_rules!
+      raise ArgumentError, 'survival rules already in use' unless @tick.zero?
       @legacy_survival=true
     end
 

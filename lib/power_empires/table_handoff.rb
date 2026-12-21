@@ -43,14 +43,15 @@ module GameRoomPowerEmpires
       if @receiving && @authority
         unless @digest
           # A large army must not block the UI while the referee catches up.
-          cutoff=Process.clock_gettime(Process::CLOCK_MONOTONIC)+0.004
+          # The injected clock keeps this budget deterministic in tests.
+          cutoff=now+0.004
           96.times do
             if @authority.restore_step(budget:1)
               @digest=@receiver.digest
               send_to_peer({'received'=>@digest}) if @channel.connected? && @channel.epoch==@epoch
               break
             end
-            break if Process.clock_gettime(Process::CLOCK_MONOTONIC)>=cutoff
+            break if @clock.call>=cutoff
           end
         end
         return

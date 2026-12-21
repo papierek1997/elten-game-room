@@ -190,10 +190,6 @@ module GameRoomPowerEmpires
         view(sender,sector:arg[0],page:arg[1],point:arg[2],listener:arg[3],full:arg.size==5 ? arg[4] : false) if arg.is_a?(Array) && arg.size.between?(2,5)
       when 'landmark'
         { 'sector'=>world.find_sector(seat,*arg) } if arg.is_a?(Array) && arg.size==3
-      when 'roster'
-        # Eight entity rows including their current orders fit even at the
-        # maximum supported ID/coordinate sizes. Each page identifies itself.
-        world.roster_page(seat,arg)
       when 'units'
         world.roster_window(seat,*arg) if arg.is_a?(Array) && arg.size==2
       when 'factory'

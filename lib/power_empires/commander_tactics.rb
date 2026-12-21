@@ -60,10 +60,11 @@ module GameRoomPowerEmpires
           safe=reach.keys.reject { |s| @enemy.key?(s) || mine_danger(s).positive? }.
             min_by { |s| [distance(s,turn.home),reach[s],s] }
           goal=safe || turn.home
-        elsif goal && u[2]!=goal && reach.key?(goal) && !@enemy.key?(goal)
+        elsif goal && u[2]!=goal && reach.key?(goal) && !@enemy.key?(goal) && u[5]==[:scout,goal]
           next
         else
-          radius={easy:3,normal:@seat.width+@seat.height,hard:@seat.width+@seat.height}.fetch(@level)
+          # Easy commanders never scout (see the guard at the top).
+          radius=@seat.width+@seat.height
           choices=@chart.frontier(reach,medium).reject { |s| s==u[2] || @scout_cooldown.key?(s) ||
             @enemy.key?(s) || mine_danger(s).positive? || distance(s,turn.home)>radius || @scouts.values.include?(s) }
           # Revisiting a remembered front refreshes intelligence, without
@@ -75,7 +76,13 @@ module GameRoomPowerEmpires
           goal||=turn.home
         end
         @scouts[id]=goal
-        @seat.order(:scout,[id],goal) unless u[5]==[:scout,goal]
+        next if u[5]==[:scout,goal]
+        next if @seat.order(:scout,[id],goal)==:ok
+        # The chart can promise a route the world refuses, such as one
+        # through a closed gate. Pick another goal next time instead of
+        # waiting forever for an order that was never given.
+        @scout_cooldown[goal]=turn.tick+240 unless goal==turn.home
+        @scouts[id]=nil
       end
     end
 
@@ -157,7 +164,12 @@ module GameRoomPowerEmpires
     def force_power(units,goal=nil)
       fortified=goal && @contact_counts.fetch(goal,{}).keys.any? { |k| CommanderDevelopment::FORTIFICATIONS.include?(k) }
       ships=goal && @contact_counts.fetch(goal,{}).keys.any? { |k| FleetRules::SHIPS.include?(k) }
-      known=@seat.technologies[:known]
+      # Known technologies change only between world ticks. Evaluating the
+      # whole tree for every candidate sector is costly on the host.
+      unless @known_tick && @known_tick==@planning_tick
+        @known_tick,@known_tech=@planning_tick,@seat.technologies[:known]
+      end
+      known=@known_tech
       incendiary=known.include?(:incendiary)
       if @strength_tech!=known
         @strength_tech=known.dup; @strength_boosts={}
@@ -195,10 +207,19 @@ module GameRoomPowerEmpires
       settlements=turn.units.select { |u| World::BUILDINGS.key?(u[1]) }.map { |u| u[2] }.uniq
       threatened=settlements.select { |s| @enemy.dig(s,3).to_i.positive? }
       defenders={}
-      army.group_by { |u| [World::TROOPS[u[1]].last,u[2]] }.each do |(medium,at),group|
+      # Idle groups always answer a raid. An army in the middle of an
+      # assault returns only while the raid outweighs the defence already
+      # sent, so a single cheap raider cannot pin the whole force at home.
+      attacking=@operations.each_value.select { |op| op[:state]==:attack }.flat_map { |op| op[:ids] }.to_h { |id| [id,true] }
+      needed=threatened.to_h { |s| [s,hostile_power(s)*1.5] }
+      plans=army.group_by { |u| [World::TROOPS[u[1]].last,u[2]] }.filter_map do |(medium,at),group|
         reach=@chart.travelled(medium,at)
         target=threatened.select { |s| reach.key?(s) }.min_by { |s| [reach[s],s] }
-        next unless target
+        [at,group,target,group.any? { |u| attacking[u[0]] } ? 1 : 0,reach[target]] if target
+      end
+      plans.sort_by { |at,group,target,busy,steps| [busy,steps,at,group.first[0]] }.each do |at,group,target,busy,_steps|
+        next if busy==1 && needed[target]<=0
+        needed[target]-=force_power(group)
         group.each { |u| defenders[u[0]]=true }
         if at==target
           waiting=group.select { |u| u[5]&.first==:scout }
@@ -247,9 +268,7 @@ module GameRoomPowerEmpires
         op[:ids]=units.map(&:first)
         return advance_operation(turn,medium,units,goal,operation:op)
       end
-      if !op || op[:goal]!=goal || op[:summoned]
-        op=@operations[key]={goal:goal,ids:[],state: :gather,peak:0.0}
-      end
+      op=ground_operation(key,medium,goal,op)
       op[:ids]=units.map(&:first)
       power=force_power(units,goal)
       threat=hostile_power(goal,medium)
@@ -257,12 +276,7 @@ module GameRoomPowerEmpires
       home||=reach.keys.reject { |s| @enemy.key?(s) }.min_by { |s| [distance(s,turn.home),s] }
       home||=origin
       contact=units.map { |u| u[2] }.uniq.sum { |s| hostile_power(s,medium) }
-      threshold={easy:0.45,normal:0.70,hard:0.85}.fetch(@level)
-      if op[:state]==:attack && contact.positive? &&
-          (power<contact*threshold || power<op[:peak]*threshold)
-        op.merge!(state: :retreat,failed_power:power,failed_threat:contact,
-          failed_at:turn.tick,failed_sectors:units.map { |u| u[2] }.uniq.select { |s| hostile_power(s,medium).positive? },stages:nil)
-      end
+      abort_lost_assault(op,turn,medium,goal,units,power,contact)
       if %i[retreat waiting].include?(op[:state])
         # A timeout never clears a failed assault. Only reinforcements or
         # a freshly observed reduction of the defence can reopen it.
@@ -270,6 +284,7 @@ module GameRoomPowerEmpires
         safe=units.all? { |u| u[2]==home }
         if safe && improved
           op[:state]=:gather
+          @failed_assaults&.delete([medium,goal])
         else
           cover=retreat_cover(units,home,safe,contact)
           retreat_to(units-cover,home)
@@ -320,6 +335,29 @@ module GameRoomPowerEmpires
         end
       end
       cover
+    end
+
+    def ground_operation(key,medium,goal,op)
+      return op if op && op[:goal]==goal && !op[:summoned]
+      op=@operations[key]={goal:goal,ids:[],state: :gather,peak:0.0}
+      # Operations are keyed by region, which changes when gates open or
+      # new sectors are charted. A failed assault on the same goal stays
+      # failed until reinforcements or a weaker defence reopen it.
+      failure=@failed_assaults&.[]([medium,goal])
+      op.merge!(failure,state: :waiting) if failure
+      op
+    end
+
+    # Losses alone are no reason to abandon an assault that still has the
+    # upper hand. Retreat when outmatched, or when worn down below the
+    # strength now in contact.
+    def abort_lost_assault(op,turn,medium,goal,units,power,contact)
+      threshold={easy:0.45,normal:0.70,hard:0.85}.fetch(@level)
+      return unless op[:state]==:attack && contact.positive? &&
+        (power<contact*threshold || power<op[:peak]*threshold && power<contact)
+      op.merge!(state: :retreat,failed_power:power,failed_threat:contact,
+        failed_at:turn.tick,failed_sectors:units.map { |u| u[2] }.uniq.select { |s| hostile_power(s,medium).positive? },stages:nil)
+      (@failed_assaults||={})[[medium,goal]]=op.slice(:failed_power,:failed_threat,:failed_at,:failed_sectors)
     end
 
     def retreat_threat_reduced?(op,medium)

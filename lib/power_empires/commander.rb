@@ -115,6 +115,7 @@ module GameRoomPowerEmpires
       economy = @seat.summary
       tick = economy[:tick]
       return if economy[:outcome] || tick < @next
+      @planning_tick=tick
       @next = tick + @interval + @phase
       @phase=0
       units = @seat.roster

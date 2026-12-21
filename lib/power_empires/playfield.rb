@@ -1252,9 +1252,8 @@ module GameRoomPowerEmpires
       return text unless plan
       text=label(kind) if op==:train_once
       if op==:upgrade && ids.size>1 && World::BUILDINGS.key?(kind)
-        text=_('%{order}. Buildings: %{count}. Total') % {order:text,count:ids.size}
         total=plan_cost_details(plan,compact:true).join(', ')
-        words=[[text,total].join(': ')]
+        words=[_('%{order}. Buildings: %{count}. Total: %{cost}') % {order:text,count:ids.size,cost:total}]
         if (missing=missing_resources(plan))
           gold,wood=plan[2].map { |v| v/ids.size }
           stock=@view.economy

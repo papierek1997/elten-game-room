@@ -24,7 +24,7 @@ module GameRoomPowerEmpires
         @playing=false
         @bank.silence
       else
-        seek(0) if @cursor>=@rows.size
+        seek(0) if @position>=@duration
         @origin=@clock.call-@position/1000.0
         @playing=true
         revive
@@ -87,7 +87,10 @@ module GameRoomPowerEmpires
         end
         @cursor+=1; count+=1
       end
-      @position=target
+      # A dense frame is capped at 64 rows. Keep the position on the last
+      # row played so seeking and pausing stay in step with the cursor.
+      behind=(row=@rows[@cursor]) && row['t']<=target
+      @position=behind ? @rows[@cursor-1]['t'] : target
       if @cursor==@rows.size && target>=@duration
         @playing=false; @bank.keep_ambient([])
       end

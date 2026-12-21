@@ -286,7 +286,8 @@ module GameRoomPowerEmpires
       row[:eliminated]=true if raw['eliminated']==true
       row[:no_recovery]=true if row[:eliminated] && raw['no_recovery']==true
       row[:score]=raw['score'] if raw['score'].is_a?(Array) && raw['score'].size==8 && raw['score'].all? { |n| n.is_a?(Integer) && n>=0 }
-        row[:outcome]=raw['outcome']=='draw' ? :draw : raw['outcome']
+      outcome=raw['outcome']
+      row[:outcome]=outcome=='draw' ? :draw : (outcome if outcome.is_a?(Integer) && outcome>=0)
       row
     end
     def apply_roster_page(arg, data)
@@ -402,7 +403,8 @@ module GameRoomPowerEmpires
         @seen={visibility:visibility,terrain:enum(data['terrain']),high:data['high']==true,last_contacts:@remembered.dup,
           counts:{},deposits:nil,build:[]}.merge(navigation)
         @entry=nil
-        @sector_page=data['last'].to_i>data['page'].to_i ? data['page'].to_i+1 : 0
+        page,last=%w[page last].map { |key| data[key].is_a?(Integer) ? data[key] : 0 }
+        @sector_page=last>page ? page+1 : 0
         @next[:sector]=0.0 if @sector_page>0
         @revision+=1
         remember_navigation if visibility==:remembered
@@ -516,14 +518,14 @@ module GameRoomPowerEmpires
         return unless data.is_a?(Hash)
         kinds=->(key){Array(data[key]).filter_map { |v| enum(v) }}
         @technologies={known:kinds.call('known'),forbidden:kinds.call('forbidden'),available:kinds.call('available'),spells:kinds.call('spells'),
-          upgrades:(data['upgrades'] || {}).to_h { |k,v| [enum(k),v.filter_map { |name| enum(name) }] },
+          upgrades:(data['upgrades'].is_a?(Hash) ? data['upgrades'] : {}).to_h { |k,v| [enum(k),Array(v).filter_map { |name| enum(name) if name.is_a?(String) }] },
           researching:Array(data['research']).to_h { |id,kind,t| [id,[enum(kind),t]] }}
       when :alerts
         return unless data.is_a?(Hash) && data['notes'].is_a?(Array)
         @notice_tick=data['tick'] if data['tick'].is_a?(Integer)
         @notices.concat(data['notes'].first(Alerts::ALL_KEEP).filter_map do |t,kind,s,v,n,first_attack|
           type=Alerts::WIRE_KINDS[kind.to_s]
-          next unless type
+          next unless type && t.is_a?(Integer) && s.is_a?(Integer) && s>=0 && (!@width || s<@width*@height) && n.is_a?(Integer) && n.positive?
           if type==:siege_alert
             next unless v.is_a?(Array) && v.size==3 && World::BUILDINGS.key?(enum(v[0])) &&
               v[1].is_a?(Integer) && v[1].positive? && v[2].is_a?(Integer) && v[2].between?(0,@width*@height-1)
@@ -612,12 +614,12 @@ module GameRoomPowerEmpires
         @sequence=row[4]
         group[:accepted]+=1
         if data[2].is_a?(Array)
-          data[2].first(64).each do |op,arg,ids,_,missing|
+          data[2].first(64).each do |op,target,ids,_,missing|
             kind=Match::KINDS[op.to_s]
             next unless kind && ids.is_a?(Array) && ids.size.between?(1,kind==:upgrade ? 64 : 1)
             next unless ids.all? { |id| id.is_a?(Integer) && (kind!=:upgrade || row[1].include?(id)) }
             decode=->(v) { v.is_a?(Array) ? v.map { |x| x.is_a?(String) ? enum(x) : x } : (v.is_a?(String) ? enum(v) : v) }
-            detail=[kind,decode.call(arg),ids]
+            detail=[kind,decode.call(target),ids]
             if kind==:upgrade && missing.is_a?(Array) && missing.size==2 && missing.all? { |n| n.is_a?(Integer) && n.between?(0,1_000_000) }
               detail[4]=missing
             end

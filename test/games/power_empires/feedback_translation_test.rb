@@ -7,7 +7,7 @@ GameRoomLanguageRuntime.load_host(EltenTestHost.root)
 catalogs=%w[pl cs es ru].to_h { |code| [code,File.binread(File.join(GameRoomLanguageRuntime::ROOT,"locale/#{code.upcase}.mo"))] }
 expected={
   'en'=>['1 archer','3 archers','5 archers','Disembark at the vehicle','Deliver and return B2','B2 secured. Total neutralized: 2 archers, 1 mage.'],
-  'pl'=>['1 łucznik','3 łuczników','5 łuczników','Desant w miejscu pojazdu','Dostarcz i wróć B2','B2 zdobyte. Łącznie zneutralizowano: 2 łuczników, 1 mag.'],
+  'pl'=>['1 łucznik','3 łuczników','5 łuczników','Desant w miejscu pojazdu','Dostarcz do B2 i wróć','B2 zdobyte. Łącznie zneutralizowano: 2 łuczników, 1 mag.'],
   'cs'=>['1 lučištník','3 lučištníci','5 lučištníků','Vysadit u vozidla','Dopravit a vrátit se B2','B2 dobyto. Celkem zneškodněno: 2 lučištníci, 1 mág.'],
   'es'=>['1 arquero','3 arqueros','5 arqueros','Desembarcar donde está el vehículo','Transportar y regresar de B2','B2 conquistado. Total de objetivos neutralizados: 2 arqueros, 1 mago.'],
   'ru'=>['1 лучник','3 лучника','5 лучников','Высадить у транспорта','Доставить в B2 и вернуться','B2 захвачен. Всего нейтрализовано: 2 лучника, 1 маг.']}
@@ -21,7 +21,7 @@ sector_words={
   'ru'=>['B2 отбит. Всего нейтрализовано: 2 лучника, 1 маг.','B2 подвергается повторным атакам.']}
 progress_words={
   'en'=>'Fighting at B2. Neutralized: 11 archers, 1 mage.',
-  'pl'=>'Trwają walki na B2. Pokonano: 11 łuczników, 1 mag.',
+  'pl'=>'Trwają walki na polu B2. Pokonano: 11 łuczników, 1 mag.',
   'cs'=>'Boje na B2 pokračují. Zneškodněno: 11 lučištníků, 1 mág.',
   'es'=>'Continúan los combates en B2. Objetivos neutralizados: 11 arqueros, 1 mago.',
   'ru'=>'Бои на B2 продолжаются. Нейтрализовано: 11 лучников, 1 маг.'}

@@ -138,7 +138,7 @@ msgstr "%{building} u průchodu do %{place}"
 msgid "%{building}: %{count}"
 msgstr "%{building}: %{count}"
 
-#: lib/power_empires/playfield.rb:1302
+#: lib/power_empires/playfield.rb:1307
 msgid "%{building}: %{direction}, towards %{place}"
 msgstr "%{building}: %{direction}, směrem k %{place}"
 
@@ -356,7 +356,7 @@ msgstr "%{copies} × %{set}"
 msgid "%{copies} × Double %{maximum}, %{count} tiles, up to %{players} players"
 msgstr "%{copies} × dvojité %{maximum}, %{count} kamenů, až %{players} hráčů"
 
-#: lib/power_empires/playfield.rb:1128
+#: lib/power_empires/playfield.rb:1134
 msgid "%{count} adult dragon"
 msgid_plural "%{count} adult dragons"
 msgstr[0] "%{count} dospělý"
@@ -473,7 +473,7 @@ msgstr[0] "%{count} drak"
 msgstr[1] "%{count} draci"
 msgstr[2] "%{count} draků"
 
-#: lib/power_empires/playfield.rb:1127
+#: lib/power_empires/playfield.rb:1133
 msgid "%{count} great dragon"
 msgid_plural "%{count} great dragons"
 msgstr[0] "%{count} velký"
@@ -508,7 +508,7 @@ msgstr[0] "%{count} pěšák"
 msgstr[1] "%{count} pěšáci"
 msgstr[2] "%{count} pěšáků"
 
-#: lib/power_empires/playfield.rb:1126
+#: lib/power_empires/playfield.rb:1132
 msgid "%{count} legendary dragon"
 msgid_plural "%{count} legendary dragons"
 msgstr[0] "%{count} legendární"
@@ -684,7 +684,7 @@ msgstr[2] "%{count} dělníků"
 msgid "%{count} yakuman"
 msgstr "%{count} jakuman"
 
-#: lib/power_empires/playfield.rb:1129
+#: lib/power_empires/playfield.rb:1135
 msgid "%{count} young dragon"
 msgid_plural "%{count} young dragons"
 msgstr[0] "%{count} mladý"
@@ -785,7 +785,7 @@ msgstr "%{field}: vedle."
 msgid "%{field}: the selected day is not available in this month. Choose the day again."
 msgstr "%{field}: zvolený den v tomto měsíci neexistuje. Vyberte den znovu."
 
-#: lib/power_empires/playfield.rb:1134
+#: lib/power_empires/playfield.rb:1140
 msgid "%{first} and %{last}"
 msgstr "%{first} a %{last}"
 
@@ -828,7 +828,7 @@ msgstr "Pravidla hry %{game}"
 msgid "%{game}, %{owner}"
 msgstr "%{game}, %{owner}"
 
-#: __app.rb:3491
+#: __app.rb:3487
 msgid "%{game}, %{table}"
 msgstr "%{game}, %{table}"
 
@@ -844,7 +844,7 @@ msgstr "%{game}: %{section}"
 msgid "%{game}; %{date}; %{players}"
 msgstr "%{game}; %{date}; %{players}"
 
-#: __app.rb:2945
+#: __app.rb:2941
 msgid "%{game}; %{table}; invited by %{sender}; %{count}/%{maximum}"
 msgstr "%{game}; %{table}; zve vás %{sender}; %{count}/%{maximum}"
 
@@ -864,7 +864,7 @@ msgstr "%{giver} předal trumf hráči %{target}; %{target} vybírá kartu k vr�
 msgid "%{giver} offered a card to %{target}."
 msgstr "%{giver} předává kartu hráči %{target}."
 
-#: __app.rb:4490
+#: __app.rb:4486
 msgid "%{group}, %{volume}%%"
 msgstr "%{group}, %{volume}%%"
 
@@ -1036,15 +1036,15 @@ msgstr "%{move}; přeskakuje blokádu"
 msgid "%{move}; safe field"
 msgstr "%{move}; bezpečné pole"
 
-#: lib/power_empires/playfield.rb:967
+#: lib/power_empires/playfield.rb:946
 msgid "%{name} is full."
 msgstr "%{name} je plný."
 
-#: lib/power_empires/playfield.rb:1001
+#: lib/power_empires/playfield.rb:980
 msgid "%{name} is ready at %{place}."
 msgstr "Stavba na poli %{place} je hotová: %{name}."
 
-#: lib/power_empires/playfield.rb:980
+#: lib/power_empires/playfield.rb:959
 msgid "%{name} lost at %{place}."
 msgstr "Ztráta na poli %{place}: %{name}."
 
@@ -1068,7 +1068,7 @@ msgstr ""
 msgid "%{name}: %{phase} has finished. Next: %{next_phase}."
 msgstr "%{name}: skončila fáze %{phase}. Následuje: %{next_phase}."
 
-#: lib/power_empires/editor_garrison.rb:93 lib/power_empires/playfield.rb:967
+#: lib/power_empires/editor_garrison.rb:93 lib/power_empires/playfield.rb:946
 msgid "%{name}: all posts are already occupied."
 msgstr "%{name}: všechna strážní místa jsou již obsazena."
 
@@ -1153,6 +1153,10 @@ msgstr "%{number}: %{answer}"
 msgid "%{order}. Buildings: %{count}. Total"
 msgstr "%{order}. Budovy: %{count}. Celkem"
 
+#: lib/power_empires/playfield.rb:1256
+msgid "%{order}. Buildings: %{count}. Total: %{cost}"
+msgstr "%{order}. Budovy: %{count}. Celkem: %{cost}"
+
 #: games/base.rb:740
 msgid "%{others}, and %{last}"
 msgstr "%{others} a %{last}"
@@ -1164,7 +1168,7 @@ msgstr "%{owner} požaduje nájemné. %{player} platí %{rent}."
 msgid "%{owner} waived the rent from %{player}."
 msgstr "Hráč %{owner} odpustil hráči %{player} nájemné."
 
-#: __app.rb:3816
+#: __app.rb:3812
 msgid "%{owner}, %{count}/%{maximum}, %{status}"
 msgstr "%{owner}, %{count}/%{maximum}, %{status}"
 
@@ -1235,7 +1239,7 @@ msgstr "%{place} dobyto. Zneškodněné cíle: %{buildings} a %{units}."
 msgid "%{place} secured. Total neutralized: %{units}."
 msgstr "%{place} dobyto. Celkem zneškodněno: %{units}."
 
-#: lib/power_empires/playfield.rb:979
+#: lib/power_empires/playfield.rb:958
 msgid "%{place} under repeated attack."
 msgstr "%{place} pod opakovanými útoky."
 
@@ -1258,7 +1262,7 @@ msgstr "%{place}. %{player}; body: %{points}; odehráno: %{played}"
 msgid "%{place}. %{player}; tournament points: %{points}"
 msgstr "%{place}. %{player}; turnajové body: %{points}"
 
-#: lib/power_empires/playfield.rb:999
+#: lib/power_empires/playfield.rb:978
 msgid "%{place}. Completed: %{name}, %{count}."
 msgstr "%{place}. Dokončeno: %{name}, %{count}."
 
@@ -1266,7 +1270,7 @@ msgstr "%{place}. Dokončeno: %{name}, %{count}."
 msgid "%{place}. First to enter gains neutral army %{number}."
 msgstr "%{place}. Kdo sem vstoupí první, získá neutrální armádu %{number}."
 
-#: lib/power_empires/playfield.rb:922
+#: lib/power_empires/playfield.rb:923
 msgid "%{place}. Neutral army %{number} joined you."
 msgstr "%{place}. Přidala se k vám neutrální armáda %{number}."
 
@@ -1538,7 +1542,7 @@ msgstr "%{player} nemůže táhnout a jeho tah končí."
 msgid "%{player} capitulated."
 msgstr "%{player} kapituloval."
 
-#: lib/power_empires/client.rb:225 lib/power_empires/playfield.rb:960
+#: lib/power_empires/client.rb:228 lib/power_empires/playfield.rb:939
 msgid "%{player} capitulates."
 msgstr "%{player} kapituluje."
 
@@ -1765,7 +1769,7 @@ msgstr "%{player} odmítá tvé pozvání do dvojice v turnaji %{name}."
 msgid "%{player} declines the double."
 msgstr "%{player} odmítá zdvojení."
 
-#: lib/power_empires/client.rb:225 lib/power_empires/playfield.rb:960
+#: lib/power_empires/client.rb:228 lib/power_empires/playfield.rb:939
 msgid "%{player} defeated."
 msgstr "%{player}: porážka."
 
@@ -4194,7 +4198,7 @@ msgstr "Trumfy: %{suit}"
 msgid "%{suit}: %{cards}"
 msgstr "%{suit}: %{cards}"
 
-#: __app.rb:3495
+#: __app.rb:3491
 msgid "%{table}, unavailable"
 msgstr "%{table}, nedostupný"
 
@@ -4288,11 +4292,11 @@ msgstr "%{turn} Zbývající čas v sekundách: %{seconds}."
 msgid "%{turn} %{stores}"
 msgstr "%{turn} %{stores}"
 
-#: lib/power_empires/playfield.rb:1148
+#: lib/power_empires/playfield.rb:1154
 msgid "%{unit} %{count}"
 msgstr "%{unit} %{count}"
 
-#: lib/power_empires/map_editor.rb:369 lib/power_empires/playfield.rb:1143 lib/power_empires/playfield.rb:1336 lib/power_empires/playfield.rb:803 lib/power_empires/playfield.rb:966
+#: lib/power_empires/map_editor.rb:369 lib/power_empires/playfield.rb:1149 lib/power_empires/playfield.rb:1341 lib/power_empires/playfield.rb:803 lib/power_empires/playfield.rb:945
 msgid "%{unit} %{number}"
 msgstr "%{unit} %{number}"
 
@@ -4308,7 +4312,7 @@ msgstr "%{unit} zde nemůže zahájit průzkum."
 msgid "%{unit}: %{change} points this round, %{score} total."
 msgstr "%{unit}: body za toto kolo: %{change}, celkem: %{score}."
 
-#: lib/power_empires/playfield.rb:1082 lib/power_empires/playfield.rb:539 lib/power_empires/playfield.rb:888
+#: lib/power_empires/playfield.rb:1088 lib/power_empires/playfield.rb:539 lib/power_empires/playfield.rb:888
 msgid "%{unit}: %{count}"
 msgstr "%{unit}: %{count}"
 
@@ -4327,7 +4331,7 @@ msgstr "Uživatel %{user} odmítl pozvánku hráče %{player}."
 msgid "%{user} declined your invitation to %{table}."
 msgstr "Uživatel %{user} odmítl vaše pozvání ke stolu %{table}."
 
-#: __app.rb:4557
+#: __app.rb:4553
 msgid "%{user}'s table"
 msgstr "Stůl uživatele %{user}"
 
@@ -6870,7 +6874,7 @@ msgstr ""
 msgid "A full raise must be at least the big blind, or at least as large as the most recent full raise if that was larger. You may raise more, up to all your chips. The amount field tells you the available range."
 msgstr ""
 
-#: __app.rb:3915 __app.rb:3957
+#: __app.rb:3911 __app.rb:3953
 msgid "A game has already started. Opening the current game."
 msgstr "Hra již začala. Otevírání probíhající hry."
 
@@ -6924,7 +6928,7 @@ msgstr ""
 msgid "A little puddle splashes under your feet."
 msgstr "Pod nohama ti šplouchá malá louže."
 
-#: lib/power_empires/field_navigation.rb:89 lib/power_empires/playfield.rb:1357
+#: lib/power_empires/field_navigation.rb:89 lib/power_empires/playfield.rb:1362
 msgid "A mage or priest must remain in this sector during construction."
 msgstr "Během stavby musí v tomto sektoru zůstat mág nebo kněz."
 
@@ -7090,7 +7094,7 @@ msgstr ""
 msgid "A pung completed by the winning discard counts as exposed for fu. Other pungs held in your hand stay concealed. Adding a fourth tile to an exposed pung makes an exposed kong."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:961
+#: lib/power_empires/playfield.rb:940
 msgid "A queued order at %{place} could not be carried out."
 msgstr "Příkaz ve frontě v sektoru %{place} se nepodařilo provést."
 
@@ -7367,7 +7371,7 @@ msgstr ""
 msgid "A word must contain at least two letters."
 msgstr "Slovo musí obsahovat alespoň dvě písmena."
 
-#: lib/power_empires/playfield.rb:1361
+#: lib/power_empires/playfield.rb:1366
 msgid "A worker is needed in this sector."
 msgstr "V tomto sektoru je potřeba dělník."
 
@@ -7438,7 +7442,7 @@ msgstr ""
 msgid "Accept displayed plan"
 msgstr ""
 
-#: __app.rb:3122 lib/game_room_ui.rb:274 lib/game_room_ui.rb:473 lib/game_room_widget.rb:234 lib/game_room_widget.rb:240
+#: __app.rb:3118 lib/game_room_ui.rb:274 lib/game_room_ui.rb:473 lib/game_room_widget.rb:234 lib/game_room_widget.rb:240
 msgid "Accept invitation"
 msgstr "Přijmout pozvání"
 
@@ -7450,7 +7454,7 @@ msgstr ""
 msgid "Accept partnership with %{player}"
 msgstr "Přijmout dvojici s %{player}"
 
-#: __app.rb:4084
+#: __app.rb:4080
 msgid "Accept teams"
 msgstr "Potvrdit týmy"
 
@@ -7508,11 +7512,11 @@ msgstr "Přijatých účastníků: %{count}"
 msgid "Accepted: %{players}"
 msgstr "Přijali: %{players}"
 
-#: __app.rb:2985 __app.rb:3008
+#: __app.rb:2981 __app.rb:3004
 msgid "Accepting invitation"
 msgstr "Přijímání pozvánky"
 
-#: lib/power_empires/playfield.rb:929
+#: lib/power_empires/playfield.rb:930
 msgid "Accessible terrain searched."
 msgstr "Dostupné území prohledáno."
 
@@ -7623,7 +7627,7 @@ msgstr "Přidat počítačového hráče"
 msgid "Add a new category"
 msgstr "Přidat novou kategorii"
 
-#: __app.rb:2748
+#: __app.rb:2744
 msgid "Add a new computer in this place"
 msgstr "Přidat na toto místo nového bota"
 
@@ -7699,7 +7703,7 @@ msgstr "Sčítají se celá kola obou kachen. V závodě na tři kola vyhraje pr
 msgid "Add the selection to a group"
 msgstr "Přidat výběr do skupiny"
 
-#: lib/power_empires/map_keys.rb:127 lib/power_empires/playfield.rb:1295
+#: lib/power_empires/map_keys.rb:127 lib/power_empires/playfield.rb:1300
 msgid "Add this sector to the route"
 msgstr "Přidat tento sektor na trasu"
 
@@ -7986,7 +7990,7 @@ msgstr "Přidány zvuky pro vzdání hry a pro splnění či nesplnění závazk
 msgid "Added statistics by balteam: visits, started and completed games, with game and period filters. Open Statistics in the main menu. Ctrl+W on that menu's options list reads current public and private table counts and human memberships, including observers but not bots. Developer mode does not collect new statistics."
 msgstr ""
 
-#: __app.rb:2639
+#: __app.rb:2635
 msgid "Adding computer"
 msgstr "Přidávání počítačového hráče"
 
@@ -7994,11 +7998,11 @@ msgstr "Přidávání počítačového hráče"
 msgid "Additional Yahtzee bonuses: %{points}."
 msgstr "Bonusy za další Yahtzee: %{points}."
 
-#: __app.rb:4408
+#: __app.rb:4404
 msgid "Additional game sound effects disabled."
 msgstr "Doplňkové zvukové efekty her jsou vypnuté."
 
-#: __app.rb:4408
+#: __app.rb:4404
 msgid "Additional game sound effects enabled."
 msgstr "Doplňkové zvukové efekty her jsou zapnuté."
 
@@ -8065,7 +8069,7 @@ msgstr "Letiště Nikoly Tesly v Bělehradě"
 msgid "Aeroportul Internaţional Henri Coandă"
 msgstr "Mezinárodní letiště Henriho Coandy"
 
-#: lib/power_empires/playfield.rb:1258
+#: lib/power_empires/playfield.rb:1263
 msgid "Affordable: %{count}. Cost: %{cost}"
 msgstr "Lze zaplatit za %{count}. Cena: %{cost}"
 
@@ -8463,7 +8467,7 @@ msgstr "Míření a strk"
 msgid "Aiming sound (only for you)"
 msgstr "Zvuk zaměřovače (jen pro vás)"
 
-#: lib/power_empires/map_vocabulary.rb:18
+#: lib/power_empires/map_vocabulary.rb:19
 msgctxt "Power Empires map"
 msgid "Air transport"
 msgstr "Transportní vzducholoď"
@@ -8670,7 +8674,7 @@ msgstr "Všechny nezamrzlé kachny se účastní náhodné výzvy."
 msgid "All your matches in this phase are completed."
 msgstr ""
 
-#: lib/power_empires/client.rb:158 lib/power_empires/playfield.rb:935
+#: lib/power_empires/client.rb:161 lib/power_empires/playfield.rb:936
 msgid "All your units have been defeated. You lose this match. You can still watch the remaining commanders fight."
 msgstr "Všechny tvé jednotky byly poraženy. Tuto partii prohráváš. Stále můžeš sledovat boje ostatních velitelů."
 
@@ -8685,7 +8689,7 @@ msgstr ""
 msgid "All-in puts in your remaining chips, subject to the betting limits. Other players still have to respond. If you cannot afford a full call, you may call with everything you have. An all-in smaller than a full raise does not normally let players who already acted raise again; several small increases must add up to a full raise before that right returns. If nobody can continue betting, the game completes the board where needed and compares the hands."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1064
+#: lib/power_empires/playfield.rb:1070
 msgid "Allies: %{units}"
 msgstr "Spojenci: %{units}"
 
@@ -8943,7 +8947,7 @@ msgstr "Přídavná nádrž chrání před nedostatkem paliva, neprorazitelné p
 msgid "An extra tank protects against running out of gas, puncture-proof tires protect against flat tires, and the driving ace protects against accidents. Right of way protects against red lights and speed limits and removes the need for green lights. A safety removes the corresponding current problem and protects you until the round ends."
 msgstr "Přídavná nádrž chrání před nedostatkem paliva, pneumatiky odolné proti propíchnutí před defektem a řidičské eso před nehodami. Přednost v jízdě chrání před červenou a omezením rychlosti a ruší nutnost hrát zelenou. Ochrana odstraní odpovídající aktuální problém a chrání vás až do konce kola."
 
-#: __app.rb:2821
+#: __app.rb:2817
 msgid "An invitation to this table is already pending for this user."
 msgstr "Tento uživatel už má nevyřízenou pozvánku k tomuto stolu."
 
@@ -9041,11 +9045,11 @@ msgstr "Oznamovat odchod hráče od stolu"
 msgid "Announce when a table is created"
 msgstr "Oznamovat vytvoření stolu"
 
-#: __app.rb:3309
+#: __app.rb:3305
 msgid "Announcements of placed and removed letters disabled."
 msgstr "Oznamování položených a odebraných písmen je vypnuté."
 
-#: __app.rb:3309
+#: __app.rb:3305
 msgid "Announcements of placed and removed letters enabled."
 msgstr "Oznamování položených a odebraných písmen je zapnuté."
 
@@ -9053,7 +9057,7 @@ msgstr "Oznamování položených a odebraných písmen je zapnuté."
 msgid "Announcer volume"
 msgstr "Hlasitost komentátora"
 
-#: lib/power_empires/playfield.rb:1356
+#: lib/power_empires/playfield.rb:1361
 msgid "Another building is required first."
 msgstr "Nejdřív postav potřebnou budovu."
 
@@ -9220,7 +9224,7 @@ msgstr "Arkádový"
 msgid "Arcade: shields and invisible ball"
 msgstr "Arcade: štíty a neviditelný míč"
 
-#: lib/power_empires/map_vocabulary.rb:15
+#: lib/power_empires/map_vocabulary.rb:16
 msgctxt "Power Empires map"
 msgid "Archer"
 msgstr "Lučištník"
@@ -9230,7 +9234,7 @@ msgctxt "Sound RTS map"
 msgid "Archer"
 msgstr "Lučištník"
 
-#: lib/power_empires/map_vocabulary.rb:86
+#: lib/power_empires/map_vocabulary.rb:73
 msgctxt "Power Empires map"
 msgid "Archer armour"
 msgstr "Zbroj lučištníků"
@@ -9654,7 +9658,7 @@ msgstr "Atari Go: první zajetí vyhrává"
 msgid "Ataturk Hava alani"
 msgstr "Atatürkovo letiště"
 
-#: lib/power_empires/playfield.rb:1307
+#: lib/power_empires/playfield.rb:1312
 msgid "Attach %{name}"
 msgstr "Připojit %{name}"
 
@@ -9662,7 +9666,7 @@ msgstr "Připojit %{name}"
 msgid "Attaching tower: %{percent}%%. Workers: %{count}."
 msgstr "Připojování věže: %{percent}%%. Dělníci: %{count}."
 
-#: lib/power_empires/playfield.rb:954 lib/power_empires/playfield.rb:957
+#: lib/power_empires/playfield.rb:1006 lib/power_empires/playfield.rb:1009
 msgid "Attack %{place}"
 msgstr "Útok %{place}"
 
@@ -10081,7 +10085,7 @@ msgstr "Zpět"
 msgid "Back 5 seconds"
 msgstr "Zpět o 5 sekund"
 
-#: lib/power_empires/recording_player.rb:107
+#: lib/power_empires/recording_player.rb:110
 msgid "Back five seconds"
 msgstr "Zpět o pět sekund"
 
@@ -10340,7 +10344,7 @@ msgstr "Bar: %{counts}."
 msgid "Barcelona board"
 msgstr "Barcelonská herní deska"
 
-#: lib/power_empires/map_vocabulary.rb:32
+#: lib/power_empires/map_vocabulary.rb:33
 msgctxt "Power Empires map"
 msgid "Barracks"
 msgstr "Kasárna"
@@ -10386,7 +10390,7 @@ msgstr ""
 msgid "Battle limit (20 to 300)"
 msgstr ""
 
-#: games/power_empires.rb:108 games/power_empires.rb:47 lib/power_empires/client.rb:132 lib/power_empires/client.rb:295 lib/power_empires/keyboard_commands.rb:130 lib/power_empires/keyboard_commands.rb:160 lib/power_empires/playfield.rb:175 lib/power_empires/playfield.rb:481 lib/power_empires/spectator_field.rb:38
+#: games/power_empires.rb:108 games/power_empires.rb:47 lib/power_empires/client.rb:135 lib/power_empires/client.rb:298 lib/power_empires/keyboard_commands.rb:130 lib/power_empires/keyboard_commands.rb:160 lib/power_empires/playfield.rb:175 lib/power_empires/playfield.rb:481 lib/power_empires/spectator_field.rb:38
 msgid "Battle map"
 msgstr "Mapa bitvy"
 
@@ -10406,7 +10410,7 @@ msgstr ""
 msgid "Battleship"
 msgstr "Lodě"
 
-#: lib/power_empires/map_vocabulary.rb:26
+#: lib/power_empires/map_vocabulary.rb:27
 msgctxt "Power Empires map"
 msgid "Battleship"
 msgstr "Bitevní loď"
@@ -10544,7 +10548,7 @@ msgstr "Začátek"
 msgid "Begins lap %{lap}."
 msgstr "Začíná %{lap}. kolo."
 
-#: lib/power_empires/playfield.rb:1273 lib/power_empires/worker_menu.rb:29
+#: lib/power_empires/playfield.rb:1278 lib/power_empires/worker_menu.rb:29
 msgid "Behavior"
 msgstr "Chování"
 
@@ -10881,7 +10885,7 @@ msgstr "Černá listina"
 msgid "Blank"
 msgstr "Prázdné pole"
 
-#: lib/power_empires/map_vocabulary.rb:80
+#: lib/power_empires/map_vocabulary.rb:67
 msgctxt "Power Empires map"
 msgid "Blight"
 msgstr "Nákaza"
@@ -10914,7 +10918,7 @@ msgstr ""
 msgid "Blinds: %{small} and %{big}."
 msgstr "Povinné sázky: %{small} a %{big}."
 
-#: lib/power_empires/playfield.rb:1289
+#: lib/power_empires/playfield.rb:1294
 msgid "Block the passage to %{place}"
 msgstr "Zablokovat průchod do %{place}"
 
@@ -10961,7 +10965,7 @@ msgstr "Velikost herní desky"
 msgid "Board to use"
 msgstr "Hrací deska"
 
-#: lib/power_empires/playfield.rb:1326
+#: lib/power_empires/playfield.rb:1331
 msgid "Board: %{name}"
 msgstr "Naloď se: %{name}"
 
@@ -11174,7 +11178,7 @@ msgstr ""
 msgid "Bridge"
 msgstr "Bridž"
 
-#: lib/power_empires/map_vocabulary.rb:66
+#: lib/power_empires/map_vocabulary.rb:88
 msgctxt "Power Empires map"
 msgid "Bridge"
 msgstr "Most"
@@ -11341,7 +11345,7 @@ msgstr "Vybuduj osadu a poraz orky."
 msgid "Build words on a shared board and make use of bonus squares."
 msgstr "Skládej slova na společné desce a využívej prémiová pole."
 
-#: lib/power_empires/building_menu.rb:64 lib/power_empires/playfield.rb:1301
+#: lib/power_empires/building_menu.rb:64 lib/power_empires/playfield.rb:1306
 msgid "Build: %{name}"
 msgstr "Postavit: %{name}"
 
@@ -11349,7 +11353,7 @@ msgstr "Postavit: %{name}"
 msgid "Building"
 msgstr "Stavba"
 
-#: lib/power_empires/playfield.rb:1272
+#: lib/power_empires/playfield.rb:1277
 msgctxt "Power Empires orders"
 msgid "Building"
 msgstr "Stavění"
@@ -11700,11 +11704,11 @@ msgstr "Mise kampaně"
 msgid "Campaign progress could not be saved."
 msgstr "Postup v kampani se nepodařilo uložit."
 
-#: __app.rb:1464 __app.rb:2577 __app.rb:4085 games/krowa_support/client.rb:286 games/krowa_support/client.rb:562 games/krowa_support/leaderboards.rb:248 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_option_editor.rb:73 lib/game_room_screens.rb:408 lib/game_room_ui.rb:159 lib/game_screen.rb:783 lib/game_screen.rb:832 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:401 lib/mania_pisania/client.rb:888 lib/mania_pisania/text_import_dialog.rb:18 lib/power_empires/building_menu.rb:77 lib/power_empires/campaign_screen.rb:137 lib/power_empires/client.rb:193 lib/power_empires/editor_actions.rb:403 lib/power_empires/map_editor.rb:116 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/table_voice_screen.rb:202 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:32
+#: __app.rb:1464 __app.rb:2573 __app.rb:4081 games/krowa_support/client.rb:286 games/krowa_support/client.rb:562 games/krowa_support/leaderboards.rb:248 games/rummy_ui.rb:26 lib/audio_ball/settings.rb:25 lib/axel_pong/settings.rb:43 lib/darts/settings.rb:45 lib/game_option_editor.rb:73 lib/game_room_screens.rb:408 lib/game_room_ui.rb:159 lib/game_screen.rb:783 lib/game_screen.rb:832 lib/game_surfaces/billiards_surface.rb:406 lib/game_surfaces/word_board.rb:208 lib/krowa_word_proposals.rb:119 lib/mania_pisania/client.rb:401 lib/mania_pisania/client.rb:888 lib/mania_pisania/text_import_dialog.rb:18 lib/power_empires/building_menu.rb:77 lib/power_empires/campaign_screen.rb:137 lib/power_empires/client.rb:196 lib/power_empires/editor_actions.rb:403 lib/power_empires/map_editor.rb:116 lib/quiz_contributions/views.rb:153 lib/quiz_contributions/views.rb:174 lib/table_voice_screen.rb:202 lib/tournaments/draft_details_editor.rb:123 lib/tournaments/draft_details_editor.rb:35 lib/tournaments/draft_editor.rb:42 lib/tournaments/local_fixed_team_execution_details.rb:40 lib/tournaments/local_fixed_team_execution_details.rb:68 lib/tournaments/local_test_dialogs.rb:182 lib/tournaments/local_test_dialogs.rb:213 lib/tournaments/match_entry_screen.rb:386 lib/tournaments/public_preview.rb:104 lib/tournaments/publication_editor.rb:82 lib/tournaments/server_forfeit_screen.rb:183 lib/tournaments/server_forfeit_screen.rb:207 lib/tournaments/server_forfeit_screen.rb:217 lib/tournaments/server_forfeit_screen.rb:30 lib/tournaments/server_forfeit_screen.rb:62 lib/tournaments/server_forfeit_screen.rb:86 lib/tournaments/tournament_dates_editor.rb:75 lib/tournaments/tournament_setup_editor.rb:32
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: lib/power_empires/playfield.rb:1285
+#: lib/power_empires/playfield.rb:1290
 msgid "Cancel construction"
 msgstr "Zrušit stavbu"
 
@@ -11736,7 +11740,7 @@ msgstr "Před změnou pořadí kamenů ve stojánku zrušte rozpracované slovo.
 msgid "Cancel the invitation to %{old} and invite %{new}?"
 msgstr "Zrušit pozvání pro %{old} a pozvat %{new}?"
 
-#: lib/power_empires/playfield.rb:1315
+#: lib/power_empires/playfield.rb:1320
 msgid "Cancel the last recruit"
 msgstr "Zrušit poslední nábor"
 
@@ -11744,7 +11748,7 @@ msgstr "Zrušit poslední nábor"
 msgid "Cancel the last recruit?"
 msgstr "Zrušit poslední nábor?"
 
-#: lib/power_empires/playfield.rb:1287
+#: lib/power_empires/playfield.rb:1292
 msgid "Cancel the last research project"
 msgstr "Zrušit poslední výzkum"
 
@@ -11763,7 +11767,7 @@ msgstr "Zrušit výcvik této jednotky a získat zpět suroviny?"
 msgid "Cancel the unjudged round"
 msgstr "Zrušit nevyhodnocené kolo"
 
-#: lib/power_empires/playfield.rb:1286
+#: lib/power_empires/playfield.rb:1291
 msgid "Cancel the upgrade"
 msgstr "Zrušit vylepšení"
 
@@ -11799,7 +11803,7 @@ msgstr "Zrušení turnajového zápasu"
 msgid "Canne’s lands %{number}"
 msgstr "Canneho země %{number}"
 
-#: lib/power_empires/map_vocabulary.rb:44
+#: lib/power_empires/map_vocabulary.rb:45
 msgctxt "Power Empires map"
 msgid "Cannon tower"
 msgstr "Dělová věž"
@@ -12181,7 +12185,7 @@ msgstr "Kasino: automatický krupiér a pevné výplaty"
 msgid "Cast from transport: %{spell}"
 msgstr "Seslat z paluby: %{spell}"
 
-#: lib/power_empires/map_vocabulary.rb:30
+#: lib/power_empires/map_vocabulary.rb:31
 msgctxt "Power Empires map"
 msgid "Castle"
 msgstr "Hrad"
@@ -12226,7 +12230,7 @@ msgstr ""
 msgid "Cat, head, tail is a dice game for two to eight players, created by TD Programs and inspired by Pig from RS Games. You play with one eight-sided die. Try to finish with more points than everyone else, deciding after each roll whether to keep going or save the points from your turn."
 msgstr ""
 
-#: lib/power_empires/map_vocabulary.rb:17
+#: lib/power_empires/map_vocabulary.rb:18
 msgctxt "Power Empires map"
 msgid "Catapult"
 msgstr "Katapult"
@@ -12290,7 +12294,7 @@ msgstr "Kategorie: %{category}. Každý zbývající hráč vkládá %{ante}. Za
 msgid "Category: %{category}. The ante eliminates the players who cannot pay."
 msgstr "Kategorie: %{category}. Hráči, kteří nemají na povinný vklad, jsou vyřazeni."
 
-#: lib/power_empires/map_vocabulary.rb:63
+#: lib/power_empires/map_vocabulary.rb:85
 msgid "Cave"
 msgstr "Jeskyně"
 
@@ -12298,7 +12302,7 @@ msgstr "Jeskyně"
 msgid "Central station"
 msgstr "Hlavní nádraží"
 
-#: lib/power_empires/field_navigation.rb:299 lib/power_empires/map_vocabulary.rb:96
+#: lib/power_empires/field_navigation.rb:299 lib/power_empires/map_vocabulary.rb:102
 msgid "Centre"
 msgstr "Střed"
 
@@ -12389,7 +12393,7 @@ msgstr "Změnit partnera vybraného účastníka"
 msgid "Change settings for the next game"
 msgstr "Změnit nastavení příští partie"
 
-#: __app.rb:4082 lib/game_room_screens.rb:21
+#: __app.rb:4078 lib/game_room_screens.rb:21
 msgid "Change team"
 msgstr "Změnit tým"
 
@@ -12650,7 +12654,7 @@ msgstr "Kontrola dostupnosti hry"
 msgid "Checking game before saving"
 msgstr "Kontrola partie před uložením"
 
-#: __app.rb:2963
+#: __app.rb:2959
 msgid "Checking invitation"
 msgstr "Ověřování pozvánky"
 
@@ -12682,7 +12686,7 @@ msgstr "Kontrola přístupu k serverovým tabulkám"
 msgid "Checking set details"
 msgstr "Kontrola údajů sady"
 
-#: __app.rb:3681
+#: __app.rb:3677
 msgid "Checking table"
 msgstr "Kontrola stolu"
 
@@ -12693,19 +12697,19 @@ msgstr "Kontrola aktuální hry"
 msgid "Checking the current table"
 msgstr "Kontrola aktuálního stolu"
 
-#: __app.rb:3905
+#: __app.rb:3901
 msgid "Checking the table before starting"
 msgstr "Kontrola stolu před zahájením"
 
-#: __app.rb:2622 __app.rb:2998 __app.rb:3951
+#: __app.rb:2618 __app.rb:2994 __app.rb:3947
 msgid "Checking the table members"
 msgstr "Kontrola účastníků u stolu"
 
-#: lib/power_empires/playfield.rb:1037
+#: lib/power_empires/playfield.rb:1043
 msgid "Checking this sector."
 msgstr "Načítá se sektor."
 
-#: __app.rb:2152
+#: __app.rb:2148
 msgid "Checking tournament match"
 msgstr "Kontrola turnajového zápasu"
 
@@ -13008,7 +13012,7 @@ msgstr "Vyber cíl mise."
 msgid "Choose a destination: %{destinations}."
 msgstr "Vyberte cíl: %{destinations}."
 
-#: __app.rb:3580
+#: __app.rb:3576
 msgid "Choose a game for the preset"
 msgstr "Vyberte hru pro předvolbu"
 
@@ -13058,7 +13062,7 @@ msgstr "Vyberte hráče"
 msgid "Choose a player for the trade"
 msgstr "Vyberte hráče pro výměnu"
 
-#: __app.rb:2706 games/base.rb:105
+#: __app.rb:2702 games/base.rb:105
 msgid "Choose a player in the current game."
 msgstr "Vyberte hráče aktuální partie."
 
@@ -13165,7 +13169,7 @@ msgstr "Vyber budovu této neutrální armády."
 msgid "Choose a target pocket"
 msgstr "Vybrat cílovou kapsu"
 
-#: __app.rb:4137
+#: __app.rb:4133
 msgid "Choose a team"
 msgstr "Vyberte tým"
 
@@ -13418,11 +13422,11 @@ msgstr "Na výběr je hra každý s každým nebo skupinová fáze následovaná
 msgid "Choose rubber or estimated-reference scoring."
 msgstr "Vyber robra nebo srovnání s orientačním výsledkem."
 
-#: __app.rb:4068 lib/participant_menu.rb:28
+#: __app.rb:4064 lib/participant_menu.rb:28
 msgid "Choose teams"
 msgstr "Vybrat týmy"
 
-#: __app.rb:4083
+#: __app.rb:4079
 msgid "Choose teams randomly"
 msgstr "Náhodně rozdělit týmy"
 
@@ -13500,7 +13504,7 @@ msgstr "Zvolte 52 karet nebo 24 karet od devítky po eso. Pořadí kombinací se
 msgid "Choose the map view"
 msgstr "Zvolit zobrazení mapy"
 
-#: __app.rb:2702
+#: __app.rb:2698
 msgid "Choose the new table master"
 msgstr "Vyberte nového hostitele stolu"
 
@@ -13527,7 +13531,7 @@ msgstr ""
 msgid "Choose the quiz language, then tick the question sets you want. Initially only the general set in that language is selected. Every checked set has the same chance of being chosen, followed by a random question from that set. The same selection applies to duels, group challenges, question squares and Curiosity."
 msgstr ""
 
-#: __app.rb:2721
+#: __app.rb:2717
 msgid "Choose the replacement"
 msgstr "Vyberte náhradu"
 
@@ -13805,11 +13809,11 @@ msgstr ""
 msgid "Clearing the table with your play earns a scopa worth 1 point, including on the last play of the round. Receiving leftover cards at the end is not a scopa."
 msgstr ""
 
-#: games/krowa_support/client.rb:217 games/krowa_support/client.rb:267 games/krowa_support/client.rb:320 games/krowa_support/client.rb:357 games/krowa_support/leaderboards.rb:349 games/krowa_support/leaderboards.rb:350 lib/darts/rankings/screen.rb:66 lib/game_room_screens.rb:66 lib/game_room_screens.rb:82 lib/game_room_ui.rb:486 lib/game_surfaces/billiards_surface.rb:454 lib/mania_pisania/survival_rankings_screen.rb:44 lib/mania_pisania/text_library_dialog.rb:21 lib/power_empires/campaign_screen.rb:161 lib/power_empires/map_editor.rb:96 lib/power_empires/recording_player.rb:98 lib/quiz_contributions/views.rb:122 lib/recordings/ui.rb:190 lib/recordings/ui.rb:263
+#: games/krowa_support/client.rb:217 games/krowa_support/client.rb:267 games/krowa_support/client.rb:320 games/krowa_support/client.rb:357 games/krowa_support/leaderboards.rb:349 games/krowa_support/leaderboards.rb:350 lib/darts/rankings/screen.rb:66 lib/game_room_screens.rb:66 lib/game_room_screens.rb:82 lib/game_room_ui.rb:486 lib/game_surfaces/billiards_surface.rb:454 lib/mania_pisania/survival_rankings_screen.rb:44 lib/mania_pisania/text_library_dialog.rb:21 lib/power_empires/campaign_screen.rb:161 lib/power_empires/map_editor.rb:96 lib/power_empires/recording_player.rb:101 lib/quiz_contributions/views.rb:122 lib/recordings/ui.rb:190 lib/recordings/ui.rb:263
 msgid "Close"
 msgstr "Zavřít"
 
-#: __app.rb:3655
+#: __app.rb:3651
 msgid "Close ELTEN completely and start it again to apply the interface language preferences. Restarting with F12 does not reload Power Games."
 msgstr "Chcete-li použít nastavení jazyků rozhraní, ELTEN úplně ukončete a znovu spusťte. Restart klávesou F12 Power Games znovu nenačte."
 
@@ -13828,7 +13832,7 @@ msgstr "Uzavřít přihlašování"
 msgid "Close the table for everyone"
 msgstr ""
 
-#: __app.rb:2683
+#: __app.rb:2679
 msgid "Close the table for everyone?"
 msgstr "Zavřít stůl pro všechny?"
 
@@ -13836,7 +13840,7 @@ msgstr "Zavřít stůl pro všechny?"
 msgid "Closed"
 msgstr "Uzavřeno"
 
-#: __app.rb:2684
+#: __app.rb:2680
 msgid "Closing table"
 msgstr "Zavírání stolu"
 
@@ -14124,11 +14128,11 @@ msgstr "Vzdát aktuální partii nebo frame"
 msgid "Concede this rack or frame?"
 msgstr "Vzdát aktuální partii nebo frame?"
 
-#: lib/power_empires/playfield.rb:1294
+#: lib/power_empires/playfield.rb:1299
 msgid "Concentrate fire on: %{name}"
 msgstr "Soustředit útok na: %{name}"
 
-#: __app.rb:2576
+#: __app.rb:2572
 msgid "Confirm"
 msgstr "Potvrzení"
 
@@ -14204,11 +14208,11 @@ msgstr "Napojte slovo na písmena, která už leží na herní desce."
 msgid "Connecting the match."
 msgstr "Navazování spojení pro zápas."
 
-#: __app.rb:3526 __app.rb:587
+#: __app.rb:3522 __app.rb:587
 msgid "Connecting to Elten"
 msgstr "Připojování k Eltenu"
 
-#: lib/power_empires/client.rb:136
+#: lib/power_empires/client.rb:139
 msgid "Connecting to the battlefield."
 msgstr "Připojování k bojišti."
 
@@ -14290,7 +14294,7 @@ msgstr ""
 msgid "Controls"
 msgstr "Ovládání"
 
-#: lib/power_empires/map_vocabulary.rb:85
+#: lib/power_empires/map_vocabulary.rb:72
 msgctxt "Power Empires map"
 msgid "Conversion"
 msgstr "Obrácení jednotky"
@@ -14300,11 +14304,11 @@ msgctxt "Sound RTS map"
 msgid "Conversion"
 msgstr "Obrácení jednotky"
 
-#: lib/power_empires/playfield.rb:925
+#: lib/power_empires/playfield.rb:926
 msgid "Conversion attempt: %{unit} %{number}, %{place}."
 msgstr "Pokus o převzetí: %{unit} %{number}, %{place}."
 
-#: lib/power_empires/playfield.rb:927
+#: lib/power_empires/playfield.rb:928
 msgid "Conversion interrupted at %{place}."
 msgstr "Převzetí přerušeno, %{place}."
 
@@ -14316,7 +14320,7 @@ msgstr "Převzaté budovy: %{count}."
 msgid "Converted units: %{units}."
 msgstr "Převzaté jednotky: %{units}."
 
-#: lib/power_empires/playfield.rb:925
+#: lib/power_empires/playfield.rb:926
 msgid "Converting: %{unit} %{number}, %{place}."
 msgstr "Přebírání: %{unit} %{number}, %{place}."
 
@@ -14451,7 +14455,7 @@ msgstr "K žebříčku šipek se nepodařilo připojit."
 msgid "Could not connect to the Krowa leaderboard."
 msgstr "Nepodařilo se připojit k žebříčku hry Krowa."
 
-#: __app.rb:2324 __app.rb:4516
+#: __app.rb:2320 __app.rb:4512
 msgid "Could not disconnect the voice conversation. Open Conferences to leave it."
 msgstr "Hlasový hovor se nepodařilo odpojit. Otevři Konference a opusť ho tam."
 
@@ -14491,7 +14495,7 @@ msgstr "Výsledek Věže slov se nepodařilo zveřejnit."
 msgid "Could not publish the result."
 msgstr "Výsledek se nepodařilo zveřejnit."
 
-#: __app.rb:3410
+#: __app.rb:3406
 msgid "Could not queue publication of your saved personal Darts records."
 msgstr "Zveřejnění uložených osobních rekordů v Dartsu se nepodařilo zařadit do fronty."
 
@@ -14690,7 +14694,7 @@ msgstr "Vytvořit novou sadu"
 msgid "Create a new table"
 msgstr "Vytvořit nový stůl"
 
-#: __app.rb:2653 lib/power_empires/bot_setup.rb:42
+#: __app.rb:2649 lib/power_empires/bot_setup.rb:42
 msgid "Create a new table to add named computers."
 msgstr "Chcete-li přidávat pojmenované boty, vytvořte nový stůl."
 
@@ -14789,7 +14793,7 @@ msgstr "Zvuky publika vypnuty."
 msgid "Crowd on."
 msgstr "Zvuky publika zapnuty."
 
-#: lib/power_empires/map_vocabulary.rb:40
+#: lib/power_empires/map_vocabulary.rb:41
 msgctxt "Power Empires map"
 msgid "Crypt"
 msgstr "Krypta"
@@ -15631,7 +15635,7 @@ msgstr ""
 msgid "Daily Krowa leaderboard"
 msgstr ""
 
-#: __app.rb:4344
+#: __app.rb:4340
 msgid "Daily Krowa requires a private table. Create a new private table for this variant."
 msgstr "Denní Krowa vyžaduje soukromý stůl. Pro tuto variantu vytvořte nový soukromý stůl."
 
@@ -15684,7 +15688,7 @@ msgctxt "categories"
 msgid "Dance"
 msgstr "Tanec"
 
-#: lib/power_empires/map_vocabulary.rb:49
+#: lib/power_empires/map_vocabulary.rb:50
 msgctxt "Power Empires map"
 msgid "Dark archer"
 msgstr "Temný lučištník"
@@ -16031,7 +16035,7 @@ msgstr "Poraz nepřítele. Tvůj nekromant může probouzet mrtvé."
 msgid "Defeat the enemy. Your necromancer can raise the dead. Reinforced arrows and Incendiary arrows are already researched."
 msgstr "Poraz nepřítele. Tvůj nekromant může oživovat mrtvé. Zesílené a zápalné šípy jsou již vyzkoumané."
 
-#: lib/power_empires/client.rb:303
+#: lib/power_empires/client.rb:306
 msgid "Defeat the other armies and destroy their settlements."
 msgstr "Poraz ostatní vojska a znič jejich osady."
 
@@ -16050,7 +16054,7 @@ msgstr ""
 msgid "Defending: %{player}."
 msgstr "Brání %{player}."
 
-#: lib/power_empires/playfield.rb:1280
+#: lib/power_empires/playfield.rb:1285
 msgid "Defensive stance"
 msgstr "Obranný postoj"
 
@@ -16137,11 +16141,11 @@ msgstr ""
 msgid "Deleting tournament draft"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1320
+#: lib/power_empires/playfield.rb:1325
 msgid "Deliver and return %{place}"
 msgstr "Dopravit a vrátit se %{place}"
 
-#: lib/power_empires/map_vocabulary.rb:59
+#: lib/power_empires/map_vocabulary.rb:81
 msgctxt "Power Empires map"
 msgid "Dense forest"
 msgstr "Hustý les"
@@ -16218,7 +16222,7 @@ msgstr "Znič konkrétní budovu"
 msgid "Destroy buildings"
 msgstr "Znič část budov"
 
-#: lib/power_empires/map_vocabulary.rb:25
+#: lib/power_empires/map_vocabulary.rb:26
 msgctxt "Power Empires map"
 msgid "Destroyer"
 msgstr "Torpédoborec"
@@ -16401,9 +16405,13 @@ msgstr ""
 msgid "Difficulty and time to hit"
 msgstr ""
 
-#: lib/participant_menu.rb:223 lib/participant_menu.rb:267 lib/power_empires/bot_setup.rb:15 lib/room_presentation.rb:70
+#: lib/participant_menu.rb:223 lib/participant_menu.rb:267 lib/power_empires/bot_setup.rb:15
 msgid "Difficulty level"
 msgstr "Úroveň obtížnosti"
+
+#: lib/room_presentation.rb:70
+msgid "Difficulty level: %{level}"
+msgstr "Úroveň obtížnosti: %{level}"
 
 #: lib/game_room_changelog.rb:279
 msgid "Direct P2P connections can now be enabled in Axel Pong and Audio Ball table settings. The option is off by default; enabling it reveals a P2P participant limit, defaulting to 8. If a direct connection is unavailable, the game uses the relay server."
@@ -16417,11 +16425,11 @@ msgstr "Přímý zásah je možný."
 msgid "Dirty tricks"
 msgstr "Protiútoky"
 
-#: lib/power_empires/playfield.rb:1281
+#: lib/power_empires/playfield.rb:1286
 msgid "Disable automatic gathering"
 msgstr "Vypnout automatickou těžbu"
 
-#: lib/power_empires/playfield.rb:1282
+#: lib/power_empires/playfield.rb:1287
 msgid "Disable automatic repair"
 msgstr "Vypnout automatické opravy"
 
@@ -16429,7 +16437,7 @@ msgstr "Vypnout automatické opravy"
 msgid "Disable my availability for automatic matches"
 msgstr "Vypnout mou dostupnost pro automatické zápasy"
 
-#: lib/power_empires/playfield.rb:1275
+#: lib/power_empires/playfield.rb:1280
 msgid "Disable repeated searches"
 msgstr "Vypni opakované hledání"
 
@@ -16511,7 +16519,7 @@ msgctxt "categories"
 msgid "Disease"
 msgstr "Nemoc"
 
-#: lib/power_empires/playfield.rb:1317
+#: lib/power_empires/playfield.rb:1322
 msgid "Disembark at the vehicle"
 msgstr "Vysadit u vozidla"
 
@@ -16519,15 +16527,15 @@ msgstr "Vysadit u vozidla"
 msgid "Disembark here"
 msgstr "Vylodit se zde"
 
-#: lib/power_empires/playfield.rb:1319
+#: lib/power_empires/playfield.rb:1324
 msgid "Disembark upon arrival %{place}"
 msgstr "Vysadit po příjezdu %{place}"
 
-#: lib/power_empires/playfield.rb:1318
+#: lib/power_empires/playfield.rb:1323
 msgid "Dismiss all guards"
 msgstr "Odvolat všechny stráže"
 
-#: lib/power_empires/playfield.rb:1319
+#: lib/power_empires/playfield.rb:1324
 msgid "Dismiss the guard"
 msgstr "Odvolejte stráž"
 
@@ -16609,7 +16617,7 @@ msgstr "Chcete ukončit ELTEN Game Room?"
 msgid "Do you want to exit Power Games?"
 msgstr "Chcete ukončit Power Games?"
 
-#: __app.rb:2523
+#: __app.rb:2519
 msgid "Do you want to leave the table?"
 msgstr "Chcete opustit stůl?"
 
@@ -16617,7 +16625,7 @@ msgstr "Chcete opustit stůl?"
 msgid "Do you want to leave the table? The table will be closed for everyone."
 msgstr "Chcete opustit stůl? Stůl bude uzavřen pro všechny."
 
-#: __app.rb:3004
+#: __app.rb:3000
 msgid "Do you want to leave your current table and join the invited table?"
 msgstr "Chcete opustit svůj aktuální stůl a připojit se ke stolu z pozvánky?"
 
@@ -16786,7 +16794,7 @@ msgstr "Šipka dolů z otázky: přejít k odpovědím. Šipky vybírají možno
 msgid "Down: decrease power by 1 percent."
 msgstr "Dolů: snížit sílu o 1 procento."
 
-#: __app.rb:3261 lib/game_room_screens.rb:304
+#: __app.rb:3257 lib/game_room_screens.rb:304
 msgid "Download game soundtracks"
 msgstr "Stáhnout hudbu do her"
 
@@ -16814,7 +16822,7 @@ msgstr "Koncept byl uložen na účet."
 msgid "Draft: %{name}; game: %{game}"
 msgstr ""
 
-#: lib/power_empires/map_vocabulary.rb:20
+#: lib/power_empires/map_vocabulary.rb:21
 msgctxt "Power Empires map"
 msgid "Dragon"
 msgstr "Drak"
@@ -16824,7 +16832,7 @@ msgctxt "Sound RTS map"
 msgid "Dragon"
 msgstr "Drak"
 
-#: lib/power_empires/playfield.rb:951
+#: lib/power_empires/playfield.rb:1003
 msgid "Dragon attack at %{place}"
 msgstr "Dračí útok na %{place}"
 
@@ -16832,7 +16840,7 @@ msgstr "Dračí útok na %{place}"
 msgid "Dragon battle"
 msgstr "Bitva draků"
 
-#: lib/power_empires/map_vocabulary.rb:37
+#: lib/power_empires/map_vocabulary.rb:38
 msgctxt "Power Empires map"
 msgid "Dragon nest"
 msgstr "Dračí hnízdo"
@@ -16850,7 +16858,7 @@ msgstr "Pung nebo kong draků: %{tile}"
 msgid "Dragons and catapults"
 msgstr "Draci a katapulty"
 
-#: lib/power_empires/playfield.rb:988
+#: lib/power_empires/playfield.rb:967
 msgid "Dragons have grown at %{place}. %{stage}: %{count}."
 msgstr "%{place}. Draci vyrostli. %{stage}: %{count}."
 
@@ -17488,7 +17496,7 @@ msgstr ""
 msgid "Earthwork"
 msgstr "Zemní val"
 
-#: games/bridge/presentation.rb:241 lib/power_empires/field_navigation.rb:298 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:96
+#: games/bridge/presentation.rb:241 lib/power_empires/field_navigation.rb:298 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:102
 msgid "East"
 msgstr "Východ"
 
@@ -17567,7 +17575,7 @@ msgctxt "Sound RTS event channel"
 msgid "Economy"
 msgstr "Hospodářství"
 
-#: lib/power_empires/playfield.rb:931
+#: lib/power_empires/playfield.rb:932
 msgid "Economy collapsed. Only your army remains at your disposal."
 msgstr "Hospodářství se zhroutilo. K dispozici máš už jen armádu."
 
@@ -17708,18 +17716,18 @@ msgstr ""
 msgid "Enable additional player counts to play with three, five or six players."
 msgstr "Pro hru ve třech, pěti nebo šesti povolte další počty hráčů."
 
-#: lib/power_empires/playfield.rb:1281
+#: lib/power_empires/playfield.rb:1286
 msgid "Enable automatic gathering"
 msgstr "Zapnout automatickou těžbu"
 
-#: lib/power_empires/playfield.rb:1282
+#: lib/power_empires/playfield.rb:1287
 msgid "Enable automatic repair"
 msgstr "Zapnout automatické opravy"
 
 msgid "Enable availability when you want to play. Each player must accept the proposed match. Results are recorded automatically."
 msgstr "Až budete chtít hrát, zapněte dostupnost. Každý hráč musí navržený zápas přijmout. Výsledky se zapisují automaticky."
 
-#: lib/power_empires/playfield.rb:1275
+#: lib/power_empires/playfield.rb:1280
 msgid "Enable repeated searches"
 msgstr "Zapni opakované hledání"
 
@@ -17731,11 +17739,11 @@ msgstr "Povolit kámen"
 msgid "Enabled"
 msgstr "Zapnuto"
 
-#: __app.rb:2664
+#: __app.rb:2660
 msgid "Enabling observer mode"
 msgstr "Zapínání režimu diváka"
 
-#: __app.rb:2664
+#: __app.rb:2660
 msgid "Enabling player mode"
 msgstr "Zapínání režimu hráče"
 
@@ -17789,7 +17797,7 @@ msgstr ""
 msgid "End on the start date"
 msgstr "Skončit ve stejný den"
 
-#: __app.rb:4372
+#: __app.rb:4368
 msgid "End the current game for everyone? The table and chat will stay open, and no winner will be recorded."
 msgstr "Ukončit aktuální hru pro všechny? Stůl a chat zůstanou otevřené a vítěz nebude zaznamenán."
 
@@ -17863,7 +17871,7 @@ msgstr ""
 msgid "Ending and agreeing the score"
 msgstr "Počítání"
 
-#: __app.rb:4379
+#: __app.rb:4375
 msgid "Ending game"
 msgstr "Ukončování partie"
 
@@ -17871,7 +17879,7 @@ msgstr "Ukončování partie"
 msgid "Ending the game"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1063
+#: lib/power_empires/playfield.rb:1069
 msgid "Enemies: %{units}"
 msgstr "Nepřátelé: %{units}"
 
@@ -17883,7 +17891,7 @@ msgstr "Nepřítel"
 msgid "Enemy fleet: %{left} of %{total} squares left."
 msgstr "Soupeřova flotila: zbývá %{left} z %{total} polí."
 
-#: lib/power_empires/playfield.rb:928
+#: lib/power_empires/playfield.rb:929
 msgid "Enemy spotted at %{place}."
 msgstr "Nepřítel zjištěn, %{place}."
 
@@ -18853,7 +18861,7 @@ msgstr "Cvičební pomůcka"
 msgid "Exit"
 msgstr "Ukončit"
 
-#: lib/power_empires/map_vocabulary.rb:84
+#: lib/power_empires/map_vocabulary.rb:71
 msgctxt "Power Empires map"
 msgid "Exorcism"
 msgstr "Vymítání"
@@ -19207,7 +19215,7 @@ msgstr "Když někdo dosáhne bodového limitu ve Farkle, dohraje se nyní aktu�
 msgid "Farkle. %{player} lost %{points} points from this turn."
 msgstr "Farkle. Hráč %{player} ztratil %{points} bodů z tohoto tahu."
 
-#: lib/power_empires/map_vocabulary.rb:31
+#: lib/power_empires/map_vocabulary.rb:32
 msgctxt "Power Empires map"
 msgid "Farm"
 msgstr "Farma"
@@ -19304,11 +19312,11 @@ msgstr "Trojúhelník z patnácti koulí, bez soutěžních pravidel"
 msgid "Fifth set."
 msgstr "Pátý set."
 
-#: lib/power_empires/playfield.rb:1296
+#: lib/power_empires/playfield.rb:1301
 msgid "Fight on the way here"
 msgstr "Vyraz sem a cestou útoč"
 
-#: lib/power_empires/playfield.rb:976
+#: lib/power_empires/playfield.rb:955
 msgid "Fighting at %{place}. Neutralized: %{units}."
 msgstr "Boje na %{place} pokračují. Zneškodněno: %{units}."
 
@@ -19939,7 +19947,7 @@ msgstr ""
 msgid "Fold"
 msgstr "Složit karty"
 
-#: lib/power_empires/playfield.rb:1290
+#: lib/power_empires/playfield.rb:1295
 msgid "Fold wings"
 msgstr "Složit křídla"
 
@@ -20115,7 +20123,7 @@ msgstr ""
 msgid "Forbidden Tomes"
 msgstr "Zakázané knihy"
 
-#: lib/power_empires/map_vocabulary.rb:67
+#: lib/power_empires/map_vocabulary.rb:89
 msgctxt "Power Empires map"
 msgid "Ford"
 msgstr "Brod"
@@ -20125,7 +20133,7 @@ msgctxt "Sound RTS map"
 msgid "Ford"
 msgstr "Brod"
 
-#: lib/power_empires/map_vocabulary.rb:62
+#: lib/power_empires/map_vocabulary.rb:84
 msgctxt "Power Empires map"
 msgid "Forest"
 msgstr "Les"
@@ -20159,7 +20167,7 @@ msgstr ""
 msgid "Forfeits use technical small-point scores based on the game's target and variant. A participant losing by forfeit receives zero tournament points, including when several participants share last place."
 msgstr "Při kontumaci se malé body odvozují od cílového skóre a varianty hry. Účastník, který prohraje kontumačně, dostane nula turnajových bodů, i když poslední místo sdílí více účastníků."
 
-#: lib/power_empires/map_vocabulary.rb:34
+#: lib/power_empires/map_vocabulary.rb:35
 msgctxt "Power Empires map"
 msgid "Forge"
 msgstr "Kovárna"
@@ -20177,7 +20185,7 @@ msgstr "Opevnění"
 msgid "Fortifications. Tab: watchtowers awaiting an upgrade."
 msgstr "Opevnění. Tab: pozorovací věže k vylepšení."
 
-#: lib/power_empires/map_vocabulary.rb:48
+#: lib/power_empires/map_vocabulary.rb:49
 msgctxt "Power Empires map"
 msgid "Fortified gate"
 msgstr "Zpevněná brána"
@@ -20187,7 +20195,7 @@ msgctxt "Sound RTS map"
 msgid "Fortified gate"
 msgstr "Zpevněná brána"
 
-#: lib/power_empires/map_vocabulary.rb:47
+#: lib/power_empires/map_vocabulary.rb:48
 msgctxt "Power Empires map"
 msgid "Fortified wall"
 msgstr "Zpevněná hradba"
@@ -20201,7 +20209,7 @@ msgstr "Zpevněná hradba"
 msgid "Forward 5 seconds"
 msgstr "Vpřed o 5 sekund"
 
-#: lib/power_empires/recording_player.rb:108
+#: lib/power_empires/recording_player.rb:111
 msgid "Forward five seconds"
 msgstr "Vpřed o pět sekund"
 
@@ -20669,7 +20677,7 @@ msgstr "Herní režim"
 msgid "Game modes and table options"
 msgstr ""
 
-#: games/krowa_support/presentation.rb:20 lib/power_empires/client.rb:130
+#: games/krowa_support/presentation.rb:20 lib/power_empires/client.rb:133
 msgid "Game over."
 msgstr "Konec hry."
 
@@ -20741,7 +20749,7 @@ msgstr "Hudba do her už je nainstalovaná."
 msgid "Game soundtracks are ready."
 msgstr "Hudba do her je připravená."
 
-#: __app.rb:3267
+#: __app.rb:3263
 msgid "Game soundtracks are ready. You can turn on music in Settings, under Sounds, or with Shift+F7."
 msgstr "Hudba do her je připravená. Hudbu můžete zapnout v nastavení zvuků nebo zkratkou Shift+F7."
 
@@ -20817,7 +20825,7 @@ msgstr "Nádraží v Konstanci"
 msgid "Gara de Nord"
 msgstr "Severní nádraží"
 
-#: lib/power_empires/playfield.rb:1326
+#: lib/power_empires/playfield.rb:1331
 msgid "Garrison %{name}"
 msgstr "Obsaďte %{name}"
 
@@ -20825,7 +20833,7 @@ msgstr "Obsaďte %{name}"
 msgid "Gas"
 msgstr "Palivo"
 
-#: lib/power_empires/map_vocabulary.rb:46
+#: lib/power_empires/map_vocabulary.rb:47
 msgctxt "Power Empires map"
 msgid "Gate"
 msgstr "Brána"
@@ -20835,7 +20843,7 @@ msgctxt "Sound RTS map"
 msgid "Gate"
 msgstr "Brána"
 
-#: lib/power_empires/playfield.rb:1299 lib/power_empires/playfield.rb:1313
+#: lib/power_empires/playfield.rb:1304 lib/power_empires/playfield.rb:1318
 msgid "Gather timber"
 msgstr "Těžit dřevo"
 
@@ -20962,7 +20970,7 @@ msgstr ""
 msgid "Going to cast: %{spell}, %{place}."
 msgstr "Jde seslat kouzlo: %{spell}, %{place}."
 
-#: lib/power_empires/editor_actions.rb:318 lib/power_empires/map_editor.rb:278 lib/power_empires/map_keys.rb:122 lib/power_empires/playfield.rb:1066 lib/power_empires/spectator_field.rb:70
+#: lib/power_empires/editor_actions.rb:318 lib/power_empires/map_editor.rb:278 lib/power_empires/map_keys.rb:122 lib/power_empires/playfield.rb:1072 lib/power_empires/spectator_field.rb:70
 msgid "Gold"
 msgstr "Zlato"
 
@@ -21014,7 +21022,7 @@ msgstr "Dobře!"
 msgid "Great dragon"
 msgstr "Velký drak"
 
-#: lib/power_empires/map_vocabulary.rb:55
+#: lib/power_empires/map_vocabulary.rb:56
 msgctxt "Power Empires map"
 msgid "Great hall"
 msgstr "Velká síň"
@@ -21128,7 +21136,7 @@ msgstr "Skupiny po třech nebo čtyřech, přednostně po čtyřech. Při porovn
 msgid "Groups use the confirmed roster order. Group results and qualification must be completed before knockout matches are planned."
 msgstr "Skupiny vycházejí z potvrzeného pořadí účastníků. Před naplánováním vyřazovacích zápasů musí být dohrány skupiny a rozhodnuto o postupu."
 
-#: lib/power_empires/fleet_presentation.rb:115 lib/power_empires/fleet_presentation.rb:119 lib/power_empires/playfield.rb:989
+#: lib/power_empires/fleet_presentation.rb:115 lib/power_empires/fleet_presentation.rb:119 lib/power_empires/playfield.rb:968
 msgid "Growth paused. No free population slot."
 msgstr "Růst pozastaven. Chybí volné místo."
 
@@ -21140,7 +21148,7 @@ msgstr "Obrana"
 msgid "Guard against the kitty"
 msgstr "Obrana proti talonu"
 
-#: lib/power_empires/map_vocabulary.rb:42
+#: lib/power_empires/map_vocabulary.rb:43
 msgctxt "Power Empires map"
 msgid "Guard tower"
 msgstr "Strážní věž"
@@ -21201,7 +21209,7 @@ msgstr "Veďte nestabilní zvukový zaměřovač a hoďte třemi šipkami co nej
 msgid "Guided missile"
 msgstr "Naváděná střela"
 
-#: lib/power_empires/map_vocabulary.rb:19
+#: lib/power_empires/map_vocabulary.rb:20
 msgctxt "Power Empires map"
 msgid "Gunship"
 msgstr "Bojová vzducholoď"
@@ -21389,7 +21397,7 @@ msgstr "Zdraví, mana, cestující a průběh vylepšování"
 msgid "Health, mana, passengers, research and upgrade progress"
 msgstr "Zdraví, mana, cestující, postup výzkumu a vylepšování"
 
-#: lib/power_empires/fleet_presentation.rb:109 lib/power_empires/playfield.rb:1179
+#: lib/power_empires/fleet_presentation.rb:109 lib/power_empires/playfield.rb:1185
 msgid "Health: %{current} of %{maximum}."
 msgstr "Zdraví: %{current} z %{maximum}."
 
@@ -21426,7 +21434,7 @@ msgstr "Lodní šroub"
 msgid "Help"
 msgstr "Nápověda"
 
-#: lib/power_empires/playfield.rb:1303
+#: lib/power_empires/playfield.rb:1308
 msgid "Help build: %{name}"
 msgstr "Pomoci se stavbou: %{name}"
 
@@ -21457,7 +21465,7 @@ msgstr "Vodní elektrárna Đerdap"
 msgid "High card"
 msgstr "Vysoká karta"
 
-#: lib/power_empires/editor_actions.rb:121 lib/power_empires/map_editor.rb:310 lib/power_empires/playfield.rb:1041 lib/power_empires/playfield.rb:1062 lib/power_empires/spectator_field.rb:60
+#: lib/power_empires/editor_actions.rb:121 lib/power_empires/map_editor.rb:310 lib/power_empires/playfield.rb:1047 lib/power_empires/playfield.rb:1068 lib/power_empires/spectator_field.rb:60
 msgid "High ground"
 msgstr "Vyvýšené místo"
 
@@ -21516,7 +21524,7 @@ msgstr "Koníček"
 msgid "Hold Ctrl with R T Y U I O P or F G H J K L ; to select that troop type across the map. Ctrl+S selects the whole army. Shift+S or Alt+S selects everyone in this sector; add Ctrl for the whole map."
 msgstr "Podrž Ctrl a stiskni R T Y U I O P nebo F G H J K L a středník pro výběr všech jednotek daného druhu na mapě. Ctrl+S vybere celé vojsko. Shift+S nebo Alt+S vybere vojsko i dělníky v sektoru; přidej Ctrl pro celou mapu."
 
-#: lib/power_empires/playfield.rb:1292
+#: lib/power_empires/playfield.rb:1297
 msgid "Hold position"
 msgstr "Držet pozici"
 
@@ -21664,7 +21672,7 @@ msgstr "Honéry"
 msgid "Honours are also scored above the line, whoever holds them, even a defender. Four of the five top trumps (ace, king, queen, jack, ten) in one hand earn 100 and all five earn 150. In no trump, all four aces in one hand earn 150. The table settings can turn honours off."
 msgstr ""
 
-#: lib/power_empires/map_vocabulary.rb:76
+#: lib/power_empires/map_vocabulary.rb:63
 msgctxt "Power Empires map"
 msgid "Horseshoes"
 msgstr "Podkovy"
@@ -21866,7 +21874,7 @@ msgstr "Totožné karty – shodné karty mohou tvořit kombinaci"
 msgid "Identities, off by default, also permits three or four identical cards: the same rank and suit from different decks. This is different from an ordinary set, whose suits must differ. An identity combination gains an extra 10 points per card when scoring melds; the elimination mode still does not award points for melds."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1184 lib/power_empires/playfield.rb:849
+#: lib/power_empires/playfield.rb:1190 lib/power_empires/playfield.rb:849
 msgid "Idle"
 msgstr "Bez práce"
 
@@ -23081,7 +23089,7 @@ msgstr "Individuální sport"
 msgid "Indonesian board"
 msgstr "Indonéská hrací deska"
 
-#: lib/power_empires/map_vocabulary.rb:14
+#: lib/power_empires/map_vocabulary.rb:15
 msgctxt "Power Empires map"
 msgid "Infantry"
 msgstr "Pěšák"
@@ -23254,7 +23262,7 @@ msgstr "Vynález"
 msgid "Investment"
 msgstr "Investice"
 
-#: __app.rb:3123
+#: __app.rb:3119
 msgid "Invitation"
 msgstr "Pozvánka"
 
@@ -23277,7 +23285,7 @@ msgstr "Pozvánka byla odmítnuta."
 msgid "Invitation sent."
 msgstr "Pozvánka odeslána."
 
-#: __app.rb:2938
+#: __app.rb:2934
 msgid "Invitations"
 msgstr "Pozvánky"
 
@@ -23301,11 +23309,11 @@ msgstr "Pozvat"
 msgid "Invite an online Elten user"
 msgstr "Pozvat přihlášeného uživatele Eltenu"
 
-#: __app.rb:2795
+#: __app.rb:2791
 msgid "Invite an online user"
 msgstr "Pozvat uživatele, který je online"
 
-#: __app.rb:2795
+#: __app.rb:2791
 msgid "Invite from contacts"
 msgstr "Pozvat z kontaktů"
 
@@ -23532,7 +23540,7 @@ msgstr "Kalah (rozsévání do vlastního zásobníku a další tah při zakonč
 msgid "Kalah: use your store and earn another move"
 msgstr ""
 
-#: lib/power_empires/map_vocabulary.rb:29
+#: lib/power_empires/map_vocabulary.rb:30
 msgctxt "Power Empires map"
 msgid "Keep"
 msgstr "Pevnost"
@@ -23612,7 +23620,7 @@ msgstr "Ponechat tuto kombinaci"
 msgid "Keep this hand: %{hand}"
 msgstr "Ponechat kombinaci: %{hand}"
 
-#: lib/power_empires/playfield.rb:1311
+#: lib/power_empires/playfield.rb:1316
 msgid "Keep training: %{name}"
 msgstr "Nepřetržitý výcvik: %{name}"
 
@@ -23908,7 +23916,7 @@ msgstr "L: vaše knihovna. Ctrl+L: procházení knihovny podle kategorií. C: Sk
 msgid "Lack of access to server tables no longer blocks the entire Settings window. Settings that do not need that access remain available."
 msgstr ""
 
-#: lib/power_empires/map_vocabulary.rb:69
+#: lib/power_empires/map_vocabulary.rb:91
 msgctxt "Power Empires map"
 msgid "Lake"
 msgstr "Jezero"
@@ -24017,11 +24025,11 @@ msgstr ""
 msgid "Last game history"
 msgstr "Historie poslední hry"
 
-#: lib/power_empires/playfield.rb:1044
+#: lib/power_empires/playfield.rb:1050
 msgid "Last known enemies: %{units}"
 msgstr "Naposledy spatření nepřátelé: %{units}"
 
-#: lib/power_empires/playfield.rb:932
+#: lib/power_empires/playfield.rb:933
 msgid "Last line of defence. Only your defensive structures remain."
 msgstr "Poslední linie obrany. Zbývají ti už jen obranné stavby."
 
@@ -24040,7 +24048,7 @@ msgstr "Poslední hod: %{dice}"
 msgid "Last roll: %{dice}."
 msgstr "Poslední hod: %{dice}."
 
-#: lib/power_empires/playfield.rb:1040
+#: lib/power_empires/playfield.rb:1046
 msgid "Last seen: %{terrain}"
 msgstr "Poslední známý terén: %{terrain}"
 
@@ -24060,7 +24068,7 @@ msgstr "Poslední den turnaje"
 msgid "Last update"
 msgstr "Poslední aktualizace"
 
-#: lib/power_empires/playfield.rb:1190
+#: lib/power_empires/playfield.rb:1196
 msgid "Last waypoint: %{place}."
 msgstr "Poslední bod trasy: %{place}."
 
@@ -24123,7 +24131,7 @@ msgstr "Žebříčky"
 msgid "Leaderboards will become available after the first playable game is added."
 msgstr "Žebříčky budou dostupné po přidání první hratelné hry."
 
-#: __app.rb:2346 lib/game_layout.rb:206 lib/game_screen/input.rb:134 lib/participant_menu.rb:33
+#: __app.rb:2342 lib/game_layout.rb:206 lib/game_screen/input.rb:134 lib/participant_menu.rb:33
 msgid "Leave"
 msgstr "Odejít"
 
@@ -24175,11 +24183,11 @@ msgstr "Polož ji na své pole. Až na něj vstoupí kachna, každý hráč si d
 msgid "Leave mission"
 msgstr "Opustit misi"
 
-#: __app.rb:2573
+#: __app.rb:2569
 msgid "Leave only the table"
 msgstr "Opustit pouze stůl"
 
-#: __app.rb:4239 lib/game_screen.rb:405
+#: __app.rb:4235 lib/game_screen.rb:405
 msgid "Leave table"
 msgstr "Opustit stůl"
 
@@ -24227,7 +24235,7 @@ msgstr "Při odchodu od stolu se odpojíš i od jeho hlasové konference. Ctrl+S
 msgid "Leaving a table now waits for confirmation. If the connection fails, you stay at the table and can retry instead of returning to the lobby without leaving."
 msgstr "Při odchodu od stolu program čeká na potvrzení. Když vypadne spojení, zůstaneš u stolu a můžeš odchod zkusit znovu, místo aby ses vrátil do hlavní nabídky bez skutečného opuštění stolu."
 
-#: __app.rb:2552
+#: __app.rb:2548
 msgid "Leaving table"
 msgstr "Opouštění stolu"
 
@@ -24491,7 +24499,7 @@ msgstr ""
 msgid "Loading Daily Krowa leaderboard"
 msgstr ""
 
-#: __app.rb:3403 lib/darts/rankings/screen.rb:50
+#: __app.rb:3399 lib/darts/rankings/screen.rb:50
 msgid "Loading Darts ranking"
 msgstr "Načítání žebříčku šipek"
 
@@ -24503,7 +24511,7 @@ msgstr "Načítání historie Game Room"
 msgid "Loading Game Room tables"
 msgstr "Načítání stolů Game Room"
 
-#: __app.rb:3438 lib/game_room_widget.rb:168 lib/game_room_widget.rb:172 lib/game_room_widget.rb:68
+#: __app.rb:3434 lib/game_room_widget.rb:168 lib/game_room_widget.rb:172 lib/game_room_widget.rb:68
 msgid "Loading Power Games tables"
 msgstr "Načítání stolů Power Games"
 
@@ -24539,7 +24547,7 @@ msgstr "Načítání konceptu"
 msgid "Loading histories and replays"
 msgstr "Načítání historie a záznamů"
 
-#: __app.rb:2921
+#: __app.rb:2917
 msgid "Loading invitations"
 msgstr "Načítání pozvánek"
 
@@ -24602,7 +24610,7 @@ msgstr "Načítání stolů"
 msgid "Loading tournament drafts"
 msgstr ""
 
-#: __app.rb:2761 lib/tournaments/tournament_invite_picker.rb:12
+#: __app.rb:2757 lib/tournaments/tournament_invite_picker.rb:12
 msgid "Loading users"
 msgstr "Načítání uživatelů"
 
@@ -24660,11 +24668,11 @@ msgstr ""
 msgid "Local readiness operation in progress. Back discards its presentation, not its durable intent."
 msgstr ""
 
-#: __app.rb:3302 __app.rb:3642 games/krowa_support/client.rb:301
+#: __app.rb:3298 __app.rb:3638 games/krowa_support/client.rb:301
 msgid "Local settings could not be saved."
 msgstr "Místní nastavení se nepodařilo uložit."
 
-#: __app.rb:3654
+#: __app.rb:3650
 msgid "Local settings saved. New-table notification subscriptions could not be saved."
 msgstr "Místní nastavení bylo uloženo. Odběr upozornění na nové stoly se nepodařilo uložit."
 
@@ -24738,7 +24746,7 @@ msgstr "Dlouhé partie i stoly s živým chatem se obnovují rychleji. V Pikách
 msgid "LongGammon"
 msgstr "LongGammon"
 
-#: lib/power_empires/map_vocabulary.rb:75
+#: lib/power_empires/map_vocabulary.rb:62
 msgctxt "Power Empires map"
 msgid "Longbows"
 msgstr "Dlouhé luky"
@@ -24771,7 +24779,7 @@ msgstr "Prohrává kontumačně"
 msgid "Loss for %{player}: %{amount}."
 msgstr "Ztráta hráče %{player}: %{amount}."
 
-#: lib/power_empires/playfield.rb:982
+#: lib/power_empires/playfield.rb:961
 msgid "Losses %{place}, %{units}."
 msgstr "Ztráty %{place}, %{units}."
 
@@ -24990,7 +24998,7 @@ msgstr "Zkrácena hlášení v bridži, zpřesněna dražba a usnadněno přech�
 msgid "Made many other improvements to stability, keyboard navigation, announcements and accessibility."
 msgstr "Vylepšili jsme také stabilitu, ovládání klávesnicí, hlášení a přístupnost programu."
 
-#: lib/power_empires/map_vocabulary.rb:21
+#: lib/power_empires/map_vocabulary.rb:22
 msgctxt "Power Empires map"
 msgid "Mage"
 msgstr "Mág"
@@ -25000,7 +25008,7 @@ msgctxt "Sound RTS map"
 msgid "Mage"
 msgstr "Mág"
 
-#: lib/power_empires/map_vocabulary.rb:38
+#: lib/power_empires/map_vocabulary.rb:39
 msgctxt "Power Empires map"
 msgid "Mage tower"
 msgstr "Věž mágů"
@@ -25038,7 +25046,7 @@ msgstr "Varianta mahjongu"
 msgid "Mahjong: aim of the game"
 msgstr ""
 
-#: lib/power_empires/map_vocabulary.rb:73
+#: lib/power_empires/map_vocabulary.rb:60
 msgctxt "Power Empires map"
 msgid "Mail armour"
 msgstr "Kroužková zbroj"
@@ -25176,15 +25184,15 @@ msgctxt "categories"
 msgid "Mammal"
 msgstr "Savec"
 
-#: lib/power_empires/playfield.rb:1321
+#: lib/power_empires/playfield.rb:1326
 msgid "Man all posts"
 msgstr "Obsadit všechna stanoviště"
 
-#: lib/power_empires/playfield.rb:1323
+#: lib/power_empires/playfield.rb:1328
 msgid "Man the post %{name}"
 msgstr "Obsadit stanoviště %{name}"
 
-#: lib/power_empires/playfield.rb:1322
+#: lib/power_empires/playfield.rb:1327
 msgid "Man the posts"
 msgstr "Obsaďte stanoviště"
 
@@ -25330,7 +25338,7 @@ msgstr "Označování čísel"
 msgid "Marking the current bingo call."
 msgstr "Označování aktuální koule binga."
 
-#: lib/power_empires/map_vocabulary.rb:68
+#: lib/power_empires/map_vocabulary.rb:90
 msgctxt "Power Empires map"
 msgid "Marsh"
 msgstr "Mokřad"
@@ -25599,7 +25607,7 @@ msgstr "Maximální počet hodů za tah"
 msgid "Maximum tournament participants"
 msgstr "Nejvyšší počet účastníků turnaje"
 
-#: lib/power_empires/map_vocabulary.rb:58
+#: lib/power_empires/map_vocabulary.rb:80
 msgctxt "Power Empires map"
 msgid "Meadow"
 msgstr "Louka"
@@ -25617,7 +25625,7 @@ msgstr "Louka %{number} byla odstraněna."
 msgid "Meadows"
 msgstr "Louky"
 
-#: lib/power_empires/map_vocabulary.rb:103
+#: lib/power_empires/map_vocabulary.rb:109
 msgctxt "Power Empires terrain"
 msgid "Meadows"
 msgstr "Louky"
@@ -25672,7 +25680,7 @@ msgstr "Kombinace %{number}: %{cards}"
 msgid "Melds on the table"
 msgstr "Kombinace na stole"
 
-#: lib/power_empires/playfield.rb:953
+#: lib/power_empires/playfield.rb:1005
 msgid "Melee at %{place}"
 msgstr "Boj zblízka v %{place}"
 
@@ -25775,7 +25783,7 @@ msgstr "Mikrofon zapnut"
 msgid "Mileage and victory bonuses"
 msgstr "Ujetá vzdálenost a bonusy za vítězství"
 
-#: lib/power_empires/map_vocabulary.rb:33
+#: lib/power_empires/map_vocabulary.rb:34
 msgctxt "Power Empires map"
 msgid "Mill"
 msgstr "Mlýn"
@@ -25789,7 +25797,7 @@ msgstr "Mlýn"
 msgid "Mine"
 msgstr "Mina"
 
-#: lib/power_empires/playfield.rb:1299 lib/power_empires/playfield.rb:1313
+#: lib/power_empires/playfield.rb:1304 lib/power_empires/playfield.rb:1318
 msgid "Mine gold"
 msgstr "Těžit zlato"
 
@@ -26014,7 +26022,7 @@ msgstr ""
 msgid "Mountain"
 msgstr "Hora"
 
-#: lib/power_empires/map_vocabulary.rb:64
+#: lib/power_empires/map_vocabulary.rb:86
 msgctxt "Power Empires map"
 msgid "Mountain"
 msgstr "Hora"
@@ -26087,7 +26095,7 @@ msgstr "Posuňte se vpřed nebo zpět o náhodný počet políček od %{first} d
 msgid "Move from sector"
 msgstr "Přesunout ze sektoru"
 
-#: lib/power_empires/map_keys.rb:126 lib/power_empires/playfield.rb:1276
+#: lib/power_empires/map_keys.rb:126 lib/power_empires/playfield.rb:1281
 msgid "Move here"
 msgstr "Přejít sem"
 
@@ -26111,7 +26119,7 @@ msgstr "Posuňte vybranou osobu dolů"
 msgid "Move the selected person up"
 msgstr "Posunout vybranou osobu nahoru"
 
-#: lib/power_empires/playfield.rb:1277
+#: lib/power_empires/playfield.rb:1282
 msgid "Move to %{place}"
 msgstr "Přesun do %{place}"
 
@@ -26242,7 +26250,7 @@ msgstr "Hudba a zvukové efekty jsou ve výchozím nastavení vypnuté, mají sa
 msgid "Music group"
 msgstr "Hudební skupina"
 
-#: __app.rb:3240
+#: __app.rb:3236
 msgid "Music in Power Games is now off by default. To turn it back on, press Shift+F7 or use Settings, under Sounds."
 msgstr "Hudba v Power Games je nyní ve výchozím nastavení vypnutá. Znovu ji zapnete zkratkou Shift+F7 nebo v nastavení zvuků."
 
@@ -26375,7 +26383,7 @@ msgstr "Přírodní úkryt"
 msgid "Near the target: the barrel"
 msgstr ""
 
-#: lib/power_empires/map_vocabulary.rb:23
+#: lib/power_empires/map_vocabulary.rb:24
 msgctxt "Power Empires map"
 msgid "Necromancer"
 msgstr "Nekromant"
@@ -26500,11 +26508,11 @@ msgstr "Nastavení oznámení o nových stolech se nepodařilo načíst. Zavři 
 msgid "New-table notification subscriptions are unavailable without server table access. You can still change other settings."
 msgstr "Bez přístupu k tabulkám serveru nejsou odběry oznámení o nových stolech dostupné. Ostatní nastavení můžeš nadále měnit."
 
-#: __app.rb:3644
+#: __app.rb:3640
 msgid "New-table notification subscriptions could not be saved."
 msgstr "Odběr upozornění na nové stoly se nepodařilo uložit."
 
-#: __app.rb:3643
+#: __app.rb:3639
 msgid "New-table notification subscriptions were saved."
 msgstr "Odběr upozornění na nové stoly byl uložen."
 
@@ -26585,7 +26593,7 @@ msgstr "Další kolo"
 msgid "Next set"
 msgstr "Následující set"
 
-#: lib/power_empires/playfield.rb:1211
+#: lib/power_empires/playfield.rb:1217
 msgid "Next: %{unit}."
 msgstr "Na řadě je %{unit}."
 
@@ -26606,7 +26614,7 @@ msgstr ""
 msgid "Ninoy Aquino International Airport"
 msgstr "Mezinárodní letiště Ninoye Aquina"
 
-#: __app.rb:2573 games/mahjong_support/options.rb:27 games/mille_bornes.rb:172 lib/game_option_values.rb:99 lib/game_screen.rb:997 lib/game_surfaces/billiards_surface.rb:152 lib/game_surfaces/billiards_surface.rb:160 lib/game_surfaces/card_actions.rb:97 lib/game_surfaces/taboo_surface.rb:82 lib/game_surfaces/word_board.rb:106 lib/power_empires/editor_actions.rb:154 lib/power_empires/editor_actions.rb:200 lib/power_empires/editor_actions.rb:82 lib/power_empires/editor_actions.rb:83 lib/power_empires/editor_actions.rb:98 lib/power_empires/map_editor.rb:252 lib/quiz_contributions/views.rb:24 lib/tournaments/draft_editor.rb:66 lib/tournaments/draft_preview.rb:173 lib/tournaments/draft_preview.rb:174 lib/tournaments/public_text.rb:118 lib/tournaments/public_text.rb:149 lib/tournaments/public_text.rb:150 lib/tournaments/tournament_setup_editor.rb:69 lib/tournaments/tournament_setup_editor.rb:88
+#: __app.rb:2569 games/mahjong_support/options.rb:27 games/mille_bornes.rb:172 lib/game_option_values.rb:99 lib/game_screen.rb:997 lib/game_surfaces/billiards_surface.rb:152 lib/game_surfaces/billiards_surface.rb:160 lib/game_surfaces/card_actions.rb:97 lib/game_surfaces/taboo_surface.rb:82 lib/game_surfaces/word_board.rb:106 lib/power_empires/editor_actions.rb:154 lib/power_empires/editor_actions.rb:200 lib/power_empires/editor_actions.rb:82 lib/power_empires/editor_actions.rb:83 lib/power_empires/editor_actions.rb:98 lib/power_empires/map_editor.rb:252 lib/quiz_contributions/views.rb:24 lib/tournaments/draft_editor.rb:66 lib/tournaments/draft_preview.rb:173 lib/tournaments/draft_preview.rb:174 lib/tournaments/public_text.rb:118 lib/tournaments/public_text.rb:149 lib/tournaments/public_text.rb:150 lib/tournaments/tournament_setup_editor.rb:69 lib/tournaments/tournament_setup_editor.rb:88
 msgid "No"
 msgstr "Ne"
 
@@ -26683,15 +26691,15 @@ msgstr ""
 msgid "No accepted knockout pairings were found for this group plan."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:992
+#: lib/power_empires/playfield.rb:971
 msgid "No accessible gold storage at %{place}."
 msgstr "%{place}. Chybí dostupný sklad zlata."
 
-#: lib/power_empires/playfield.rb:994
+#: lib/power_empires/playfield.rb:973
 msgid "No accessible stone storage at %{place}."
 msgstr "%{place}. Chybí dostupný sklad kamene."
 
-#: lib/power_empires/playfield.rb:993
+#: lib/power_empires/playfield.rb:972
 msgid "No accessible timber storage at %{place}."
 msgstr "%{place}. Chybí dostupný sklad dřeva."
 
@@ -26957,7 +26965,7 @@ msgstr "Z tohoto přehledu se další přihláška neodešle."
 msgid "No game points can be earned in this category."
 msgstr "Za tuto kategorii už nelze získat body."
 
-#: __app.rb:2142 __app.rb:2143
+#: __app.rb:2138 __app.rb:2139
 msgid "No games have been played yet"
 msgstr "Zatím nebyla odehrána žádná partie"
 
@@ -27244,11 +27252,11 @@ msgstr "Bez nájemného: tato nemovitost je zastavená."
 msgid "No results"
 msgstr "Žádné výsledky"
 
-#: lib/power_empires/playfield.rb:962
+#: lib/power_empires/playfield.rb:941
 msgid "No room for %{unit} at %{place}. The cost has been refunded."
 msgstr "Na poli %{place} není místo pro jednotku %{unit}. Suroviny se vrátily."
 
-#: lib/power_empires/playfield.rb:963
+#: lib/power_empires/playfield.rb:942
 msgid "No room to disembark %{place}."
 msgstr "Není místo pro výsadek %{place}."
 
@@ -27339,7 +27347,7 @@ msgstr "Dosud nebyla vynesena žádná barva."
 msgid "No suit has been led."
 msgstr "Zatím nebyla vynesena žádná barva."
 
-#: __app.rb:3547
+#: __app.rb:3543
 msgid "No table preset is assigned to this shortcut."
 msgstr "K této zkratce není přiřazeno žádné přednastavení stolu."
 
@@ -27382,7 +27390,7 @@ msgstr "Žádné pozorovací věže k vylepšení."
 msgid "No water route to %{place}."
 msgstr "Do %{place} nevede vodní cesta."
 
-#: lib/power_empires/client.rb:149 lib/power_empires/playfield.rb:934
+#: lib/power_empires/client.rb:152 lib/power_empires/playfield.rb:935
 msgid "No way to fight or rebuild. You lose this match."
 msgstr "Nemůžeš bojovat ani obnovit hospodářství. Prohráváš tuto hru."
 
@@ -27422,7 +27430,7 @@ msgctxt "categories"
 msgid "Non-alcoholic drink"
 msgstr "Nealkoholický nápoj"
 
-#: __app.rb:4057 games/poker.rb:1792 lib/game_option_values.rb:105 lib/game_room_screens.rb:593 lib/mania_pisania/client.rb:399 lib/power_empires/editor_actions.rb:104 lib/power_empires/editor_actions.rb:86 lib/power_empires/editor_actions.rb:94 lib/power_empires/editor_actions.rb:97
+#: __app.rb:4053 games/poker.rb:1792 lib/game_option_values.rb:105 lib/game_room_screens.rb:593 lib/mania_pisania/client.rb:399 lib/power_empires/editor_actions.rb:104 lib/power_empires/editor_actions.rb:86 lib/power_empires/editor_actions.rb:94 lib/power_empires/editor_actions.rb:97
 msgid "None"
 msgstr "Nikdo"
 
@@ -27481,7 +27489,7 @@ msgstr ""
 msgid "Normally, Space draws one tile. You may start drawing only once in a turn. If a legal play is available afterwards, you can make it; if none is available, your turn ends. Without any playable tile and with an empty boneyard, the game passes automatically. Having drawn is not permission to keep pressing Space for more tiles."
 msgstr ""
 
-#: games/bridge/presentation.rb:240 lib/power_empires/field_navigation.rb:297 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:96
+#: games/bridge/presentation.rb:240 lib/power_empires/field_navigation.rb:297 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:102
 msgid "North"
 msgstr "Sever"
 
@@ -27513,11 +27521,11 @@ msgstr "Sever–Jih %{ns}, Východ–Západ %{ew}"
 msgid "North-South vulnerable"
 msgstr "Sever–Jih ve druhé hře"
 
-#: lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_vocabulary.rb:96
+#: lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_vocabulary.rb:102
 msgid "Northeast"
 msgstr "Severovýchod"
 
-#: lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_vocabulary.rb:96
+#: lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_vocabulary.rb:102
 msgid "Northwest"
 msgstr "Severozápad"
 
@@ -27541,19 +27549,19 @@ msgstr "Při rozbití dorazilo k mantinelům příliš málo koulí."
 msgid "Not enough cushion contacts before the second object ball."
 msgstr "Před druhou cílovou koulí nebylo dost kontaktů s bandami."
 
-#: lib/power_empires/playfield.rb:1344
+#: lib/power_empires/playfield.rb:1349
 msgid "Not enough gold or timber."
 msgstr "Není dost zlata nebo dřeva."
 
-#: lib/power_empires/playfield.rb:1344
+#: lib/power_empires/playfield.rb:1349
 msgid "Not enough gold, timber or stone."
 msgstr "Není dost zlata, dřeva nebo kamene."
 
-#: lib/power_empires/playfield.rb:1345
+#: lib/power_empires/playfield.rb:1350
 msgid "Not enough housing."
 msgstr "Pro jednotky není dost místa."
 
-#: lib/power_empires/playfield.rb:1354
+#: lib/power_empires/playfield.rb:1359
 msgid "Not enough mana."
 msgstr "Nedostatek many."
 
@@ -27585,7 +27593,7 @@ msgstr "Poznámka pro autora"
 msgid "Nothing changes hands until the recipient accepts. Both sides must still afford their payments and own the offered properties. Mortgaged properties and streets in a group with buildings cannot be traded. A bot may decline an apparently fair face-value purchase because the property completes or protects an important group; the printed price is not a promise that the owner will sell."
 msgstr ""
 
-#: lib/power_empires/fleet_presentation.rb:107 lib/power_empires/keyboard_commands.rb:124 lib/power_empires/playfield.rb:1139 lib/power_empires/playfield.rb:359 lib/power_empires/playfield.rb:404
+#: lib/power_empires/fleet_presentation.rb:107 lib/power_empires/keyboard_commands.rb:124 lib/power_empires/playfield.rb:1145 lib/power_empires/playfield.rb:359 lib/power_empires/playfield.rb:404
 msgid "Nothing selected."
 msgstr "Není nic vybráno."
 
@@ -27726,7 +27734,7 @@ msgstr "Pohled diváka"
 msgid "Observers: %{players}."
 msgstr ""
 
-#: lib/power_empires/fortification_menu.rb:60 lib/power_empires/playfield.rb:1159
+#: lib/power_empires/fortification_menu.rb:60 lib/power_empires/playfield.rb:1165
 msgid "Observing %{player}: %{units}."
 msgstr "Sledujete %{player}: %{units}."
 
@@ -27746,7 +27754,7 @@ msgstr "Sledujete: %{player}."
 msgid "Occupied seats, including bots"
 msgstr "Počet hráčů včetně botů"
 
-#: lib/power_empires/map_vocabulary.rb:60
+#: lib/power_empires/map_vocabulary.rb:82
 msgctxt "Power Empires map"
 msgid "Ocean"
 msgstr "Oceán"
@@ -27772,7 +27780,7 @@ msgstr "Vypnuto"
 msgid "Off the water"
 msgstr "Mimo vodu"
 
-#: lib/power_empires/playfield.rb:1279
+#: lib/power_empires/playfield.rb:1284
 msgid "Offensive stance"
 msgstr "Útočný postoj"
 
@@ -28097,11 +28105,11 @@ msgstr "Tuto akci může provést pouze pořadatel."
 msgid "Only the solo player can save their private typing progress."
 msgstr "Soukromý postup může uložit jen samotný hráč sólo."
 
-#: __app.rb:2674
+#: __app.rb:2670
 msgid "Only the table master may change another user's role."
 msgstr "Roli jiné osoby může změnit pouze hostitel stolu."
 
-#: __app.rb:1848 __app.rb:3911 __app.rb:3991
+#: __app.rb:1848 __app.rb:3907 __app.rb:3987
 msgid "Only the table master may start a game."
 msgstr "Hru může zahájit pouze hostitel stolu."
 
@@ -28244,7 +28252,7 @@ msgstr "K otevření sázení je potřeba alespoň pár kluků."
 msgid "Opening the black chests!"
 msgstr "Otevíráme černé truhly!"
 
-#: __app.rb:3954
+#: __app.rb:3950
 msgid "Opening the current game"
 msgstr "Otevírání aktuální hry"
 
@@ -28343,7 +28351,7 @@ msgstr ""
 msgid "Or Word Tower, a cooperative game. Words are drawn, and everyone takes turns entering guesses while seeing what the other players have entered."
 msgstr ""
 
-#: lib/power_empires/map_vocabulary.rb:56
+#: lib/power_empires/map_vocabulary.rb:57
 msgctxt "Power Empires map"
 msgid "Orc barracks"
 msgstr "Orčí kasárna"
@@ -28353,7 +28361,7 @@ msgctxt "Sound RTS map"
 msgid "Orc barracks"
 msgstr "Orčí kasárna"
 
-#: lib/power_empires/map_vocabulary.rb:54
+#: lib/power_empires/map_vocabulary.rb:55
 msgctxt "Power Empires map"
 msgid "Orc warrior"
 msgstr "Orčí válečník"
@@ -28363,7 +28371,7 @@ msgctxt "Sound RTS map"
 msgid "Orc warrior"
 msgstr "Orčí válečník"
 
-#: lib/power_empires/map_vocabulary.rb:53
+#: lib/power_empires/map_vocabulary.rb:54
 msgctxt "Power Empires map"
 msgid "Orc worker"
 msgstr "Orčí dělník"
@@ -28389,7 +28397,7 @@ msgstr "Potvrzení uvádí skutečně přijatý rozkaz, včetně výchozí akce.
 msgid "Order given."
 msgstr "Rozkaz vydán."
 
-#: lib/power_empires/playfield.rb:968
+#: lib/power_empires/playfield.rb:947
 msgid "Order partially carried out."
 msgstr "Rozkaz byl splněn částečně."
 
@@ -28546,9 +28554,13 @@ msgstr ""
 msgid "Own readiness: %{state}; revision: %{revision}"
 msgstr ""
 
-#: lib/power_empires/editor_actions.rb:282 lib/power_empires/editor_garrison.rb:50 lib/power_empires/editor_garrison.rb:63
+#: lib/power_empires/editor_actions.rb:282 lib/power_empires/editor_garrison.rb:63
 msgid "Owner"
 msgstr "Vlastník"
+
+#: lib/power_empires/editor_garrison.rb:50
+msgid "Owner: %{owner}"
+msgstr "Vlastník: %{owner}"
 
 msgid "P and Shift+P: summarize your positions and the opponents' positions. Pawns still in the base are included; finished pawns are omitted. T: whose turn it is."
 msgstr "P a Shift+P: souhrn vašich pozic a pozic soupeřů. Zahrnuje figurky, které jsou stále v základně; figurky v cíli vynechává. T: kdo je na tahu."
@@ -28764,7 +28776,7 @@ msgstr "Palifico. Jedničky nezastupují ostatní hodnoty."
 msgid "Paper"
 msgstr "Papír"
 
-#: lib/power_empires/playfield.rb:1061
+#: lib/power_empires/playfield.rb:1067
 msgid "Partial visibility"
 msgstr "Částečná viditelnost"
 
@@ -28835,7 +28847,7 @@ msgstr "Dvojice %{team} splnila závazek."
 msgid "Pass"
 msgstr "Pas"
 
-#: lib/power_empires/map_vocabulary.rb:65
+#: lib/power_empires/map_vocabulary.rb:87
 msgctxt "Power Empires map"
 msgid "Pass"
 msgstr "Průsmyk"
@@ -28935,7 +28947,7 @@ msgstr "Stezka"
 msgid "Path to a local Liblouis table"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1297
+#: lib/power_empires/playfield.rb:1302
 msgid "Patrol to this sector and back"
 msgstr "Hlídkovat do tohoto sektoru a zpět"
 
@@ -28943,7 +28955,7 @@ msgstr "Hlídkovat do tohoto sektoru a zpět"
 msgid "Patrolling"
 msgstr "Hlídkuje"
 
-#: lib/power_empires/recording_player.rb:106
+#: lib/power_empires/recording_player.rb:109
 msgid "Pause"
 msgstr "Pozastavit"
 
@@ -29154,11 +29166,11 @@ msgctxt "categories"
 msgid "Phone brand"
 msgstr "Značka telefonů"
 
-#: lib/power_empires/playfield.rb:1322
+#: lib/power_empires/playfield.rb:1327
 msgid "Pick up units here"
 msgstr "Naložit zdejší jednotky"
 
-#: lib/power_empires/playfield.rb:1323
+#: lib/power_empires/playfield.rb:1328
 msgid "Pick up: %{name}"
 msgstr "Naložit: %{name}"
 
@@ -29179,7 +29191,7 @@ msgstr "Kámen vybrán. Vyberte cílové pole."
 msgid "Piece selection cancelled."
 msgstr "Výběr figurky byl zrušen."
 
-#: lib/power_empires/map_vocabulary.rb:57
+#: lib/power_empires/map_vocabulary.rb:58
 msgctxt "Power Empires map"
 msgid "Pig farm"
 msgstr "Vepřín"
@@ -29300,7 +29312,7 @@ msgstr "Pořadí určuje skóre po posledním dokončeném kole."
 msgid "Placing a disc"
 msgstr ""
 
-#: lib/power_empires/map_vocabulary.rb:61
+#: lib/power_empires/map_vocabulary.rb:83
 msgctxt "Power Empires map"
 msgid "Plain"
 msgstr "Rovina"
@@ -29338,7 +29350,7 @@ msgstr ""
 msgid "Plant"
 msgstr "Rostlina"
 
-#: lib/power_empires/recording_player.rb:106 lib/tournaments/local_dispatch_screen.rb:16 lib/tournaments/server_proposal_screen.rb:28 lib/tournaments/server_schedule_overview.rb:27 lib/tournaments/server_schedule_overview.rb:386
+#: lib/power_empires/recording_player.rb:109 lib/tournaments/local_dispatch_screen.rb:16 lib/tournaments/server_proposal_screen.rb:28 lib/tournaments/server_schedule_overview.rb:27 lib/tournaments/server_schedule_overview.rb:386
 msgid "Play"
 msgstr "Hrát"
 
@@ -29574,7 +29586,7 @@ msgstr "Zahraná slova"
 msgid "Player"
 msgstr "Hráč"
 
-#: games/duck_racing_support/challenge_presentation.rb:238 lib/power_empires/map_editor.rb:277 lib/power_empires/playfield.rb:959
+#: games/duck_racing_support/challenge_presentation.rb:238 lib/power_empires/map_editor.rb:277 lib/power_empires/playfield.rb:938
 msgid "Player %{number}"
 msgstr "Hráč %{number}"
 
@@ -29681,7 +29693,7 @@ msgstr ""
 msgid "Players: %{count}"
 msgstr ""
 
-#: __app.rb:4058 lib/table_roster_reader.rb:87
+#: __app.rb:4054 lib/table_roster_reader.rb:87
 msgid "Players: %{players}."
 msgstr "Hráči: %{players}."
 
@@ -30164,11 +30176,11 @@ msgstr ""
 msgid "Power Games history"
 msgstr "Historie Power Games"
 
-#: __app.rb:4438
+#: __app.rb:4434
 msgid "Power Games music disabled."
 msgstr "Hudba v Power Games je vypnutá."
 
-#: __app.rb:4438
+#: __app.rb:4434
 msgid "Power Games music enabled."
 msgstr "Hudba v Power Games je zapnutá."
 
@@ -30180,11 +30192,11 @@ msgstr "Power Games nyní při spuštění, při otevření omezené funkce i p�
 msgid "Power Games now requires ELTEN 3.0.5 or later."
 msgstr "Power Games nyní vyžaduje ELTEN 3.0.5 nebo novější."
 
-#: __app.rb:4440
+#: __app.rb:4436
 msgid "Power Games sounds enabled."
 msgstr "Zvuky Power Games jsou opět zapnuté."
 
-#: __app.rb:4440
+#: __app.rb:4436
 msgid "Power Games sounds muted."
 msgstr "Zvuky Power Games jsou ztlumené."
 
@@ -30741,7 +30753,7 @@ msgstr "Předchozí zdvih: %{cards}. Zdvih vzal %{seat}."
 msgid "Previous troop group"
 msgstr "Předchozí oddíl"
 
-#: lib/power_empires/map_vocabulary.rb:22
+#: lib/power_empires/map_vocabulary.rb:23
 msgctxt "Power Empires map"
 msgid "Priest"
 msgstr "Kněz"
@@ -30867,7 +30879,7 @@ msgstr "Navržený zápas: %{players}"
 msgid "Protect your king and plan an attack your opponent cannot escape."
 msgstr "Braň svého krále a naplánuj útok, před kterým soupeř nenajde záchranu."
 
-#: lib/power_empires/map_vocabulary.rb:92
+#: lib/power_empires/map_vocabulary.rb:98
 msgctxt "Power Empires map"
 msgid "Protection from magic"
 msgstr "Ochrana před magií"
@@ -30903,7 +30915,7 @@ msgstr "Zveřejnění nebylo potvrzeno. Před dalším pokusem zkontrolujte Oper
 msgid "Publication not confirmed. This form cannot send again. Check the operation in the local test hub."
 msgstr ""
 
-#: __app.rb:3408
+#: __app.rb:3404
 msgid "Publication of your saved personal Darts records has been queued."
 msgstr "Zveřejnění uložených osobních rekordů v Dartsu bylo zařazeno do fronty."
 
@@ -31096,7 +31108,7 @@ msgstr ""
 msgid "Qualifying places per group"
 msgstr "Postupujících z každé skupiny"
 
-#: lib/power_empires/playfield.rb:1299 lib/power_empires/playfield.rb:1313
+#: lib/power_empires/playfield.rb:1304 lib/power_empires/playfield.rb:1318
 msgid "Quarry stone"
 msgstr "Těžit kámen"
 
@@ -31440,7 +31452,7 @@ msgstr "Navýšit o %{raise}; celková platba %{amount}"
 msgid "Raise by:"
 msgstr "Navýšit o:"
 
-#: lib/power_empires/map_vocabulary.rb:82
+#: lib/power_empires/map_vocabulary.rb:69
 msgctxt "Power Empires map"
 msgid "Raise the dead"
 msgstr "Probudit mrtvé"
@@ -31501,7 +31513,7 @@ msgstr "Náhodná slova, přežití"
 msgid "Randomly"
 msgstr "Náhodně"
 
-#: lib/power_empires/playfield.rb:952
+#: lib/power_empires/playfield.rb:1004
 msgid "Ranged attack at %{place}"
 msgstr "Ostřelování v %{place}"
 
@@ -31746,7 +31758,7 @@ msgstr "Důvod vítězství: %{reason}"
 msgid "Rebound from the %{cushion}."
 msgstr "Odraz: %{cushion}."
 
-#: lib/power_empires/map_vocabulary.rb:78
+#: lib/power_empires/map_vocabulary.rb:65
 msgctxt "Power Empires map"
 msgid "Recall"
 msgstr "Přivolání"
@@ -31831,7 +31843,7 @@ msgstr ""
 msgid "Recruit three archers, then hold the settlement through the raid."
 msgstr "Vycvič tři lučištníky a ubraň osadu před nájezdem."
 
-#: lib/power_empires/playfield.rb:1003
+#: lib/power_empires/playfield.rb:982
 msgid "Recruited: %{name}, %{place}."
 msgstr "Vytrénováno: %{name}, %{place}."
 
@@ -32059,7 +32071,7 @@ msgstr "Přihlášení je mimo povolený termín."
 msgid "Reinforced air transports"
 msgstr "Zesílené vzdušné transportéry"
 
-#: lib/power_empires/map_vocabulary.rb:74
+#: lib/power_empires/map_vocabulary.rb:61
 msgctxt "Power Empires map"
 msgid "Reinforced arrows"
 msgstr "Zesílené šípy"
@@ -32077,7 +32089,7 @@ msgstr "Zesílené trupy"
 msgid "Reject"
 msgstr "Odmítnout"
 
-#: __app.rb:3122 lib/game_room_screens.rb:140
+#: __app.rb:3118 lib/game_room_screens.rb:140
 msgid "Reject invitation"
 msgstr "Odmítněte pozvánku"
 
@@ -32093,7 +32105,7 @@ msgstr "Zamítnuto"
 msgid "Rejected or conflicting entry reports — announcements: %{announcements}; registrations: %{registrations}. These are not accepted entries."
 msgstr "Odmítnuté nebo konfliktní záznamy: oznámení %{announcements}, přihlášky %{registrations}. Nejsou započítány mezi přijaté záznamy."
 
-#: __app.rb:3086
+#: __app.rb:3082
 msgid "Rejecting invitation"
 msgstr "Odmítání pozvánky"
 
@@ -32151,7 +32163,7 @@ msgstr "Odstranit všechny vaše výsledky z veřejných žebříčků Dartsu? S
 msgid "Remove computer"
 msgstr "Odebrat počítačového hráče"
 
-#: __app.rb:3278 lib/game_room_screens.rb:306
+#: __app.rb:3274 lib/game_room_screens.rb:306
 msgid "Remove downloaded game soundtracks"
 msgstr "Odstranit staženou hudbu do her"
 
@@ -32271,7 +32283,7 @@ msgstr ""
 msgid "Removing a red light or the lack of an initial green light allows driving only if no other problem blocks it. Repairing a fuel, tire or accident problem still requires a green light unless you have Right of way. Other problems remain unchanged. Instant repair is not a safety or an immediate response to an attack: it grants no immunity, extra turn, or 100- or 300-point bonus."
 msgstr "Odstranění červené nebo chybějící počáteční zelené umožní jízdu pouze tehdy, nebrání-li jí jiný problém. Po odstranění problému s palivem, pneumatikou nebo nehodou je stále nutná zelená, pokud nemáte Přednost v jízdě. Ostatní problémy zůstávají beze změny. Okamžitá oprava není ochranná karta ani okamžitá reakce na útok: nedává imunitu, další tah ani bonus 100 či 300 bodů."
 
-#: __app.rb:2639
+#: __app.rb:2635
 msgid "Removing computer"
 msgstr "Odebírání počítačového hráče"
 
@@ -32302,11 +32314,11 @@ msgstr ""
 msgid "Reorganised and edited the README in all five languages. Game rules remain in the separate rulebooks."
 msgstr "README bylo uspořádáno a jazykově upraveno ve všech pěti jazycích. Pravidla her zůstávají v samostatných dokumentech."
 
-#: lib/power_empires/playfield.rb:1305
+#: lib/power_empires/playfield.rb:1310
 msgid "Repair all buildings"
 msgstr "Opravit všechny budovy"
 
-#: lib/power_empires/playfield.rb:1304
+#: lib/power_empires/playfield.rb:1309
 msgid "Repair: %{name}"
 msgstr "Opravit: %{name}"
 
@@ -32396,7 +32408,7 @@ msgstr ""
 msgid "Replay names and perspectives follow player replacements during the game. Improved validation of saved games and imported histories."
 msgstr "Jména hráčů a perspektivy v záznamech odpovídají střídání během hry. Vylepšena kontrola uložených partií a importovaných historií."
 
-#: lib/power_empires/recording_player.rb:98 lib/recordings/ui.rb:185
+#: lib/power_empires/recording_player.rb:101 lib/recordings/ui.rb:185
 msgid "Replay player"
 msgstr "Přehrávač záznamů"
 
@@ -32468,7 +32480,7 @@ msgstr "Znovu rozestavit a sám rozbít"
 msgid "Rerack and let the opponent break"
 msgstr "Znovu rozestavit a nechat rozbít soupeře"
 
-#: lib/power_empires/playfield.rb:984
+#: lib/power_empires/playfield.rb:963
 msgid "Research complete: %{name}."
 msgstr "Výzkum dokončen: %{name}."
 
@@ -32476,7 +32488,7 @@ msgstr "Výzkum dokončen: %{name}."
 msgid "Research paused: %{name}"
 msgstr "Pozastavený výzkum: %{name}"
 
-#: lib/power_empires/fleet_presentation.rb:100 lib/power_empires/playfield.rb:1197 lib/power_empires/playfield.rb:1306
+#: lib/power_empires/fleet_presentation.rb:100 lib/power_empires/playfield.rb:1203 lib/power_empires/playfield.rb:1311
 msgid "Research: %{name}"
 msgstr "Vyzkoumat: %{name}"
 
@@ -32540,7 +32552,7 @@ msgstr "Spustit hru znovu"
 msgid "Restart mission"
 msgstr "Začít misi od začátku"
 
-#: lib/power_empires/map_vocabulary.rb:77
+#: lib/power_empires/map_vocabulary.rb:64
 msgctxt "Power Empires map"
 msgid "Restoration"
 msgstr "Obnova"
@@ -32619,7 +32631,7 @@ msgstr "Pokračovat v přestavbě"
 msgid "Resume downloading game soundtracks"
 msgstr "Pokračovat ve stahování hudby do her"
 
-#: __app.rb:1599 __app.rb:4062
+#: __app.rb:1599 __app.rb:4058
 msgid "Resume game"
 msgstr "Pokračovat ve hře"
 
@@ -32662,7 +32674,7 @@ msgstr "Zásobovací místo"
 msgid "Resurrected units: %{units}."
 msgstr "Vzkříšené jednotky: %{units}."
 
-#: lib/power_empires/map_vocabulary.rb:83
+#: lib/power_empires/map_vocabulary.rb:70
 msgctxt "Power Empires map"
 msgid "Resurrection"
 msgstr "Vzkříšení"
@@ -32751,7 +32763,7 @@ msgstr ""
 msgid "Returns to lap %{lap}."
 msgstr "Vrací se do %{lap}. kola."
 
-#: lib/power_empires/map_vocabulary.rb:81
+#: lib/power_empires/map_vocabulary.rb:68
 msgctxt "Power Empires map"
 msgid "Reveal this sector"
 msgstr "Odhalit tento sektor"
@@ -32839,7 +32851,7 @@ msgstr "Polská pravidla všech her byla napsána znovu. Provedou vás hrou a u 
 msgid "Rewritten the rules of all 23 games in Polish and English, with clearer explanations, examples and descriptions of the variants and settings available in Game Room."
 msgstr "Pravidla všech 23 her byla přepracována v polštině a angličtině s jasnějším vysvětlením, příklady a popisy variant i nastavení dostupných v Game Room."
 
-#: lib/power_empires/map_vocabulary.rb:16
+#: lib/power_empires/map_vocabulary.rb:17
 msgctxt "Power Empires map"
 msgid "Rider"
 msgstr "Jezdec"
@@ -32990,7 +33002,7 @@ msgstr "Riskantní kostky"
 msgid "Risky dice."
 msgstr "Riskantní kostky."
 
-#: lib/power_empires/map_vocabulary.rb:71
+#: lib/power_empires/map_vocabulary.rb:93
 msgctxt "Power Empires map"
 msgid "River"
 msgstr "Řeka"
@@ -33552,7 +33564,7 @@ msgstr "Násobitel za Rummy: %{factor}."
 msgid "Rummy now clears the selection after an invalid card combination."
 msgstr "V Rummy se nyní po neplatné kombinaci automaticky zruší označení karet."
 
-#: lib/power_empires/map_vocabulary.rb:92
+#: lib/power_empires/map_vocabulary.rb:98
 msgctxt "Power Empires map"
 msgid "Runic circle"
 msgstr "Runový kruh"
@@ -33816,7 +33828,7 @@ msgstr "Uložit a odejít"
 msgid "Save battle replay"
 msgstr "Uložit záznam bitvy"
 
-#: __app.rb:4300
+#: __app.rb:4296
 msgid "Save changes"
 msgstr "Uložit změny"
 
@@ -33861,7 +33873,7 @@ msgstr "Uložit misi"
 msgid "Save partner"
 msgstr "Uložit partnera"
 
-#: __app.rb:3591
+#: __app.rb:3587
 msgid "Save preset"
 msgstr "Uložit předvolbu"
 
@@ -33969,7 +33981,7 @@ msgstr "Ukládání je dostupné pouze ve variantách Závod a Věž slov."
 msgid "Saving is not supported for this game."
 msgstr "Tuto hru nelze uložit."
 
-#: __app.rb:3666
+#: __app.rb:3662
 msgid "Saving notification settings"
 msgstr "Ukládání nastavení oznámení"
 
@@ -33985,7 +33997,7 @@ msgstr "Ukládání záznamu"
 msgid "Saving settings"
 msgstr "Ukládání nastavení"
 
-#: __app.rb:4403
+#: __app.rb:4399
 msgid "Saving sound settings"
 msgstr "Ukládání nastavení zvuku"
 
@@ -33993,11 +34005,11 @@ msgstr "Ukládání nastavení zvuku"
 msgid "Saving table history"
 msgstr "Ukládání historie stolu"
 
-#: __app.rb:4331 lib/power_empires/bot_setup.rb:28
+#: __app.rb:4327 lib/power_empires/bot_setup.rb:28
 msgid "Saving table settings"
 msgstr "Ukládání nastavení stolu"
 
-#: __app.rb:4162
+#: __app.rb:4158
 msgid "Saving teams"
 msgstr "Ukládání týmů"
 
@@ -34237,7 +34249,7 @@ msgstr "Počítání: označte mrtvé skupiny nebo neutrální prázdné oblasti
 msgid "Scout the crossing at H8, then bring a rider back to A1."
 msgstr "Prozkoumej přechod na H8 a vrať se se stejným jezdcem na A1."
 
-#: lib/power_empires/map_vocabulary.rb:43
+#: lib/power_empires/map_vocabulary.rb:44
 msgctxt "Power Empires map"
 msgid "Scout tower"
 msgstr "Hláska"
@@ -34270,7 +34282,7 @@ msgstr "Scrabble vyžaduje dva až čtyři lidské hráče."
 msgid "Scriptorium: %{values}."
 msgstr "Skriptorium: %{values}."
 
-#: lib/power_empires/map_vocabulary.rb:70
+#: lib/power_empires/map_vocabulary.rb:92
 msgctxt "Power Empires map"
 msgid "Sea"
 msgstr "Moře"
@@ -34288,7 +34300,7 @@ msgstr "Hledat"
 msgid "Search for a word"
 msgstr "Vyhledejte slovo"
 
-#: lib/power_empires/playfield.rb:1274
+#: lib/power_empires/playfield.rb:1279
 msgid "Search for the enemy"
 msgstr "Hledej nepřítele"
 
@@ -34296,7 +34308,7 @@ msgstr "Hledej nepřítele"
 msgid "Search results: %{query}"
 msgstr "Výsledky vyhledávání: %{query}"
 
-#: lib/power_empires/playfield.rb:930
+#: lib/power_empires/playfield.rb:931
 msgid "Search stopped: no safe route from %{place}."
 msgstr "Hledání zastaveno: z %{place} nevede bezpečná cesta."
 
@@ -34356,7 +34368,7 @@ msgstr "Střed sektoru"
 msgid "Sector size in metres (the standard size is 12 metres)"
 msgstr "Velikost sektoru v metrech (standardně 12 metrů)"
 
-#: lib/power_empires/playfield.rb:1156
+#: lib/power_empires/playfield.rb:1162
 msgid "Sectors: %{count}"
 msgstr "Počet sektorů: %{count}"
 
@@ -34698,7 +34710,7 @@ msgstr "Odeslání a odmítnutí pozvánek se zaznamenává do historie místnos
 msgid "Sending assessment"
 msgstr "Odesílání hodnocení"
 
-#: __app.rb:2497 lib/game_screen.rb:1576
+#: __app.rb:2493 lib/game_screen.rb:1576
 msgid "Sending chat message"
 msgstr "Odesílání zprávy do chatu"
 
@@ -34706,7 +34718,7 @@ msgstr "Odesílání zprávy do chatu"
 msgid "Sending has not been confirmed. Try again to check delivery; the file will not be sent twice."
 msgstr "Odeslání nebylo potvrzeno. Zkuste to znovu pro ověření doručení; soubor nebude odeslán dvakrát."
 
-#: __app.rb:1055 __app.rb:1784 __app.rb:2799 lib/tournaments/tournament_invite_picker.rb:47
+#: __app.rb:1055 __app.rb:1784 __app.rb:2795 lib/tournaments/tournament_invite_picker.rb:47
 msgid "Sending invitation"
 msgstr "Odesílání pozvánky"
 
@@ -34862,7 +34874,7 @@ msgstr "Nastavit konečný termín"
 msgid "Set details"
 msgstr "Podrobnosti sady"
 
-#: lib/power_empires/playfield.rb:1313
+#: lib/power_empires/playfield.rb:1318
 msgid "Set the rally point here"
 msgstr "Nastavit zde shromaždiště"
 
@@ -34909,11 +34921,11 @@ msgstr "Nastavení"
 msgid "Settings changed. Preview the plan again before accepting."
 msgstr ""
 
-#: __app.rb:3660 lib/participant_menu.rb:316
+#: __app.rb:3656 lib/participant_menu.rb:316
 msgid "Settings saved."
 msgstr "Nastavení uloženo."
 
-#: __app.rb:3658
+#: __app.rb:3654
 msgid "Settings saved. Close ELTEN completely and start it again to apply the interface language preferences. Restarting with F12 does not reload Power Games."
 msgstr "Nastavení uloženo. Chcete-li použít nastavení jazyků rozhraní, ELTEN úplně ukončete a znovu spusťte. Restart klávesou F12 Power Games znovu nenačte."
 
@@ -35556,7 +35568,7 @@ msgstr "Zbývající lodě: %{sizes}"
 msgid "Ships may touch"
 msgstr "Lodě se mohou dotýkat"
 
-#: lib/power_empires/map_vocabulary.rb:41
+#: lib/power_empires/map_vocabulary.rb:42
 msgctxt "Power Empires map"
 msgid "Shipyard"
 msgstr "Loděnice"
@@ -35590,11 +35602,11 @@ msgstr "Břehy na %{directions} a %{last}"
 msgid "Short Scopa table descriptions now show the selected variants and score limit; Bouillabaisse shows whether All or nothing is enabled."
 msgstr "Krátké popisy stolů Scopy nyní uvádějí vybrané varianty a bodový limit. U Bouillabaisse se dozvíš, zda je zapnuto Všechno, nebo nic."
 
-#: __app.rb:3317
+#: __app.rb:3313
 msgid "Short card announcements off."
 msgstr "Stručné hlášení karet vypnuto."
 
-#: __app.rb:3317
+#: __app.rb:3313
 msgid "Short card announcements on."
 msgstr "Stručné hlášení karet zapnuto."
 
@@ -35613,7 +35625,7 @@ msgstr "Železnice Short Line"
 msgid "Shortened the Quiz confirmation to Answer sent. Removed the redundant Quiz heading and Collecting the answers announcement."
 msgstr "Potvrzení v kvízu bylo zkráceno na „Odpověď odeslána.“. Odstraněn byl zbytečný nadpis Kvíz a hlášení o shromažďování odpovědí."
 
-#: lib/power_empires/playfield.rb:1239 lib/power_empires/playfield.rb:763
+#: lib/power_empires/playfield.rb:1245 lib/power_empires/playfield.rb:763
 msgid "Shortfall: %{resources}."
 msgstr "Chybí: %{resources}."
 
@@ -35693,11 +35705,11 @@ msgstr "Zvuky bočních stěn: vypnuté."
 msgid "Side-wall cues: tones."
 msgstr "Zvuky bočních stěn: tóny."
 
-#: lib/power_empires/playfield.rb:947
+#: lib/power_empires/playfield.rb:999
 msgid "Siege. %{building} %{number}, %{place}. Under fire from %{source}."
 msgstr "Obléhání. %{building} %{number}, %{place}. Palba ze sektoru %{source}."
 
-#: lib/power_empires/playfield.rb:1293
+#: lib/power_empires/playfield.rb:1298
 msgid "Siege: %{name}"
 msgstr "Obléhání: %{name}"
 
@@ -35777,7 +35789,7 @@ msgstr ""
 msgid "Sixes"
 msgstr "Šestky"
 
-#: lib/power_empires/map_vocabulary.rb:52
+#: lib/power_empires/map_vocabulary.rb:53
 msgctxt "Power Empires map"
 msgid "Skeleton"
 msgstr "Kostlivec"
@@ -36028,7 +36040,7 @@ msgstr "Některá kola už jsou uložená bez seznamů pokusů. Tento výsledek 
 msgid "Some tournament information could not be read. Refresh before making changes."
 msgstr "Některé údaje o turnajích se nepodařilo načíst. Před provedením změn seznam obnovte."
 
-#: lib/power_empires/playfield.rb:1358
+#: lib/power_empires/playfield.rb:1363
 msgid "Some units could no longer carry out that order."
 msgstr "Některé jednotky už rozkaz nemohly splnit."
 
@@ -36115,7 +36127,7 @@ msgstr "Zdroj (nepovinné)"
 msgid "Source: %{source}"
 msgstr "Zdroj: %{source}"
 
-#: games/bridge/presentation.rb:242 lib/power_empires/field_navigation.rb:297 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:97
+#: games/bridge/presentation.rb:242 lib/power_empires/field_navigation.rb:297 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:103
 msgid "South"
 msgstr "Jih"
 
@@ -36135,11 +36147,11 @@ msgstr "Jižní vítr"
 msgid "South-east Asia board"
 msgstr "Herní deska jihovýchodní Asie"
 
-#: lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_vocabulary.rb:97
+#: lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_vocabulary.rb:103
 msgid "Southeast"
 msgstr "Jihovýchod"
 
-#: lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_vocabulary.rb:97
+#: lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_vocabulary.rb:103
 msgid "Southwest"
 msgstr "Jihozápad"
 
@@ -36331,11 +36343,11 @@ msgstr ""
 msgid "Speed limit"
 msgstr "Omezení rychlosti"
 
-#: lib/power_empires/playfield.rb:971
+#: lib/power_empires/playfield.rb:950
 msgid "Spell cast: %{spell}, %{place}, %{casters}."
 msgstr "Sesláno kouzlo: %{spell}, %{place}, %{casters}."
 
-#: lib/power_empires/playfield.rb:973
+#: lib/power_empires/playfield.rb:952
 msgid "Spell cast: %{spell}, %{place}."
 msgstr "Sesláno kouzlo: %{spell}, %{place}."
 
@@ -36404,7 +36416,7 @@ msgstr "Přesunout nejbližší povolenou kouli na bod mimo záhlaví"
 msgid "Spotted balls go from the foot spot toward the right end along the centre line, then backward if space runs out. They may become the next cue ball. The larger balls and narrow jaws need more precise aim than pool; a line toward a pocket is not a promise that the ball will pass its jaws."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1291
+#: lib/power_empires/playfield.rb:1296
 msgid "Spread wings"
 msgstr "Roztáhnout křídla"
 
@@ -36440,7 +36452,7 @@ msgstr ""
 msgid "Squares can give you cards or feathers, move your duck, make you miss turns or ask a question. Press V to explore the track and hear each square's description, the ducks there and any card left on it."
 msgstr ""
 
-#: lib/power_empires/map_vocabulary.rb:35
+#: lib/power_empires/map_vocabulary.rb:36
 msgctxt "Power Empires map"
 msgid "Stables"
 msgstr "Stáje"
@@ -36513,7 +36525,7 @@ msgstr "Začít z dolního počátečního bodu"
 msgid "Start from the upper opening spot"
 msgstr "Začít z horního počátečního bodu"
 
-#: __app.rb:4071 games/krowa_support/presentation.rb:19 lib/game_layout.rb:201
+#: __app.rb:4067 games/krowa_support/presentation.rb:19 lib/game_layout.rb:201
 msgid "Start game"
 msgstr "Spusťte hru"
 
@@ -36631,7 +36643,7 @@ msgstr "Počáteční počet žetonů musí být od 100 do 100000."
 msgid "Starting dice per player (1-5)"
 msgstr "Počáteční kostky na hráče (1–5)"
 
-#: __app.rb:4006
+#: __app.rb:4002
 msgid "Starting game"
 msgstr "Zahajování hry"
 
@@ -36748,7 +36760,7 @@ msgstr "Nádraží Trastevere"
 msgid "Steady (looks a few moves ahead)"
 msgstr "Vyrovnaný (uvažuje několik tahů dopředu)"
 
-#: lib/power_empires/map_vocabulary.rb:72
+#: lib/power_empires/map_vocabulary.rb:59
 msgctxt "Power Empires map"
 msgid "Steel weapons"
 msgstr "Ocelové zbraně"
@@ -36762,7 +36774,7 @@ msgstr "Ocelové zbraně"
 msgid "Still choosing: %{players}."
 msgstr ""
 
-#: lib/power_empires/editor_actions.rb:318 lib/power_empires/map_editor.rb:278 lib/power_empires/map_keys.rb:123 lib/power_empires/playfield.rb:1066 lib/power_empires/spectator_field.rb:70
+#: lib/power_empires/editor_actions.rb:318 lib/power_empires/map_editor.rb:278 lib/power_empires/map_keys.rb:123 lib/power_empires/playfield.rb:1072 lib/power_empires/spectator_field.rb:70
 msgid "Stone"
 msgstr "Kámen"
 
@@ -36770,7 +36782,7 @@ msgstr "Kámen"
 msgid "Stone %{count}"
 msgstr "Kámen %{count}"
 
-#: lib/power_empires/map_vocabulary.rb:50
+#: lib/power_empires/map_vocabulary.rb:51
 msgctxt "Power Empires map"
 msgid "Stone golem"
 msgstr "Kamenný golem"
@@ -36792,11 +36804,11 @@ msgstr "Zajaté kameny: černý %{black}, bílý %{white}."
 msgid "Stop after the current unit"
 msgstr "Ukončit po dokončení této jednotky"
 
-#: lib/power_empires/playfield.rb:1308
+#: lib/power_empires/playfield.rb:1313
 msgid "Stop attaching the tower"
 msgstr "Zrušit připojování věže"
 
-#: lib/power_empires/playfield.rb:1314
+#: lib/power_empires/playfield.rb:1319
 msgid "Stop automatic recruitment"
 msgstr "Zastavit průběžný nábor"
 
@@ -36804,7 +36816,7 @@ msgstr "Zastavit průběžný nábor"
 msgid "Stop following"
 msgstr "Přestat sledovat"
 
-#: lib/power_empires/playfield.rb:1298
+#: lib/power_empires/playfield.rb:1303
 msgid "Stop here"
 msgstr "Zastavit se zde"
 
@@ -36828,7 +36840,7 @@ msgstr "Nashromáždi 28 jednotek dřeva a potom pošli dělníka na D3."
 msgid "Stores: %{values}."
 msgstr "Zásobníky: %{values}."
 
-#: lib/power_empires/map_vocabulary.rb:79
+#: lib/power_empires/map_vocabulary.rb:66
 msgctxt "Power Empires map"
 msgid "Storm"
 msgstr "Bouře"
@@ -36872,7 +36884,7 @@ msgstr ""
 msgid "Striped balls"
 msgstr "Půlené koule"
 
-#: lib/power_empires/map_vocabulary.rb:27
+#: lib/power_empires/map_vocabulary.rb:28
 msgctxt "Power Empires map"
 msgid "Submarine"
 msgstr "Ponorka"
@@ -36963,7 +36975,7 @@ msgstr "Součet zápisů: %{total}"
 msgid "Summer"
 msgstr "Léto"
 
-#: lib/power_empires/map_vocabulary.rb:91
+#: lib/power_empires/map_vocabulary.rb:97
 msgctxt "Power Empires map"
 msgid "Summon dragons"
 msgstr "Přivolání draků"
@@ -37525,7 +37537,7 @@ msgstr "Zápas vyhrává dvojice: %{players}."
 msgid "Team %{players} wins the set."
 msgstr "Set vyhrává dvojice: %{players}."
 
-#: __app.rb:4136 games/spades.rb:883
+#: __app.rb:4132 games/spades.rb:883
 msgid "Team %{team}"
 msgstr "Tým %{team}"
 
@@ -37678,7 +37690,7 @@ msgstr "Telekomunikační společnost"
 msgid "Telecomunicaciones"
 msgstr "Telekomunikace"
 
-#: lib/power_empires/map_vocabulary.rb:39
+#: lib/power_empires/map_vocabulary.rb:40
 msgctxt "Power Empires map"
 msgid "Temple"
 msgstr "Chrám"
@@ -37784,7 +37796,7 @@ msgstr "Toto písmeno není na herním plánu."
 msgid "That object is no longer here."
 msgstr "Tento objekt už tu není."
 
-#: lib/power_empires/building_menu.rb:58 lib/power_empires/fleet_menus.rb:51 lib/power_empires/fortification_menu.rb:27 lib/power_empires/playfield.rb:1364 lib/power_empires/worker_menu.rb:27 lib/power_empires/worker_menu.rb:32
+#: lib/power_empires/building_menu.rb:58 lib/power_empires/fleet_menus.rb:51 lib/power_empires/fortification_menu.rb:27 lib/power_empires/playfield.rb:1369 lib/power_empires/worker_menu.rb:27 lib/power_empires/worker_menu.rb:32
 msgid "That order is no longer available."
 msgstr "Tento rozkaz už není k dispozici."
 
@@ -37800,7 +37812,7 @@ msgstr "Z této strany nelze kouli přímo nasměrovat do této kapsy."
 msgid "That scoring category has already been used."
 msgstr "Tato bodovací kategorie již byla použita."
 
-#: lib/power_empires/playfield.rb:1353
+#: lib/power_empires/playfield.rb:1358
 msgid "That spell is not ready yet."
 msgstr "Toto kouzlo zatím nelze seslat znovu."
 
@@ -37808,7 +37820,7 @@ msgstr "Toto kouzlo zatím nelze seslat znovu."
 msgid "That unit has moved."
 msgstr "Jednotka už změnila polohu."
 
-#: lib/power_empires/fleet_menus.rb:28 lib/power_empires/fortification_menu.rb:109 lib/power_empires/playfield.rb:1339 lib/power_empires/playfield.rb:906
+#: lib/power_empires/fleet_menus.rb:28 lib/power_empires/fortification_menu.rb:109 lib/power_empires/playfield.rb:1344 lib/power_empires/playfield.rb:906
 msgid "That unit is no longer available."
 msgstr "Tato jednotka už není k dispozici."
 
@@ -38111,7 +38123,7 @@ msgstr ""
 msgid "The base score is then multiplied by that accuracy factor twice."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1363
+#: lib/power_empires/playfield.rb:1368
 msgid "The battle is paused."
 msgstr "Bitva je pozastavena."
 
@@ -38123,7 +38135,7 @@ msgstr ""
 msgid "The battle limit was reached."
 msgstr ""
 
-#: lib/power_empires/client.rb:130 lib/table_activity_repository.rb:323
+#: lib/power_empires/client.rb:133 lib/table_activity_repository.rb:323
 msgid "The battle was interrupted. No winner was declared."
 msgstr "Bitva byla přerušena. Vítěz nebyl určen."
 
@@ -38529,7 +38541,7 @@ msgstr "Potvrzení o odeslání se nepodařilo uložit."
 msgid "The delivery status could not be checked. Your draft has been kept."
 msgstr "Nepodařilo se ověřit doručení zprávy. Koncept zůstal zachován."
 
-#: lib/power_empires/playfield.rb:983
+#: lib/power_empires/playfield.rb:962
 msgid "The deposit at %{place} is exhausted."
 msgstr "Zásoby na poli %{place} jsou vyčerpané."
 
@@ -38568,7 +38580,7 @@ msgstr "Zobrazované jméno se u aktuálního stolu nepodařilo aktualizovat."
 msgid "The diving board bends over the water."
 msgstr "Skokanské prkno se prohýbá nad vodou."
 
-#: __app.rb:3284
+#: __app.rb:3280
 msgid "The downloaded game soundtracks could not be removed."
 msgstr "Staženou hudbu do her se nepodařilo odstranit."
 
@@ -38584,11 +38596,11 @@ msgstr "Koncept je uložen pouze v tomto počítači. Můžeš ho dál upravovat
 msgid "The draft operation could not be completed. Reopen the list to check the saved state."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1346
+#: lib/power_empires/playfield.rb:1351
 msgid "The dragon cannot land here."
 msgstr "Drak zde nemůže přistát."
 
-#: lib/power_empires/playfield.rb:1347
+#: lib/power_empires/playfield.rb:1352
 msgid "The dragon cannot take off here."
 msgstr "Drak zde nemůže vzlétnout."
 
@@ -38884,7 +38896,7 @@ msgstr ""
 msgid "The game announces when someone goes onto the barrel and records it in the history. S reads scores and marks the players currently on the barrel. Shift+S also tells you how many barrel chances they have left."
 msgstr ""
 
-#: __app.rb:3973
+#: __app.rb:3969
 msgid "The game cannot start until these players join the real-time session: %{players}."
 msgstr "Hru nelze zahájit, dokud se tito hráči nepřipojí k relaci v reálném čase: %{players}."
 
@@ -38986,7 +38998,7 @@ msgstr "Nastavení hry je neplatné."
 msgid "The game shows the cards to count. Press Enter and give their score. If your count is wrong, you receive no more than the correct score and your opponent receives the difference. The match ends as soon as either player reaches 121, including during play or counting."
 msgstr "Hra ukáže karty k počítání. Stiskni Enter a zadej skóre. Při chybě dostaneš nejvýše správné skóre a rozdíl získá soupeř. Hra končí ihned po dosažení 121 bodů, i během vykládání nebo počítání."
 
-#: __app.rb:3273
+#: __app.rb:3269
 msgid "The game soundtracks could not be downloaded. You can try again in Sound settings."
 msgstr "Hudbu do her se nepodařilo stáhnout. Můžete to zkusit znovu v nastavení zvuku."
 
@@ -39559,7 +39571,7 @@ msgstr "Úvodní strk musí zasáhnout červenou přímo."
 msgid "The opening shot uses the coloured ball from behind the home line at the left quarter. After hitting an object ball, either pot a ball, send three different object balls to cushions, or send two to cushions and an object ball across the centre line."
 msgstr ""
 
-#: __app.rb:1800 __app.rb:2819 __app.rb:3731 lib/game_room_widget.rb:293 lib/game_screen.rb:1917
+#: __app.rb:1800 __app.rb:2815 __app.rb:3727 lib/game_room_widget.rb:293 lib/game_screen.rb:1917
 msgid "The operation could not be completed. Please try again."
 msgstr "Operaci se nepodařilo dokončit. Zkuste to prosím znovu."
 
@@ -39599,7 +39611,7 @@ msgstr "Orčí výspa"
 msgid "The order from strongest to weakest is ace, ten, king, queen, jack, nine. A trump beats every non-trump. With no trump in the trick, the highest card of the led suit wins. At the beginning of the deal there is no trump suit."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1350
+#: lib/power_empires/playfield.rb:1355
 msgid "The order queue is full."
 msgstr "Fronta příkazů je plná."
 
@@ -39887,7 +39899,7 @@ msgstr "Byl dosažen limit zvýšení pro toto sázkové kolo."
 msgid "The readiness revision changed. Check status before a new declaration."
 msgstr ""
 
-#: __app.rb:1974 __app.rb:2992 __app.rb:3020 __app.rb:3504
+#: __app.rb:1974 __app.rb:2988 __app.rb:3016 __app.rb:3500
 msgid "The real-time connection to this table could not be established. Please try again."
 msgstr "Nepodařilo se navázat spojení s tímto stolem v reálném čase. Zkuste to prosím znovu."
 
@@ -39990,7 +40002,7 @@ msgstr "Vítěz kola získá dalších 500 bodů, pokud každý soupeř nebo sou
 msgid "The round winner gets zero points. Others add the points of cards left in their hands: number cards their value, coloured action cards 20, and wild cards 50. Eliminate a player at this score defaults to 500 (50–5000). Reaching or exceeding it eliminates that player; the remaining players start another round. The last remaining player wins the whole game."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1349
+#: lib/power_empires/playfield.rb:1354
 msgid "The route already has eight waypoints."
 msgstr "Trasa už má osm dalších bodů."
 
@@ -40189,7 +40201,7 @@ msgstr "Vybraný text nelze použít. Zkontroluj jeho znaky a velikost a vyber h
 msgid "The selected text is no longer available on this computer. Choose it again in the table settings before starting."
 msgstr "Vybraný text už není v tomto počítači dostupný. Před začátkem ho znovu vyber v nastavení stolu."
 
-#: lib/power_empires/playfield.rb:1359
+#: lib/power_empires/playfield.rb:1364
 msgid "The selected unit is being upgraded."
 msgstr "Vybraná jednotka se právě vylepšuje."
 
@@ -40240,7 +40252,7 @@ msgstr "Serverový test turnaje selhal. Nebylo použito místní úložiště ja
 msgid "The setting could not be saved."
 msgstr "Nastavení se nepodařilo uložit."
 
-#: __app.rb:3849 lib/table_roster_reader.rb:97
+#: __app.rb:3845 lib/table_roster_reader.rb:97
 msgid "The settings of this table are not available."
 msgstr "Nastavení tohoto stolu není dostupné."
 
@@ -40273,7 +40285,7 @@ msgstr ""
 msgid "The ship does not fit there."
 msgstr "Loď se sem nevejde."
 
-#: __app.rb:3558 lib/game_room_screens.rb:735
+#: __app.rb:3554 lib/game_room_screens.rb:735
 msgid "The shortcut could not be saved. Please try again."
 msgstr "Klávesovou zkratku se nepodařilo uložit. Zkuste to prosím znovu."
 
@@ -40301,11 +40313,11 @@ msgstr "Není zde ruka krupiéra. Hráči se střídají v rozdávání. Po spol
 msgid "The soft nest looks like a good place for a nap."
 msgstr "Měkké hnízdo přímo láká ke zdřímnutí."
 
-#: __app.rb:4412 __app.rb:4444
+#: __app.rb:4408 __app.rb:4440
 msgid "The sound setting could not be saved."
 msgstr "Nastavení zvuku se nepodařilo uložit."
 
-#: __app.rb:4485 __app.rb:4495
+#: __app.rb:4481 __app.rb:4491
 msgid "The sound volume could not be saved."
 msgstr "Hlasitost zvuků se nepodařilo uložit."
 
@@ -40383,7 +40395,7 @@ msgstr ""
 msgid "The table and score use Power Games's normal session; movement uses Communications. During a human match, each player calculates their own flight and return locally. Lost or delayed paddle-position updates alone do not stop the ball. Serves, returns and misses travel separately in order. An actual connection failure pauses the rally; a replacement connection restarts the unfinished point with the confirmed score unchanged. Observers may listen but cannot control a paddle. Unfinished matches cannot currently be saved."
 msgstr ""
 
-#: __app.rb:3963 __app.rb:4025 __app.rb:4166 __app.rb:4318 __app.rb:4335 lib/power_empires/bot_setup.rb:25 lib/power_empires/bot_setup.rb:43
+#: __app.rb:3959 __app.rb:4021 __app.rb:4162 __app.rb:4314 __app.rb:4331 lib/power_empires/bot_setup.rb:25 lib/power_empires/bot_setup.rb:43
 msgid "The table changed while you were editing. Open its settings again."
 msgstr "Během úprav se stůl změnil. Otevřete jeho nastavení znovu."
 
@@ -40734,7 +40746,7 @@ msgstr ""
 msgid "The upper-section bonus adds 35 points if the six upper rows total at least 63. It is enabled by default. You do not need three of each value separately: a strong result in Sixes can compensate for a weak result in Ones. Switching the bonus off leaves the rows themselves unchanged."
 msgstr ""
 
-#: __app.rb:3967 __app.rb:4154
+#: __app.rb:3963 __app.rb:4150
 msgid "The users at the table changed while teams were being selected. Please start again."
 msgstr "Během výběru týmů se změnilo složení uživatelů u stolu. Začněte prosím znovu."
 
@@ -40905,7 +40917,7 @@ msgstr "Nejsou k dispozici žádné barvy na výběr"
 msgid "There are no contacts available to invite."
 msgstr "Nejsou k dispozici žádné kontakty, které by bylo možné pozvat."
 
-#: lib/power_empires/playfield.rb:1352
+#: lib/power_empires/playfield.rb:1357
 msgid "There are no damaged buildings within reach."
 msgstr "V dosahu dělníků nejsou poškozené budovy."
 
@@ -40924,11 +40936,11 @@ msgstr "Nejsou žádné neprázdné odpovědi k hodnocení"
 msgid "There are no objects here."
 msgstr "Zde nejsou žádné objekty."
 
-#: __app.rb:2788
+#: __app.rb:2784
 msgid "There are no online contacts available to invite."
 msgstr "Nejsou k dispozici žádné online kontakty, které lze pozvat."
 
-#: __app.rb:2788
+#: __app.rb:2784
 msgid "There are no online users available to invite."
 msgstr "Žádní online uživatelé nejsou k dispozici pro pozvání."
 
@@ -40944,7 +40956,7 @@ msgstr "Nejsou k dispozici žádné otevřené stoly."
 msgid "There are no optional board sizes or alternative placement rules in this game. Either player can be a bot."
 msgstr ""
 
-#: __app.rb:2894
+#: __app.rb:2890
 msgid "There are no pending invitations."
 msgstr "Žádné nevyřízené pozvánky."
 
@@ -41008,7 +41020,7 @@ msgstr ""
 msgid "There is a short break before the next serve after an ordinary point, and a five-second break between sets. The game automatically announces the set number and who is serving. You do not need to request these announcements."
 msgstr ""
 
-#: __app.rb:4540
+#: __app.rb:4536
 msgid "There is currently %{current} player at the table."
 msgid_plural "There are currently %{current} players at the table."
 msgstr[0] "Aktuální počet hráčů u stolu: %{current}."
@@ -41083,11 +41095,11 @@ msgstr "Zatím není žádná otázka k označení."
 msgid "There is no rejected word to propose yet."
 msgstr "Zatím nebylo odmítnuto žádné slovo, které by šlo navrhnout."
 
-#: lib/power_empires/playfield.rb:1360
+#: lib/power_empires/playfield.rb:1365
 msgid "There is no room for more passengers."
 msgstr "Pro další cestující není místo."
 
-#: lib/power_empires/playfield.rb:1348
+#: lib/power_empires/playfield.rb:1353
 msgid "There is no route to that sector."
 msgstr "Do tohoto sektoru nevede žádná schůdná cesta."
 
@@ -41098,11 +41110,11 @@ msgstr "Na tomto poli není žádná figura, kterou lze vybrat."
 msgid "There is no separate inactivity timer here, because the music itself sets the time limit for each word."
 msgstr ""
 
-#: lib/power_empires/field_navigation.rb:97 lib/power_empires/playfield.rb:1355
+#: lib/power_empires/field_navigation.rb:97 lib/power_empires/playfield.rb:1360
 msgid "There is no space to build here."
 msgstr "Na stavbu tu není místo."
 
-#: lib/power_empires/playfield.rb:1351
+#: lib/power_empires/playfield.rb:1356
 msgid "There is no suitable target here."
 msgstr "Není tu vhodný cíl."
 
@@ -41117,7 +41129,7 @@ msgstr ""
 msgid "There is no trump suit."
 msgstr "Není určena žádná trumfová barva."
 
-#: __app.rb:2718
+#: __app.rb:2714
 msgid "There is nobody available to replace this player."
 msgstr "Není k dispozici nikdo, kdo by tohoto hráče nahradil."
 
@@ -41511,7 +41523,7 @@ msgstr "Tato partie již skončila."
 msgid "This game is not supported by this version of ELTEN Game Room."
 msgstr "Tato verze ELTEN Game Room tuto hru nepodporuje."
 
-#: __app.rb:3927 __app.rb:4236 __app.rb:4530
+#: __app.rb:3923 __app.rb:4232 __app.rb:4526
 msgid "This game is not supported by this version of Power Games."
 msgstr "Tato verze Power Games tuto hru nepodporuje."
 
@@ -41523,7 +41535,7 @@ msgstr ""
 msgid "This game requires %{minimum} to %{maximum} players per match."
 msgstr ""
 
-#: __app.rb:4536
+#: __app.rb:4532
 msgid "This game requires exactly %{required} players."
 msgstr "Tato hra vyžaduje přesný počet hráčů: %{required}."
 
@@ -41531,7 +41543,7 @@ msgstr "Tato hra vyžaduje přesný počet hráčů: %{required}."
 msgid "This game requires exactly %{required} players. There are currently %{current} users at the table."
 msgstr "Tato hra vyžaduje přesný počet hráčů: %{required}. Aktuální počet uživatelů u stolu: %{current}."
 
-#: __app.rb:4538
+#: __app.rb:4534
 msgid "This game requires from %{minimum} to %{maximum} players."
 msgstr "Počet hráčů pro tuto hru musí být v rozmezí %{minimum} až %{maximum}."
 
@@ -41561,11 +41573,11 @@ msgstr ""
 msgid "This invitation expired. Choose Play to send a new one."
 msgstr "Platnost pozvánky vypršela. Zvolte Hrát a odešlete novou."
 
-#: __app.rb:3077 __app.rb:598
+#: __app.rb:3073 __app.rb:598
 msgid "This invitation has expired."
 msgstr "Platnost této pozvánky vypršela."
 
-#: __app.rb:2906 __app.rb:2972 __app.rb:3047 __app.rb:3114
+#: __app.rb:2902 __app.rb:2968 __app.rb:3043 __app.rb:3110
 msgid "This invitation is no longer available."
 msgstr "Tato pozvánka již není dostupná."
 
@@ -41692,7 +41704,7 @@ msgstr "Tento test běžného stolu podporuje dva samostatné hráče. Stoly dvo
 msgid "This participant already has a partner."
 msgstr "Tento účastník už má spoluhráče."
 
-#: __app.rb:2725 games/base.rb:106
+#: __app.rb:2721 games/base.rb:106
 msgid "This participant cannot replace the selected player."
 msgstr "Tento účastník nemůže nahradit vybraného hráče."
 
@@ -41704,7 +41716,7 @@ msgstr "Toto pozvání do dvojice stále čeká na odpověď."
 msgid "This pawn cannot move after the current roll."
 msgstr "Po tomto hodu nelze touto figurkou táhnout."
 
-#: __app.rb:2675
+#: __app.rb:2671
 msgid "This person is no longer at the table. Their role was not changed."
 msgstr "Tato osoba už není u stolu. Její role se nezměnila."
 
@@ -41720,7 +41732,7 @@ msgstr "Na této platformě nelze místní čas bezpečně převést. Vyberte ji
 msgid "This player already has a partner. Refresh the list and choose a free player."
 msgstr ""
 
-#: __app.rb:2710
+#: __app.rb:2706
 msgid "This player is no longer at the table."
 msgstr "Tento hráč již není u stolu."
 
@@ -41728,7 +41740,7 @@ msgstr "Tento hráč již není u stolu."
 msgid "This poker deck and exchange setting support at most %{count} players."
 msgstr "Tento balíček a nastavení výměny podporují nejvýše %{count} hráčů."
 
-#: __app.rb:3552
+#: __app.rb:3548
 msgid "This preset needs updating. Check its game and options before creating a table."
 msgstr "Tuto předvolbu je třeba aktualizovat. Před vytvořením stolu zkontrolujte zvolenou hru a její nastavení."
 
@@ -41814,11 +41826,11 @@ msgstr "Toto pole nemá list vlastnictví."
 msgid "This table already has a game. A forfeit cannot replace a game in progress or a finished result."
 msgstr "Na tomto stole již začala hra. Kontumační výhra nemůže nahradit probíhající hru ani uložený výsledek."
 
-#: __app.rb:3692 __app.rb:489
+#: __app.rb:3688 __app.rb:489
 msgid "This table announcement has expired or is no longer available."
 msgstr "Toto oznámení o stole vypršelo nebo již není dostupné."
 
-#: __app.rb:4356
+#: __app.rb:4352
 msgid "This table cannot hold the full history of a game with these settings. Create a new table with these settings."
 msgstr "S tímto nastavením nebude u stolu dost místa na celou historii partie. Vytvoř nový stůl se zvoleným nastavením."
 
@@ -41826,11 +41838,11 @@ msgstr "S tímto nastavením nebude u stolu dost místa na celou historii partie
 msgid "This table has no pockets."
 msgstr "Tento stůl nemá kapsy."
 
-#: __app.rb:1988 __app.rb:2651 __app.rb:2980 __app.rb:3024 __app.rb:3033 __app.rb:3516 lib/power_empires/bot_setup.rb:40
+#: __app.rb:1988 __app.rb:2647 __app.rb:2976 __app.rb:3020 __app.rb:3029 __app.rb:3512 lib/power_empires/bot_setup.rb:40
 msgid "This table is full."
 msgstr "Tento stůl je plný."
 
-#: __app.rb:1462 __app.rb:1466 __app.rb:1770 __app.rb:1795 __app.rb:1991 __app.rb:2652 __app.rb:2825 __app.rb:2972 __app.rb:3024 __app.rb:3036 __app.rb:3518 __app.rb:3705 __app.rb:611 lib/game_room_widget.rb:419 lib/game_table_background.rb:116 lib/power_empires/bot_setup.rb:41 lib/table_roster_reader.rb:56
+#: __app.rb:1462 __app.rb:1466 __app.rb:1770 __app.rb:1795 __app.rb:1991 __app.rb:2648 __app.rb:2821 __app.rb:2968 __app.rb:3020 __app.rb:3032 __app.rb:3514 __app.rb:3701 __app.rb:611 lib/game_room_widget.rb:419 lib/game_table_background.rb:116 lib/power_empires/bot_setup.rb:41 lib/table_roster_reader.rb:56
 msgid "This table is no longer available."
 msgstr "Tento stůl již není k dispozici."
 
@@ -41890,7 +41902,7 @@ msgstr "Tento turnaj by vyžadoval více než 256 fází. Snižte požadovaný p
 msgid "This trade is no longer valid. Check the player, properties and available cash."
 msgstr "Tento obchod již není platný. Zkontrolujte hráče, nemovitosti a dostupnou hotovost."
 
-#: __app.rb:2823
+#: __app.rb:2819
 msgid "This user is already at the table."
 msgstr "Tento uživatel už je u stolu."
 
@@ -42103,7 +42115,7 @@ msgstr "Kameny v rozkladu"
 msgid "Tiles left: %{count}."
 msgstr "Zbývající kameny: %{count}."
 
-#: lib/power_empires/map_editor.rb:278 lib/power_empires/map_keys.rb:123 lib/power_empires/playfield.rb:1066 lib/power_empires/spectator_field.rb:70
+#: lib/power_empires/map_editor.rb:278 lib/power_empires/map_keys.rb:123 lib/power_empires/playfield.rb:1072 lib/power_empires/spectator_field.rb:70
 msgid "Timber"
 msgstr "Dřevo"
 
@@ -42307,7 +42319,7 @@ msgstr ""
 msgid "To use the new game rules, create a table in Game Room 2.0. All players need version 2.0 or later."
 msgstr "Chcete-li používat nová pravidla hry, vytvořte stůl v Game Room 2.0. Všichni hráči potřebují verzi 2.0 nebo novější."
 
-#: __app.rb:3919
+#: __app.rb:3915
 msgid "To use the new game rules, create a table in Power Games. All players need version 2.0 or later."
 msgstr "Chcete-li používat nová pravidla hry, vytvořte stůl v Power Games. Všichni hráči potřebují verzi 2.0 nebo novější."
 
@@ -42547,7 +42559,7 @@ msgstr "Seznam turnajů"
 msgid "Tournament list scope"
 msgstr "Zobrazení seznamu turnajů"
 
-#: __app.rb:3824 __app.rb:3828 lib/tournaments/server_proposal_screen.rb:27
+#: __app.rb:3820 __app.rb:3824 lib/tournaments/server_proposal_screen.rb:27
 msgid "Tournament match"
 msgstr "Turnajový zápas"
 
@@ -42687,7 +42699,7 @@ msgstr "Vytvoření stolu: turnaj %{id}"
 msgid "Tournament table link: %{id}"
 msgstr "Propojení stolu: turnaj %{id}"
 
-#: __app.rb:1072 __app.rb:1135 __app.rb:1153 __app.rb:1553 __app.rb:1684 __app.rb:1860 __app.rb:3994
+#: __app.rb:1072 __app.rb:1135 __app.rb:1153 __app.rb:1553 __app.rb:1684 __app.rb:1860 __app.rb:3990
 msgid "Tournament table operation blocked: %{reason}"
 msgstr "Operace turnajového stolu zablokována: %{reason}"
 
@@ -42727,11 +42739,11 @@ msgstr "Bez přístupu k tabulkám serveru nejsou turnaje dostupné."
 msgid "Tournaments whose deadline has passed stay in Current, in the same order, with the status Deadline passed. Only tournaments with all required matches resolved move to Completed."
 msgstr "Turnaje po termínu zůstávají mezi aktuálními ve stejném pořadí se stavem „Termín uplynul“. Mezi ukončené se přesunou až po rozhodnutí všech požadovaných zápasů."
 
-#: lib/power_empires/playfield.rb:985
+#: lib/power_empires/playfield.rb:964
 msgid "Tower attached: %{name}, %{place}."
 msgstr "Připojena věž: %{name}, %{place}."
 
-#: lib/power_empires/map_vocabulary.rb:28
+#: lib/power_empires/map_vocabulary.rb:29
 msgctxt "Power Empires map"
 msgid "Town hall"
 msgstr "Radnice"
@@ -42769,7 +42781,7 @@ msgstr "Obchodovat s"
 msgid "Trade with %{player}: %{details}"
 msgstr "Výměna s hráčem %{player}: %{details}"
 
-#: lib/power_empires/playfield.rb:1310
+#: lib/power_empires/playfield.rb:1315
 msgid "Train: %{name}"
 msgstr "Vycvičit: %{name}"
 
@@ -42804,7 +42816,7 @@ msgstr ""
 msgid "Translation support by balteam (budyn1211): each language now has one editable PO file for interface text, game rules and the changelog, making it easier to add and maintain translations without changing game logic."
 msgstr ""
 
-#: lib/power_empires/map_vocabulary.rb:24
+#: lib/power_empires/map_vocabulary.rb:25
 msgctxt "Power Empires map"
 msgid "Transport boat"
 msgstr "Přepravní člun"
@@ -42883,7 +42895,7 @@ msgstr "Trumfy: %{suit}."
 msgid "Trumps: choose one of four suits"
 msgstr "S trumfy: volba jedné ze čtyř barev"
 
-#: __app.rb:4239
+#: __app.rb:4235
 msgid "Try again"
 msgstr "Zkusit znovu"
 
@@ -43170,7 +43182,7 @@ msgstr ""
 msgid "Type"
 msgstr "Typ"
 
-#: __app.rb:2398 lib/game_screen/input.rb:452
+#: __app.rb:2394 lib/game_screen/input.rb:452
 msgid "Type a chat message first."
 msgstr "Nejprve napište zprávu do chatu."
 
@@ -43500,7 +43512,7 @@ msgstr "Nejistí spojenci"
 msgid "Unequal distances to the claim sector in land crossings."
 msgstr "Různý počet pozemních přechodů do sektoru převzetí."
 
-#: lib/power_empires/playfield.rb:1038
+#: lib/power_empires/playfield.rb:1044
 msgid "Unexplored"
 msgstr "Neprozkoumáno"
 
@@ -43691,7 +43703,7 @@ msgstr "Aktualizace zobrazovaného jména"
 msgid "Updating game"
 msgstr "Aktualizace hry"
 
-#: __app.rb:1842 __app.rb:2246 __app.rb:2517 __app.rb:2526 __app.rb:2537 __app.rb:2545 __app.rb:2680 __app.rb:2730 __app.rb:4141 __app.rb:4150 __app.rb:4297 __app.rb:4314 __app.rb:4373 lib/game_screen.rb:1293 lib/game_screen/input.rb:655 lib/power_empires/bot_setup.rb:19 lib/power_empires/client.rb:194
+#: __app.rb:1842 __app.rb:2242 __app.rb:2513 __app.rb:2522 __app.rb:2533 __app.rb:2541 __app.rb:2676 __app.rb:2726 __app.rb:4137 __app.rb:4146 __app.rb:4293 __app.rb:4310 __app.rb:4369 lib/game_screen.rb:1293 lib/game_screen/input.rb:655 lib/power_empires/bot_setup.rb:19 lib/power_empires/client.rb:197
 msgid "Updating table"
 msgstr "Aktualizace stolu"
 
@@ -43699,7 +43711,7 @@ msgstr "Aktualizace stolu"
 msgid "Updating table status"
 msgstr "Aktualizace stavu stolu"
 
-#: lib/power_empires/playfield.rb:1196 lib/power_empires/playfield.rb:870
+#: lib/power_empires/playfield.rb:1202 lib/power_empires/playfield.rb:870
 msgid "Upgrade in progress"
 msgstr "Vylepšování probíhá"
 
@@ -43707,7 +43719,7 @@ msgstr "Vylepšování probíhá"
 msgid "Upgrade paused"
 msgstr "Vylepšování pozastaveno"
 
-#: lib/power_empires/playfield.rb:1309
+#: lib/power_empires/playfield.rb:1314
 msgid "Upgrade to %{name}"
 msgstr "Vylepšit na %{name}"
 
@@ -43970,7 +43982,7 @@ msgstr "Uživatelé u stolu (%{count})"
 msgid "Users at the table. %{name}; %{game}; host: %{owner}; %{count}/%{maximum}"
 msgstr "Uživatelé u stolu. %{name}; %{game}; hostitel stolu: %{owner}; %{count}/%{maximum}"
 
-#: __app.rb:3833
+#: __app.rb:3829
 msgid "Users at the table. %{status}; %{name}; %{game}; host: %{owner}; %{count}/%{maximum}"
 msgstr "Uživatelé u stolu. %{status}; %{name}; %{game}; hostitel stolu: %{owner}; %{count}/%{maximum}"
 
@@ -44442,11 +44454,11 @@ msgstr "Čeká se na reakce na kong: %{tile}."
 msgid "Waiting for every participant to be ready."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1203
+#: lib/power_empires/playfield.rb:1209
 msgid "Waiting for gold."
 msgstr "Výcvik čeká na zlato."
 
-#: lib/power_empires/playfield.rb:1202
+#: lib/power_empires/playfield.rb:1208
 msgid "Waiting for housing."
 msgstr "Výcvik čeká na volné místo."
 
@@ -44478,7 +44490,7 @@ msgstr "Čeká se na hráče."
 msgid "Waiting for responses from: %{players}."
 msgstr "Čeká se na odpovědi: %{players}."
 
-#: lib/power_empires/playfield.rb:1205
+#: lib/power_empires/playfield.rb:1211
 msgid "Waiting for stone."
 msgstr "Čeká se na kámen."
 
@@ -44526,7 +44538,7 @@ msgstr "Čekání, až hostitel nasdílí text stolu."
 msgid "Waiting for the move to be confirmed."
 msgstr "Čeká se na potvrzení tahu."
 
-#: lib/power_empires/client.rb:116
+#: lib/power_empires/client.rb:119
 msgid "Waiting for the next battle. Map viewing is disabled at this table."
 msgstr "Čekáš na další bitvu. U tohoto stolu je sledování mapy vypnuté."
 
@@ -44586,15 +44598,15 @@ msgstr ""
 msgid "Waiting for the private solution."
 msgstr "Čekání na soukromé předání řešení."
 
-#: lib/power_empires/playfield.rb:1206
+#: lib/power_empires/playfield.rb:1212
 msgid "Waiting for the required building."
 msgstr "Chybí potřebná budova."
 
-#: __app.rb:4052
+#: __app.rb:4048
 msgid "Waiting for these players: %{players}."
 msgstr "Čeká se na tyto hráče: %{players}."
 
-#: lib/power_empires/playfield.rb:1204
+#: lib/power_empires/playfield.rb:1210
 msgid "Waiting for timber."
 msgstr "Výcvik čeká na dřevo."
 
@@ -44617,7 +44629,7 @@ msgstr "Ve frontě na výcvik: %{count}."
 msgid "Wall"
 msgstr "Zeď"
 
-#: lib/power_empires/map_vocabulary.rb:45
+#: lib/power_empires/map_vocabulary.rb:46
 msgctxt "Power Empires map"
 msgid "Wall"
 msgstr "Hradba"
@@ -44715,7 +44727,7 @@ msgstr "Zbraň"
 msgid "Welcome to the audio tutorial. Here you will learn the sounds used in this game. Use the arrow keys to browse. Press Space or Enter to play a sound."
 msgstr "Vítejte ve zvukovém průvodci. Zde se seznámíte se zvuky používanými v této hře. K procházení použijte šipky. Zvuk přehrajete stisknutím mezerníku nebo Enter."
 
-#: games/bridge/presentation.rb:243 lib/power_empires/field_navigation.rb:298 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:96
+#: games/bridge/presentation.rb:243 lib/power_empires/field_navigation.rb:298 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:102
 msgid "West"
 msgstr "Západ"
 
@@ -45544,7 +45556,7 @@ msgstr ""
 msgid "Words: %{words}. Errors: %{errors}. WPM: %{wpm}."
 msgstr "Slova: %{words}. Chyby: %{errors}. Slov za minutu: %{wpm}."
 
-#: lib/power_empires/playfield.rb:1278
+#: lib/power_empires/playfield.rb:1283
 msgid "Work here: build, repair and gather"
 msgstr "Pracovat zde: stavět, opravovat a sbírat suroviny"
 
@@ -45564,7 +45576,7 @@ msgstr ""
 msgid "Work out the given addition, subtraction, multiplication or division. Type the result and press Enter. Divisions have whole-number answers."
 msgstr ""
 
-#: lib/power_empires/map_vocabulary.rb:13
+#: lib/power_empires/map_vocabulary.rb:14
 msgctxt "Power Empires map"
 msgid "Worker"
 msgstr "Dělník"
@@ -45582,7 +45594,7 @@ msgstr "Dělníci a zásoby"
 msgid "Working in this sector"
 msgstr "Pracuje v tomto sektoru"
 
-#: lib/power_empires/map_vocabulary.rb:36
+#: lib/power_empires/map_vocabulary.rb:37
 msgctxt "Power Empires map"
 msgid "Workshop"
 msgstr "Dílna"
@@ -45592,7 +45604,7 @@ msgctxt "Sound RTS map"
 msgid "Workshop"
 msgstr "Dílna"
 
-#: __app.rb:3225
+#: __app.rb:3221
 msgid "Would you like to download the optional game soundtracks (about 84 MB)?"
 msgstr "Chcete stáhnout volitelnou hudbu do her (asi 84 MB)?"
 
@@ -45693,7 +45705,7 @@ msgstr "Rok"
 msgid "Yellowbelly die"
 msgstr "Zbabělá kostka"
 
-#: __app.rb:2573 games/mahjong_support/options.rb:27 lib/game_option_values.rb:99 lib/game_screen.rb:997 lib/game_surfaces/billiards_surface.rb:152 lib/game_surfaces/billiards_surface.rb:160 lib/game_surfaces/card_actions.rb:97 lib/game_surfaces/taboo_surface.rb:82 lib/game_surfaces/word_board.rb:106 lib/power_empires/editor_actions.rb:154 lib/power_empires/editor_actions.rb:200 lib/power_empires/editor_actions.rb:82 lib/power_empires/editor_actions.rb:83 lib/power_empires/editor_actions.rb:98 lib/power_empires/map_editor.rb:252 lib/quiz_contributions/views.rb:24 lib/tournaments/draft_editor.rb:66 lib/tournaments/draft_preview.rb:173 lib/tournaments/public_text.rb:118 lib/tournaments/public_text.rb:149 lib/tournaments/public_text.rb:150 lib/tournaments/tournament_setup_editor.rb:69 lib/tournaments/tournament_setup_editor.rb:88
+#: __app.rb:2569 games/mahjong_support/options.rb:27 lib/game_option_values.rb:99 lib/game_screen.rb:997 lib/game_surfaces/billiards_surface.rb:152 lib/game_surfaces/billiards_surface.rb:160 lib/game_surfaces/card_actions.rb:97 lib/game_surfaces/taboo_surface.rb:82 lib/game_surfaces/word_board.rb:106 lib/power_empires/editor_actions.rb:154 lib/power_empires/editor_actions.rb:200 lib/power_empires/editor_actions.rb:82 lib/power_empires/editor_actions.rb:83 lib/power_empires/editor_actions.rb:98 lib/power_empires/map_editor.rb:252 lib/quiz_contributions/views.rb:24 lib/tournaments/draft_editor.rb:66 lib/tournaments/draft_preview.rb:173 lib/tournaments/public_text.rb:118 lib/tournaments/public_text.rb:149 lib/tournaments/public_text.rb:150 lib/tournaments/tournament_setup_editor.rb:69 lib/tournaments/tournament_setup_editor.rb:88
 msgid "Yes"
 msgstr "Ano"
 
@@ -45717,11 +45729,11 @@ msgstr "Odpověděli jste nesprávně."
 msgid "You are already at a table."
 msgstr "Již jste u stolu."
 
-#: __app.rb:1463 __app.rb:1660 __app.rb:1674 __app.rb:1984 __app.rb:3039 __app.rb:3513 __app.rb:3536
+#: __app.rb:1463 __app.rb:1660 __app.rb:1674 __app.rb:1984 __app.rb:3035 __app.rb:3509 __app.rb:3532
 msgid "You are already at another table."
 msgstr "Už jste u jiného stolu."
 
-#: __app.rb:2990
+#: __app.rb:2986
 msgid "You are already at this table."
 msgstr "U tohoto stolu již jste."
 
@@ -45781,7 +45793,7 @@ msgstr "Sledujete pasiáns mahjong."
 msgid "You are observing this game."
 msgstr "Sleduješ tuto hru."
 
-#: __app.rb:4348
+#: __app.rb:4344
 msgid "You are observing. Choose to play the next game before switching to this variant."
 msgstr "Jsi pozorovatel. Než změníš variantu, zvol možnost hrát v příští partii."
 
@@ -46118,14 +46130,14 @@ msgstr "Osadu řídíš v reálném čase. V bitvě vítězí strana, které jak
 msgid "You command six necromancers at A1. Use Deadly fog to weaken the enemy troops. It also harms your living units, but does not damage buildings."
 msgstr "Velíš šesti nekromantům v A1. Smrtící mlhou můžeš oslabit nepřátelské jednotky. Toto kouzlo zraňuje i tvé živé jednotky, ale nepoškozuje budovy."
 
-#: lib/power_empires/playfield.rb:1161
+#: lib/power_empires/playfield.rb:1167
 msgid "You control %{count} dragon"
 msgid_plural "You control %{count} dragons"
 msgstr[0] "Ovládáš %{count} draka"
 msgstr[1] "Ovládáš %{count} draky"
 msgstr[2] "Ovládáš %{count} draků"
 
-#: lib/power_empires/playfield.rb:1163
+#: lib/power_empires/playfield.rb:1169
 msgid "You control %{count} unit"
 msgid_plural "You control %{count} units"
 msgstr[0] "Ovládáte %{count} jednotku"
@@ -46371,7 +46383,7 @@ msgstr ""
 msgid "You hold your cards in your hand and choose which one to play. The cards in your hand are always listed from the lowest to the highest, with the joker last. The cards you win go to a separate pile."
 msgstr ""
 
-#: __app.rb:3157
+#: __app.rb:3153
 msgid "You joined %{player}'s room."
 msgstr "Nyní jste v místnosti hráče %{player}."
 
@@ -46649,11 +46661,11 @@ msgstr "Přijdete o všechny získané prémie (%{points} b.)."
 msgid "You will not be able to earn any more bonuses in this game."
 msgstr "V této hře už nebudete moci získat žádné další prémie."
 
-#: __app.rb:2670
+#: __app.rb:2666
 msgid "You will observe the next game."
 msgstr "Příští hru budete sledovat jako divák."
 
-#: __app.rb:2670
+#: __app.rb:2666
 msgid "You will play in the next game."
 msgstr "Budete hrát v příští hře."
 
@@ -47137,7 +47149,7 @@ msgstr ""
 msgid "Your power: you may swap your hand with your pile with C."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1362
+#: lib/power_empires/playfield.rb:1367
 msgid "Your previous orders are still being sent."
 msgstr "Předchozí rozkazy se ještě odesílají."
 
@@ -47221,19 +47233,19 @@ msgstr "Vaše skóre: %{total}."
 msgid "Your train and the trains you share"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:941
+#: lib/power_empires/playfield.rb:993
 msgid "Your troops: attack at %{place}"
 msgstr "Tvé jednotky: útok %{place}"
 
-#: lib/power_empires/playfield.rb:938
+#: lib/power_empires/playfield.rb:990
 msgid "Your troops: dragon attack at %{place}"
 msgstr "Tvé jednotky: dračí útok na %{place}"
 
-#: lib/power_empires/playfield.rb:940
+#: lib/power_empires/playfield.rb:992
 msgid "Your troops: melee at %{place}"
 msgstr "Tvé jednotky: boj zblízka %{place}"
 
-#: lib/power_empires/playfield.rb:939
+#: lib/power_empires/playfield.rb:991
 msgid "Your troops: ranged attack at %{place}"
 msgstr "Tvé jednotky: ostřelování %{place}"
 
@@ -47248,7 +47260,7 @@ msgstr "Jste na tahu."
 msgid "Your turn. Press B to make your bid."
 msgstr "Jste na tahu. Stisknutím B zadejte svou nabídku."
 
-#: lib/power_empires/playfield.rb:1065
+#: lib/power_empires/playfield.rb:1071
 msgid "Your units: %{units}"
 msgstr "Tvé jednotky: %{units}"
 
@@ -47398,7 +47410,7 @@ msgstr "Nuly ve škole znemožňují získat další prémie"
 msgid "Zero tokens does not itself eliminate you. You drop out only when a later penalty costs more than you can pay. If you have one token and lose one, you stay; if you must then pay another, you are out. The last active player wins the game."
 msgstr ""
 
-#: lib/power_empires/map_vocabulary.rb:51
+#: lib/power_empires/map_vocabulary.rb:52
 msgctxt "Power Empires map"
 msgid "Zombie"
 msgstr "Zombie"
@@ -47472,7 +47484,7 @@ msgstr "přijmout výměnu"
 msgid "ace"
 msgstr "eso"
 
-#: lib/power_empires/playfield.rb:1016
+#: lib/power_empires/playfield.rb:1022
 msgctxt "Power Empires group"
 msgid "air transports"
 msgstr "vzdušné transportéry"
@@ -47517,7 +47529,7 @@ msgstr "jakýkoli hod"
 msgid "apostrophe"
 msgstr "apostrof"
 
-#: lib/power_empires/playfield.rb:1013
+#: lib/power_empires/playfield.rb:1019
 msgctxt "Power Empires group"
 msgid "archers"
 msgstr "lučištníci"
@@ -47583,7 +47595,7 @@ msgstr "základna"
 msgid "base %{gate}"
 msgstr "základna %{gate}"
 
-#: lib/power_empires/playfield.rb:1024
+#: lib/power_empires/playfield.rb:1030
 msgctxt "Power Empires group"
 msgid "battleships"
 msgstr "bitevní lodě"
@@ -47819,7 +47831,7 @@ msgstr "stříška"
 msgid "cash: %{amount}"
 msgstr "hotovost: %{amount}"
 
-#: lib/power_empires/playfield.rb:1015
+#: lib/power_empires/playfield.rb:1021
 msgctxt "Power Empires group"
 msgid "catapults"
 msgstr "katapulty"
@@ -47986,7 +47998,7 @@ msgstr "vlastní pravidla; osm figurek na hráče"
 msgid "custom rules; four pawns per player"
 msgstr "vlastní pravidla; čtyři figurky na hráče"
 
-#: lib/power_empires/playfield.rb:1026
+#: lib/power_empires/playfield.rb:1032
 msgctxt "Power Empires group"
 msgid "dark archers"
 msgstr "temní lučištníci"
@@ -48020,7 +48032,7 @@ msgstr "ohlásit UNO nebo přistihnout hráče, který ho neohlásil"
 msgid "describe the selected card"
 msgstr "popsat vybranou kartu"
 
-#: lib/power_empires/playfield.rb:1023
+#: lib/power_empires/playfield.rb:1029
 msgctxt "Power Empires group"
 msgid "destroyers"
 msgstr "torpédoborce"
@@ -48093,7 +48105,7 @@ msgstr[2] "%{count} pádů"
 msgid "draft"
 msgstr "návrh tahu"
 
-#: lib/power_empires/playfield.rb:1018
+#: lib/power_empires/playfield.rb:1024
 msgctxt "Power Empires group"
 msgid "dragons"
 msgstr "draci"
@@ -48281,7 +48293,7 @@ msgstr "tečka"
 msgid "game finished"
 msgstr "hra skončila"
 
-#: __app.rb:3901
+#: __app.rb:3897
 msgid "game in progress"
 msgstr "hra probíhá"
 
@@ -48337,7 +48349,7 @@ msgstr "zelená skupina"
 msgid "guessed"
 msgstr "uhodnuto"
 
-#: lib/power_empires/playfield.rb:1017
+#: lib/power_empires/playfield.rb:1023
 msgctxt "Power Empires group"
 msgid "gunships"
 msgstr "bitevní vzducholodě"
@@ -48437,7 +48449,7 @@ msgstr "nesprávně, 0 bodů"
 msgid "individual play"
 msgstr "hra jednotlivců"
 
-#: lib/power_empires/playfield.rb:1012
+#: lib/power_empires/playfield.rb:1018
 msgctxt "Power Empires group"
 msgid "infantry"
 msgstr "pěchota"
@@ -48583,7 +48595,7 @@ msgstr[2] "splněno s %{count} přezdvihy"
 msgid "magenta group"
 msgstr "purpurová skupina"
 
-#: lib/power_empires/playfield.rb:1019
+#: lib/power_empires/playfield.rb:1025
 msgctxt "Power Empires group"
 msgid "mages"
 msgstr "mágové"
@@ -48655,7 +48667,7 @@ msgstr "zastavená"
 msgid "navigate the board"
 msgstr "procházet herní plán"
 
-#: lib/power_empires/playfield.rb:1021
+#: lib/power_empires/playfield.rb:1027
 msgctxt "Power Empires group"
 msgid "necromancers"
 msgstr "nekromanti"
@@ -48772,7 +48784,7 @@ msgstr "jeden pár"
 msgid "only 6"
 msgstr "jen šestka"
 
-#: __app.rb:3901 games/mexican_train.rb:187
+#: __app.rb:3897 games/mexican_train.rb:187
 msgid "open"
 msgstr "otevřený"
 
@@ -48796,7 +48808,7 @@ msgstr "oranžová"
 msgid "orange group"
 msgstr "oranžová skupina"
 
-#: lib/power_empires/playfield.rb:1031
+#: lib/power_empires/playfield.rb:1037
 msgctxt "Power Empires group"
 msgid "orc warriors"
 msgstr "orčí bojovníci"
@@ -48806,7 +48818,7 @@ msgctxt "Sound RTS group"
 msgid "orc warriors"
 msgstr "orčí bojovníci"
 
-#: lib/power_empires/playfield.rb:1030
+#: lib/power_empires/playfield.rb:1036
 msgctxt "Power Empires group"
 msgid "orc workers"
 msgstr "orčí dělníci"
@@ -48958,7 +48970,7 @@ msgstr "předchozí hratelná karta"
 msgid "previous playable tile"
 msgstr "předchozí hratelný kámen"
 
-#: lib/power_empires/playfield.rb:1020
+#: lib/power_empires/playfield.rb:1026
 msgctxt "Power Empires group"
 msgid "priests"
 msgstr "kněží"
@@ -49633,7 +49645,7 @@ msgstr "změna směru"
 msgid "reviewing answers"
 msgstr "hodnocení odpovědí"
 
-#: lib/power_empires/playfield.rb:1014
+#: lib/power_empires/playfield.rb:1020
 msgctxt "Power Empires group"
 msgid "riders"
 msgstr "jezdci"
@@ -49751,7 +49763,7 @@ msgstr "loď"
 msgid "side pot %{number}"
 msgstr "vedlejší bank %{number}"
 
-#: lib/power_empires/playfield.rb:1029
+#: lib/power_empires/playfield.rb:1035
 msgctxt "Power Empires group"
 msgid "skeletons"
 msgstr "kostlivci"
@@ -49817,7 +49829,7 @@ msgstr "roztočit kolo"
 msgid "starting a turn without cards"
 msgstr "zahájení tahu bez karet"
 
-#: lib/power_empires/playfield.rb:1027
+#: lib/power_empires/playfield.rb:1033
 msgctxt "Power Empires group"
 msgid "stone golems"
 msgstr "kamenní golemové"
@@ -49843,7 +49855,7 @@ msgstr "postupka v barvě"
 msgid "striped balls"
 msgstr "pruhované koule"
 
-#: lib/power_empires/playfield.rb:1025
+#: lib/power_empires/playfield.rb:1031
 msgctxt "Power Empires group"
 msgid "submarines"
 msgstr "ponorky"
@@ -50006,7 +50018,7 @@ msgstr "dráha"
 msgid "track %{position}"
 msgstr "dráha %{position}"
 
-#: lib/power_empires/playfield.rb:1022
+#: lib/power_empires/playfield.rb:1028
 msgctxt "Power Empires group"
 msgid "transport boats"
 msgstr "transportní čluny"
@@ -50250,7 +50262,7 @@ msgstr ""
 msgid "without interceptions"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1011
+#: lib/power_empires/playfield.rb:1017
 msgctxt "Power Empires group"
 msgid "workers"
 msgstr "dělníci"
@@ -50290,7 +50302,7 @@ msgstr "ano"
 msgid "zlotys"
 msgstr "zloté"
 
-#: lib/power_empires/playfield.rb:1028
+#: lib/power_empires/playfield.rb:1034
 msgctxt "Power Empires group"
 msgid "zombies"
 msgstr "zombie"

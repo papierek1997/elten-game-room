@@ -62,15 +62,6 @@ module GameRoomRecordings
     def validate_header(value)
       raise Invalid,'Unsupported recording format' unless value.is_a?(Hash) && value['format']==FORMAT && value['version']==VERSION
       meta=value['metadata']
-      if meta.is_a?(Hash) && meta['game']=='sound_rts'
-        # Old recordings use the same numeric cues. Preserve custom titles,
-        # original voices and file bytes, then validate the full timeline.
-        meta=meta.merge('game'=>'power_empires')
-        %w[game_name title].each do |key|
-          meta[key]='Power Empires' if ['SoundRTS','Sound RTS'].include?(meta[key])
-        end
-        value=value.merge('metadata'=>meta)
-      end
       raise Invalid,'Invalid recording description' unless meta.is_a?(Hash) && UUID.match?(meta['id'].to_s) &&
         %w[axel_pong audio_ball power_empires].include?(meta['game']) && text?(meta['game_name'],256) && text?(meta['title'],512) &&
         meta['players'].is_a?(Array) && (meta['game']=='power_empires' ? meta['players'].size.between?(1,16) : [2,4].include?(meta['players'].size)) && meta['players'].all? { |name| text?(name,256) } &&

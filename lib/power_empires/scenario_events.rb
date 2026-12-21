@@ -82,7 +82,7 @@ module GameRoomPowerEmpires
       when 'no_unit_left' then @owned[seat].empty?
       when 'no_building_left' then @surviving[seat].zero?
       when 'has_entered'
-        args.any? { |sq| @sites[@board.number(sq)].each_value.any? { |u| u.seat.zero? && !u.aboard } }
+        args.any? { |sq| @sites[@board.number(sq)].each_value.any? { |u| u.seat==seat && !u.aboard } }
       when 'has'
         count=1
         args.all? do |v|

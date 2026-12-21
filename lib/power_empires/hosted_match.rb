@@ -189,9 +189,19 @@ module GameRoomPowerEmpires
       rescue ArgumentError
         raise Invalid,'invalid chunk contents'
       end
+      def journal_seed
+        head=JSON.parse(@bytes,max_nesting:12).first
+        seed=head[1][2] if head.is_a?(Array) && head[1].is_a?(Array)
+        raise Invalid,'invalid journal' unless seed.is_a?(Integer) && seed.between?(0,0x7fff_ffff)
+        seed
+      rescue JSON::ParserError,NoMethodError
+        raise Invalid,'invalid journal'
+      end
       def recover(confirmed_owner:,**config)
         raise Invalid,'transfer incomplete or not owned' unless @complete && @viewer.casecmp?(confirmed_owner)
-        target=HostedMatch.new(**config,owner:@viewer)
+        # Only the first host knows the board seed. A successor takes it
+        # from the journal it was handed, never from public table data.
+        target=HostedMatch.new(**config,seed:journal_seed,owner:@viewer)
         target.send(:prepare_restore,@bytes)
         target
       end

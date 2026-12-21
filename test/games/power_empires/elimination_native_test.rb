@@ -66,7 +66,7 @@ campaign=r::World.new(map:r::Terrain.new(3,1,types:[:plain]*3,passages:[[0,1],[1
 destroy.call(campaign,0);campaign.step
 assert(campaign.take_events(0).none? { |row| row[1]==:defeat },'Empty campaign army was declared eliminated before its objective')
 
-{'pl'=>'Wszystkie twoje jednostki zostały pokonane. Przegrywasz tą partię. Nadal możesz obserwować zmagania pozostałych dowódców.',
+{'pl'=>'Wszystkie twoje jednostki zostały pokonane. Przegrywasz tę partię. Nadal możesz obserwować zmagania pozostałych dowódców.',
  'cs'=>'Všechny tvé jednotky byly poraženy. Tuto partii prohráváš. Stále můžeš sledovat boje ostatních velitelů.',
  'es'=>'Todas tus unidades han sido derrotadas. Pierdes esta partida. Puedes seguir observando los combates de los demás comandantes.',
  'ru'=>'Все твои войска разбиты. Ты проигрываешь эту партию. Ты можешь продолжить наблюдать за сражениями остальных командиров.'}.each do |lang,text|

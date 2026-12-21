@@ -7,6 +7,9 @@ module GameRoomPowerEmpires
   # 24-metre square just because the two armies can see one another.
   module Combat
     Weapon=Struct.new(:max,:min,:air,:ballistic,:longbow,:splash,:power,:period,:cue,:impact)
+    # One shooter's attack this tick, and what all attacks of the tick add up to.
+    Shot=Struct.new(:unit,:platform,:victim,:weapon,:power,:atk,:attack_mode,:besieging)
+    Tally=Struct.new(:exchanges,:attacks,:harm,:dealers)
 
     # A passenger fires from the carrier's level. Even a dark archer
     # needs a clear path for the arrow before its magical component hits.
@@ -237,6 +240,7 @@ module GameRoomPowerEmpires
       sieges=nil
       exchanges={}
       lists={}; solutions={}; harm=Hash.new(0); dealers={}; approaches=[]; splashes={}; weight={}; attacks=Hash.new(0); outgoing=Hash.new(0)
+      tally=Tally.new(exchanges,attacks,harm,dealers)
       each_combatant do |u|
         weapon=active_weapon(u)
         next unless ready_combatant?(u,weapon)
@@ -283,7 +287,7 @@ module GameRoomPowerEmpires
         power=weapon.power+(atk[:steel] ? boosts[0] : 0)+(atk[:shafts] ? boosts[1] : 0)
         struck=weapon.splash>0 ? splash_targets(u,victim,weapon,splashes) : [victim]
         struck.each do |v|
-          strike(u,platform,victim,v,weapon,power,atk,attack_mode,besieging,exchanges,attacks,harm,dealers)
+          strike(Shot.new(u,platform,victim,weapon,power,atk,attack_mode,besieging),v,tally)
         end
         u.engaged_id=victim.id
         u.engaged_until=u.attack_at=@tick+weapon.period
@@ -315,8 +319,10 @@ module GameRoomPowerEmpires
       end
     end
 
-    # One shot of u, fired from platform at victim, landing on v.
-    def strike(u,platform,victim,v,weapon,power,atk,attack_mode,besieging,exchanges,attacks,harm,dealers)
+    # One shot, fired from its platform at its victim, landing on v.
+    def strike(shot,v,tally)
+      u,platform,victim,weapon,power,atk=shot.unit,shot.platform,shot.victim,shot.weapon,shot.power,shot.atk
+      exchanges,attacks,harm,dealers=tally.to_a
       provoke_abandoned(v,u)
       exchanges[[u.seat,platform.sector,v.seat,v.sector]]=true
       record_incoming(u,v,weapon)
@@ -325,7 +331,7 @@ module GameRoomPowerEmpires
       end
       # A shot in range is an attack even when it misses or the hull
       # absorbs it. Keep the same incident alive through inaccurate fire.
-      attacks[[v.seat,v.sector]] |= besieging && v.seat==victim.seat ? 4 : attack_mode
+      attacks[[v.seat,v.sector]] |= shot.besieging && v.seat==victim.seat ? 4 : shot.attack_mode
       damage=hit_damage(u,v,power)
       unless shot_hits?(platform,weapon,v,passenger:!!u.aboard,shooter:u)
         activity(v.sector,:miss,v.plot,source:v)

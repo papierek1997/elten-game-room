@@ -110,6 +110,8 @@ V seznamu stolů i ve widgetu můžete ještě před připojením použít:
 U stolu otevře Ctrl+I výběr uživatelů, kteří jsou online; Ctrl+Shift+I
 nabídne vaše kontakty. Pozvánku přijmete přes oznámení ELTENu, kontextovou
 nabídku nebo Ctrl+J. Ctrl+J funguje v celém Power Games, včetně widgetu.
+Výjimkou je mapa Power Empires, kde Ctrl+J vybírá katapulty. Tam pozvánku
+přijmete z kontextové nabídky, nebo přejděte do chatu a stiskněte Ctrl+J.
 
 Ve hrách podporujících diváky můžete sledovat partii, aniž byste zabrali
 místo hráče. Sledování nezpřístupňuje skryté karty ani odpovědi.
