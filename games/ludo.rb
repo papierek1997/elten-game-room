@@ -591,12 +591,7 @@ module GameRoomGames
         from: progress_label(player, pawn, before),
         to: progress_label(player, pawn, after)
       }
-      captures = capture_targets(state, player, pawn, after).length
-      if captures == 1
-        label = _("%{move}; captures an opposing pawn") % { move: label }
-      elsif captures > 1
-        label = _("%{move}; opposing pawns captured: %{count}") % { move: label, count: captures }
-      end
+      label = with_capture_owners(state, label, capture_targets(state, player, pawn, after))
       label = _("%{move}; safe field") % { move: label } if on_track?(after) && safe_progress?(player, pawn, after)
       if state[:options]["blockades"]
         if passed_blockade?(state, player, pawn, before, after)
@@ -610,6 +605,22 @@ module GameRoomGames
         end
       end
       label
+    end
+
+    # Name whose pawns a move would send back, in seating order. Several
+    # owners can only be hit together where blockades are switched off.
+    def with_capture_owners(state, label, captures)
+      return label if captures.empty?
+
+      owners = captures.map(&:first).tally.sort.map { |other, count| [display_player(state, state[:players][other]), count] }
+      if captures.one?
+        return _("%{move}; captures a pawn of %{player}") % {move: label, player: owners.first.first}
+      end
+
+      pawns = owners.map do |owner, count|
+        n_("%{count} pawn of %{player}", "%{count} pawns of %{player}", count) % {count: count, player: owner}
+      end
+      _("%{move}; captures %{pawns}") % {move: label, pawns: pawns.join(", ")}
     end
 
     def pawn_status_labels(state, player)
@@ -666,10 +677,12 @@ module GameRoomGames
         label = include_player ? _("%{player}, %{position}") % {
           player: display_player(state, state[:players][player]), position: position} : position
         next label if pawns.one?
+        # On the track a group matters as a blockade, not as a number of pawns.
+        if state[:options]["blockades"] && on_track?(pawns.first.last)
+          next _("%{place}, blockade") % {place: label}
+        end
 
-        label = n_("%{place}, %{count} pawn", "%{place}, %{count} pawns", pawns.length) % {place: label, count: pawns.length}
-        blockade = state[:options]["blockades"] && on_track?(pawns.first.last)
-        blockade ? _("%{place}, blockade") % {place: label} : label
+        n_("%{place}, %{count} pawn", "%{place}, %{count} pawns", pawns.length) % {place: label, count: pawns.length}
       end
     end
 

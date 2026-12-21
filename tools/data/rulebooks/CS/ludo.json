@@ -143,7 +143,7 @@
           "cs": "V: prohlédnout vlastní figurky během hry, seskupené podle polohy."
         },
         {
-          "cs": "Shift+V: prohlédnout figurky všech hráčů podle polí dráhy, potom v cílových drahách, základnách a cíli. U skupin se uvádí počet figurek a případná blokáda."
+          "cs": "Shift+V: prohlédnout figurky všech hráčů podle polí dráhy, potom v cílových drahách, základnách a cíli. U blokády zazní slovo blokáda, u jiné skupiny počet figurek."
         },
         {
           "cs": "P: během hry přečíst polohy vlastních figurek a jejich počty v základně a v cíli."
