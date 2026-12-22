@@ -35,7 +35,7 @@
           "es": "Una misión guardada solo puede reanudarse con una versión compatible de las reglas. Las partidas incompatibles no se cargan; las etapas completadas de la campaña siguen desbloqueadas. Los jugadores de una misma mesa de escaramuza deben utilizar versiones compatibles del juego."
         },
         {
-          "es": "Tras la eliminación, la pantalla de derrota permanece abierta hasta que elijas «Seguir observando» o «Volver a la mesa». Las demás tropas siguen combatiendo mientras lees. Al observar, los atajos de tropas y edificios muestran el ejército de un aliado que siga en la partida, sin permitir órdenes. Alt+F11 permite elegir al aliado. Si no queda ninguno, solo puedes consultar los objetos del mapa dentro de la vista permitida. Las capitulaciones y eliminaciones también quedan en el historial de la mesa."
+          "es": "Tras la eliminación, la pantalla de derrota permanece abierta hasta que elijas «Seguir observando» o «Volver a la mesa». Las demás tropas siguen combatiendo mientras lees. Al observar, los atajos de tropas y edificios muestran el ejército de un aliado que siga en la partida, sin permitir órdenes. Alt+F11 permite elegir al aliado. Si no queda ninguno, puedes explorar el terreno de todo el mapa, pero no ves ni oyes a los demás ejércitos. Las capitulaciones y eliminaciones también quedan en el historial de la mesa."
         },
         {
           "es": "Al recorrer objetos con Tab, los edificios dañados indican su salud en intervalos de diez puntos porcentuales. Un 50% significa que queda al menos la mitad; menos del 10% avisa de que el edificio está cerca de ser destruido. La salud completa no alarga la descripción."

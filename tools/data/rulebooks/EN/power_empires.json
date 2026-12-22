@@ -35,7 +35,7 @@
           "en": "A saved mission can be resumed only with a compatible version of the game rules. An incompatible save is refused; your completed campaign stages remain unlocked. Players at the same skirmish table must use compatible game versions."
         },
         {
-          "en": "After elimination, a persistent defeat screen lets you choose Watch the battle or Return to the table. The other armies keep playing while this screen is open. When you watch, army and building shortcuts inspect a surviving ally without issuing orders. Alt+F11 chooses the ally. Without a surviving ally, you can only browse map objects within the permitted view. Capitulations and eliminations also remain in the table history."
+          "en": "After elimination, a persistent defeat screen lets you choose Watch the battle or Return to the table. The other armies keep playing while this screen is open. When you watch, army and building shortcuts inspect a surviving ally without issuing orders. Alt+F11 chooses the ally. Without a surviving ally, you can explore the terrain of the whole map, but you do not see or hear other armies. Capitulations and eliminations also remain in the table history."
         },
         {
           "en": "When you browse objects with Tab, damaged buildings report their health in ten-percent bands: 50% means at least half remains, while below 10% warns that the building is nearly destroyed. Full health does not lengthen the description."

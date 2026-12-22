@@ -80,7 +80,8 @@ assert_equal(nil,match.world.outcome,'Guest ended the entire three-player battle
 assert_equal([],left,'Surrender left the table')
 assert_equal(0,form.index,'Surrender did not return to the battle map')
 enemy=match.world.roster(2).first
-assert(match.world.visible?(1,enemy[2]),'Surrendered guest cannot observe the remaining battle')
+assert(!match.world.visible?(1,enemy[2]),'Surrendered guest still sees the remaining battle')
+assert_equal(:remembered,match.world.survey(1,enemy[2])[:visibility],'Surrendered guest lost the map geography')
 assert_equal(:finished,seat.order(:move,[enemy[0]],enemy[2]),'Surrendered guest controls another army')
 driver.frame(form,driver.tap(121,modifiers:[18]))
 assert_equal('You are already observing this battle.',said.last)

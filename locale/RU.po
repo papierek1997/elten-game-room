@@ -8750,6 +8750,10 @@ msgid "All your matches in this phase are completed."
 msgstr "Все ваши матчи на этом этапе завершены."
 
 #: lib/power_empires/client.rb:161 lib/power_empires/playfield.rb:936
+msgid "All your units have been defeated. You lose this match. You can still explore the map and follow a surviving ally."
+msgstr "Все твои войска разбиты. Ты проигрываешь эту партию. Ты можешь изучать карту и следить за союзником, который ещё в игре."
+
+#: lib/power_empires/client.rb:161 lib/power_empires/playfield.rb:936
 msgid "All your units have been defeated. You lose this match. You can still watch the remaining commanders fight."
 msgstr "Все твои войска разбиты. Ты проигрываешь эту партию. Ты можешь продолжить наблюдать за сражениями остальных командиров."
 

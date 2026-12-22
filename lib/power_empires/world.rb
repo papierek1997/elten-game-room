@@ -214,7 +214,7 @@ module GameRoomPowerEmpires
     end
 
     def visible?(seat, sector)
-      valid_seat?(seat) && map.sector?(sector) && (@observing[seat] || @vision[@teams[seat]][sector].positive? || @dragon_views[@teams[seat]].key?(sector))
+      valid_seat?(seat) && map.sector?(sector) && (@vision[@teams[seat]][sector].positive? || @dragon_views[@teams[seat]].key?(sector))
     end
 
     # A bounded, seat-private acoustic neighbourhood. Inspect neither armies nor
@@ -250,7 +250,7 @@ module GameRoomPowerEmpires
           end
           # A field full of fallen soldiers is one quiet sound source, not a
           # new voice per casualty. Do not inspect bodies outside current sight.
-          if (body=@corpses[s]&.last) && body[2]>@tick && (omniscient || @observing[seat] || point_in_sight?(@teams[seat],s,body[3]))
+          if (body=@corpses[s]&.last) && body[2]>@tick && (omniscient || point_in_sight?(@teams[seat],s,body[3]))
             lx,ly=Terrain.offset(body[3])
             nature<<[(dx+lx-ear_x)**2+(dy+ly-ear_y)**2,s,:corpse,body[3]]
           end
@@ -385,7 +385,6 @@ module GameRoomPowerEmpires
 
     def visible_sectors(seat)
       return [] unless valid_seat?(seat)
-      return (0...map.width*map.height).to_a if @observing[seat]
       team=@teams[seat]
       full=@vision.fetch(team).keys
       views=@dragon_views.fetch(team)
@@ -400,8 +399,8 @@ module GameRoomPowerEmpires
       team=@teams[seat]
       squares=case kind
         when 'scouted' then visible_sectors(seat)
-        when 'unexplored' then @observing[seat] ? [] : @sites.each_index.reject { |s| @explored[team].key?(s) }
-        when 'resources' then @observing[seat] ? @stock.select { |_,v| v.any?(&:positive?) }.keys : @charted_deposits[team].keys
+        when 'unexplored' then @charting[seat] ? [] : @sites.each_index.reject { |s| @explored[team].key?(s) }
+        when 'resources' then @charting[seat] ? @stock.keys : @charted_deposits[team].keys
         when 'enemy' then visible_sectors(seat).select { |s| @sites[s].each_value.any? { |u| !allied?(seat,u.seat) && perceived?(seat,u) } }
         end
       return if squares.empty?
@@ -501,10 +500,10 @@ module GameRoomPowerEmpires
     def survey(seat, s, positions:false,omniscient:false)
       return unless valid_seat?(seat) && map.sector?(s)
       team = @teams[seat]
-      return { visibility: :unknown } unless omniscient || @observing[seat] || @explored[team].key?(s)
+      return { visibility: :unknown } unless omniscient || @charting[seat] || @explored[team].key?(s)
       base = { terrain: @map.types[s], visibility: :remembered,wrap_exits:map.wrapped_exits(s).dup,
         wrap_only_exits:map.wrap_only_exits(s).dup }
-      base[:water_edges]=map.adjacent(s).select { |other| (omniscient || @observing[seat] || @explored[team].key?(other)) && map.height_at(other)==map.height_at(s) &&
+      base[:water_edges]=map.adjacent(s).select { |other| (omniscient || @charting[seat] || @explored[team].key?(other)) && map.height_at(other)==map.height_at(s) &&
         (map.occupiable?(s,:water) || map.occupiable?(other,:water)) }
       base[:high]=true if map.height_at(s).positive?
       unless omniscient || visible?(seat,s)
@@ -798,7 +797,7 @@ module GameRoomPowerEmpires
         @public_seats.times do |seat|
           next unless visible?(seat,square)
           hidden=hidden_owner && !allied?(hidden_owner,seat) && hidden_kind
-          next unless @observing[seat] || point_in_sight?(@teams[seat],square,pair[2],hidden)
+          next unless point_in_sight?(@teams[seat],square,pair[2],hidden)
           record_sound(seat,pair)
         end
       end
@@ -813,7 +812,7 @@ module GameRoomPowerEmpires
       @imperative_orders={}
       @owned = Array.new(@seats) { {} }
       @eliminated = Array.new(@seats,false)
-      @observing = Array.new(@seats,false)
+      @charting = Array.new(@seats,false)
       @number_pools=Array.new(@seats) { {} }
       @roster_versions = Array.new(@seats,0)
       @roster_indexes = Array.new(@seats)
@@ -1201,7 +1200,9 @@ module GameRoomPowerEmpires
       alive=(0...@public_seats).filter_map { |seat| @teams[seat] unless @eliminated[seat] }
       @public_seats.times do |seat|
         # A defeated ally retains team vision until the whole team is out.
-        @observing[seat]=true if @eliminated[seat] && !alive.include?(@teams[seat])
+        # Afterwards the whole map's geography opens, never other armies:
+        # an eliminated friend must not relay a survivor's moves by chat.
+        @charting[seat]=true if @eliminated[seat] && !alive.include?(@teams[seat])
       end
     end
 
@@ -1291,7 +1292,7 @@ module GameRoomPowerEmpires
       observation_effect(nil,[sector,theirs,point])
       @public_seats.times do |viewer|
         next unless viewer==owner || (visible?(viewer,sector) &&
-          (source ? perceived?(viewer,source) : @observing[viewer] || point_in_sight?(@teams[viewer],sector,point)))
+          (source ? perceived?(viewer,source) : point_in_sight?(@teams[viewer],sector,point)))
         record_sound(viewer,[sector,viewer==owner ? mine : theirs,point])
       end
     end
@@ -1478,7 +1479,7 @@ module GameRoomPowerEmpires
       ([s]+map.adjacent(s)).each { |p| seen[p]+=delta; seen.delete(p) if seen[p].zero? }
     end
     def perceived?(seat,u)
-      @observing[seat] || allied?(seat,u.seat) ||
+      allied?(seat,u.seat) ||
         point_in_sight?(@teams[seat],u.sector,u.plot,@tree.property(u.kind,'is_invisible','0')=='1' && u.kind)
     end
     def set_order(unit, order)

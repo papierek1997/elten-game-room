@@ -727,7 +727,12 @@ read-only army queries may address a chosen surviving ally; authenticated
 authority checks reject a live participant, an enemy target and arbitrary
 observers. Target changes invalidate old roster pages and producer details.
 Without a living ally, only map browsing remains. After the whole team loses
-an elimination skirmish, its players can inspect the remaining battle.
+an elimination skirmish, `World#update_eliminations` opens the geography of
+the whole map to its players (terrain, shores, passages and deposit sites),
+never other armies, their sounds or live deposit levels: an eliminated
+friend must not relay a survivor's moves to another player by chat. The
+table's spectator view setting is unrelated and only decides what newcomers
+see. Regression: `elimination_native_test.rb` and `surrender_menu_native_test.rb`.
 
 Results are persistent native multiline readouts whose initial automatic
 announcement queues; deliberate refocus and navigation still interrupt. Table

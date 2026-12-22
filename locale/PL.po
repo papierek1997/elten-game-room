@@ -1552,7 +1552,7 @@ msgstr "%{player} nie ma dozwolonego ruchu i kończy turę."
 
 #: games/power_empires.rb:155
 msgid "%{player} capitulated."
-msgstr "%{player} – kapitulacja."
+msgstr "%{player}, kapitulacja."
 
 #: lib/power_empires/client.rb:228 lib/power_empires/playfield.rb:939
 msgid "%{player} capitulates."
@@ -8733,6 +8733,10 @@ msgstr "Wszystkie niezamrożone kaczki biorą udział w losowym wyzwaniu."
 #: lib/tournaments/local_dispatch_screen.rb:117
 msgid "All your matches in this phase are completed."
 msgstr "Wszystkie Twoje mecze w tej fazie zostały zakończone."
+
+#: lib/power_empires/client.rb:161 lib/power_empires/playfield.rb:936
+msgid "All your units have been defeated. You lose this match. You can still explore the map and follow a surviving ally."
+msgstr "Wszystkie twoje jednostki zostały pokonane. Przegrywasz tę partię. Nadal możesz przeglądać mapę i śledzić sojusznika, który pozostał w grze."
 
 #: lib/power_empires/client.rb:161 lib/power_empires/playfield.rb:936
 msgid "All your units have been defeated. You lose this match. You can still watch the remaining commanders fight."

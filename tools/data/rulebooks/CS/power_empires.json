@@ -35,7 +35,7 @@
           "cs": "Uloženou misi lze obnovit pouze s kompatibilní verzí pravidel hry. Nekompatibilní uložená hra se nenačte; dokončené etapy kampaně zůstávají odemčené. Hráči u stejného stolu musí používat kompatibilní verze hry."
         },
         {
-          "cs": "Po vyřazení zůstane otevřené okno porážky. Zvolte „Sledovat dál“ nebo „Vrátit se ke stolu“; ostatní armády mezitím pokračují v bitvě. Při sledování klávesy vojsk a budov zobrazují armádu spojence, který je dosud ve hře, bez možnosti vydávat rozkazy. Spojence vyberete klávesami Alt+F11. Pokud žádný nezbývá, můžete procházet pouze objekty na mapě v povoleném pohledu. Kapitulace a vyřazení zůstávají také v historii stolu."
+          "cs": "Po vyřazení zůstane otevřené okno porážky. Zvolte „Sledovat dál“ nebo „Vrátit se ke stolu“; ostatní armády mezitím pokračují v bitvě. Při sledování klávesy vojsk a budov zobrazují armádu spojence, který je dosud ve hře, bez možnosti vydávat rozkazy. Spojence vyberete klávesami Alt+F11. Pokud žádný nezbývá, můžete procházet terén celé mapy, ale ostatní armády neuvidíte ani neuslyšíte. Kapitulace a vyřazení zůstávají také v historii stolu."
         },
         {
           "cs": "Při procházení objektů Tabem se u poškozených budov čte zdraví po deseti procentech. Hodnota 50 % znamená, že zbývá alespoň polovina zdraví; údaj pod 10 % upozorňuje na blížící se zničení. Plné zdraví popis neprodlužuje."

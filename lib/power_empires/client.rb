@@ -158,7 +158,7 @@ module GameRoomPowerEmpires
       showing_here=true
       choice=DefeatDialog.show(program:@program,progress:@progress,parent:@view_form,
         cause_first:@economic_defeat,
-        text:@economic_defeat ? economic_loss_text : _('All your units have been defeated. You lose this match. You can still watch the remaining commanders fight.'),
+        text:@economic_defeat ? economic_loss_text : _('All your units have been defeated. You lose this match. You can still explore the map and follow a surviving ally.'),
         announce:->(line) { @loss_presented=true; speak(line,stop:false,break_sequence:false) })
       return if @closed || @end_status || !@battle
       target=choice==:watch ? @battle.field&.grid : @view_form.send(:power_empires_chat_field,@view_form.fields.compact)

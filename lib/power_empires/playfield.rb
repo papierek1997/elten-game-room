@@ -933,7 +933,7 @@ module GameRoomPowerEmpires
       when :defences_only then _('Last line of defence. Only your defensive structures remain.')
       when :defeat
         return _('No way to fight or rebuild. You lose this match.') if kind==:no_recovery
-        _('All your units have been defeated. You lose this match. You can still watch the remaining commanders fight.')
+        _('All your units have been defeated. You lose this match. You can still explore the map and follow a surviving ally.')
       when :surrender,:eliminated
         name=@participant_name&.call(kind) || (_('Player %{number}') % {number:kind.to_i+1})
         (what==:surrender ? _('%{player} capitulates.') : _('%{player} defeated.')) % {player:name}

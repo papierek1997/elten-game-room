@@ -35,7 +35,7 @@
           "pl": "Zapisaną misję można wznowić tylko w zgodnej wersji zasad gry. Niezgodny zapis nie zostanie wczytany; ukończone etapy kampanii pozostają odblokowane. Gracze przy jednym stole potyczki muszą korzystać ze zgodnych wersji gry."
         },
         {
-          "pl": "Po eliminacji pojawia się trwałe okno przegranej. Wybierz „Obserwuj dalej” albo „Wróć do stołu”; pozostałe armie nadal walczą podczas czytania. Przy obserwowaniu skróty wojsk i budynków pokazują armię sojusznika pozostającego w grze, bez wydawania rozkazów. Alt+F11 pozwala wybrać sojusznika. Gdy nie ma już takiego sojusznika, przeglądasz tylko obiekty na mapie w dozwolonym podglądzie. Kapitulacje i eliminacje zostają także w historii stołu."
+          "pl": "Po eliminacji pojawia się trwałe okno przegranej. Wybierz „Obserwuj dalej” albo „Wróć do stołu”; pozostałe armie nadal walczą podczas czytania. Przy obserwowaniu skróty wojsk i budynków pokazują armię sojusznika pozostającego w grze, bez wydawania rozkazów. Alt+F11 pozwala wybrać sojusznika. Gdy nie ma już takiego sojusznika, możesz przeglądać teren całej mapy, ale nie widzisz ani nie słyszysz innych armii. Kapitulacje i eliminacje zostają także w historii stołu."
         },
         {
           "pl": "Przeglądając obiekty Tabem, usłyszysz zdrowie uszkodzonych budynków co dziesięć procent. „50%” oznacza, że pozostała co najmniej połowa zdrowia, a „poniżej 10%” ostrzega przed bliskim zniszczeniem. Pełne zdrowie nie wydłuża opisu."
