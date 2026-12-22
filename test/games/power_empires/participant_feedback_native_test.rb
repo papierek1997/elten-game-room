@@ -20,6 +20,10 @@ assert(said.last.start_with?('Observing B:'),said.last)
 assert(!said.last.include?('You control'),'Observation announced control')
 assert(view.selection.all? { |u| w.roster(1).any? { |row| row[0]==u[0] } },'Roster did not belong to ally')
 before=w.summary(0)[:sequence]
+ally_ship=w.send(:lent_unit,1,:gunship,w.roster(1).first[2])
+field.dispatch(:global_vehicles)
+assert_equal([ally_ship.id],view.selection.map(&:first))
+assert(said.last.start_with?('Observing B:'),said.last)
 %i[next_order move use_target resign queue_order store1 force_order].each { |key| field.dispatch(key) }
 assert_equal(before,w.summary(0)[:sequence],'An observer issued a command')
 field.dispatch(:health)

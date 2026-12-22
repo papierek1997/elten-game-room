@@ -64,10 +64,10 @@
           "cs": "Pokud zadáš těžbu bez výběru konkrétního ložiska, dělník v cílovém sektoru vybere ložisko s nejkratší dostupnou cestou do vhodného skladu. Zohlední polohu objektů uvnitř sektoru i průchodné cesty. Při stejné vzdálenosti rozhodne číslo objektu. Po vyčerpání ložiska vybere další stejným způsobem. Výslovně určené ložisko má před automatickým výběrem přednost."
         },
         {
-          "cs": "Vyber jednoho nebo více dělníků, budovu a volné stavební místo. Dělníci staví společně na jednom místě. Loděnice potřebuje břeh, zemní val nebo brána průchod. Při zrušení stavby dostaneš zpět vynaložené suroviny. Farma poskytuje osm jednotek zásobování, radnice jednu. Radnice také léčí živé jednotky v okolí."
+          "cs": "Vyber jednoho nebo více dělníků, přejdi do cílového sektoru a zvol budovu. Dělníci staví společně na jednom místě. Loděnice potřebuje břeh, zemní val nebo brána průchod. Při zrušení stavby dostaneš zpět vynaložené suroviny. Farma poskytuje osm jednotek zásobování, radnice jednu. Radnice také léčí živé jednotky v okolí."
         },
         {
-          "cs": "Rozkaz ke stavbě rezervuje zlato a dřevo. Pokud dělník teprve přichází, základy vzniknou až po jeho vstupu do cílového sektoru. Není-li určena konkrétní louka, vybere nejbližší volnou. U skupinového rozkazu rozhodne první příchozí dělník a ostatní mu pomáhají se stejnou stavbou. Louka vybraná Tabulátorem zůstává cílem. Jestliže před založením stavby odvoláš všechny přidělené dělníky, všechny ztratíš nebo mezitím dojde místo, rezervované suroviny se vrátí. Rozkaz čekající ve frontě rezervuje suroviny až ve chvíli, kdy ho dělník začne plnit."
+          "cs": "Rozkaz ke stavbě rezervuje zlato a dřevo. Pokud dělník teprve přichází, základy vzniknou až po jeho vstupu do cílového sektoru. Není-li určena konkrétní louka, vybere nejbližší volnou. U skupinového rozkazu rozhodne první příchozí dělník a ostatní mu pomáhají se stejnou stavbou. Před vydáním rozkazu můžeš vybrat louku klávesou Tab. Výběr platí jen pro tuto stavbu. Při další stavbě i při opakování rozkazu pomocí Alt+R dělníci vyberou místo automaticky, pokud neurčíš jinou louku. Jestliže před založením stavby odvoláš všechny přidělené dělníky, všechny ztratíš nebo mezitím dojde místo, rezervované suroviny se vrátí. Rozkaz čekající ve frontě rezervuje suroviny až ve chvíli, kdy ho dělník začne plnit."
         },
         {
           "cs": "Automatické opravy, práce v sektoru a oprava všech budov upřednostňují budovy s méně než 30 % zdraví. Dělníci se rozdělí mezi ohrožené stavby a snaží se je opravit alespoň na 50 %. Nově vzniklé nebezpečí může přerušit záchranu budovy, která už překročila 30 %. Jakmile nebezpečí pomine, dokončí rozpracované opravy. Další cíl vybírají podle zbývajícího procenta zdraví; při shodě rozhoduje vzdálenost. Místní automatická práce zůstává v daném sektoru a výslovný rozkaz k opravě jednoho objektu má před automatikou přednost. Pokud automatická oprava v okolí přeruší těžbu, dělník se po dokončení vrátí k předchozímu ložisku, pokud tam ještě může pracovat. K původní práci se vrátí i po vypnutí automatických oprav. Nový ruční rozkaz nahradí zapamatovaný úkol."
@@ -281,7 +281,25 @@
           "cs": "Loď i vzdušný transportér mají osm přepravních míst. Bez střeleckého vybavení cestující nebojují. Vybavení poskytuje dvě pozice pro lučištníky, mágy nebo nekromanty; pěchota a obléhací stroje bojují až po vyložení. Posádka se volí automaticky a lze ji změnit ručně. Výměna jednoho střelce trvá tři sekundy, druhá pozice dál funguje."
         },
         {
-          "cs": "Dělník, pěšák nebo lučištník zabírá jedno místo. Jezdec, mág, kněz a nekromant zabírají po dvou, katapult čtyři. Bojová vzducholoď, torpédoborec, bitevní loď a ponorka mají vlastní zbraně, ale nepřevážejí vojáky. Při zničení transportní lodi nebo vzdušného transportu zahynou pasažéři, kteří zůstali uvnitř."
+          "cs": "Dělník, pěšák nebo lučištník zabírá jedno místo. Jezdec, mág, kněz a nekromant zabírají po dvou, katapult čtyři. Bojová vzducholoď, torpédoborec a bitevní loď mají vlastní zbraně, ale nepřevážejí vojáky. Při zničení transportní lodi nebo vzdušného transportu zahynou pasažéři, kteří zůstali uvnitř."
+        },
+        {
+          "cs": "Torpédoborec odhalí ponorky v celém svém sektoru. Vidí je i tvoji spojenci. Ponorka v sousedním sektoru může zůstat skrytá i v dostřelu děl torpédoborce."
+        },
+        {
+          "cs": "Torpédoborec vidí i na vyvýšený břeh v sousedním sektoru. Pokud nemá rozkaz, připluje k okraji svého sektoru, odkud může zasáhnout nepřítele. Cíl můžeš zvolit i příkazem k soustředění palby. Děla mají dostřel 6 m."
+        },
+        {
+          "cs": "Nová ponorka se po vyplutí z loděnice automaticky ponoří. Klávesou A nebo Shift+A vyber příkaz Vynořit se nebo Ponořit se a stiskni Enter. Každá změna trvá 2 sekundy herního času. Ponorka je během ní viditelná a může plout i bojovat."
+        },
+        {
+          "cs": "Ponorka zabírá 3 místa v limitu armády, který zjistíš klávesou C. Nech ponorku vynořit u břehu. Vyber jednotky v sousedním sektoru na souši a tam klávesou A zvol Naloď se."
+        },
+        {
+          "cs": "Před nástupem i výstupem se musí ponorka úplně vynořit. Má 12 míst, takže uveze třeba 3 katapulty. Pasažéři nemohou střílet. Během nástupu se nelze ponořit. Po nástupu nebo výstupu musíš vydat příkaz k ponoření."
+        },
+        {
+          "cs": "Potopí-li se zcela vynořená ponorka do 1 m od místa nástupu u břehu, má každá přepravovaná jednotka nezávisle 50% šanci na záchranu. Zachráněné jednotky potřebují volné místo na souši. V ostatních případech všichni pasažéři zahynou."
         },
         {
           "cs": "Jeden příkaz střídá výchozí posádku, pouze lučištníky, smíšenou, pouze magii a opět výchozí. Smíšená hledá jednoho lučištníka a jednoho kouzelníka; chybějící druh nahradí dostupným. Celá skupina dostane oznámený režim podle transportéru s nejnižším číslem. Použij A nebo Shift+A a potvrď Enterem."
@@ -342,7 +360,13 @@
           "cs": "Břehy leží na hranici nízké pevniny a vody, z obou stran, se směrem a sousedním polem. Výchozí rozkaz pošle pozemní vojsko na pevninskou a lodě na vodní stranu bez překročení hranice. Nakládají se nejbližší vhodné jednotky; příliš velké se přeskočí a při stejné vzdálenosti rozhodne nižší číslo jednotky."
         },
         {
-          "cs": "Vyber transport, najdi rozkaz pomocí A nebo Shift+A a potvrď Enterem. Vysadit u vozidla vyloží jednotky tam, kde transport právě je. Vysadit po příjezdu A7 je dopraví do zvoleného sektoru. Loď připlave k dostupnému nízkému břehu a vysadí jednotky na souši."
+          "cs": "Po prozkoumání obou sektorů zůstane břeh dostupný, i když už na ně nevidíš. Vyber oddíl nebo loď, přejdi na jeden z těchto sektorů, vyber břeh klávesou Tab nebo Shift+Tab a stiskni Backspace."
+        },
+        {
+          "cs": "Vyber transport, najdi rozkaz pomocí A nebo Shift+A a potvrď Enterem. Vysadit u vozidla vysadí jednotky v aktuálním sektoru nebo na nejbližším přístupném břehu. Vysadit po příjezdu A7 je dopraví do zvoleného sektoru. Loď i vynořená ponorka musí připlout na vzdálenost nejvýše jednoho metru od nástupního místa u břehu."
+        },
+        {
+          "cs": "První skupina vystoupí jednu herní sekundu po příjezdu a další skupiny vždy po sekundě. To platí i pro leteckou přepravu. Z jednoho dopravního prostředku vystoupí najednou jednotky zabírající nejvýše čtyři místa, například čtyři pěšáci nebo jeden katapult. Pěchota vystupuje první. Lučištníci na střeleckých stanovištích zůstávají na palubě do konce a mohou krýt výsadek."
         },
         {
           "cs": "Dopravit a vrátit se A7 provede jedinou přepravu a vrátí vozidlo na místo, kde rozkaz začalo plnit. Pasažéři, pro které není na souši místo, se vrátí na palubě; nedostatek místa oznámí hlášení. Další oddíl se automaticky nenakládá. Nový rozkaz nahradí přepravu nebo návrat. Běžný boj nezastaví cestu na celou dobu střetu, ale požár a panika mohou pohyb narušit."
@@ -518,6 +542,30 @@
         },
         {
           "cs": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Vybrat jednotky tohoto druhu na celé mapě."
+        },
+        {
+          "cs": "Alt+P: Postupně vybírat skupiny vozidel stejného typu v tomto sektoru. Pokud klávesou P vybereš jedno vozidlo, prvním stiskem vybereš všechna vozidla stejného typu v sektoru, jsou-li k dispozici."
+        },
+        {
+          "cs": "Alt+Shift+P: Postupně vybírat skupiny vozidel stejného typu na celé mapě. Při změně rozsahu zůstane vybraný typ zachován, pokud je dostupný. Další stisky přeskočí nepřítomné typy."
+        },
+        {
+          "cs": "F G K L ;: Opakuj stisk do 0,7 sekundy pro přechod od celé skupiny přes jednotlivé přítomné typy a zpět. S Ctrl vybíráš na celé mapě. Přidržení klávesy výběr nemění."
+        },
+        {
+          "cs": "F / Ctrl+F: Pěchota."
+        },
+        {
+          "cs": "G / Ctrl+G: Lučištníci."
+        },
+        {
+          "cs": "K / Ctrl+K: Všichni draci, potom legendární, velcí, dospělí a mladí."
+        },
+        {
+          "cs": "L / Ctrl+L: Mágové, kněží a nekromanti."
+        },
+        {
+          "cs": "; / Ctrl+;: Vozidla. Alt+P a Alt+Shift+P fungují bez časového omezení."
         },
         {
           "cs": "A / Shift+A: Procházej příkazy pro vybrané jednotky."

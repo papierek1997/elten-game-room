@@ -7,7 +7,7 @@ module GameRoomPowerEmpires
     OBSERVER_ARMY_KEYS=%i[worker_one worker_prev idle idle_prev all_idle local_idle all_workers all_troops all_mobile
       idle_building any_one any_prev local_one local_prev local_workers local_troops local_all ungroup unit_status health
       follow locate directory one_unit buildings previous_building worker all_buildings forces previous_forces selection
-      command_object].freeze
+      command_object local_vehicles global_vehicles].freeze
     def eliminated?; @seat.respond_to?(:eliminated?) && @seat.eliminated?; end
     def participant_fates; @seat.respond_to?(:participant_fates) ? @seat.participant_fates : []; end
     def economic_defeat?; @seat.summary&.[](:no_recovery)==true; end

@@ -16,7 +16,7 @@ module GameRoomPowerEmpires
     end
     def lent_unit(seat,kind,s,life=nil,wounded:false)
       u=create(seat,kind,s)
-      @economies[seat].receive_unit(Training::UNITS.fetch(kind)[2])
+      @economies[seat].receive_unit(u.places)
       u.hp=[u.hp.div(3),1].max if wounded
       if life
         @summons[u.id]=@tick+life

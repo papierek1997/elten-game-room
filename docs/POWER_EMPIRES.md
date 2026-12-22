@@ -105,7 +105,10 @@ the last portion.
 Building reserves materials when the order executes. A remote foundation
 appears only when the first assigned worker enters its sector. Automatic
 meadow choice minimizes squared distance from that arrival point, with the
-packed point as a deterministic tie break; an explicit plot remains binding.
+packed point as a deterministic tie break. An explicit plot binds only the
+order sent for it. A subsequent build or Alt+R uses automatic placement
+unless the player indicates another meadow. Orders for passage defences
+retain their exit, and watchtowers require no meadow.
 Group and queued group orders share one project. Cancelling all assignments,
 losing the last assigned worker or finding the site occupied refunds once. A
 queued member retains a paid project while completing an earlier task.
@@ -302,7 +305,7 @@ without seeing their contents. On foot all dragons have normal land sight
 without detection. Sight and detection are shared by allies. The bonus radius
 never removes sight of an adjacent sector on growth.
 
-### Aerial detection
+### Aircraft and destroyer detection
 
 Air transports and gunships detect dark archers within 7 metres of the
 aircraft, using actual positions and the sector width. This applies to visible
@@ -310,6 +313,13 @@ contacts, targeting and sounds. Neither can reveal cave occupants, even if
 friendly infantry can see into the cave. A transport still detects submarines
 in its own sector and the four cardinal neighbours; gunships cannot detect
 submarines.
+
+Destroyers reveal submarines to their team throughout their own sector.
+Moving the last destroyer out of a sector removes that source of detection
+immediately. A destroyer can spot a submarine beyond its weapon range in the
+same sector, but needs another detector to engage one across the boundary.
+Handover journals before version 25 and mission saves before format 12
+retain the original detection rules.
 
 ### Siege
 
@@ -334,16 +344,55 @@ enable another circuit. Rank projections are shared per group and tick.
 
 ### Transports, boarding and delivery
 
+After a team has explored both sides of a low shoreline, Tab and Shift+Tab
+can select that shore from either sector even when neither is in sight.
+Backspace sends ships to the water's edge and troops to the land side.
+The host validates the pair against team exploration and terrain. Selecting
+a remembered shore reveals no current contacts or landing conditions.
+
 Boats and air transports have eight transport places. Boarding reservations
 belong to the simulation; see [the realtime contract](REALTIME.md). Bulk
 loading orders eligible passengers by geometric distance, then unit number;
 units that do not fit the remaining capacity are skipped. Partial boarding
 distinguishes accepted passengers from a full refusal.
 
-Mobile carriers offer immediate disembarkation, disembarkation after travel and
+Destroyers can inspect elevated shores in the next sector. This lookout
+changes sight only. Range remains six metres, with the usual uphill and
+cover penalties. Idle destroyers close on reachable targets along a shared
+shoreline within their own sector. Hold prevents this movement. Focus fire
+can target the same shore without requiring a water route onto land.
+
+Submarines use three army housing places. They have twelve passenger places
+for land units and no firing positions. From the land side of a known shore,
+troops can board a boat or surfaced submarine in the adjoining water sector.
+A catapult uses four places. A shipyard launches a submarine already diving.
+Preplaced submarines start submerged. The Surface and Dive orders each take
+eight ticks (two game seconds). During a transition the vessel remains visible
+and can sail and fire. Only a fully surfaced submarine can board or unload.
+It stays surfaced until ordered to dive. Boarding, unloading, delivery to the
+destination and shuttle service lock diving. The existing transport orders
+use the same shore point for a submarine, including an unload on the spot.
+
+Only a fully surfaced submarine sunk within one metre of a valid boarding
+point offers rescue. Each passenger gets an independent 50% chance to reach
+a free landing spot. The world uses a separate seeded stream for these rolls.
+Handover versions through 24 and mission formats through 11 retain submarines
+without transport or depth controls. Handover versions through 25 and mission
+formats through 12 keep the one-place cost and old coast visibility and combat.
+
+Mobile carriers offer local disembarkation, disembarkation after travel and
 one delivery followed by a return to the exact starting sector and point. All
 use the authoritative command and replay path. Boats approach a reachable low
-shore and land cargo on its landward edge. Partial disembarkation returns the
+shore within one metre of the boarding point and land cargo on its landward
+edge. On a boat, surfaced submarine or air transport, each wave takes four
+ticks (one game second), including the first after arrival. A wave uses up
+to four transport places. Infantry land first, then other passengers, then
+archers, with assigned deck shooters last. Within each group the first rider
+who fits goes next. Deck fire still requires a ready firing position.
+Fixed garrisons empty immediately. Mission formats through 13 and handover
+versions through 26 retain the earlier landing rules.
+
+Partial disembarkation returns the
 remaining cargo with the carrier and reports the space shortage once.
 Replacement orders cancel the journey; queued deliveries remember their origin
 when they start. Normal combat does not block the delivery or return leg.
@@ -491,7 +540,7 @@ provisional. Third-stage vehicle fire forces a panic retreat attempt and
 interrupts work and firing until the fire falls below stage three. Panic is
 vehicle-only: there is no ground-soldier burning, involuntary disembarkation or
 panic in occupied buildings. Passengers are lost when their transport is
-destroyed.
+destroyed, except for the submarine rescue rule described above.
 
 ## Controls and speech
 
@@ -563,6 +612,23 @@ map; both skip orders in progress, including deployment and packing, and
 exclude passengers and garrisons.
 
 ### Selection and descriptions
+
+Alt+P selects one vehicle type in the viewed sector or zoomed part of it.
+Alt+Shift+P does the same across the map. The first press expands a single
+vehicle's selection, and switching scope keeps the selected type when
+available. Further presses in that scope cycle through populated types in
+the same order as P. Neither shortcut moves the cursor or issues an order.
+The semicolon still selects all local vehicles together, and Ctrl+P or
+Ctrl+semicolon selects all vehicles across the map.
+
+The first press of F, G, K, L or semicolon selects the whole family immediately.
+Repeat the key within 700 ms of each previous tap to select one present type
+at a time in the usual unit order. K selects legendary, great, adult and
+young dragons in that order. After the last type or a longer pause, the next
+tap selects the whole family again. Hold Ctrl for map-wide selection. The
+timer uses real time at the keyboard, independent of the simulation speed.
+Holding the letter does not advance the cycle. Alt+P and Alt+Shift+P have
+no time limit.
 
 Single selections announce the unit or building directly. Groups announce how
 many units the player controls and their types; mixed groups also give each
@@ -1018,14 +1084,14 @@ All participants and spectators need the same revision.
 | --- | --- | --- |
 | Private simulation dialect | `pg-power-empires-private-17` | `Radio::DIALECT`, `lib/power_empires/radio.rb` |
 | Referee handoff events | `pg-power-empires-handoff-5` | `lib/power_empires/table_handoff.rb` |
-| Handover journal version written | 24 | `HostedMatch`, `lib/power_empires/hosted_match.rb` |
-| Handover journal versions restored | 4–22, 24 | `HostedMatch#prepare_restore` |
-| Mission save format written | 11 | `MissionJournal`, `lib/power_empires/mission_journal.rb` |
-| Mission save formats loaded | 5–11 | `MissionJournal#load` |
+| Handover journal version written | 25 | `HostedMatch`, `lib/power_empires/hosted_match.rb` |
+| Handover journal versions restored | 4–22, 24–25 | `HostedMatch#prepare_restore` |
+| Mission save format written | 12 | `MissionJournal`, `lib/power_empires/mission_journal.rb` |
+| Mission save formats loaded | 5–12 | `MissionJournal#load` |
 
 From version 5 a handover journal stores human orders and a SHA-256 digest of
 computer orders; from version 17 its header also carries the opening-truce
-tick. Restore selects the planner strategy from the journal version: 24 uses
+tick. Restore selects the planner strategy from the journal version. Versions 24 and 25 use
 strategy 13, 22 strategy 12, 21 strategy 11, 19–20 strategy 10, 18 strategy 9,
 15–17 strategy 8, 10–14 strategies 3–7, 6–9 strategy 2 and 4–5 strategy 1.
 Earlier versions also switch off later rule sets through the `legacy_*` world
@@ -1144,6 +1210,18 @@ frequency only, not game ticks, visibility or production. Recordings preserve
 each voice's shift; a recording without that field uses the current own or
 other pitch. A working facility plays its progress counts.
 
+The first volley of an outgoing engagement plays a four-note trumpet call
+(`power_empires_6123`) for the attacker. The defender hears the 1.96-second
+alarm (`power_empires_1078`). Incoming fire takes priority if both calls
+coincide. A change of weapon during the same engagement updates the report
+without repeating the outgoing call. Players watching another side hear that
+side's signals. The full-map observer hears the incoming alarm. Both trumpet
+sounds use the original soundpack recording. The new arrangement is kept
+outside the upstream importer.
+
+Air transports use flight recording B (`power_empires_1318`). Dragons in
+flight and gunships still use both original flight recordings.
+
 Sound frames filter distant non-alert events before enforcing their event
 budget, using the listener carried by the private sector query, so local
 movement cues survive unrelated remote mining traffic. Local movement gets one
@@ -1252,8 +1330,8 @@ separates the Python licence from the other materials.
   clean checkout in ignored temporary storage. Power Games ships 214 effects
   from that bank (43 of the 47 soundpack recordings, original effects where
   the soundpack has no cue, and actor recordings for production counts,
-  acknowledgements, completions and losses) plus the nine additional
-  recordings listed under [Audio](#audio). The maintainer's distribution
+  acknowledgements, completions and losses) plus the trumpet arrangement
+  and nine additional recordings listed under [Audio](#audio). The maintainer's distribution
   permission for the SoundRTS recordings is recorded in
   [LICENSES/SOUNDRTS-AUDIO.txt](../LICENSES/SOUNDRTS-AUDIO.txt).
 - Behaviour: code comments citing SoundRTS mark mechanics that follow the

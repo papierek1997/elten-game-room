@@ -59,11 +59,10 @@ assert_equal(48,k::LIMIT)
 max=GameRoomRealtime::Protocol.encode(match:'m'*96,epoch:'e'*16,sequence:345601,kind:'state',
   body:{'tick'=>345600,'client'=>'a'*16,'fx'=>[[4095,k::EVENTS.size-1,10200]]*48})
 assert(max.bytesize<=GameRoomRealtime::Protocol::MAX_BYTES)
-# New ally events come after every existing wire token.
+# Keep the original and allied wire tokens in place when adding carrier flight.
 cues=GameRoomPowerEmpires::Cues
-old=(cues::EVENTS.keys+[:production]-cues::COUNT_KEYS[:ally]).sort
-assert_equal(old,k::EVENTS.take(old.size))
-assert_equal(cues::COUNT_KEYS[:ally],k::EVENTS.drop(old.size))
+old=(cues::EVENTS.keys+[:production]-cues::COUNT_KEYS[:ally]-[:transport_flight,:offensive_signal]).sort
+assert_equal(old+cues::COUNT_KEYS[:ally]+[:transport_flight,:offensive_signal],k::EVENTS)
 team=GameRoomPowerEmpires::World.new(map:map,starts:[0,3,6],teams:[0,0,1],deposits:{},gold:50,wood:20,
   garrisons:Array.new(3) { {worker:1} })
 team.send(:create,0,:farm,0)
@@ -83,4 +82,19 @@ remote.define_singleton_method(:play) { |id,pan,gain,**options| actual<<[id,opti
 guest.present(GameRoomPowerEmpires::Soundscape.new(remote,7,language:'pl'),listener:0)
 assert(actual.include?([6100,-4]))
 assert(actual.none? { |id,_| id==1327 })
+# A moving air transport uses the second flight recording for a remote
+# listener too. Other aircraft retain their original selection of sounds.
+assert_equal([1317,1318],cues::EVENTS.fetch(:fly))
+assert_equal([1318],cues::EVENTS.fetch(:transport_flight))
+assert(cues::MOVEMENT.include?(:transport_flight))
+plane=team.send(:lent_unit,1,:air_transport,3)
+assert_equal(:ok,team.command(1,1,:move,[plane.id],4))
+actual.clear
+channel.sent.clear
+team.step
+host.broadcast(side,'e')
+guest.receive(channel.sent.fetch(0).last,'guest')
+guest.present(GameRoomPowerEmpires::Soundscape.new(remote,7,language:'pl'),listener:3)
+assert(actual.any? { |id,_| id==1318 })
+assert(actual.none? { |id,_| id==1317 })
 puts 'Power Empires: private native-frame protocol, bounded packets, missing effects and freshness passed.'

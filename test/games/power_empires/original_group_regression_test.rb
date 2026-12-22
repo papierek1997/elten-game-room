@@ -83,6 +83,7 @@ assert_equal([0,carrier.id],[rider.seat,rider.aboard])
 assert_equal(nil,s.owned_point(rider.id))
 assert(!enemy.roster.any? { |row| row.first==rider.id })
 assert_equal(:ok,s.order(:unload,[carrier.id],2))
+4.times { w.step }
 assert(rider.aboard.nil? && s.owned_point(rider.id))
 building=make.call(:barracks,2,1);building.plot=r::Terrain::CENTER
 # Armies added for the numbering and formation checks still occupy housing.

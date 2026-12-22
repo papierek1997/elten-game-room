@@ -26,6 +26,14 @@ module GameRoomPowerEmpires
     # Register only on sector or ownership changes. References keep the
     # position current while a plane moves within the same sector.
     def unit_detector(u,delta,s=u.sector,seat=u.seat)
+      # Generic detectors also expose dark archers and adjacent sectors.
+      # Count destroyers separately, including escorts supplied by allies.
+      if u.kind==:destroyer && @destroyer_sonar
+        ships=(@destroyer_sonar[@teams[seat]]||=Hash.new(0))
+        ships[s]+=delta
+        ships.delete(s) if ships[s].zero?
+        return
+      end
       if @legacy_air_sight || (u.kind!=:air_transport && u.kind!=:gunship)
         detector(seat,s,delta) if @tree.property(u.kind,'is_a_detector','0')=='1'
         return

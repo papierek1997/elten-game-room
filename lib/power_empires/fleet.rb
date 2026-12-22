@@ -7,13 +7,17 @@ module GameRoomPowerEmpires
       u=@owned[seat]&.[](id)
       return unless u && FleetRules.equipment(u.kind).any?
       slots=@deck_slots[id] || []
-      {equipment:(@equipment[id] || {}).keys,mode:@deck_modes.fetch(id,:default),
+      status={equipment:(@equipment[id] || {}).keys,mode:@deck_modes.fetch(id,:default),
         slots:slots.map { |v| v && [v[0],[v[1]-@tick,0].max] },
         refit:@refits[id]&.values_at(:tech,:remaining,:active),risk:((1-platform_accuracy(u))*100).round}
+      status[:depth]=u.depth_state || :submerged if u.kind==:submarine && !@legacy_submarines
+      status
     end
 
     private
-    def prepare_fleet
+    def prepare_fleet(seed)
+      @rescue_random=Random.new(seed ^ 0x535542)
+      @depth_changes={}
       @equipment,@refits,@deck_slots,@deck_modes,@deck_casts,@mana_reservations={},{},{},{},{},{}
       @incoming_fire,@fires,@panic,@cast_retreat={},{},{},{}
     end

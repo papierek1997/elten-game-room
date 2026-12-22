@@ -8,10 +8,11 @@ module GameRoomPowerEmpires
   # common world feed. Numeric cue tokens keep even a full frame in one UDP
   # packet; the audio dialect owns this stable order.
   class AudioLink
-    # Appending the allied voice preserves every existing wire token.
+    # New cues go at the end so neither the original sorted tokens
+    # (including the retired click) nor the allied voice tokens move.
     ALLY_COUNTS=Cues::COUNT_KEYS.fetch(:ally)
-    # Keep the retired click's slot so subsequent tokens stay stable.
-    EVENTS=((Cues::EVENTS.keys+[:production]-ALLY_COUNTS).sort+ALLY_COUNTS).freeze
+    APPENDED=(ALLY_COUNTS+[:transport_flight,:offensive_signal]).freeze
+    EVENTS=((Cues::EVENTS.keys+[:production]-APPENDED).sort+APPENDED).freeze
     CODE=EVENTS.each_with_index.to_h.freeze
     LIMIT=Cues::FRAME_LIMIT
     def initialize(channel,match,clock)

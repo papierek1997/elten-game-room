@@ -139,7 +139,7 @@ crew=w.instance_variable_get(:@owned)[0].values
 craft=crew.find { |u| u.kind==:boat }
 w.send(:board_rider,craft,crew.find { |u| u.kind==:worker })
 assert_equal(:ok,w.command(0,1,:unload,[craft.id],12))
-w.step
+100.times { w.step; break if craft.order.nil? }
 assert_equal([1,3],w.take_events(0).filter_map { |e| e[3] if e[1]==:army_claimed }.sort)
 assert_equal({worker:1,boat:1,destroyer:2},w.unit_acquisitions(0)[:converted])
 assert_equal([],w.available_claims)

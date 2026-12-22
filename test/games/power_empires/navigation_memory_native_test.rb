@@ -68,6 +68,7 @@ assert_equal(:unknown,remote.navigation_survey(0)[:visibility])
 # Exercise the real wire projection and decoder when remembered contacts
 # require several pages. Only page zero carries the static geography.
 memory=remembered.merge(fresh_exits:remembered[:exits].map(&:first),last_contacts:r::World::TROOPS.keys.first(10).to_h { |kind| [[1,kind],1] })
+memory[:shores]=[f2-1]
 w.define_singleton_method(:survey) { |*_,**_| memory }
 game=r::Match.new(w,%w[A B C D E])
 remote.instance_variable_set(:@width,seat.width)
@@ -86,9 +87,40 @@ pages.each { |page| remote.send(:apply_sector_page,[f2,page['page']],page) }
 decoded=remote.navigation_survey(f2)
 assert_equal(remembered[:exits],decoded[:exits],'Continuation page erased remembered geography')
 assert_equal(10,decoded[:last_contacts].size)
+assert_equal(memory[:shores],decoded[:shores],'Continuation page erased remembered shores')
 assert_equal(memory[:fresh_exits],decoded[:fresh_exits],'Continuation page erased fresh boundary observation')
 remote.instance_variable_set(:@sector,f1)
 remote.instance_variable_set(:@seen,nil)
 assert_equal(remembered[:exits].map(&:first),remote.navigation_survey(f2)[:exits].map(&:first))
 assert_equal(nil,remote.navigation_survey(f2)[:fresh_exits],'Old cached geography retained a fresh dynamic boundary')
+
+# Choose one of two remembered beaches by keyboard. An enemy who arrives
+# after the scout has left must not appear in the object list.
+map=r::Terrain.new(7,3,types:[:plain]*7+[:sea]*7+[:plain]*7,passages:[])
+w=r::World.new(map:map,starts:[0,6],deposits:{})
+boat=w.send(:lent_unit,0,:destroyer,10)
+w.send(:reposition,boat,7)
+enemy=w.send(:lent_unit,1,:boat,10)
+seat=r::Seat.new(w,0)
+assert_equal(:remembered,seat.survey(10)[:visibility])
+assert_equal(:no_target,seat.order(:contextual,[boat.id],[10,0,2,enemy.id]))
+ui=r::Playfield.new(seat,announce:->(s){speech<<s},choose:->(*){nil},objective:->{''},confirm:->(*){true})
+view=ui.instance_variable_get(:@view)
+view.directory_select([boat.id])
+view.goto(10)
+ui.grid.jump_to(3,1)
+assert_equal([[:shore,3],[:shore,17]],ui.send(:objects_here).map(&:first).sort)
+form=GameRoomUI::Form.new([ui.grid],quiet:true)
+form.extend(r::MapTabRouting)
+form.instance_variable_set(:@wait,true)
+form.focus
+driver.frame(form,[]);driver.frame(form,driver.tap(9))
+first=view.object
+assert(speech.last.start_with?('Shore: '),"Tab did not read the remembered shore: #{speech.last(3)} #{first.inspect}")
+driver.frame(form,[]);driver.frame(form,driver.tap(9,modifiers:[16]))
+assert(first!=view.object,'Shift+Tab did not switch shores')
+to=view.object.last.last
+assert_equal(10,view.object.first)
+driver.frame(form,[]);driver.frame(form,driver.tap(8))
+assert_equal([:position,10,r::Terrain.point(0,to==3 ? -48 : 48)],boat.order)
 puts 'JS10: correct north/south, permanent geography memory, transient wall memory, native and remote navigation.'

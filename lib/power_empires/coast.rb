@@ -2,9 +2,14 @@
 module GameRoomPowerEmpires
   module Coast
     def shores(seat,s,omniscient:false)
-      return [] unless omniscient || visible?(seat,s)
+      return [] unless valid_seat?(seat) && map.sector?(s)
+      # The coastline is static. Knowing one side alone must not reveal
+      # whether the unexplored neighbour offers a landing.
+      charted=omniscient || @charting[seat]
+      explored=@explored[@teams[seat]]
+      return [] unless charted || explored.key?(s)
       map.adjacent(s).select do |other|
-        (omniscient || @charting[seat] || @explored[@teams[seat]].key?(other)) && shore_between?(s,other)
+        (charted || explored.key?(other)) && shore_between?(s,other)
       end
     end
 

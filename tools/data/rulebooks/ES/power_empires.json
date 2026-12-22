@@ -67,10 +67,10 @@
           "es": "Si ordenas recoger un recurso sin señalar un yacimiento concreto, el trabajador elige en el sector de destino el que tenga el camino transitable más corto hasta un almacén adecuado. Tiene en cuenta las posiciones dentro del sector y los pasos disponibles. Si las distancias son iguales, decide el número del objeto. Cuando se agota el yacimiento, elige otro del mismo modo. Un yacimiento elegido expresamente sigue teniendo prioridad sobre la selección automática."
         },
         {
-          "es": "Selecciona uno o varios trabajadores, elige un edificio y señala un solar libre. Todos trabajarán en la misma obra. Un astillero necesita una orilla; un terraplén o una puerta, un paso. Si cancelas la construcción, recuperas los recursos. Una granja aporta ocho plazas de población y un ayuntamiento aporta una. El ayuntamiento también cura a las unidades vivas cercanas."
+          "es": "Selecciona uno o varios trabajadores, ve al sector de destino y elige un edificio. Todos trabajarán en la misma obra. Un astillero necesita una orilla; un terraplén o una puerta, un paso. Si cancelas la construcción, recuperas los recursos. Una granja aporta ocho plazas de población y un ayuntamiento aporta una. El ayuntamiento también cura a las unidades vivas cercanas."
         },
         {
-          "es": "La orden de construcción reserva oro y madera. Si el trabajador está de camino, los cimientos aparecen cuando entra en el sector de destino. Si no has señalado un solar concreto, elige el libre más cercano. En una orden de grupo, el primero en llegar elige el lugar y los demás colaboran en la misma obra. Un solar señalado con Tab sigue siendo el destino. Antes de que aparezcan los cimientos, recuperas la reserva si cancelas la tarea de todos los trabajadores asignados, los pierdes a todos o ya no queda espacio. Una orden en cola reserva los materiales cuando un trabajador empieza a ejecutarla."
+          "es": "La orden de construcción reserva oro y madera. Si el trabajador está de camino, los cimientos aparecen cuando entra en el sector de destino. Si no has señalado un solar concreto, elige el libre más cercano. En una orden de grupo, el primero en llegar elige el lugar y los demás colaboran en la misma obra. Puedes señalar un solar con Tab antes de dar la orden. La selección solo se aplica a esa obra. Para la siguiente, incluso al repetir la orden con Alt+R, los trabajadores elegirán el solar automáticamente a menos que señales otro. Antes de que aparezcan los cimientos, recuperas la reserva si cancelas la tarea de todos los trabajadores asignados, los pierdes a todos o ya no queda espacio. Una orden en cola reserva los materiales cuando un trabajador empieza a ejecutarla."
         },
         {
           "es": "Las reparaciones automáticas, el trabajo en el sector y la reparación de todos los edificios dan prioridad a los edificios con menos del 30 % de salud. Los trabajadores se reparten entre los edificios en peligro e intentan llevarlos al menos al 50 %. Una nueva emergencia puede interrumpir el rescate de un edificio que ya haya superado el 30 %. Cuando pasa el peligro, terminan las reparaciones en curso. El siguiente objetivo se elige por el porcentaje de salud restante y, en caso de empate, por la distancia. El trabajo automático local se limita a su sector; una orden expresa de reparar un objeto concreto sigue siendo obligatoria. Si una reparación automática cercana interrumpe la recogida de recursos, el trabajador vuelve al yacimiento anterior al terminar, siempre que aún pueda trabajar allí. Desactivar las reparaciones automáticas también le permite retomar esa tarea. Una nueva orden manual sustituye la tarea recordada."
@@ -281,7 +281,25 @@
           "es": "Los barcos y transportes aéreos conservan ocho plazas. Los pasajeros no combaten sin equipo de puestos de tiro. Este permite dos tiradores: arqueros, magos o nigromantes. La infantería y las máquinas de asedio luchan tras desembarcar. La asignación es automática, pero puedes elegir ocupantes. Cada sustitución tarda tres segundos; el otro puesto sigue funcionando."
         },
         {
-          "es": "Un trabajador, un soldado de infantería o un arquero ocupa una plaza; un jinete, mago, sacerdote o nigromante ocupa dos; una catapulta ocupa cuatro. Las aeronaves de combate, destructores, acorazados y submarinos tienen armas propias, pero no transportan soldados. Al destruirse un barco de transporte o un transporte aéreo mueren los pasajeros que sigan a bordo."
+          "es": "Un trabajador, un soldado de infantería o un arquero ocupa una plaza; un jinete, mago, sacerdote o nigromante ocupa dos; una catapulta ocupa cuatro. Las aeronaves de combate, los destructores y los acorazados tienen armas propias, pero no transportan soldados. Al destruirse un barco de transporte o un transporte aéreo mueren los pasajeros que sigan a bordo."
+        },
+        {
+          "es": "El destructor detecta submarinos en todo su sector. Tus aliados también los ven. Un submarino en un sector vecino puede permanecer oculto incluso al alcance de los cañones del destructor."
+        },
+        {
+          "es": "El destructor también ve las costas elevadas de los sectores vecinos. Si no tiene órdenes, se acerca al borde de su sector cuando desde allí puede disparar al enemigo. También puedes ordenarle que concentre el fuego en un blanco. Sus cañones tienen un alcance de 6 m."
+        },
+        {
+          "es": "Un submarino nuevo se sumerge automáticamente al salir del astillero. Usa A o Shift+A para elegir Salir a la superficie o Sumergirse y pulsa Enter. Cada cambio dura 2 segundos de juego. Durante ese tiempo el submarino es visible y puede moverse y combatir."
+        },
+        {
+          "es": "El submarino ocupa 3 plazas del límite de tu ejército que consultas con C. Haz que salga a la superficie junto a la costa. Selecciona las tropas en el sector terrestre contiguo y, sin cambiar de sector, pulsa A y elige Embarcar en."
+        },
+        {
+          "es": "Para embarcar o desembarcar, el submarino debe estar completamente en la superficie. Tiene 12 plazas, suficientes para 3 catapultas. Los pasajeros no pueden disparar. Durante el embarque no puedes sumergirte. Después de embarcar o desembarcar, da la orden de inmersión."
+        },
+        {
+          "es": "Si el submarino está completamente en la superficie y se hunde a 1 m o menos del punto de embarque en la orilla, cada pasajero tiene un 50% de probabilidad de sobrevivir, independientemente de los demás. Los supervivientes necesitan espacio libre en tierra. En los demás casos mueren todos los pasajeros."
         },
         {
           "es": "Una sola orden recorre tripulación predeterminada, solo arqueros, mixta, solo magia y de nuevo predeterminada. La mixta busca un arquero y un usuario de magia; si falta un tipo, utiliza el disponible. Todo el grupo recibe el modo anunciado, elegido a partir del transporte con el número más bajo. Recorre las órdenes con A o Shift+A y confirma con Intro."
@@ -342,7 +360,13 @@
           "es": "Las orillas aparecen a ambos lados del límite entre tierra baja y agua, con dirección y sector vecino. La orden predeterminada envía a los soldados al lado terrestre y a los barcos al acuático, sin cruzar. Embarcan primero las unidades aptas más cercanas; se omiten las que no caben y los empates se resuelven por el número de unidad más bajo."
         },
         {
-          "es": "Selecciona un transporte, busca la orden con A o Shift+A y confirma con Enter. Desembarcar donde está el vehículo descarga en su posición actual. Desembarcar al llegar a A7 lleva a los pasajeros al sector indicado. El barco se acerca a una costa baja accesible y desembarca las tropas en tierra."
+          "es": "Una vez explorados ambos sectores, la orilla sigue disponible aunque ya no los veas. Selecciona tropas o un barco, ve a cualquiera de los dos sectores, elige la orilla con Tab o Mayús+Tab y pulsa Retroceso."
+        },
+        {
+          "es": "Selecciona un transporte, busca la orden con A o Shift+A y confirma con Enter. Desembarcar donde está el vehículo deja a las tropas en el sector actual o en la orilla accesible más cercana. Desembarcar al llegar a A7 lleva a los pasajeros al sector indicado. El barco y el submarino en superficie deben acercarse a un metro o menos del punto de embarque en la orilla."
+        },
+        {
+          "es": "El primer grupo desembarca un segundo de juego después de llegar y los demás a intervalos de un segundo. Esto también se aplica al transporte aéreo. De cada vehículo pueden bajar a la vez unidades que ocupen hasta cuatro plazas en total, por ejemplo, cuatro soldados de infantería o una catapulta. La infantería baja primero. Los arqueros que ocupan puestos de tiro bajan al final y pueden cubrir el desembarco."
         },
         {
           "es": "Transportar y regresar de A7 hace una sola entrega y devuelve el vehículo al punto donde empezó esa orden. Los pasajeros que no quepan en tierra regresan a bordo; un aviso indica que falta espacio para desembarcar. El vehículo no recoge otro grupo automáticamente. Una nueva orden sustituye la entrega o el regreso. El combate ordinario no detiene todo el trayecto, aunque el fuego y el pánico pueden interrumpir el movimiento."
@@ -518,6 +542,30 @@
         },
         {
           "es": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Seleccionar todas las unidades de ese tipo en el mapa."
+        },
+        {
+          "es": "Alt+P: Recorrer los grupos de vehículos del mismo tipo en este sector. Si seleccionas un vehículo con P, la primera pulsación selecciona todos los de su tipo en el sector, si los hay."
+        },
+        {
+          "es": "Alt+Shift+P: Recorrer los grupos de vehículos del mismo tipo en todo el mapa. Al cambiar el ámbito se conserva el tipo seleccionado si está disponible. Las pulsaciones siguientes omiten los tipos ausentes."
+        },
+        {
+          "es": "F G K L ;: Repite la tecla en 0,7 segundos para recorrer los tipos presentes y volver al grupo completo. Con Ctrl se selecciona en todo el mapa. Mantener pulsada la tecla no cambia la selección."
+        },
+        {
+          "es": "F / Ctrl+F: Infantería."
+        },
+        {
+          "es": "G / Ctrl+G: Arqueros."
+        },
+        {
+          "es": "K / Ctrl+K: Todos los dragones, después los legendarios, grandes, adultos y jóvenes."
+        },
+        {
+          "es": "L / Ctrl+L: Magos, sacerdotes y nigromantes."
+        },
+        {
+          "es": "; / Ctrl+;: Vehículos. Alt+P y Alt+Shift+P funcionan sin límite de tiempo."
         },
         {
           "es": "A / Shift+A: Recorrer las órdenes de la selección."

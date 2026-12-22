@@ -154,6 +154,160 @@ reference.each do |line|
   end
   assert(sources.fetch(vk,[]).any? { |src,_| Array(src)[1..].sort==mods },"Missing original binding: #{binding}")
 end
+# Vehicle keys must distinguish individual selection, the entire family
+# and expansion of a single type, even in a mixed fleet.
+sea=pe::Terrain.new(4,2,types:[:plain]*4+[:sea]*4,passages:[[0,1],[1,2],[2,3]])
+world=pe::World.new(map:sea,starts:[0,3],deposits:{})
+ships=[:boat,:destroyer,:destroyer,:battleship,:submarine,:air_transport,:gunship].map do |k|
+  world.send(:lent_unit,0,k,4)
+end
+far=world.send(:lent_unit,0,:destroyer,5)
+world.send(:lent_unit,1,:destroyer,4)
+seat=pe::Seat.new(world,0)
+field=pe::Playfield.new(seat,announce:->(s){said<<s},objective:->{''},choose:->(*){nil},confirm:->(*){true})
+view=field.instance_variable_get(:@view)
+view.goto(4)
+field.grid.jump_to(0,1)
+driver=$native_tutorial_driver=BackgroundHelpNativeDriver.new
+form=GameRoomUI::Form.new([field.grid,EditBox.new('Chat')],program:Object.new,quiet:true)
+form.extend(pe::MapTabRouting)
+form.instance_variable_set(:@wait,true)
+driver.root=form
+selected=-> { view.selection.map(&:first).sort }
+local=ships.map(&:id).sort
+all=local+[far.id]
+destroyers=ships.select { |u| u.kind==:destroyer }.map(&:id)
+hold=->(*keys) do
+  driver.keys=[keys,keys,keys,[]]
+  2.times { driver.tick(form);form.update }
+  first=selected.call
+  driver.tick(form)
+  raw="\0"*256
+  keys.each { |code| raw.setbyte(code,0x80) }
+  EltenAPI::KeyboardState.update(raw_state:raw,events:[[keys.last,:repeat]],now:driver.frames*0.1)
+  assert(EltenAPI::KeyboardState.current.repeated[keys.last],'Auto-repeat event not delivered')
+  form.update
+  driver.tick(form);form.update
+  assert_equal(first,selected.call,'Holding a key changed selection')
+end
+press.call(186)
+assert_equal(local,selected.call)
+press.call(17,80)
+assert_equal(all,selected.call)
+10.times do
+  press.call(80)
+  break if view.selection.first[1]==:destroyer
+end
+assert_equal([:destroyer],view.selection.map { |r| r[1] })
+press.call(49)
+assert_equal(destroyers,selected.call)
+press.call(17,49)
+assert_equal(destroyers+[far.id],selected.call)
+view.directory_select([destroyers.last])
+hold.call(18,80)
+assert_equal(destroyers,selected.call,'Expand one destroyer to its local group')
+assert(said.last.include?('2 units: destroyers'),said.last)
+press.call(18,16,80)
+assert_equal(destroyers+[far.id],selected.call,'Changing scope skipped the selected type')
+assert(said.last.include?('3 units: destroyers'),said.last)
+press.call(18,16,80)
+assert_equal([:battleship],view.selection.map { |r| r[1] })
+press.call(186)
+order=[:gunship,:air_transport,:boat,:destroyer,:battleship,:submarine]
+(order+order.take(1)).each do |kind|
+  press.call(18,80)
+  assert_equal(ships.select { |u| u.kind==kind }.map(&:id),selected.call)
+  assert_equal(4,view.sector)
+end
+press.call(17,18,80)
+assert_equal([:gunship],view.selection.map { |r| r[1] },'Ctrl+Alt+P triggered vehicle selection')
+press.call(18,77)
+assert_equal(1,form.index)
+press.call(18,80)
+assert_equal([:gunship],view.selection.map { |r| r[1] },'Map shortcut intercepted chat')
+press.call(18,77)
+view.goto(5)
+press.call(18,80)
+assert_equal([far.id],selected.call)
+press.call(18,80)
+assert_equal([far.id],selected.call)
+view.goto(6)
+press.call(18,80)
+assert_equal([],selected.call)
+assert_equal('No matching units.',said.last)
+# Native repeat selection is timed by physical key presses, not game ticks.
+driver=$native_tutorial_driver=BackgroundHelpNativeDriver.new
+driver.root=form
+time=1000
+field.define_singleton_method(:selection_clock_ms) { time }
+view.goto(4)
+press.call(186)
+assert_equal(local,selected.call)
+press.call(186)
+assert_equal([:gunship],view.selection.map { |r| r[1] })
+press.call(17,186)
+assert_equal(all,selected.call)
+4.times { press.call(17,186) }
+assert_equal(destroyers+[far.id],selected.call)
+2.times { press.call(17,80);assert_equal(all,selected.call) }
+view.goto(0)
+field.grid.jump_to(0,0)
+dragons=[0,3,1,2,3].map do |age|
+  dragon=world.send(:lent_unit,0,:dragon,0)
+  dragon.dragon_stage=age
+  dragon
+end
+remote_dragon=world.send(:lent_unit,0,:dragon,1)
+remote_dragon.dragon_stage=2
+world.send(:lent_unit,1,:dragon,0).dragon_stage=3
+ages=-> { view.selection.map { |r| view.dragon_stage(r.first) }.sort }
+hold.call(75)
+assert_equal([0,1,2,3,3],ages.call)
+[[3,3],[2],[1],[0],[0,1,2,3,3],[3,3]].each do |expected|
+  time+=700
+  press.call(75)
+  assert_equal(expected,ages.call)
+end
+time+=701
+press.call(75)
+assert_equal([0,1,2,3,3],ages.call)
+# Keep Ctrl down between consecutive taps. Only K is released.
+driver.keys=[[17,75],[17],[17,75],[17],[17,75],[]]
+[[0,1,2,2,3,3],[3,3],[2,2]].each do |expected|
+  2.times { driver.tick(form);form.update }
+  assert_equal(expected,ages.call)
+end
+press.call(75)
+assert_equal([0,1,2,3,3],ages.call)
+press.call(86)
+press.call(75)
+assert_equal([0,1,2,3,3],ages.call,'An unrelated command should end the tap sequence')
+view.goto(1)
+press.call(75)
+assert_equal([remote_dragon.id],selected.call)
+view.goto(0)
+dragons.select { |dragon| dragon.dragon_stage==3 }.each { |dragon| world.send(:kill,dragon) }
+press.call(75)
+assert_equal([0,1,2],ages.call)
+press.call(75)
+assert_equal([2],ages.call,'No legendary dragons remain, so the first subgroup should be great dragons')
+press.call(18,77)
+press.call(18,77)
+press.call(75)
+assert_equal([0,1,2],ages.call,'Returning from chat must reset the tap sequence')
+{70=>%i[infantry stone_golem],71=>%i[archer skeleton],76=>%i[mage priest necromancer]}.each do |vk,kinds|
+  troops=kinds.reverse.map { |kind| world.send(:lent_unit,0,kind,0) }
+  other=world.send(:lent_unit,0,kinds.first,1)
+  [[],[17]].each do |mod|
+    press.call(*mod,vk)
+    assert_equal((troops.map(&:id)+(mod.empty? ? [] : [other.id])).sort,selected.call)
+    kinds.each do |kind|
+      press.call(*mod,vk)
+      assert_equal([kind],view.selection.map { |r| r[1] }.uniq)
+    end
+  end
+end
+assert_equal(0,n.call,'Selection must not submit orders')
 puts "Checked #{reference.size} original keyboard combinations against native routes and the explicit host/developer exceptions."
 puts 'Native map and table: useful targets, queued/priority orders, shortcuts, terrain, immersion, chat, players, cancellation and focus passed.'
 

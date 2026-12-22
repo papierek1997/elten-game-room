@@ -5,6 +5,8 @@ module GameRoomPowerEmpires
   # converts them to the world's four logical ticks per second.
   module FleetRules
     SHIPS=%i[boat destroyer battleship submarine].freeze
+    # Unarmed carriers eligible for firing positions. A submarine carries
+    # passengers but fights with its own weapon only.
     TRANSPORTS=%i[boat air_transport].freeze
     ARCHERS=%i[archer dark_archer skeleton].freeze
     CASTERS=%i[mage necromancer].freeze
@@ -50,9 +52,10 @@ module GameRoomPowerEmpires
       FORTIFICATION_REQUIREMENTS.each do |kind,required|
         attrs[kind]=attrs.fetch(kind).merge('requirements'=>required).freeze
       end
-      {gate:2,massive_gate:4}.each do |kind,capacity|
+      {gate:2,massive_gate:4,submarine:12}.each do |kind,capacity|
         attrs[kind]=attrs.fetch(kind).merge('transport_capacity'=>[capacity.to_s].freeze).freeze
       end
+      attrs[:submarine]=attrs.fetch(:submarine).merge('food_cost'=>%w[3].freeze).freeze
       %i[worker peon].each do |kind|
         next unless attrs[kind]
         attrs[kind]=attrs[kind].merge('can_build'=>Array(attrs[kind]['can_build']).map { |k| k==:wall ? :earthwork : k }.freeze).freeze

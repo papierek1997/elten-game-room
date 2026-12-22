@@ -65,6 +65,20 @@ module GameRoomPowerEmpires
       text % {name:label(kind),place:place} if text
     end
 
+    def submarine_description(row)
+      return unless @seat.respond_to?(:fleet_status)
+      state=@seat.fleet_status(row[0])&.[](:depth)
+      label=case state
+        when :diving then p_('Power Empires submarine','Diving')
+        when :surfacing then p_('Power Empires submarine','Surfacing')
+        when :submerged then p_('Power Empires submarine','Submerged')
+        when :surfaced then p_('Power Empires submarine','Surfaced')
+        end
+      return unless label
+      used=@seat.roster.sum { |r| r[5]==[:aboard,row[0]] ? World::VOLUME.fetch(r[1]) : 0 }
+      [label,_('Places occupied: %{used} of %{capacity}') % {used:used,capacity:World::TRANSPORT.fetch(:submarine)}].join(', ')
+    end
+
     def fleet_details(rows)
       return [] unless rows.one? && @seat.respond_to?(:fleet_status)
       state=@seat.fleet_status(rows.first[0])
@@ -107,6 +121,7 @@ module GameRoomPowerEmpires
       return _('Nothing selected.') if rows.empty?
       maximum=rows.sum { |r| display_maximum_health(r) }.ceil
       words=[_('Health: %{current} of %{maximum}.') % {current:rows.sum { |r| r[3] },maximum:maximum}]
+      words<<submarine_description(rows.first) if rows.one? && rows.first[1]==:submarine
       if rows.one? && rows.first[1]==:dragon
         id=rows.first[0]
         stage=@view.dragon_stage(id)

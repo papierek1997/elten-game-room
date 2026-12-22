@@ -21,6 +21,7 @@ module GameRoomPowerEmpires
     end
 
     def capacity_of(u)
+      return if @legacy_submarines && u.kind==:submarine
       return if @assembly_sources.key?(u.id)
       return @mounted[u.id].size*POSTS if @mounted.key?(u.id)
       World::TRANSPORT[u.kind]

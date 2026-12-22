@@ -40,14 +40,14 @@ module GameRoomPowerEmpires
       tool_hit:[1008],miss:[1012],steel_hit:[1302],shaft_hit:[1301],
       siege_idle:[1311,1312,1313], undead_attack:[1031], corpse:[1332,1333,1334],
       zombie:[1335], own_zombie:[1336], skeleton:[1337],
-      attack_alert: [1078], passage: [1091], bridge: [1092], healed: [1097],
+      attack_alert: [1078], offensive_signal: [6123], passage: [1091], bridge: [1092], healed: [1097],
       store_wood: [1098], store_gold: [1099], forge: [1300], keep: [6117], castle: [6118], barracks: [6119],
       defeat: [1324],
       # These actions/sources have no equivalent in the mod. Do not import the
       # base directory wholesale or substitute stock versions of modded cues.
       target: [1003], building_alert: [1079], siege_move: [1082, 1083], siege_launch: [1084], siege_hit: [1085],
       sail: [1088], hoof: [1303, 1304], dragon: [1314], dragon_death: [1316],
-      fly: [1317, 1318], cast: [1322], magic_hit: [1323],
+      fly: [1317, 1318], transport_flight: [1318], cast: [1322], magic_hit: [1323],
       teleport: [1328], embark: [1330], disembark: [1331],
       holy: [1339], meteors: [1341], lake: [1342], marsh: [1343], walk_gravel: [1344, 1345],
       ford_water: [1090], stable_yard: [1305,1306], mage_tower: [1319], dragon_lair: [1320],
@@ -61,8 +61,8 @@ module GameRoomPowerEmpires
     # 1068 and 1093 are shipped by the mod; the pinned style does not assign them
     # to a gameplay event. Retain it in the bank; don't invent a combat signal.
     BASE_IDS = (EVENTS.values.flatten.uniq - MOD_IDS - SPOKEN_IDS).sort.freeze
-    # Independently licensed additions; not present in the upstream bank.
-    EXTRA_IDS = [6114,6115,6116,6117,6118,6119,6120,6121,6122].freeze
+    # Additional recordings and arrangements not present in the upstream bank.
+    EXTRA_IDS = [6114,6115,6116,6117,6118,6119,6120,6121,6122,6123].freeze
     # These are spoken actor clips, not battlefield effects. Polish upstream
     # has no recorded actor, so its spoken acknowledgement uses Polish TTS.
     ACTOR_OFFSETS={'en'=>0,'cs'=>10000,'es'=>20000,'ru'=>30000}.freeze
@@ -84,7 +84,7 @@ module GameRoomPowerEmpires
     end.freeze
     NAMES=ALL_IDS.to_h { |id| [id,"power_empires_#{id}".freeze] }.freeze
     FRAME_LIMIT = 48
-    MOVEMENT=%i[walk walk_wood walk_forest walk_mud walk_water walk_snow walk_gravel hoof siege_move sail fly].freeze
+    MOVEMENT=%i[walk walk_wood walk_forest walk_mud walk_water walk_snow walk_gravel hoof siege_move sail fly transport_flight].freeze
     # Style-defined ambient noises are separate from actions (e.g. crossing a bridge).
     BUILDING_VOICES={hall: :town,keep: :keep,castle: :castle,farm: :farm,mill: :mill,forge: :forge,
       barracks: :barracks,orc_barracks: :barracks,
@@ -101,7 +101,7 @@ module GameRoomPowerEmpires
       watchtower scout_watch cannon_watch rune_circle meadow forest wind river ford_water
       marsh lake ocean siege_idle dragon zombie skeleton fire fire_low own_zombie corpse pig_farm great_hall barracks].freeze
     AMBIENT_LIMIT=8
-    PRIORITY = {building_alert:9, attack_alert:9, collapse:8, defeat:8, teleport:7, meteors:7,
+    PRIORITY = {building_alert:9, attack_alert:9, offensive_signal:8, collapse:8, defeat:8, teleport:7, meteors:7,
       embark:7, disembark:7, production:6, build:6, own_complete:6, other_complete:5, own_loss:5,other_loss:4, healed:5, holy:5, cast:5, dragon:5,
       siege_launch:4, melee:4, arrow:4, mine:2, harvest_wood:2, store_wood:2, store_gold:2}.merge(COUNT_RECORDINGS.transform_values { 6 }).freeze
 

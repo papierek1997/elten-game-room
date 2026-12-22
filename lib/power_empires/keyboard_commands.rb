@@ -4,7 +4,7 @@ require_relative '../game_room_localization'
 module GameRoomPowerEmpires
   module KeyboardCommands
     using GameRoomLocalization::Translations
-    TARGETLESS=%i[train_once train stop_training cancel_training research upgrade repair_all hold fold_wings spread_wings stop cancel_job auto_gather auto_repair mode_offensive mode_defensive pause_research resume_research pause_upgrade resume_upgrade refit cancel_refit deck_mode deck_crew deck_assign unload_here].freeze
+    TARGETLESS=%i[train_once train stop_training cancel_training research upgrade repair_all hold fold_wings spread_wings surface submerge stop cancel_job auto_gather auto_repair mode_offensive mode_defensive pause_research resume_research pause_upgrade resume_upgrade refit cancel_refit deck_mode deck_crew deck_assign unload_here].freeze
     # Original style.txt letters after translating upstream unit identifiers.
     ORDER_LETTERS={farm:'f',mill:'l',barracks:'b',hall:'h',forge:'k',stables:'s',workshop:'w',
       lair:'d',tower:'m',temple:'p',crypt:'n',watchpost:'t',earthwork:'a',wall:'a',gate:'g',worker:'p',

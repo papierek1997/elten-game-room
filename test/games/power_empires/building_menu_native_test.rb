@@ -3,6 +3,7 @@
 require_relative '../../support/duck_challenge_native'
 require_relative '../../../lib/power_empires/playfield'
 require_relative '../../../lib/power_empires/commander'
+require_relative '../../../lib/power_empires/scenarios'
 require_relative '../../support/assertions'
 include GameRoomTest::Assertions
 
@@ -144,4 +145,44 @@ form.instance_variable_set(:@wait,false)
 driver.frame(form,driver.tap(0x0d))
 assert(driver.modal,'Enter did not open the child menu')
 assert_equal(workers,view.selection.map(&:first))
-puts 'Native building menu: R/W letter navigation, prices, one group action, Escape orientation, stale selection and private flat/grouped preference passed.'
+# Tidal Marsh I3: pick the north-west meadow for a farm. Without another
+# Tab, the next building should use a free meadow, not the farm's address.
+args=r::Scenarios.skirmish('jl7',3,seed:1)
+sector=args[:board].number('i3')
+w=r::World.new(**args)
+w.instance_variable_get(:@economies).first.deposit(500,500)
+w.send(:create,0,:castle,args[:starts].first)
+workers=Array.new(8) { w.send(:lent_unit,0,:worker,sector).id }
+seat=r::Seat.new(w,0)
+field=r::Playfield.new(seat,announce:->(s){said<<s},objective:->{''},presentation:settings,
+  choose:->(*){nil},confirm:->(*){true})
+view=field.instance_variable_get(:@view)
+view.goto(sector)
+field.grid.jump_to(sector%seat.width,sector/seat.width)
+view.directory_select(workers)
+plots=seat.objects(sector).filter_map { |type,point| point if type==2 }
+assert_equal(2,plots.size)
+nw=plots.find { |point| r::Terrain.offset(point).all?(&:negative?) }
+assert(nw,'Missing north-west plot on I3')
+50.times { field.dispatch(:next_object); break if view.object==[sector,[:plot,nw]] }
+assert_equal([sector,[:plot,nw]],view.object)
+BuildingChoiceDriver.new([[0x46,'f'],[0x0d,nil]])
+field.send(:choose_building)
+sites=-> { w.instance_variable_get(:@sites)[sector].values.select { |u| u.on_meadow } }
+assert_equal([[:farm,nw]],sites.call.map { |u| [u.kind,u.plot] })
+100.times { w.step }
+assert_equal(nil,view.object,'Second order still targets the occupied meadow')
+assert_equal(nil,field.instance_variable_get(:@target),'Backspace retained the occupied meadow')
+field.dispatch(:repeat_order)
+assert_equal([:build,[:farm,nil]],field.instance_variable_get(:@chosen_order)&.first(2))
+field.dispatch(:escape_map)
+assert_equal([:tower,sector],view.actions.find { |op,arg| op==:build && arg.first==:tower }[1])
+driver=BuildingChoiceDriver.new([[0x0d,nil]])
+driver.on_open=->(list){list.index=list.options.index { |name| name.start_with?('Wieża magów') } || raise('Missing mage tower')}
+field.send(:choose_building)
+assert_equal([[:farm,nw],[:tower,(plots-[nw]).first]],sites.call.map { |u| [u.kind,u.plot] })
+300.times { w.step }
+assert(sites.call.none?(&:unfinished),'Workers failed to complete both buildings')
+assert_equal(0,seat.survey(sector)[:plots])
+assert(!view.actions.any? { |op,arg| op==:build && arg.first==:farm },'Offered a farm with no plots')
+puts 'Native building menu: choices, one-use plot on I3, Escape orientation and private flat/grouped preference passed.'

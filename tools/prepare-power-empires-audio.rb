@@ -11,6 +11,15 @@ require_relative '../lib/power_empires/cues'
 module PowerEmpiresAudioImport
   REVISION = 'f3bd98384fb991e17b55e2f40bf31bf9e1f14989'
   PRIVATE_ROOT = File.expand_path('../tmp/power-empires-audio', __dir__)
+  # For the soundpack at REVISION, join two phase-matched portions of
+  # the sustained high note at 48 kHz. Keep the attack and the original
+  # release, with a 48 ms crossfade and a short fade on the room tail.
+  ATTACK_ALERT_FILTER = [
+    'aresample=48000,asplit=2[head][release]',
+    '[head]atrim=end_sample=71184[a]',
+    '[release]atrim=start_sample=142617:end_sample=167817,asetpts=PTS-STARTPTS,afade=t=out:ss=10080:ns=15120:curve=hsin[b]',
+    '[a][b]acrossfade=ns=2304:c1=hsin:c2=hsin'
+  ].join(';').freeze
   module_function
 
   def sources(root)
@@ -47,7 +56,8 @@ module PowerEmpiresAudioImport
     bank = inventory.map do |id, (source, origin)|
       filename = "#{GameRoomPowerEmpires::Cues.name(id)}.opus"
       target = File.join(out, filename)
-      stream = GameRoomAudioEncoding.encode(source, target)
+      filter = id == 1078 ? ATTACK_ALERT_FILTER : nil
+      stream = GameRoomAudioEncoding.encode(source, target, audio_filter: filter)
       { id: id, from: origin, source_sha256: Digest::SHA256.file(source).hexdigest,
         file: filename, sha256: Digest::SHA256.file(target).hexdigest, channels: stream.fetch('channels') }
     end

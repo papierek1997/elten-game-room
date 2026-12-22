@@ -33,7 +33,7 @@ module GameRoomPowerEmpires
       @following=row[0]
       point=@seat.owned_point(row[0])
       return if @view.sector==row[2] && (!@detail || in_detail?(point))
-      @target=nil
+      @target=@view.object=nil
       locate_row(row)
       speak_location(automatic:true)
     end
@@ -153,7 +153,7 @@ module GameRoomPowerEmpires
     def land_at(dest)
       return @say.call(_('No matching sector.')) if dest.nil?
       stop_follow
-      @target=@detail=nil
+      @target=@view.object=@detail=nil
       update_detail
       @view.goto(dest)
       sync_grid
@@ -167,8 +167,13 @@ module GameRoomPowerEmpires
     def objects_here(useful:false)
       s=@view.sector
       v=@view.inspect_sector
-      return [] unless v[:visibility]==:visible
       items=[]
+      if v[:visibility]==:remembered
+        append_shores(items,s,v)
+        return [] if items.empty?
+        return rank_sector_objects(items,[],s,{},{})
+      end
+      return [] unless v[:visibility]==:visible
       objects=@seat.respond_to?(:objects) ? @seat.objects(s) : []
       own=@view.available.select { |r| r[2]==s }.to_h { |r| [r[0],r] }
       objects.each do |row|
@@ -285,6 +290,10 @@ module GameRoomPowerEmpires
         words[0]=words.first.delete_suffix('.') if words.size>1
         items << [[:exit,to],words.join(', ')]
       end
+      append_shores(items,sector,view)
+    end
+
+    def append_shores(items,sector,view)
       Array(view[:shores]).each do |to|
         p=edge_point(sector,to)
         items<<[[:shore,to],_('Shore: %{direction}, towards %{place}') % {
@@ -318,14 +327,16 @@ module GameRoomPowerEmpires
       Terrain.point((to%@seat.width-s%@seat.width)*48,(to/@seat.width-s/@seat.width)*48)
     end
     def browse_object(step,useful:false)
-      if @view.inspect_sector[:visibility]==:loading
+      survey=@view.inspect_sector
+      if survey[:visibility]==:loading
         @pending_object=[@view.sector,step,useful]
         return
       end
       list=objects_here(useful:useful)
       if list.empty?
         @target=@view.object=nil
-        return @say.call(_('No objects in sight here.'))
+        empty=survey[:visibility]==:visible && !survey[:partial] && !useful
+        return @say.call(empty ? _('There are no objects here.') : _('No objects in sight here.'))
       end
       idx=list.index { |id,_| @target==[@view.sector,id] }
       id,words=list[idx ? (idx+step)%list.size : (step.positive? ? 0 : -1)]

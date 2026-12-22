@@ -36,6 +36,7 @@ module GameRoomPowerEmpires
     end
 
     def reserve_boarding(ship,rider)
+      return false unless accessible_deck?(ship)
       return true if @boarding_ship&.[](rider.id)==ship.id
       return false unless MagicRules.accepts?(ship.kind,rider.kind)
       volume=MagicRules.passenger_volume(ship.kind,rider.kind)
@@ -76,6 +77,7 @@ module GameRoomPowerEmpires
     def embark_order(seat,list,target)
       ship=@owned[seat][target]
       return :transport unless ship && capacity_of(ship) && !ship.unfinished && !ship.aboard
+      return :surface_first unless accessible_deck?(ship)
       return :passengers unless list.all? { |u| World::TROOPS[u.kind]&.last==:land }
       return :shore unless list.all? { |u| mobile_transport?(ship) ? loading_ground?(ship,u.sector) : boarding_place(u,ship) }
       accepted=0
@@ -124,7 +126,7 @@ module GameRoomPowerEmpires
         return set_order(unit,nil) unless loading_ground?(ship,unit.sector)
         dx,dy=unit_crossing(unit.sector,ship.sector)
         return unless walk_to(unit,Terrain.point(dx*48,dy*48),metres(0.7))
-        return unless boarding_shore_distance(ship,unit.sector)<=metres(1)**2
+        return unless at_boarding_shore?(ship,unit.sector)
       else
         beach=boarding_place(unit,ship)
         return if !beach && World::TROOPS[ship.kind]&.last==:air

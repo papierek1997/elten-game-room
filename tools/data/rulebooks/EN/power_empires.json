@@ -64,10 +64,10 @@
           "en": "When you order gathering without selecting a particular deposit, the worker chooses one in the destination sector with the shortest available route to a suitable store. The choice accounts for positions within the sector and usable passages; equal distances are settled by object number. When that deposit runs out, the worker chooses another in the same way. An explicitly selected deposit remains binding."
         },
         {
-          "en": "Select one or more workers and choose a building and a free plot. They work on one site together. A shipyard needs a shore; an earthwork or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops."
+          "en": "Select one or more workers, go to the destination sector and choose a building. They work on one site together. A shipyard needs a shore; an earthwork or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops."
         },
         {
-          "en": "A building order reserves gold and wood. If the worker is travelling, the foundation appears only after they enter the destination sector. Without a specific meadow selected, they choose the nearest free one. For a group, the first worker to arrive chooses the site and the others help with that same building. A meadow selected with Tab remains the target. Before the foundation appears, cancelling every assigned worker’s task, losing all those workers or running out of space returns the reservation. An order waiting in a queue reserves its materials only when a worker starts carrying it out."
+          "en": "A building order reserves gold and wood. If the worker is travelling, the foundation appears only after they enter the destination sector. Without a specific meadow selected, they choose the nearest free one. For a group, the first worker to arrive chooses the site and the others help with that same building. You can select a meadow with Tab before issuing the order. The selection applies to that project only. For the next building, including a repeat with Alt+R, workers choose a free meadow automatically unless you select another one. Before the foundation appears, cancelling every assigned worker’s task, losing all those workers or running out of space returns the reservation. An order waiting in a queue reserves its materials only when a worker starts carrying it out."
         },
         {
           "en": "Automatic repair, Work here and Repair all give priority to buildings below 30% health. Workers divide between endangered buildings and try to restore them to at least 50%. A new emergency can interrupt a rescue that has already passed 30%. Once the danger has passed, workers finish their current repairs. New targets are chosen by remaining health percentage, then distance when health is equal. Local automation stays within its sector; an explicit order to repair one object remains binding. If a nearby automatic repair interrupts gathering, the worker returns to the previous deposit when the repair ends, provided that work is still possible. Turning off automatic repair also releases the worker to that task. A new manual order replaces the remembered task."
@@ -281,7 +281,25 @@
           "en": "Boats and air transports retain eight transport places. Passengers cannot fight without firing-position equipment. This provides two positions for archers, mages or necromancers. Infantry and siege engines fight after unloading. Positions fill automatically, but you can choose their occupants; replacing one takes three seconds and leaves the other working."
         },
         {
-          "en": "Workers, infantry and archers each occupy one place; riders, mages, priests and necromancers occupy two; a catapult occupies four. Gunships, destroyers, battleships and submarines have their own weapons but carry no troops. Destroying a transport boat or air transport kills the passengers still aboard."
+          "en": "Workers, infantry and archers each occupy one place; riders, mages, priests and necromancers occupy two; a catapult occupies four. Gunships, destroyers and battleships have their own weapons but carry no troops. Destroying a transport boat or air transport kills the passengers still aboard."
+        },
+        {
+          "en": "A destroyer detects submarines throughout its own sector and shares those contacts with your allies. A submarine in the next sector can remain hidden even within range of the destroyer's guns."
+        },
+        {
+          "en": "A destroyer can see high ground on the next shore. An idle destroyer moves to the edge of its own sector if it can fire at an enemy from there. You can also choose a target with Concentrate fire on. Its guns have a range of 6 m."
+        },
+        {
+          "en": "A newly built submarine dives automatically. Use A or Shift+A to choose Surface or Dive, then press Enter. Each change takes 2 seconds of game time. The submarine remains visible and can move and fight during the change."
+        },
+        {
+          "en": "A submarine uses 3 housing places in the count under C. To board, surface the submarine by the shore. Select the troops on the adjoining land sector and use A to choose Board there."
+        },
+        {
+          "en": "Surface fully before loading or unloading. A submarine has 12 places, enough for 3 catapults. Passengers cannot fire. You cannot dive during boarding. After loading or unloading, give the Dive order yourself."
+        },
+        {
+          "en": "If a fully surfaced submarine sinks within 1 m of a boarding point on the shore, each passenger has an independent 50% chance of survival. Survivors need free space on land. In all other cases, all passengers die."
         },
         {
           "en": "One order cycles Default crew, Archers only, Mixed crew, Magic only, then Default crew. Mixed seeks one archer and one magic user, filling a missing kind with the available one. A group receives the announced mode, based on its lowest-numbered transport. Find these orders with A or Shift+A and confirm with Enter."
@@ -342,7 +360,13 @@
           "en": "Shores appear at the boundary between low land and water, on both sides, with their direction and neighbouring sector. A default order on a shore sends land troops to the land side and ships to the water side without crossing it. Loading takes the nearest eligible troops first, skips those too large for the remaining space and breaks distance ties by unit number."
         },
         {
-          "en": "Select a transport, choose an order with A or Shift+A and press Enter. Disembark at the vehicle unloads at its current position. Disembark upon arrival A7 takes the passengers to the indicated sector. A boat sails to a reachable low shore and unloads on land."
+          "en": "Once you have explored both sectors, the shore remains available even when both are out of sight. Select troops or a ship, go to either sector, choose the shore with Tab or Shift+Tab and press Backspace."
+        },
+        {
+          "en": "Select a transport, choose an order with A or Shift+A and press Enter. Disembark at the vehicle lands troops in the current sector or on the nearest accessible shore. Disembark upon arrival A7 takes the passengers to the indicated sector. A boat or surfaced submarine must sail to within one metre of the boarding point at the shore."
+        },
+        {
+          "en": "The first group disembarks one game second after arrival. Another group follows every second. This also applies to air transports. Each transport can land up to four places of cargo at a time, such as four infantrymen or one catapult. Infantry go first. Archers at firing positions leave last and can cover the landing."
         },
         {
           "en": "Deliver and return A7 makes one delivery, then returns to the point where the vehicle began that order. Passengers who cannot fit ashore stay aboard and return; a notice explains that there is no room to disembark. The vehicle does not collect another group automatically. A new order replaces the delivery or return. Ordinary combat does not hold up the whole journey, although fire and panic can disrupt movement."
@@ -518,6 +542,30 @@
         },
         {
           "en": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Select that unit type across the map."
+        },
+        {
+          "en": "Alt+P: Cycle through vehicle types in this sector. If you select one vehicle with P, the first press selects all local vehicles of its type if available."
+        },
+        {
+          "en": "Alt+Shift+P: Cycle through vehicle types across the map. Switching scope keeps the current type if available. Further presses skip absent types."
+        },
+        {
+          "en": "F G K L ;: Repeat within 0.7 seconds to cycle from the full group through the types present and back. Hold Ctrl for the entire map. Holding the key does not advance the cycle."
+        },
+        {
+          "en": "F / Ctrl+F: Infantry."
+        },
+        {
+          "en": "G / Ctrl+G: Archers."
+        },
+        {
+          "en": "K / Ctrl+K: All dragons, then legendary, great, adult and young dragons."
+        },
+        {
+          "en": "L / Ctrl+L: Mages, priests and necromancers."
+        },
+        {
+          "en": "; / Ctrl+;: Vehicles. Alt+P and Alt+Shift+P have no time limit."
         },
         {
           "en": "A / Shift+A: Browse orders for the selection."

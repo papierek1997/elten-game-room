@@ -13,6 +13,7 @@ require_relative 'tower_assembly'
 require_relative 'dragon_growth'
 require_relative 'dragon_sight'
 require_relative 'air_sight'
+require_relative 'submarines'
 require_relative 'combat'
 require_relative 'siege'
 require_relative 'movement'
@@ -58,6 +59,7 @@ module GameRoomPowerEmpires
     include DragonGrowth
     include DragonSight
     include AirSight
+    include Submarines
     include Siege
     include Movement
     include Boarding
@@ -100,7 +102,10 @@ module GameRoomPowerEmpires
       # Keep the original kind and public number across landing, conversion
       # and takeoff. The effective medium belongs to this individual.
       attr_accessor :wings_folded, :dragon_stage, :hatched_at, :growth_waiting, :incoming_until
+      attr_accessor :depth_state
+      attr_writer :legacy_submarine_places
       def places
+        return @legacy_submarine_places if @legacy_submarine_places
         kind==:dragon ? DragonGrowth::STAGES.fetch(dragon_stage).places : Training::UNITS.fetch(kind)[2]
       end
       def medium
@@ -143,7 +148,7 @@ module GameRoomPowerEmpires
       @board=board
       @tree=board&.materials==3 ? TechTree.for_layer('quarry') : TechTree.for(board&.id)
       @maintenance={}
-      prepare_fleet
+      prepare_fleet(seed)
       prepare_weapons
       prepare_movement
       @forbidden=Array.new(@seats) { {} }
@@ -430,6 +435,9 @@ module GameRoomPowerEmpires
       return unless valid_seat?(seat)
       allowed=->(k) { @tree.allows?(seat,k,@standing,@known,@forbidden) }
       {known: @known[seat].keys, forbidden:@forbidden[seat].keys, researching: @labs[seat].to_h { |id,(tech,due)| [id,[tech,@economies[seat].status(id)&.[](:paused_remaining) || due-@tick]] },
+        # @labs contains progress for one project per building. Reservations
+        # include every paid project, even those waiting behind a recruit.
+        ordered_research:@researching[seat].keys,
         available:Development::TECH.keys.select { |k| allowed.call(k) && !@researching[seat].key?(k) },
         spells:Development::MAGIC.keys.select { |k| spell_available?(seat,k) },
         upgrades:%i[hall keep watchpost archer earthwork wall gate].to_h { |k| [k,@tree.list(k,'can_upgrade_to').select(&allowed)] }}
@@ -511,10 +519,17 @@ module GameRoomPowerEmpires
       return { visibility: :unknown } unless omniscient || @charting[seat] || @explored[team].key?(s)
       base = { terrain: @map.types[s], visibility: :remembered,wrap_exits:map.wrapped_exits(s).dup,
         wrap_only_exits:map.wrap_only_exits(s).dup }
-      base[:water_edges]=map.adjacent(s).select { |other| (omniscient || @charting[seat] || @explored[team].key?(other)) && map.height_at(other)==map.height_at(s) &&
-        (map.occupiable?(s,:water) || map.occupiable?(other,:water)) }
+      base[:water_edges]=map.adjacent(s).select do |other|
+        next unless omniscient || @charting[seat] || @explored[team].key?(other)
+        next unless map.occupiable?(s,:water) || map.occupiable?(other,:water)
+        # Inspect a cliff from the ship and back. This is a cursor edge only.
+        map.height_at(other)==map.height_at(s) || (!@legacy_coastal_rules &&
+          (@destroyer_sonar&.dig(team,s).to_i.positive? || @destroyer_sonar&.dig(team,other).to_i.positive?))
+      end
       base[:high]=true if map.height_at(s).positive?
       unless omniscient || visible?(seat,s)
+        coast=shores(seat,s)
+        base[:shores]=coast unless coast.empty?
         exits=@passage_memory[team][s]&.map(&:dup)
         fresh=[]
         exits&.each do |row|
@@ -637,7 +652,7 @@ module GameRoomPowerEmpires
       result=release_retasked_crew(action,units) { apply_order(seat,action,ids,target) }
       remember_confirmed_order(seat,action,target,ids) if result==:ok
       if result==:ok && action!=:waypoint
-        ids.each { |id| clear_order_queue(id); @imperative_orders.delete(id) } unless %i[train_once auto_gather auto_repair repeat_search mode_defensive mode_offensive].include?(action)
+        ids.each { |id| clear_order_queue(id); @imperative_orders.delete(id) } unless %i[train_once auto_gather auto_repair repeat_search mode_defensive mode_offensive surface submerge].include?(action)
       end
       result
     end
@@ -683,6 +698,7 @@ module GameRoomPowerEmpires
       when :search then return search_order(seat,list,target)
       when :repeat_search then return repeat_search_order(list,target)
       when :fold_wings,:spread_wings then return wing_order(list,action,target)
+      when :surface,:submerge then return submarine_order(list,action,target)
       when :train, :train_once, :stop_training, :cancel_training, :rally, :build, :upgrade, :research
         return issue_production_order(seat, action, list, target, e)
       when :waypoint, :position, :mode_defensive, :mode_offensive, :block, :hold, :focus_fire, :move, :scout, :advance, :patrol, :gather
@@ -724,6 +740,7 @@ module GameRoomPowerEmpires
       return if @outcome
       remember_sector_presence
       @tick += 1
+      advance_submarines unless @depth_changes.empty?
       @march_pace.clear unless @march_pace.empty?
       @finished_progress.clear unless @finished_progress.empty?
       advance_progress unless @progress_times.empty?
@@ -844,6 +861,7 @@ module GameRoomPowerEmpires
       @vision = @teams.uniq.to_h { |t| [t, Hash.new(0)] }
       @origins = @teams.uniq.to_h { |t| [t, Hash.new(0)] }
       @detection=@teams.uniq.to_h { |t| [t,Hash.new(0)] }
+      @destroyer_sonar={}
       @air_scouts=@teams.uniq.to_h { |t| [t,{}] }
       @air_footprints={}
       prepare_dragon_sight
@@ -1292,7 +1310,7 @@ module GameRoomPowerEmpires
     def valid_seat?(seat); seat.is_a?(Integer) && seat.between?(0, @seats - 1); end
 
     def activity(sector, cue, point=Terrain::CENTER,source:nil)
-      hidden=source.seat if source && @tree.property(source.kind,'is_invisible','0')=='1'
+      hidden=source.seat if source && concealed_unit?(source)
       # Merge a dense formation by patch of ground, not by whole map square.
       # Distant sources on opposite sides must retain their own positions.
       zone=point.div(101).div(20)*6+(point%101).div(20)
@@ -1346,12 +1364,19 @@ module GameRoomPowerEmpires
         nil
       when :under_attack then :building_alert
       when :attack,:siege_alert then :attack_alert
+      when :offensive then :offensive_signal
       when :lost then BUILDINGS.key?(value) ? :collapse : (value == :dragon ? :dragon_death : nil)
       when :spell then {recall: :teleport,storm: :meteors,blight: :cast,
         exorcism: :holy,vision: :holy,resurrection: :holy,conversion: :cast,summon_dragon: :dragon,raise_dead: :cast}[value]
       end
       if cue && !silent
-        if [:researched,:trained,:under_attack].include?(what)
+        if cue==:attack_alert || cue==:offensive_signal
+          # Combat signals belong to the commander, not every player
+          # with sight of the target. An overview keeps the usual alarm.
+          pair=[where,cue,point]
+          record_sound(seat,pair) if seat<@public_seats
+          observation_effect(nil,pair) if cue==:attack_alert
+        elsif [:researched,:trained,:under_attack].include?(what)
           record_sound(seat,[where,cue,point])
         else
           activity(where,cue,point)
@@ -1379,6 +1404,7 @@ module GameRoomPowerEmpires
       hp = TROOPS[kind]&.first || BUILDINGS.fetch(kind)[3]
       hp=site_health(hp,0,BUILDINGS.fetch(kind)[2]) if unfinished
       u = Entity.new(identity || (@identity += 1), seat, kind, s, hp, unfinished, nil, 0, nil, @tick, @tick)
+      u.legacy_submarine_places=1 if kind==:submarine && @legacy_coastal_rules
       max=@tree.property(kind,'mana_max',0).to_i
       u.mana,u.mana_tick=@tree.property(kind,'mana_start',max).to_i,@tick if max.positive?
       @healers[u.id]=u if !unfinished && @tree.property(kind,'heal_level',0).to_i.positive?
@@ -1462,6 +1488,8 @@ module GameRoomPowerEmpires
       origins = @origins[team]
       medium||=TROOPS[kind]&.last || :land
       height=kind==:holy_vision || medium==:air ? 2 : map.height_at(s)+@tree.property(kind,'bonus_height',0).to_i
+      # Lookouts can see elevated shores. This never changes firing height.
+      height=1 if kind==:destroyer && !@legacy_coastal_rules && height.zero?
       footprint=[s,height,medium==:water]
       above_ground=medium==:air && (!@legacy_air_sight || kind==:dragon)
       footprint<<:air if above_ground
@@ -1496,7 +1524,10 @@ module GameRoomPowerEmpires
     end
     def perceived?(seat,u)
       allied?(seat,u.seat) ||
-        point_in_sight?(@teams[seat],u.sector,u.plot,@tree.property(u.kind,'is_invisible','0')=='1' && u.kind)
+        point_in_sight?(@teams[seat],u.sector,u.plot,concealed_unit?(u) && u.kind)
+    end
+    def concealed_unit?(u)
+      u.depth_state.nil? && @tree.property(u.kind,'is_invisible','0')=='1'
     end
     def set_order(unit, order)
       end_siege(unit) if unit.order&.first==:siege && unit.order!=order
@@ -1554,7 +1585,8 @@ module GameRoomPowerEmpires
         when :rider then :hoof
         when :catapult then :siege_move
         when :boat,:destroyer,:battleship,:submarine then :sail
-        when :dragon,:air_transport,:gunship then :fly
+        when :air_transport then :transport_flight
+        when :dragon,:gunship then :fly
         else
           case @map.types[s]
           when :forest,:dense_forest then :walk_forest
@@ -1712,8 +1744,7 @@ module GameRoomPowerEmpires
 
 
 
-    # A lost post sets its garrison down; a lost transport takes its
-    # passengers with it.
+    # Post garrisons step out. Passengers still aboard after any rescue are lost.
     def release_passengers(u,killer)
       @passengers.delete(u.id)&.each_key do |id|
         rider=@entities[id]
@@ -1753,6 +1784,10 @@ module GameRoomPowerEmpires
       release_boarding(u)
       cancel_boarding(u)
       forget_fleet_unit(u)
+      if u.kind==:submarine
+        @depth_changes.delete(u.id)
+        rescue_submarine_passengers(u) if !cancelled && u.depth_state==:surfaced && @passengers.key?(u.id)
+      end
       forget_magic_unit(u)
       leave_formation(u)
       @remaining_path.delete(u.id)

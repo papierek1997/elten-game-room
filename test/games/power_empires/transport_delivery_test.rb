@@ -51,6 +51,8 @@ seat=r::Seat.new(w,0)
 assert_equal(:ok,seat.order(:deliver,[ship.id],3))
 4.times { w.step }
 assert_equal(:ok,seat.order(:unload_here,[ship.id]))
+assert_equal(:unload,ship.order.first)
+4.times { w.step }
 assert_equal(nil,ship.order,'Immediate unloading left an automatic return queued')
 assert(riders.none?(&:aboard),'Immediate unloading did not unload at the vehicle')
 assert_equal(:transport,seat.order(:deliver,[seat.roster.find { |v| v[1]==:hall }.first],3))

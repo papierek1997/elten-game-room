@@ -64,10 +64,10 @@
           "pl": "Gdy zlecisz zbieranie surowca bez wskazania konkretnego złoża, robotnik wybierze w docelowym sektorze to, z którego ma najkrótszą dostępną drogę do odpowiedniego magazynu. Uwzględnia położenie obiektów w sektorze i dostępne przejścia. Przy równych odległościach rozstrzyga numer obiektu. Po wyczerpaniu złoża wybierze kolejne na tej samej zasadzie. Ręczne wskazanie złoża pozostaje wiążące."
         },
         {
-          "pl": "Wybierz jednego lub kilku robotników, a następnie budynek i wolne miejsce pod budowę. Robotnicy pracują razem na jednym placu. Stocznia wymaga brzegu, a wał ziemny lub brama – przejścia. Gdy anulujesz budowę, odzyskasz wydane surowce. Gospodarstwo zapewnia osiem miejsc dla jednostek, a ratusz jedno. Ratusz leczy też pobliskie żywe jednostki."
+          "pl": "Wybierz jednego lub kilku robotników, przejdź do docelowego sektora i wybierz budynek. Robotnicy pracują razem na jednym placu. Stocznia wymaga brzegu, a wał ziemny lub brama – przejścia. Gdy anulujesz budowę, odzyskasz wydane surowce. Gospodarstwo zapewnia osiem miejsc dla jednostek, a ratusz jedno. Ratusz leczy też pobliskie żywe jednostki."
         },
         {
-          "pl": "Rozkaz budowy rezerwuje złoto i drewno. Jeśli robotnik jest w drodze, fundamenty powstaną dopiero po jego wejściu do docelowego sektora. Bez wskazania konkretnej łąki wybierze najbliższą wolną. Przy rozkazie dla grupy miejsce wybiera pierwszy przybyły robotnik, a pozostali pomagają przy tej samej budowie. Łąka wskazana Tabulatorem pozostaje wiążąca. Jeśli przed powstaniem fundamentów przerwiesz zadanie wszystkim przydzielonym robotnikom, stracisz ich lub zabraknie miejsca, rezerwacja wróci. Rozkaz oczekujący w kolejce rezerwuje materiały dopiero wtedy, gdy robotnik zaczyna go wykonywać."
+          "pl": "Rozkaz budowy rezerwuje złoto i drewno. Jeśli robotnik jest w drodze, fundamenty powstaną dopiero po jego wejściu do docelowego sektora. Bez wskazania konkretnej łąki wybierze najbliższą wolną. Przy rozkazie dla grupy miejsce wybiera pierwszy przybyły robotnik, a pozostali pomagają przy tej samej budowie. Łąkę możesz wskazać Tabem przed wydaniem rozkazu. Wybór obowiązuje tylko dla tej budowy. Przy kolejnej, także po Alt+R, robotnicy znów wybiorą miejsce automatycznie, chyba że wskażesz inną łąkę. Jeśli przed powstaniem fundamentów przerwiesz zadanie wszystkim przydzielonym robotnikom, stracisz ich lub zabraknie miejsca, rezerwacja wróci. Rozkaz oczekujący w kolejce rezerwuje materiały dopiero wtedy, gdy robotnik zaczyna go wykonywać."
         },
         {
           "pl": "Samodzielne naprawy, „Pracuj tutaj” oraz naprawa wszystkich budynków dają pierwszeństwo budowlom poniżej 30% zdrowia. Robotnicy rozdzielają się między zagrożone budynki i starają się podnieść ich zdrowie do co najmniej 50%. Nowa pilna naprawa może przerwać ratowanie budynku, który przekroczył już 30%. Gdy zagrożenie minie, kończą rozpoczęte naprawy. Przy wyborze kolejnego obiektu liczy się procent zdrowia, a przy takim samym stanie odległość. Samodzielna praca pozostaje w danym sektorze; rozkaz naprawy konkretnego obiektu nie ustępuje tej automatyce. Jeżeli samodzielna naprawa przerwie zbieranie surowców, po jej zakończeniu robotnik wraca do poprzedniego złoża, o ile nadal może przy nim pracować. Wyłączenie samodzielnych napraw również pozwala wrócić do tej pracy. Nowy ręczny rozkaz zastępuje zapamiętane zadanie."
@@ -281,7 +281,25 @@
           "pl": "Łódź i transportowiec powietrzny zachowują osiem miejsc transportowych. Pasażerowie nie walczą bez wyposażenia w stanowiska strzeleckie. Wyposażenie daje dwa stanowiska dla łuczników, magów lub nekromantów. Piechota i machiny walczą po wyładunku. Obsada jest automatyczna, ale możesz wskazać strzelców. Zmiana jednego trwa trzy sekundy; drugie stanowisko nadal działa."
         },
         {
-          "pl": "Jedno miejsce zajmują m.in. robotnik, piechur i łucznik. Jeździec, mag, kapłan i nekromanta zajmują po dwa, a katapulta cztery. Kanonierka, niszczyciel, pancernik i okręt podwodny mają własną broń, ale nie przewożą żołnierzy. Zniszczenie łodzi lub transportowca powietrznego zabija pozostających w nim pasażerów."
+          "pl": "Jedno miejsce zajmują m.in. robotnik, piechur i łucznik. Jeździec, mag, kapłan i nekromanta zajmują po dwa, a katapulta cztery. Kanonierka, niszczyciel i pancernik mają własną broń, ale nie przewożą żołnierzy. Zniszczenie łodzi lub transportowca powietrznego zabija pozostających w nim pasażerów."
+        },
+        {
+          "pl": "Niszczyciel wykrywa okręty podwodne w całym swoim sektorze. Widzą je też twoi sojusznicy. Okręt podwodny w sąsiednim sektorze może pozostać ukryty nawet w zasięgu dział niszczyciela."
+        },
+        {
+          "pl": "Niszczyciel widzi też wyższy brzeg na sąsiednim polu. Gdy nie ma rozkazu, sam podpływa do brzegu w swoim sektorze, jeśli stamtąd dosięgnie wroga. Możesz też wskazać cel rozkazem „Skup atak na”. Działa mają zasięg 6 m."
+        },
+        {
+          "pl": "Nowy okręt podwodny po wyjściu ze stoczni sam się zanurza. Pod A lub Shift+A wybierz „Wynurz się” albo „Zanurz się” i naciśnij Enter. Każda zmiana trwa 2 sekundy gry. W tym czasie okręt jest widoczny, może płynąć i walczyć."
+        },
+        {
+          "pl": "Okręt podwodny zajmuje 3 miejsca w limicie armii pod C. Aby załadować oddział, wynurz okręt przy brzegu, zaznacz jednostki na sąsiednim polu lądowym i na tym polu wybierz pod A „Wejdź na pokład”."
+        },
+        {
+          "pl": "Załadunek i desant wymagają pełnego wynurzenia. Okręt ma 12 miejsc, czyli pomieści na przykład 3 katapulty. Pasażerowie nie mogą strzelać. Podczas załadunku nie można się zanurzyć. Po załadunku lub desancie sam wydaj rozkaz zanurzenia."
+        },
+        {
+          "pl": "Jeśli w pełni wynurzony okręt zatonie do 1 m od punktu załadunku przy brzegu, każda przewożona jednostka ma osobno 50% szans na ocalenie. Ocaleni zajmują wolne miejsca na lądzie. W innych warunkach giną wszyscy pasażerowie."
         },
         {
           "pl": "Jeden rozkaz przełącza kolejno obsadę domyślną, tylko łuczników, mieszaną, tylko magiczną i znów domyślną. Mieszana dobiera łucznika oraz użytkownika magii; brakujący rodzaj zastępuje dostępnym. Grupa otrzymuje zapowiedziany tryb, wyznaczony od transportowca z najniższym numerem. Rozkazy przeglądasz A lub Shift+A i potwierdzasz Enterem."
@@ -342,7 +360,13 @@
           "pl": "Brzegi pojawiają się na granicy niskiego lądu i wody, po obu stronach, z kierunkiem i nazwą sąsiedniego pola. Rozkaz domyślny na brzegu kieruje wojska lądowe na stronę lądową, a statki na wodną, bez przekraczania granicy. Załadunek wybiera najbliższe pasujące jednostki, pomija niemieszczące się w pozostałych miejscach, a przy równej odległości wybiera niższy numer jednostki."
         },
         {
-          "pl": "Wybierz transport i rozkaz przez A lub Shift+A, a następnie naciśnij Enter. „Desant w miejscu pojazdu” wysadza wojska tam, gdzie pojazd jest teraz. „Desant po dotarciu A7” dostarcza je do wskazanego sektora. Statek podpływa do dostępnego niskiego brzegu; żołnierze wysiadają po stronie lądu."
+          "pl": "Po odkryciu obu pól brzeg pozostaje dostępny także wtedy, gdy już ich nie widzisz. Zaznacz oddział lub statek, przejdź do jednego z tych pól, wybierz brzeg Tabem lub Shift+Tabem i naciśnij Backspace."
+        },
+        {
+          "pl": "Wybierz transportowiec, znajdź rozkaz za pomocą A lub Shift+A i naciśnij Enter. „Desant w miejscu pojazdu” rozpoczyna wyładunek w bieżącym sektorze lub przy najbliższym dostępnym brzegu. „Desant po dotarciu A7” dostarcza wojska do wskazanego sektora. Łódź i wynurzony okręt podwodny muszą podpłynąć na odległość najwyżej metra od punktu załadunku przy brzegu."
+        },
+        {
+          "pl": "Pierwsza grupa wysiada po sekundzie gry od dotarcia na miejsce, a kolejne co sekundę. Dotyczy to także transportowca powietrznego. Z jednego pojazdu naraz wysiadają jednostki zajmujące łącznie do 4 miejsc, na przykład czterej piechurzy albo jedna katapulta. Piechota wychodzi pierwsza. Łucznicy na stanowiskach strzeleckich schodzą na końcu i mogą osłaniać desant."
         },
         {
           "pl": "„Dostarcz i wróć A7” wykonuje jedną dostawę i odsyła pojazd do miejsca, w którym zaczął wykonywać ten rozkaz. Gdy nie wszyscy mieszczą się na lądzie, pozostali wracają na pokładzie; usłyszysz „Brak miejsca na desant A7”. Pojazd nie zabiera sam kolejnego oddziału. Nowy rozkaz zastępuje dostawę lub powrót. Zwykła walka nie zatrzymuje dojazdu na całą potyczkę, lecz pożar i panika mogą utrudnić ruch."
@@ -518,6 +542,30 @@
         },
         {
           "pl": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Wybierz jednostki tego rodzaju na całej mapie."
+        },
+        {
+          "pl": "Alt+P: Wybieraj po kolei grupy pojazdów jednego typu w tym sektorze. Jeśli zaznaczysz jeden pojazd klawiszem P, pierwsze naciśnięcie wybierze jego typ, o ile jest dostępny."
+        },
+        {
+          "pl": "Alt+Shift+P: Wybieraj po kolei grupy pojazdów jednego typu na całej mapie. Przy zmianie zasięgu wyboru zachowasz typ, jeśli jest dostępny. Kolejne naciśnięcia pomijają nieobecne typy."
+        },
+        {
+          "pl": "F G K L ;: Powtórz ten sam klawisz w ciągu 0,7 sekundy, żeby po całej grupie wybrać kolejne obecne typy i wrócić do całości. Z Ctrl wybierasz na całej mapie. Przytrzymanie klawisza nie zmienia grupy."
+        },
+        {
+          "pl": "F / Ctrl+F: Piechota."
+        },
+        {
+          "pl": "G / Ctrl+G: Łucznicy."
+        },
+        {
+          "pl": "K / Ctrl+K: Wszystkie smoki, potem legendarne, wielkie, dorosłe i młode."
+        },
+        {
+          "pl": "L / Ctrl+L: Magowie, kapłani i nekromanci."
+        },
+        {
+          "pl": "; / Ctrl+;: Pojazdy. Alt+P i Alt+Shift+P działają bez limitu czasu."
         },
         {
           "pl": "A / Shift+A: Przeglądaj rozkazy dla zaznaczonych jednostek."

@@ -186,6 +186,28 @@ module GameRoomPowerEmpires
       end
     end
 
+    # Reuse the filtered, visible contacts. All idle destroyers in a sector
+    # share this scan, including a negative result. Do not follow onto land.
+    def approach_coast(ship,near,solutions)
+      key=[:coast,@teams[ship.seat],ship.sector]
+      unless solutions.key?(key)
+        best=nil
+        near.each do |sector,_,_,batch|
+          next unless coastal_sector?(ship,sector)
+          batch.first.each do |_,_,_,power,id,target|
+            break if best && power<best[0]
+            next if best && power==best[0] && id>=best[1]
+            point=coastal_point(ship,target)
+            best=[power,id,point] if point
+          end
+        end
+        solutions[key]=best
+      end
+      return unless (best=solutions[key])
+      px,py=best[2].divmod(101)
+      [px-ship.plot.div(101),py-ship.plot%101,false,best[1]]
+    end
+
     def approach_contact(u,point)
       dx,dy,back=point
       dx,dy=-dx,-dy if back
@@ -266,6 +288,9 @@ module GameRoomPowerEmpires
           next if near.empty?
           next if retreats?(u,weight)
           victim,point=firing_solution(u,platform,weapon,near,solutions,layer)
+          if !victim && !point && !u.order && u.kind==:destroyer && !@legacy_coastal_rules
+            point=approach_coast(u,near,solutions)
+          end
         end
         unless victim
           if point && !u.aboard && World::TROOPS.key?(u.kind) && (!u.order || search_fighting?(u) || %i[move position advance patrol focus_fire].include?(u.order[0]))
@@ -373,7 +398,10 @@ module GameRoomPowerEmpires
         # Use the last actual attack, including misses, not the last spoken
         # incident. A long continuous fight may have produced no new notice.
         first_attack=kind==:attack && (!previous || @tick-previous[0]>=SpeechPriority::FIRST_ATTACK_QUIET)
-        notice(seat,kind,sector,{1=>:melee,2=>:ranged,8=>:dragon}.fetch(combined,:mixed),first_attack:first_attack)
+        # A change in the weapons used updates the report but does not
+        # start a second charge. Incoming fire keeps its own alarm.
+        notice(seat,kind,sector,{1=>:melee,2=>:ranged,8=>:dragon}.fetch(combined,:mixed),
+          first_attack:first_attack,silent:kind==:offensive && !fresh)
       end
     end
   end

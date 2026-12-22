@@ -17,9 +17,16 @@ come from res/ui/actor and the cs, es and ru actor banks.
 There is no separate Polish recording of the production counts in this
 revision; it uses the original default actor. The locale prefixes in the
 Power Games asset IDs keep different recordings of one line distinct.
-The recordings taken from SoundRTS were encoded as Opus without trimming or
-level changes. The additional recordings below were prepared as each entry
-states.
+The SoundRTS recordings were encoded as Opus at their original levels.
+The attack alert (power_empires_1078.opus) retains its original opening.
+Its last trumpet note and reverb were shortened with a crossfade and fade-out
+to give a total duration of 1.96 seconds. The other SoundRTS recordings
+were not trimmed. The additional recordings below have their own edit notes.
+
+The outgoing attack signal (power_empires_6123.opus) is a separate four-note
+arrangement of the trumpet from mods/soundpack/ui/effects/1078.ogg.
+It uses pitched excerpts with crossfaded note releases and short room reverb.
+The mono arrangement was encoded as 48 kHz Opus, 144 kb/s VBR, 20 ms frames.
 
 The Power Games maintainer confirmed on 2026-11-24 that they have permission
 to distribute the SoundRTS recordings described above in Power Games. This

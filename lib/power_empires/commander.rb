@@ -121,7 +121,7 @@ module GameRoomPowerEmpires
       seats.sort.rotate(seed.to_i%seats.size).each_with_index.to_h { |seat,i| [seat,[i,seats.size]] }
     end
 
-    def initialize(seat, difficulty: :normal, seed: 0, scripted:false,strategy:scripted ? 1 : 13,slot:nil)
+    def initialize(seat, difficulty: :normal, seed: 0, scripted:false,strategy:scripted ? 1 : 14,slot:nil)
       @strategy=strategy
       # Scripted campaign opponents keep the pace their missions were tuned for.
       @budget=ORDER_BUDGET.fetch(difficulty) unless scripted
@@ -696,6 +696,7 @@ module GameRoomPowerEmpires
       return {} if advanced_opening?(tick)
       reserved={}
       carriers.each do |ship|
+        next if @strategy>=14 && ship[5]&.first==:unload
         id,_,at=ship
         cargo=units.select { |u| u[5]==[:aboard,id] }
         loading=units.select { |u| u[5]==[:embark,id] }
@@ -815,6 +816,7 @@ module GameRoomPowerEmpires
     def ferry(boats,units,army,home,island,tick,exhausted)
       reserved={}
       boats.each do |ship|
+        next if @strategy>=14 && ship[5]&.first==:unload
         id,_,at=ship
         @ports[id] ||= at
         water=@chart.travelled(:water,at)

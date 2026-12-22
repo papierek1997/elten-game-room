@@ -10,7 +10,8 @@ module GameRoomPowerEmpires
   class Match
     KINDS = [:contextual, :formation, :train, :train_once, :stop_training, :cancel_training, :rally, :build, :upgrade, :attach_tower, :cancel_attachment, :work, :gather,
       :move, :scout, :search, :repeat_search, :position, :tend, :hold, :fold_wings, :spread_wings, :focus_fire, :siege, :advance, :waypoint, :patrol, :resume_build, :stop, :research, :cast, :repair, :repair_all, :embark, :load, :load_all, :unload, :resign, :modified, :cancel_job, :block, :mode_defensive, :mode_offensive, :auto_gather, :auto_repair,
-      :pause_research,:resume_research,:pause_upgrade,:resume_upgrade,:refit,:cancel_refit,:deck_mode,:deck_assign,:deck_cast,:unload_here,:deliver,:shuttle].to_h { |a| [a.to_s.freeze, a] }.freeze
+      :pause_research,:resume_research,:pause_upgrade,:resume_upgrade,:refit,:cancel_refit,:deck_mode,:deck_assign,:deck_cast,:unload_here,:deliver,:shuttle,
+      :surface,:submerge].to_h { |a| [a.to_s.freeze, a] }.freeze
     UNIT_KEYS = Training::UNITS.keys.to_h { |a| [a.to_s.freeze, a] }.freeze
     BUILDING_KEYS = World::BUILDINGS.keys.to_h { |a| [a.to_s.freeze, a] }.freeze
     TECH_KEYS = Development::TECH.keys.to_h { |a| [a.to_s.freeze,a] }.freeze
@@ -199,6 +200,7 @@ module GameRoomPowerEmpires
       when 'technology'
         tech=world.technologies(seat)
         {'known'=>tech[:known],'forbidden'=>tech[:forbidden],'research'=>tech[:researching].map { |id,(kind,time)| [id,kind,time] },
+          'ordered_research'=>tech[:ordered_research],
           'available'=>tech[:available],'upgrades'=>tech[:upgrades],'spells'=>tech[:spells]}
       when 'alerts'
         # Important, owner-only messages on the reliable lane. The far end

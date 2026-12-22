@@ -89,7 +89,29 @@ module GameRoomPowerEmpires
 
   module MapKeys
     using GameRoomLocalization::Translations
+    GROUP_INTERVAL_MS=700
+    GROUP_LETTERS=[:f,:g,:k,:l,0xBA].freeze
+    def self.subgroup_key?(action,source)
+      GROUP_LETTERS.include?(Array(source).first) && action.to_s.start_with?('local_type','global_type')
+    end
     private
+    def selection_clock_ms
+      Process.clock_gettime(Process::CLOCK_MONOTONIC,:millisecond)
+    end
+    # Count real taps at input time, even while the remote roster is loading.
+    # The upper row's Ctrl shortcuts continue to select the entire family.
+    def dispatch_map_key(key,source)
+      if MapKeys.subgroup_key?(key,source)
+        now=selection_clock_ms
+        same=@group_key==key && @group_sector==@view.sector && now-@group_time<=GROUP_INTERVAL_MS
+        @group_taps=same ? @group_taps+1 : 0
+        @group_key,@group_sector,@group_time=key,@view.sector,now
+      else
+        @group_key=nil
+      end
+      dispatch(key)
+    end
+
     def bind_map_keys
       bind=->(source,action){ @grid.bind_action(action,key:source) }
       tips=[]
@@ -209,6 +231,9 @@ module GameRoomPowerEmpires
       tip.call('R T Y U I O P',_('Select one soldier by type; Shift goes back'))
       tip.call('F G H J K L ;',_('Select all local units of the corresponding type'))
       tip.call('Ctrl+R T Y U I O P / Ctrl+F G H J K L ;',_('Select that unit type across the map'))
+      tip.call('F G K L ;',_('Repeat within 0.7 seconds to select subgroups, also with Ctrl. Dragons go from oldest to youngest.'))
+      single.call([:p,:option],:local_vehicles,'Alt+P',_('Cycle through vehicle types in this sector'))
+      single.call([:p,:option,:shift],:global_vehicles,'Alt+Shift+P',_('Cycle through vehicle types across the map'))
     end
 
     def bind_event_channel_keys(single)

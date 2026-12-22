@@ -2,10 +2,13 @@
 module GameRoomPowerEmpires
   module FleetProjection
     EQUIPMENT=FleetRules::TECHNOLOGIES.keys.freeze
+    DEPTHS=%i[submerged surfacing surfaced diving].freeze
     module_function
     def encode(id,status)
       bits=status[:equipment].sum { |k| 1<<EQUIPMENT.index(k) }
-      [id,bits,FleetRules::MODES.index(status[:mode]),status[:slots],status[:refit],status[:risk]]
+      row=[id,bits,FleetRules::MODES.index(status[:mode]),status[:slots],status[:refit],status[:risk]]
+      row<<DEPTHS.index(status[:depth]) if status[:depth]
+      row
     end
   end
 
@@ -23,7 +26,7 @@ module GameRoomPowerEmpires
 
     def apply_fleet_rows(rows,ids)
       ids.each { |id| @fleet.delete(id) }
-      Array(rows).first(8).each do |id,bits,mode,slots,refit,risk|
+      Array(rows).first(8).each do |id,bits,mode,slots,refit,risk,depth|
         next unless ids.include?(id) && bits.is_a?(Integer) && bits.between?(0,127) && mode.is_a?(Integer) && mode.between?(0,3)
         next unless slots.is_a?(Array) && slots.size<=2 && slots.all? { |s| s.nil? ||
           s.is_a?(Array) && s.size==2 && s[0].is_a?(Integer) && s[0].between?(1,2**31-1) &&
@@ -34,6 +37,7 @@ module GameRoomPowerEmpires
         @fleet[id]={equipment:FleetProjection::EQUIPMENT.each_with_index.filter_map { |k,i| k if (bits&(1<<i))!=0 },
           mode:FleetRules::MODES[mode],slots:Array(slots).first(2),
           refit:refit.is_a?(Array) ? [enum(refit[0]),refit[1],refit[2]] : nil,risk:risk}
+        @fleet[id][:depth]=FleetProjection::DEPTHS[depth] if depth.is_a?(Integer) && depth.between?(0,3)
       end
     end
   end

@@ -32,6 +32,13 @@ module GameRoomPowerEmpires
     Research = Struct.new(:kind)
     RESEARCH=Development::TECH.keys.to_h { |k| [k,Research.new(k).freeze] }.freeze
     PRICES=Training::UNITS.merge(Development::TECH.to_h { |k,(_,g,w,t)| [RESEARCH.fetch(k),[g,w,0,t].freeze] }).freeze
+    LEGACY_SUBMARINE_PRICE=PRICES.fetch(:submarine).dup.tap { |price| price[2]=1 }.freeze
+    def legacy_submarine_price!
+      @legacy_submarine_price=true
+    end
+    def price_for(kind)
+      @legacy_submarine_price && kind==:submarine ? LEGACY_SUBMARINE_PRICE : PRICES.fetch(kind)
+    end
     FACILITIES=(Training::BUILDINGS.keys+Development::TECH.values.map(&:first)).uniq.freeze
     QUEUE_LIMIT=10
     attr_reader :gold, :wood, :stone, :capacity, :occupied, :reserved, :now
@@ -136,7 +143,7 @@ module GameRoomPowerEmpires
 
     def enqueue(id,f,type)
       return :queue_full if f.pending.size + (f.paid ? 1 : 0) + (@paused_research.key?(id) ? 1 : 0) >= QUEUE_LIMIT
-      gold,wood,food,_,stone=PRICES.fetch(type)
+      gold,wood,food,_,stone=price_for(type)
       return :housing if food.positive? && !f.paid && f.pending.empty? && @occupied+@reserved+food>@capacity
       return :resources unless spend(gold,wood,stone || 0)
       f.pending << type
@@ -275,7 +282,7 @@ module GameRoomPowerEmpires
       bucket.each_key do |id|
         f = @factories.fetch(id)
         kind = f.paid
-        food = PRICES.fetch(kind)[2]
+        food = price_for(kind)[2]
         @reserved -= food
         @occupied += food
         f.paid = f.due = nil
@@ -292,7 +299,7 @@ module GameRoomPowerEmpires
     def discard_paid(id, f, refund:)
       return unless f.paid
       @on_job&.call(id,@now,nil,f.paid,true)
-      gold, wood, food, _, stone = PRICES.fetch(f.paid)
+      gold, wood, food, _, stone = price_for(f.paid)
       bucket = @due.fetch(f.due)
       bucket.delete(id)
       @due.delete(f.due) if bucket.empty?
@@ -318,7 +325,7 @@ module GameRoomPowerEmpires
       prepaid=@paused_research.key?(id) ? f.pending.find { |job| !job.is_a?(Research) } : f.pending.first
       kind=prepaid || f.repeat
       return if kind.nil?
-      gold, wood, food, time, stone = PRICES.fetch(kind)
+      gold, wood, food, time, stone = price_for(kind)
       f.blocked = if !prepaid && @available && !@available.call(f.type,kind)
         :prerequisite
       elsif food.positive? && @occupied + @reserved + food > @capacity

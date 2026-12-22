@@ -73,6 +73,9 @@ module GameRoomPowerEmpires
     def nearby_workers_job(unit)
       return if abandoned?(unit)
       return if unit.aboard || @computer[unit.seat] || unit.seat>=@public_seats || @order_queues.key?(unit.id)
+      # The first wave is waiting for its shuttle, even if it has no
+      # gathering order yet. Do not send it off to a local deposit.
+      return if !@legacy_landings && @shuttle_of&.key?(unit.id)
       return unless !unit.order || unit.order.first==:gather && !@imperative_orders.key?(unit.id) ||
         !@legacy_worker_rules && @automatic_repairs[unit.id]&.[](1)==:nearby
       return if unit.auto_gather==false && unit.auto_repair==false
@@ -180,7 +183,8 @@ module GameRoomPowerEmpires
       return :invalid unless descriptor.is_a?(Array) && descriptor.size.between?(3,5) && descriptor.all? { |n| n.is_a?(Integer) }
       square,flags,tag,*args=descriptor
       return :invalid unless map.sector?(square) && flags.between?(0,3)
-      return :no_target unless tag==0 || tag==1 || visible?(seat,square)
+      # Shore orders validate both known squares below, even in fog.
+      return :no_target unless tag==0 || tag==1 || tag==6 || visible?(seat,square)
       case tag
       when 0 then return :invalid unless args.empty?
       when 1 then return :invalid unless args.one? && args[0].between?(0,10200)
@@ -239,7 +243,7 @@ module GameRoomPowerEmpires
           successes+=1
           if flags.zero?
             clear_order_queue(id)
-            if mobile_transport?(u) && %i[move position].include?(action)
+            if FleetRules::TRANSPORTS.include?(u.kind) && %i[move position].include?(action)
               set_priority(u,true)
               u.engaged_until=@tick
             else

@@ -138,7 +138,7 @@ msgstr "%{building} en el paso a %{place}"
 msgid "%{building}: %{count}"
 msgstr "%{building}: %{count}"
 
-#: lib/power_empires/playfield.rb:1340
+#: lib/power_empires/playfield.rb:1360
 msgid "%{building}: %{direction}, towards %{place}"
 msgstr "%{building}: %{direction}, hacia %{place}"
 
@@ -356,7 +356,7 @@ msgstr "%{copies} × %{set}"
 msgid "%{copies} × Double %{maximum}, %{count} tiles, up to %{players} players"
 msgstr "%{copies} × doble %{maximum}, %{count} fichas, hasta %{players} jugadores"
 
-#: lib/power_empires/playfield.rb:1167
+#: lib/power_empires/playfield.rb:1186
 msgid "%{count} adult dragon"
 msgid_plural "%{count} adult dragons"
 msgstr[0] "%{count} adulto"
@@ -458,7 +458,7 @@ msgid_plural "%{count} dragons"
 msgstr[0] "%{count} dragón"
 msgstr[1] "%{count} dragones"
 
-#: lib/power_empires/playfield.rb:1166
+#: lib/power_empires/playfield.rb:1185
 msgid "%{count} great dragon"
 msgid_plural "%{count} great dragons"
 msgstr[0] "%{count} grande"
@@ -488,7 +488,7 @@ msgid_plural "%{count} infantry soldiers"
 msgstr[0] "%{count} soldado de infantería"
 msgstr[1] "%{count} soldados de infantería"
 
-#: lib/power_empires/playfield.rb:1165
+#: lib/power_empires/playfield.rb:1184
 msgid "%{count} legendary dragon"
 msgid_plural "%{count} legendary dragons"
 msgstr[0] "%{count} legendario"
@@ -642,7 +642,7 @@ msgstr[1] "%{count} trabajadores"
 msgid "%{count} yakuman"
 msgstr "%{count} yakuman"
 
-#: lib/power_empires/playfield.rb:1168
+#: lib/power_empires/playfield.rb:1187
 msgid "%{count} young dragon"
 msgid_plural "%{count} young dragons"
 msgstr[0] "%{count} joven"
@@ -741,7 +741,7 @@ msgstr "%{field}: agua."
 msgid "%{field}: the selected day is not available in this month. Choose the day again."
 msgstr "%{field}: el día elegido no existe en este mes. Elige otro día."
 
-#: lib/power_empires/playfield.rb:1173
+#: lib/power_empires/playfield.rb:1192
 msgid "%{first} and %{last}"
 msgstr "%{first} y %{last}"
 
@@ -987,15 +987,15 @@ msgstr "%{move}; atraviesa una barrera"
 msgid "%{move}; safe field"
 msgstr "%{move}; casilla segura"
 
-#: lib/power_empires/playfield.rb:979
+#: lib/power_empires/playfield.rb:998
 msgid "%{name} is full."
 msgstr "%{name} está lleno."
 
-#: lib/power_empires/playfield.rb:1013
+#: lib/power_empires/playfield.rb:1032
 msgid "%{name} is ready at %{place}."
 msgstr "Construcción terminada en %{place}: %{name}."
 
-#: lib/power_empires/playfield.rb:992
+#: lib/power_empires/playfield.rb:1011
 msgid "%{name} lost at %{place}."
 msgstr "Pérdida en %{place}: %{name}."
 
@@ -1003,7 +1003,7 @@ msgstr "Pérdida en %{place}: %{name}."
 msgid "%{name}, idle"
 msgstr "%{name}, sin órdenes"
 
-#: lib/power_empires/playfield.rb:760
+#: lib/power_empires/playfield.rb:778
 msgid "%{name}. Upgrades started: %{started} of %{total}."
 msgstr "%{name}. Mejoras iniciadas: %{started} de %{total}."
 
@@ -1019,7 +1019,7 @@ msgstr ""
 msgid "%{name}: %{phase} has finished. Next: %{next_phase}."
 msgstr "%{name}: ha finalizado %{phase}. A continuación: %{next_phase}."
 
-#: lib/power_empires/editor_garrison.rb:93 lib/power_empires/playfield.rb:979
+#: lib/power_empires/editor_garrison.rb:93 lib/power_empires/playfield.rb:998
 msgid "%{name}: all posts are already occupied."
 msgstr "%{name}: todos los puestos están ocupados."
 
@@ -1104,7 +1104,7 @@ msgstr "%{number}: %{answer}"
 msgid "%{order}. Buildings: %{count}. Total"
 msgstr "%{order}. Edificios: %{count}. Total"
 
-#: lib/power_empires/playfield.rb:1289
+#: lib/power_empires/playfield.rb:1307
 msgid "%{order}. Buildings: %{count}. Total: %{cost}"
 msgstr "%{order}. Edificios: %{count}. Total: %{cost}"
 
@@ -1190,7 +1190,7 @@ msgstr "%{place} conquistado. Objetivos neutralizados: %{buildings} y %{units}."
 msgid "%{place} secured. Total neutralized: %{units}."
 msgstr "%{place} conquistado. Total de objetivos neutralizados: %{units}."
 
-#: lib/power_empires/playfield.rb:991
+#: lib/power_empires/playfield.rb:1010
 msgid "%{place} under repeated attack."
 msgstr "%{place} sufre ataques repetidos."
 
@@ -1212,7 +1212,7 @@ msgstr "%{place}. %{player}; puntos: %{points}; jugados: %{played}"
 msgid "%{place}. %{player}; tournament points: %{points}"
 msgstr "%{place}. %{player}; puntos del torneo: %{points}"
 
-#: lib/power_empires/playfield.rb:1011
+#: lib/power_empires/playfield.rb:1030
 msgid "%{place}. Completed: %{name}, %{count}."
 msgstr "%{place}. Completado: %{name}, %{count}."
 
@@ -1220,7 +1220,7 @@ msgstr "%{place}. Completado: %{name}, %{count}."
 msgid "%{place}. First to enter gains neutral army %{number}."
 msgstr "%{place}. Quien entre primero tomará el control del ejército neutral %{number}."
 
-#: lib/power_empires/playfield.rb:956
+#: lib/power_empires/playfield.rb:975
 msgid "%{place}. Neutral army %{number} joined you."
 msgstr "%{place}. El ejército neutral %{number} se ha unido a ti."
 
@@ -1486,7 +1486,7 @@ msgstr "%{player} no puede mover. Termina su turno."
 msgid "%{player} capitulated."
 msgstr "%{player} ha capitulado."
 
-#: lib/power_empires/client.rb:228 lib/power_empires/playfield.rb:972
+#: lib/power_empires/client.rb:228 lib/power_empires/playfield.rb:991
 msgid "%{player} capitulates."
 msgstr "%{player} capitula."
 
@@ -1710,7 +1710,7 @@ msgstr "%{player} ha rechazado tu invitación de pareja en %{name}."
 msgid "%{player} declines the double."
 msgstr "%{player} rechaza el doblaje."
 
-#: lib/power_empires/client.rb:228 lib/power_empires/playfield.rb:972
+#: lib/power_empires/client.rb:228 lib/power_empires/playfield.rb:991
 msgid "%{player} defeated."
 msgstr "%{player}: derrotado."
 
@@ -4057,7 +4057,7 @@ msgstr "%{side} gana el robber: premio de %{points} puntos."
 msgid "%{side}: %{games} games, %{below} below and %{above} above the line, %{total} in total"
 msgstr "%{side}: mangas ganadas %{games}, debajo de la raya %{below}, encima %{above}, total %{total}"
 
-#: lib/power_empires/field_navigation.rb:211 lib/power_empires/playfield.rb:543
+#: lib/power_empires/field_navigation.rb:216 lib/power_empires/playfield.rb:551
 msgid "%{side}: %{unit}, %{count}."
 msgstr "%{side}. %{unit}: %{count}."
 
@@ -4077,7 +4077,7 @@ msgstr "Barco de %{size} casillas colocado de %{bow} a %{stern}."
 msgid "%{speed} metres per second"
 msgstr "%{speed} metros por segundo"
 
-#: lib/power_empires/fleet_presentation.rb:89 lib/power_empires/fleet_presentation.rb:94
+#: lib/power_empires/fleet_presentation.rb:103 lib/power_empires/fleet_presentation.rb:108
 msgid "%{spell}: %{unit}"
 msgstr "%{spell}: %{unit}"
 
@@ -4194,11 +4194,11 @@ msgstr "%{turn} Quedan %{seconds} segundos."
 msgid "%{turn} %{stores}"
 msgstr "%{turn} %{stores}"
 
-#: lib/power_empires/playfield.rb:1187
+#: lib/power_empires/playfield.rb:1206
 msgid "%{unit} %{count}"
 msgstr "%{unit} %{count}"
 
-#: lib/power_empires/map_editor.rb:369 lib/power_empires/playfield.rb:1182 lib/power_empires/playfield.rb:1377 lib/power_empires/playfield.rb:803 lib/power_empires/playfield.rb:872 lib/power_empires/playfield.rb:978
+#: lib/power_empires/map_editor.rb:369 lib/power_empires/playfield.rb:1201 lib/power_empires/playfield.rb:1397 lib/power_empires/playfield.rb:821 lib/power_empires/playfield.rb:891 lib/power_empires/playfield.rb:997
 msgid "%{unit} %{number}"
 msgstr "%{unit} %{number}"
 
@@ -4214,7 +4214,7 @@ msgstr "%{unit} no puede empezar aquí."
 msgid "%{unit}: %{change} points this round, %{score} total."
 msgstr "%{unit}: %{change} puntos esta ronda, %{score} en total."
 
-#: lib/power_empires/playfield.rb:1121 lib/power_empires/playfield.rb:539 lib/power_empires/playfield.rb:921
+#: lib/power_empires/playfield.rb:1140 lib/power_empires/playfield.rb:547 lib/power_empires/playfield.rb:940
 msgid "%{unit}: %{count}"
 msgstr "%{unit}: %{count}"
 
@@ -6829,7 +6829,7 @@ msgstr ""
 msgid "A little puddle splashes under your feet."
 msgstr "Una pequeña charca salpica bajo tus patas."
 
-#: lib/power_empires/field_navigation.rb:89 lib/power_empires/playfield.rb:1399
+#: lib/power_empires/field_navigation.rb:89 lib/power_empires/playfield.rb:1421
 msgid "A mage or priest must remain in this sector during construction."
 msgstr "Durante la construcción debe permanecer un mago o un sacerdote en este sector."
 
@@ -6995,7 +6995,7 @@ msgstr ""
 msgid "A pung completed by the winning discard counts as exposed for fu. Other pungs held in your hand stay concealed. Adding a fourth tile to an exposed pung makes an exposed kong."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:973
+#: lib/power_empires/playfield.rb:992
 msgid "A queued order at %{place} could not be carried out."
 msgstr "No se pudo ejecutar una orden de la cola en %{place}."
 
@@ -7272,7 +7272,7 @@ msgstr ""
 msgid "A word must contain at least two letters."
 msgstr "Una palabra debe contener al menos dos letras."
 
-#: lib/power_empires/playfield.rb:1403
+#: lib/power_empires/playfield.rb:1425
 msgid "A worker is needed in this sector."
 msgstr "Hace falta un trabajador en este sector."
 
@@ -7416,7 +7416,7 @@ msgstr "Aceptaron: %{players}"
 msgid "Accepting invitation"
 msgstr "Aceptando la invitación"
 
-#: lib/power_empires/playfield.rb:963
+#: lib/power_empires/playfield.rb:982
 msgid "Accessible terrain searched."
 msgstr "Se ha explorado el terreno accesible."
 
@@ -7591,7 +7591,7 @@ msgstr "Añadir cartas de protección"
 msgid "Add safety cards is on by default: the standard deck contains 106 cards, including the four safeties. Turning it off removes those four cards, leaving 102 cards without permanent protection or dirty tricks. Optional counterflow cards are added separately. Existing games without this setting still include safeties."
 msgstr "Añadir cartas de protección está activado de forma predeterminada: el mazo estándar contiene 106 cartas, incluidas las cuatro protecciones. Al desactivarlo se eliminan esas cuatro cartas y quedan 102, sin protección permanente ni contraataques. Las cartas opcionales de sentido contrario se añaden por separado. Las partidas anteriores sin este ajuste siguen incluyendo protecciones."
 
-#: lib/power_empires/map_keys.rb:106
+#: lib/power_empires/map_keys.rb:128
 msgid "Add the chosen order to the queue"
 msgstr "Añadir la orden elegida a la cola"
 
@@ -7599,11 +7599,11 @@ msgstr "Añadir la orden elegida a la cola"
 msgid "Add the full laps completed by both ducks. In a three-lap race the first pair to complete six laps wins: four laps by one partner and two by the other count just as much as three each. Moving back across the start takes a lap off the total. A card can move your partner across the line and win the race immediately."
 msgstr "Se suman las vueltas completas de los dos patos. En una carrera a tres vueltas gana la primera pareja que complete seis en total: da igual si cada pato da tres o si uno da cuatro y el otro dos. Retroceder más allá de la salida resta una vuelta. Si una carta tuya hace que tu compañero cruce la meta, ganáis en ese momento."
 
-#: lib/power_empires/map_keys.rb:167 lib/power_empires/playfield.rb:515
+#: lib/power_empires/map_keys.rb:189 lib/power_empires/playfield.rb:523
 msgid "Add the selection to a group"
 msgstr "Añadir la selección a un grupo"
 
-#: lib/power_empires/map_keys.rb:127 lib/power_empires/playfield.rb:1333
+#: lib/power_empires/map_keys.rb:149 lib/power_empires/playfield.rb:1353
 msgid "Add this sector to the route"
 msgstr "Añadir este sector a la ruta"
 
@@ -7925,7 +7925,7 @@ msgstr "Partidas adicionales para decidir la clasificación de grupos"
 msgid "Additional qualification games, attempt %{number}"
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:129
+#: lib/power_empires/map_keys.rb:151
 msgid "Adjust battlefield sound volume"
 msgstr "Ajustar el volumen del campo de batalla"
 
@@ -7940,7 +7940,7 @@ msgstr "Puntos de juego"
 msgid "Adnan Menderes Hava alani"
 msgstr "Adnan Menderes Hava alani"
 
-#: lib/power_empires/playfield.rb:793
+#: lib/power_empires/playfield.rb:811
 msgid "Adult dragon"
 msgstr "Dragón adulto"
 
@@ -7972,7 +7972,7 @@ msgstr "Aerodrom Nikola Tesla - Beograd"
 msgid "Aeroportul Internaţional Henri Coandă"
 msgstr "Aeroportul Internaţional Henri Coandă"
 
-#: lib/power_empires/playfield.rb:1296
+#: lib/power_empires/playfield.rb:1314
 msgid "Affordable: %{count}. Cost: %{cost}"
 msgstr "Alcanza para %{count}. Coste: %{cost}"
 
@@ -8397,7 +8397,7 @@ msgctxt "categories"
 msgid "Alcohol brand"
 msgstr "Marca de bebida alcohólica"
 
-#: lib/power_empires/playfield.rb:947
+#: lib/power_empires/playfield.rb:966
 msgctxt "Power Empires event channel"
 msgid "Alerts"
 msgstr "Avisos"
@@ -8411,7 +8411,7 @@ msgstr "Avisos"
 msgid "All"
 msgstr "Todo"
 
-#: lib/power_empires/playfield.rb:944
+#: lib/power_empires/playfield.rb:963
 msgctxt "Power Empires event channel"
 msgid "All"
 msgstr "Todo"
@@ -8500,7 +8500,7 @@ msgstr ""
 msgid "All hands are set. Betting begins."
 msgstr "Todos han elegido su combinación. Empiezan las apuestas."
 
-#: lib/power_empires/playfield.rb:931
+#: lib/power_empires/playfield.rb:950
 msgid "All here: %{count}"
 msgstr "En este sector: %{count}"
 
@@ -8515,7 +8515,7 @@ msgstr "Todo apostado; %{amount}"
 msgid "All matches"
 msgstr "Todas las partidas"
 
-#: lib/power_empires/playfield.rb:932
+#: lib/power_empires/playfield.rb:951
 msgid "All on the map: %{count}"
 msgstr "Todas en el mapa: %{count}"
 
@@ -8577,7 +8577,7 @@ msgstr "Todos los patos que no estén congelados participan en un desafío al az
 msgid "All your matches in this phase are completed."
 msgstr ""
 
-#: lib/power_empires/client.rb:161 lib/power_empires/playfield.rb:969
+#: lib/power_empires/client.rb:161 lib/power_empires/playfield.rb:988
 msgid "All your units have been defeated. You lose this match. You can still explore the map and follow a surviving ally."
 msgstr "Todas tus unidades han sido derrotadas. Pierdes esta partida. Todavía puedes explorar el mapa y observar a un aliado que siga en la partida."
 
@@ -8596,7 +8596,7 @@ msgstr ""
 msgid "All-in puts in your remaining chips, subject to the betting limits. Other players still have to respond. If you cannot afford a full call, you may call with everything you have. An all-in smaller than a full raise does not normally let players who already acted raise again; several small increases must add up to a full raise before that right returns. If nobody can continue betting, the game completes the board where needed and compares the hands."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1103
+#: lib/power_empires/playfield.rb:1122
 msgid "Allies: %{units}"
 msgstr "Aliados: %{units}"
 
@@ -8964,7 +8964,7 @@ msgstr "Anuncios de letras colocadas y retiradas activados."
 msgid "Announcer volume"
 msgstr "Volumen del locutor"
 
-#: lib/power_empires/playfield.rb:1398
+#: lib/power_empires/playfield.rb:1420
 msgid "Another building is required first."
 msgstr "Primero construye el edificio necesario."
 
@@ -9399,7 +9399,7 @@ msgstr "Flechas: durante el cambio, elegir una carta."
 msgid "Arrows: during review, select a grade."
 msgstr "Flechas: durante la evaluación, selecciona una valoración."
 
-#: games/generated/rulebooks/power_empires.rb:47 lib/power_empires/map_keys.rb:169 lib/power_empires/spectator_field.rb:28
+#: games/generated/rulebooks/power_empires.rb:47 lib/power_empires/map_keys.rb:191 lib/power_empires/spectator_field.rb:28
 msgid "Arrows: explore one sector."
 msgstr "Flechas: ir al sector vecino."
 
@@ -9564,15 +9564,15 @@ msgstr "Atari Go: gana la primera captura"
 msgid "Ataturk Hava alani"
 msgstr "Ataturk Hava alani"
 
-#: lib/power_empires/playfield.rb:1345
+#: lib/power_empires/playfield.rb:1365
 msgid "Attach %{name}"
 msgstr "Anexar %{name}"
 
-#: lib/power_empires/playfield.rb:816
+#: lib/power_empires/playfield.rb:834
 msgid "Attaching tower: %{percent}%%. Workers: %{count}."
 msgstr "Anexando torre: %{percent}%%. Trabajadores: %{count}."
 
-#: lib/power_empires/playfield.rb:1039 lib/power_empires/playfield.rb:1042
+#: lib/power_empires/playfield.rb:1058 lib/power_empires/playfield.rb:1061
 msgid "Attack %{place}"
 msgstr "Ataque %{place}"
 
@@ -9588,7 +9588,7 @@ msgstr "Reyes de ataque"
 msgid "Attacking kings introduces a separate five-card attack. The king of spades starts it; the king of hearts can answer it and add five more. Thus spades followed by hearts makes the next player draw ten, unless they defend again. It does not reverse play. The other kings are ordinary cards, and a king attack is not combined with a two-or-three attack."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:902
+#: lib/power_empires/playfield.rb:921
 msgid "Attacking: %{name}"
 msgstr "Objetivo del ataque: %{name}"
 
@@ -10296,7 +10296,7 @@ msgstr ""
 msgid "Battle limit (20 to 300)"
 msgstr ""
 
-#: games/power_empires.rb:108 games/power_empires.rb:47 lib/power_empires/client.rb:135 lib/power_empires/client.rb:298 lib/power_empires/keyboard_commands.rb:130 lib/power_empires/keyboard_commands.rb:160 lib/power_empires/playfield.rb:175 lib/power_empires/playfield.rb:481 lib/power_empires/spectator_field.rb:38
+#: games/power_empires.rb:108 games/power_empires.rb:47 lib/power_empires/client.rb:135 lib/power_empires/client.rb:298 lib/power_empires/keyboard_commands.rb:130 lib/power_empires/keyboard_commands.rb:160 lib/power_empires/playfield.rb:179 lib/power_empires/playfield.rb:489 lib/power_empires/spectator_field.rb:38
 msgid "Battle map"
 msgstr "Mapa de la batalla"
 
@@ -10454,7 +10454,7 @@ msgstr "Principio"
 msgid "Begins lap %{lap}."
 msgstr "Empieza la vuelta %{lap}."
 
-#: lib/power_empires/playfield.rb:1311 lib/power_empires/worker_menu.rb:29
+#: lib/power_empires/playfield.rb:1329 lib/power_empires/worker_menu.rb:29
 msgid "Behavior"
 msgstr "Comportamiento"
 
@@ -10466,7 +10466,7 @@ msgstr ""
 msgid "Belote"
 msgstr "Belote"
 
-#: lib/power_empires/playfield.rb:899
+#: lib/power_empires/playfield.rb:918
 msgid "Besieging %{place}"
 msgstr "Asedio en %{place}"
 
@@ -10823,7 +10823,7 @@ msgstr ""
 msgid "Blinds: %{small} and %{big}."
 msgstr "Ciegas: %{small} y %{big}."
 
-#: lib/power_empires/playfield.rb:1327
+#: lib/power_empires/playfield.rb:1345
 msgid "Block the passage to %{place}"
 msgstr "Bloquear el paso a %{place}"
 
@@ -10831,11 +10831,11 @@ msgstr "Bloquear el paso a %{place}"
 msgid "Blocked by %{ball}."
 msgstr "Bloqueada por: %{ball}."
 
-#: lib/power_empires/playfield.rb:556
+#: lib/power_empires/playfield.rb:564
 msgid "Blocked: %{place}"
 msgstr "Bloqueado: %{place}"
 
-#: lib/power_empires/playfield.rb:893
+#: lib/power_empires/playfield.rb:912
 msgid "Blocking the passage"
 msgstr "Bloquea el paso"
 
@@ -10870,11 +10870,11 @@ msgstr "Tamaño del tablero"
 msgid "Board to use"
 msgstr "Tablero que se utilizará"
 
-#: lib/power_empires/playfield.rb:1367
+#: lib/power_empires/playfield.rb:1387
 msgid "Board: %{name}"
 msgstr "Embarcar en: %{name}"
 
-#: lib/power_empires/playfield.rb:847
+#: lib/power_empires/playfield.rb:866
 msgid "Boarding: %{name}"
 msgstr "Embarcando: %{name}"
 
@@ -11121,7 +11121,7 @@ msgstr "El bridge se juega con exactamente cuatro jugadores."
 msgid "Bridge started: %{seats}."
 msgstr "Empieza el bridge: %{seats}."
 
-#: lib/power_empires/field_navigation.rb:276 lib/power_empires/playfield.rb:557
+#: lib/power_empires/field_navigation.rb:281 lib/power_empires/playfield.rb:565
 msgid "Bridge to %{place}"
 msgstr "Puente a %{place}"
 
@@ -11152,11 +11152,11 @@ msgstr "Brno hlavní nádraží"
 msgid "Browse local test tournaments"
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:173
+#: lib/power_empires/map_keys.rb:195
 msgid "Browse objects in this sector"
 msgstr "Recorrer los objetos de este sector"
 
-#: lib/power_empires/map_keys.rb:102
+#: lib/power_empires/map_keys.rb:124
 msgid "Browse orders for the selection"
 msgstr "Recorrer las órdenes de la selección"
 
@@ -11180,11 +11180,11 @@ msgstr ""
 msgid "Browse the row with the arrow keys. Press 1, 2 or 3 to take that many balls immediately from the beginning of the row, regardless of which ball you were inspecting. You cannot take more than remain. You have one minute to choose; if time runs out, you take one ball automatically. Everyone hears which values you took and whose turn comes next."
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:104
+#: lib/power_empires/map_keys.rb:126
 msgid "Browse unavailable orders"
 msgstr "Recorrer las órdenes no disponibles"
 
-#: lib/power_empires/map_keys.rb:175
+#: lib/power_empires/map_keys.rb:197
 msgid "Browse useful targets"
 msgstr "Recorrer objetivos útiles para los trabajadores"
 
@@ -11254,7 +11254,7 @@ msgstr "Desarrolla el poblado y derrota a los orcos."
 msgid "Build words on a shared board and make use of bonus squares."
 msgstr "Forma palabras en un tablero compartido y aprovecha las casillas de bonificación."
 
-#: lib/power_empires/building_menu.rb:64 lib/power_empires/playfield.rb:1339
+#: lib/power_empires/building_menu.rb:64 lib/power_empires/playfield.rb:1359
 msgid "Build: %{name}"
 msgstr "Construir: %{name}"
 
@@ -11262,12 +11262,12 @@ msgstr "Construir: %{name}"
 msgid "Building"
 msgstr "Edificio"
 
-#: lib/power_empires/playfield.rb:1310
+#: lib/power_empires/playfield.rb:1328
 msgctxt "Power Empires orders"
 msgid "Building"
 msgstr "Construcción"
 
-#: lib/power_empires/playfield.rb:886
+#: lib/power_empires/playfield.rb:905
 msgctxt "Power Empires unit activity"
 msgid "Building"
 msgstr "Construye"
@@ -11617,7 +11617,7 @@ msgstr "No se ha podido guardar el progreso de la campaña."
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: lib/power_empires/playfield.rb:1323
+#: lib/power_empires/playfield.rb:1341
 msgid "Cancel construction"
 msgstr "Cancelar la construcción"
 
@@ -11633,7 +11633,7 @@ msgstr "Cancelar la invitación de pareja"
 msgid "Cancel retrofitting"
 msgstr "Cancelar modernización"
 
-#: lib/power_empires/map_keys.rb:132
+#: lib/power_empires/map_keys.rb:154
 msgid "Cancel the current order, view or target"
 msgstr "Cancelar la orden seleccionada, la vista o el objetivo"
 
@@ -11649,15 +11649,15 @@ msgstr "Cancela la jugada provisional antes de cambiar el orden del atril."
 msgid "Cancel the invitation to %{old} and invite %{new}?"
 msgstr "¿Cancelar la invitación a %{old} e invitar a %{new}?"
 
-#: lib/power_empires/playfield.rb:1353
+#: lib/power_empires/playfield.rb:1373
 msgid "Cancel the last recruit"
 msgstr "Cancelar el último reclutamiento"
 
-#: lib/power_empires/playfield.rb:587 lib/power_empires/playfield.rb:662
+#: lib/power_empires/playfield.rb:595 lib/power_empires/playfield.rb:670
 msgid "Cancel the last recruit?"
 msgstr "¿Cancelar el último reclutamiento?"
 
-#: lib/power_empires/playfield.rb:1325
+#: lib/power_empires/playfield.rb:1343
 msgid "Cancel the last research project"
 msgstr "Cancelar la última investigación"
 
@@ -11676,7 +11676,7 @@ msgstr "¿Cancelar el entrenamiento de esta unidad y recuperar los recursos?"
 msgid "Cancel the unjudged round"
 msgstr "Cancelar la ronda sin evaluar"
 
-#: lib/power_empires/playfield.rb:1324
+#: lib/power_empires/playfield.rb:1342
 msgid "Cancel the upgrade"
 msgstr "Cancelar la mejora"
 
@@ -12210,7 +12210,7 @@ msgstr "Cueva"
 msgid "Central station"
 msgstr "Estación Central"
 
-#: lib/power_empires/field_navigation.rb:299 lib/power_empires/map_vocabulary.rb:102
+#: lib/power_empires/field_navigation.rb:308 lib/power_empires/map_vocabulary.rb:102
 msgid "Centre"
 msgstr "Centro"
 
@@ -12613,7 +12613,7 @@ msgstr "Comprobando la mesa antes de empezar"
 msgid "Checking the table members"
 msgstr "Comprobando los participantes de la mesa"
 
-#: lib/power_empires/playfield.rb:1076
+#: lib/power_empires/playfield.rb:1095
 msgid "Checking this sector."
 msgstr "Consultando el sector."
 
@@ -13159,11 +13159,11 @@ msgstr "Elige un rival"
 msgid "Choose an opponent."
 msgstr "Elige un rival."
 
-#: lib/power_empires/map_keys.rb:114
+#: lib/power_empires/map_keys.rb:136
 msgid "Choose an order by letter"
 msgstr "Elegir una orden por letra"
 
-#: lib/power_empires/fortification_menu.rb:35 lib/power_empires/playfield.rb:647
+#: lib/power_empires/fortification_menu.rb:35 lib/power_empires/playfield.rb:655
 msgid "Choose an order with A first."
 msgstr "Primero elige una orden con A."
 
@@ -13407,7 +13407,7 @@ msgstr "Elija 52 cartas o 24 desde el nueve al as. La jerarquía normal no cambi
 msgid "Choose the full 52-card deck or 24 cards from nine through ace. Ordinary poker hand ranking stays unchanged; no special short-deck flush or ace-low straight rule is added. Draw poker with 24 cards supports at most four seats, while Texas hold’em still supports eight. Private hands, exchanges and bot estimates use the chosen deck. With the all-five exchange option, the 24-card draw game is limited to three seats so the first exchange always has enough cards without returning that player’s own discards."
 msgstr "Elija 52 cartas o 24 desde el nueve al as. La jerarquía normal no cambia; no se añaden reglas especiales de color ni escalera baja con as. Con 24 cartas el póquer con descarte admite cuatro plazas y Texas hold’em ocho. Manos privadas, cambios y bots usan la baraja elegida. Si se cambian las cinco cartas, el límite es de tres plazas para que el primer cambio tenga suficientes cartas sin recuperar sus descartes."
 
-#: lib/power_empires/map_keys.rb:140
+#: lib/power_empires/map_keys.rb:162
 msgid "Choose the map view"
 msgstr "Elegir la vista del mapa"
 
@@ -13704,7 +13704,7 @@ msgstr "Claro"
 msgid "Clear assignment"
 msgstr "Borrar asignación"
 
-#: lib/power_empires/editor_actions.rb:136 lib/power_empires/playfield.rb:506
+#: lib/power_empires/editor_actions.rb:136 lib/power_empires/playfield.rb:514
 msgid "Clear selection"
 msgstr "Deshacer la selección"
 
@@ -13841,7 +13841,7 @@ msgstr "Columnas"
 msgid "Columns (number of sectors across)"
 msgstr "Columnas (número de sectores en horizontal)"
 
-#: lib/power_empires/playfield.rb:946
+#: lib/power_empires/playfield.rb:965
 msgctxt "Power Empires event channel"
 msgid "Combat"
 msgstr "Combate"
@@ -14035,7 +14035,7 @@ msgstr "Conceder esta partida o frame"
 msgid "Concede this rack or frame?"
 msgstr "¿Conceder esta partida o frame?"
 
-#: lib/power_empires/playfield.rb:1332
+#: lib/power_empires/playfield.rb:1352
 msgid "Concentrate fire on: %{name}"
 msgstr "Concentrar el ataque en: %{name}"
 
@@ -14131,7 +14131,7 @@ msgstr "Conectando a la conversación de voz..."
 msgid "Consent to the selected local match"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:877
+#: lib/power_empires/playfield.rb:896
 msgid "Construction paused: no mage or priest in this sector."
 msgstr "Construcción pausada: no hay ningún mago ni sacerdote en este sector."
 
@@ -14147,7 +14147,7 @@ msgstr "Continuar"
 msgid "Continue editing"
 msgstr "Seguir editando"
 
-#: lib/power_empires/playfield.rb:391
+#: lib/power_empires/playfield.rb:399
 msgid "Continue playing"
 msgstr "Seguir jugando"
 
@@ -14211,11 +14211,11 @@ msgctxt "Sound RTS map"
 msgid "Conversion"
 msgstr "Conversión"
 
-#: lib/power_empires/playfield.rb:959
+#: lib/power_empires/playfield.rb:978
 msgid "Conversion attempt: %{unit} %{number}, %{place}."
 msgstr "Intento de conversión: %{unit} %{number}, %{place}."
 
-#: lib/power_empires/playfield.rb:961
+#: lib/power_empires/playfield.rb:980
 msgid "Conversion interrupted at %{place}."
 msgstr "Conversión interrumpida en %{place}."
 
@@ -14227,7 +14227,7 @@ msgstr "Edificios convertidos: %{count}."
 msgid "Converted units: %{units}."
 msgstr "Unidades convertidas: %{units}."
 
-#: lib/power_empires/playfield.rb:959
+#: lib/power_empires/playfield.rb:978
 msgid "Converting: %{unit} %{number}, %{place}."
 msgstr "Convirtiendo: %{unit} %{number}, %{place}."
 
@@ -14337,7 +14337,7 @@ msgid_plural "Cost: %{count} feathers."
 msgstr[0] "Coste: %{count} pluma."
 msgstr[1] "Coste: %{count} plumas."
 
-#: lib/power_empires/field_navigation.rb:78 lib/power_empires/map_keys.rb:121 lib/power_empires/playfield.rb:491
+#: lib/power_empires/field_navigation.rb:78 lib/power_empires/map_keys.rb:143 lib/power_empires/playfield.rb:499
 msgid "Costs and requirements"
 msgstr "Costes y requisitos"
 
@@ -15131,7 +15131,7 @@ msgstr "Ctrl+W: avisar al oponente que tiene la pelota; dispone de diez segundos
 msgid "Ctrl+X lets the table master change settings for the next game without creating another table. Ctrl+Q ends the current game after confirmation, keeping the room, participants, bots and chat, without declaring a winner."
 msgstr "Ctrl+X permite al anfitrión de la mesa cambiar los ajustes de la siguiente partida sin crear otra mesa. Ctrl+Q termina la partida actual tras pedir confirmación, conservando la sala, los participantes, los bots y el chat, sin declarar un ganador."
 
-#: lib/power_empires/map_keys.rb:168
+#: lib/power_empires/map_keys.rb:190
 msgid "Ctrl+arrows / Ctrl+Shift+arrows"
 msgstr "Ctrl+flechas / Ctrl+Shift+flechas"
 
@@ -15219,7 +15219,7 @@ msgstr "Manga en curso: Norte-Sur %{ns}, Este-Oeste %{ew}."
 msgid "Current identity: %{actor}"
 msgstr "Identidad actual: %{actor}"
 
-#: lib/power_empires/map_keys.rb:146 lib/power_empires/playfield.rb:520
+#: lib/power_empires/map_keys.rb:168 lib/power_empires/playfield.rb:528
 msgid "Current objective"
 msgstr "Objetivo actual"
 
@@ -15344,6 +15344,14 @@ msgstr "Cutthroat requiere exactamente tres jugadores."
 #: games/billiards.rb:87 lib/billiards/match_presentation.rb:117
 msgid "Cutthroat: three players"
 msgstr "Cutthroat: tres jugadores"
+
+#: lib/power_empires/map_keys.rb:236
+msgid "Cycle through vehicle types across the map"
+msgstr "Recorrer los grupos de vehículos del mismo tipo en todo el mapa"
+
+#: lib/power_empires/map_keys.rb:235
+msgid "Cycle through vehicle types in this sector"
+msgstr "Recorrer los grupos de vehículos del mismo tipo en este sector"
 
 #: games/mania_pisania.rb:75
 msgid "Czech"
@@ -15581,7 +15589,7 @@ msgstr "Los partidos pueden iniciarse cada día de %{start} a %{end} (%{zone}, d
 msgid "Daily start time"
 msgstr "Inicio del horario diario"
 
-#: lib/power_empires/field_navigation.rb:232
+#: lib/power_empires/field_navigation.rb:237
 msgid "Damaged"
 msgstr "Con daños"
 
@@ -15960,7 +15968,7 @@ msgstr ""
 msgid "Defending: %{player}."
 msgstr "Defiende: %{player}."
 
-#: lib/power_empires/playfield.rb:1318
+#: lib/power_empires/playfield.rb:1336
 msgid "Defensive stance"
 msgstr "Actitud defensiva"
 
@@ -16047,11 +16055,11 @@ msgstr ""
 msgid "Deleting tournament draft"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1358
+#: lib/power_empires/playfield.rb:1378
 msgid "Deliver and return %{place}"
 msgstr "Transportar y regresar de %{place}"
 
-#: lib/power_empires/playfield.rb:852
+#: lib/power_empires/playfield.rb:871
 msgid "Delivering to %{place}, then returning"
 msgstr "Llevando a %{place} y volviendo después"
 
@@ -16334,11 +16342,11 @@ msgstr "Es posible golpearla directamente."
 msgid "Dirty tricks"
 msgstr "Contraataques"
 
-#: lib/power_empires/playfield.rb:1319
+#: lib/power_empires/playfield.rb:1337
 msgid "Disable automatic gathering"
 msgstr "Desactivar la recolección automática"
 
-#: lib/power_empires/playfield.rb:1320
+#: lib/power_empires/playfield.rb:1338
 msgid "Disable automatic repair"
 msgstr "Desactivar las reparaciones automáticas"
 
@@ -16346,7 +16354,7 @@ msgstr "Desactivar las reparaciones automáticas"
 msgid "Disable my availability for automatic matches"
 msgstr "Desactivar mi disponibilidad para encuentros automáticos"
 
-#: lib/power_empires/playfield.rb:1313
+#: lib/power_empires/playfield.rb:1331
 msgid "Disable repeated searches"
 msgstr "Desactivar búsquedas repetidas"
 
@@ -16427,7 +16435,7 @@ msgctxt "categories"
 msgid "Disease"
 msgstr "Enfermedad"
 
-#: lib/power_empires/playfield.rb:1355
+#: lib/power_empires/playfield.rb:1375
 msgid "Disembark at the vehicle"
 msgstr "Desembarcar donde está el vehículo"
 
@@ -16435,15 +16443,15 @@ msgstr "Desembarcar donde está el vehículo"
 msgid "Disembark here"
 msgstr "Desembarcar aquí"
 
-#: lib/power_empires/playfield.rb:1357
+#: lib/power_empires/playfield.rb:1377
 msgid "Disembark upon arrival %{place}"
 msgstr "Desembarcar al llegar a %{place}"
 
-#: lib/power_empires/playfield.rb:1356
+#: lib/power_empires/playfield.rb:1376
 msgid "Dismiss all guards"
 msgstr "Relevar a todas las guardias"
 
-#: lib/power_empires/playfield.rb:1357
+#: lib/power_empires/playfield.rb:1377
 msgid "Dismiss the guard"
 msgstr "Retirar la guardia"
 
@@ -16470,6 +16478,16 @@ msgstr "Distancia %{distance} cm; dirección %{direction}."
 #: games/generated/rulebooks/mille_bornes.rb:22
 msgid "Distance cards score their mileage immediately. Each safety scores 100 points; a dirty trick adds 300. Reaching exactly 1000 miles earns a 300-point victory bonus. Reaching the finish with an empty draw pile adds another 300 points."
 msgstr "Las cartas de distancia otorgan inmediatamente tantos puntos como millas indican. Cada protección otorga 100 puntos y un contraataque añade 300. Alcanzar exactamente 1000 millas concede una bonificación de 300 puntos por la victoria. Llegar a la meta con el mazo de robo vacío añade otros 300 puntos."
+
+#: lib/power_empires/playfield.rb:1349
+msgctxt "Power Empires submarine order"
+msgid "Dive"
+msgstr "Sumergirse"
+
+#: lib/power_empires/fleet_presentation.rb:72
+msgctxt "Power Empires submarine"
+msgid "Diving"
+msgstr "En inmersión"
 
 #: games/duck_racing_support/presentation.rb:18
 msgid "Diving board"
@@ -16740,7 +16758,7 @@ msgctxt "Sound RTS map"
 msgid "Dragon"
 msgstr "Dragón"
 
-#: lib/power_empires/playfield.rb:1036
+#: lib/power_empires/playfield.rb:1055
 msgid "Dragon attack at %{place}"
 msgstr "Ataque de dragones en %{place}"
 
@@ -16766,7 +16784,7 @@ msgstr "Pung o kong de dragones: %{tile}"
 msgid "Dragons and catapults"
 msgstr "Dragones y catapultas"
 
-#: lib/power_empires/playfield.rb:1000
+#: lib/power_empires/playfield.rb:1019
 msgid "Dragons have grown at %{place}. %{stage}: %{count}."
 msgstr "Los dragones han crecido en %{place}. %{stage}: %{count}."
 
@@ -17403,7 +17421,7 @@ msgstr ""
 msgid "Earthwork"
 msgstr "Terraplén"
 
-#: games/bridge/presentation.rb:241 lib/power_empires/field_navigation.rb:298 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:102
+#: games/bridge/presentation.rb:241 lib/power_empires/field_navigation.rb:307 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:102
 msgid "East"
 msgstr "Este"
 
@@ -17472,7 +17490,7 @@ msgstr "Ecolocalización: ruido."
 msgid "Echolocation: tones."
 msgstr "Ecolocalización: tonos."
 
-#: lib/power_empires/playfield.rb:945
+#: lib/power_empires/playfield.rb:964
 msgctxt "Power Empires event channel"
 msgid "Economy"
 msgstr "Economía"
@@ -17482,7 +17500,7 @@ msgctxt "Sound RTS event channel"
 msgid "Economy"
 msgstr "Economía"
 
-#: lib/power_empires/playfield.rb:965
+#: lib/power_empires/playfield.rb:984
 msgid "Economy collapsed. Only your army remains at your disposal."
 msgstr "La economía se ha derrumbado. Solo dispones de tu ejército."
 
@@ -17554,7 +17572,7 @@ msgstr ""
 msgid "Ejectable seat"
 msgstr "Asiento eyectable"
 
-#: lib/power_empires/map_keys.rb:133 lib/power_empires/spectator_field.rb:32
+#: lib/power_empires/map_keys.rb:155 lib/power_empires/spectator_field.rb:32
 msgid "Elapsed battle time"
 msgstr "Consultar el tiempo de batalla"
 
@@ -17600,7 +17618,7 @@ msgstr ""
 msgid "Empty"
 msgstr "Vacío"
 
-#: lib/power_empires/playfield.rb:448
+#: lib/power_empires/playfield.rb:456
 msgid "Empty group."
 msgstr "El grupo está vacío."
 
@@ -17623,18 +17641,18 @@ msgstr ""
 msgid "Enable additional player counts to play with three, five or six players."
 msgstr "Activa el número ampliado de jugadores para jugar con tres, cinco o seis personas."
 
-#: lib/power_empires/playfield.rb:1319
+#: lib/power_empires/playfield.rb:1337
 msgid "Enable automatic gathering"
 msgstr "Activar la recolección automática"
 
-#: lib/power_empires/playfield.rb:1320
+#: lib/power_empires/playfield.rb:1338
 msgid "Enable automatic repair"
 msgstr "Activar las reparaciones automáticas"
 
 msgid "Enable availability when you want to play. Each player must accept the proposed match. Results are recorded automatically."
 msgstr "Activa tu disponibilidad cuando quieras jugar. Cada participante debe aceptar el encuentro propuesto. Los resultados se registran automáticamente."
 
-#: lib/power_empires/playfield.rb:1313
+#: lib/power_empires/playfield.rb:1331
 msgid "Enable repeated searches"
 msgstr "Activar búsquedas repetidas"
 
@@ -17661,7 +17679,7 @@ msgstr ""
 msgid "End"
 msgstr "Final"
 
-#: lib/power_empires/playfield.rb:391 lib/power_empires/playfield.rb:523
+#: lib/power_empires/playfield.rb:399 lib/power_empires/playfield.rb:531
 msgid "End battle"
 msgstr "Finalizar la batalla"
 
@@ -17786,11 +17804,11 @@ msgstr "Terminando la partida"
 msgid "Ending the game"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1102
+#: lib/power_empires/playfield.rb:1121
 msgid "Enemies: %{units}"
 msgstr "Enemigos: %{units}"
 
-#: lib/power_empires/field_navigation.rb:165 lib/power_empires/field_navigation.rb:211 lib/power_empires/playfield.rb:544
+#: lib/power_empires/field_navigation.rb:165 lib/power_empires/field_navigation.rb:216 lib/power_empires/playfield.rb:552
 msgid "Enemy"
 msgstr "Enemigo"
 
@@ -17798,7 +17816,7 @@ msgstr "Enemigo"
 msgid "Enemy fleet: %{left} of %{total} squares left."
 msgstr "Flota enemiga: quedan %{left} de %{total} casillas."
 
-#: lib/power_empires/playfield.rb:962
+#: lib/power_empires/playfield.rb:981
 msgid "Enemy spotted at %{place}."
 msgstr "Enemigo detectado en %{place}."
 
@@ -18393,7 +18411,7 @@ msgstr ""
 msgid "Equal rounds and tied scores"
 msgstr ""
 
-#: lib/power_empires/fleet_presentation.rb:73
+#: lib/power_empires/fleet_presentation.rb:87
 msgid "Equipment: %{names}"
 msgstr "Equipamiento: %{names}"
 
@@ -18534,7 +18552,7 @@ msgstr "Par"
 msgid "Even and odd"
 msgstr "Pares e impares"
 
-#: lib/power_empires/playfield.rb:593
+#: lib/power_empires/playfield.rb:601
 msgid "Event channels"
 msgstr "Canales de sucesos"
 
@@ -18707,7 +18725,7 @@ msgstr ""
 msgid "Exact number"
 msgstr "Cantidad exacta"
 
-#: lib/power_empires/map_keys.rb:144
+#: lib/power_empires/map_keys.rb:166
 msgid "Examine the indicated object or sector"
 msgstr "Examinar el objeto señalado o el sector"
 
@@ -18806,11 +18824,11 @@ msgstr "Exploración. Espacio marca grupos. Tab pasa a la lista de unidades."
 msgid "Explore"
 msgstr "Explorar"
 
-#: lib/power_empires/map_keys.rb:168
+#: lib/power_empires/map_keys.rb:190
 msgid "Explore across blocked passages without moving units"
 msgstr "Mover el cursor a través de obstáculos sin desplazar tropas"
 
-#: lib/power_empires/map_keys.rb:145 lib/power_empires/playfield.rb:489
+#: lib/power_empires/map_keys.rb:167 lib/power_empires/playfield.rb:497
 msgid "Explore inside the sector"
 msgstr "Explorar el sector de cerca"
 
@@ -19218,11 +19236,11 @@ msgstr "Triángulo de quince bolas, sin reglas de competición"
 msgid "Fifth set."
 msgstr "Quinto set."
 
-#: lib/power_empires/playfield.rb:1334
+#: lib/power_empires/playfield.rb:1354
 msgid "Fight on the way here"
 msgstr "Avanzar hasta aquí atacando por el camino"
 
-#: lib/power_empires/playfield.rb:988
+#: lib/power_empires/playfield.rb:1007
 msgid "Fighting at %{place}. Neutralized: %{units}."
 msgstr "Continúan los combates en %{place}. Objetivos neutralizados: %{units}."
 
@@ -19279,11 +19297,11 @@ msgstr "Puntuaciones finales tras restar el valor de las fichas sin usar: %{scor
 msgid "Find a free tile and press Enter to mark it. Then find another free matching tile and press Enter to remove both. The first selection alone removes nothing. A mismatched second tile leaves the first selected. Press Enter again on the first tile, or Escape, to cancel the selection. The game does not list matching pairs for you."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:486
+#: lib/power_empires/playfield.rb:494
 msgid "Find a sector"
 msgstr "Buscar un sector"
 
-#: lib/power_empires/map_keys.rb:120 lib/power_empires/playfield.rb:492 lib/power_empires/playfield.rb:922
+#: lib/power_empires/map_keys.rb:142 lib/power_empires/playfield.rb:500 lib/power_empires/playfield.rb:941
 msgid "Find a unit or building"
 msgstr "Buscar una unidad o un edificio"
 
@@ -19851,11 +19869,11 @@ msgstr ""
 msgid "Fold"
 msgstr "Retirarse"
 
-#: lib/power_empires/playfield.rb:1328
+#: lib/power_empires/playfield.rb:1346
 msgid "Fold wings"
 msgstr "Plegar las alas"
 
-#: lib/power_empires/playfield.rb:889
+#: lib/power_empires/playfield.rb:908
 msgid "Folding wings"
 msgstr "Plegando las alas"
 
@@ -19879,7 +19897,7 @@ msgstr ""
 msgid "Follow the called balls and complete your ticket in 30-, 75-, 80- or 90-ball bingo."
 msgstr "Sigue las bolas y completa tu cartón en bingo de 30, 75, 80 o 90 bolas."
 
-#: lib/power_empires/map_keys.rb:130 lib/power_empires/playfield.rb:504
+#: lib/power_empires/map_keys.rb:152 lib/power_empires/playfield.rb:512
 msgid "Follow the selected unit"
 msgstr "Seguir a la unidad seleccionada"
 
@@ -20263,7 +20281,7 @@ msgstr ""
 msgid "Free ball available."
 msgstr "Bola libre disponible."
 
-#: lib/power_empires/field_navigation.rb:198 lib/power_empires/playfield.rb:550
+#: lib/power_empires/field_navigation.rb:203 lib/power_empires/playfield.rb:558
 msgid "Free building plots: %{count}."
 msgstr "Parcelas libres: %{count}."
 
@@ -20311,7 +20329,7 @@ msgstr "Ahora pueden jugar al tarot francés entre tres y seis personas. Entre l
 msgid "French: single zero and la partage"
 msgstr "Francesa: un cero y la partage"
 
-#: lib/power_empires/field_navigation.rb:165 lib/power_empires/field_navigation.rb:211 lib/power_empires/playfield.rb:544
+#: lib/power_empires/field_navigation.rb:165 lib/power_empires/field_navigation.rb:216 lib/power_empires/playfield.rb:552
 msgid "Friendly"
 msgstr "Aliados"
 
@@ -20728,7 +20746,7 @@ msgstr "Estación de Constanța"
 msgid "Gara de Nord"
 msgstr "Gara de Nord"
 
-#: lib/power_empires/playfield.rb:1367
+#: lib/power_empires/playfield.rb:1387
 msgid "Garrison %{name}"
 msgstr "Guarnecer %{name}"
 
@@ -20746,15 +20764,15 @@ msgctxt "Sound RTS map"
 msgid "Gate"
 msgstr "Puerta"
 
-#: lib/power_empires/playfield.rb:1337 lib/power_empires/playfield.rb:1351
+#: lib/power_empires/playfield.rb:1357 lib/power_empires/playfield.rb:1371
 msgid "Gather timber"
 msgstr "Recoger madera"
 
-#: lib/power_empires/playfield.rb:885
+#: lib/power_empires/playfield.rb:904
 msgid "Gathering resources"
 msgstr "Recoge recursos"
 
-#: lib/power_empires/playfield.rb:885
+#: lib/power_empires/playfield.rb:904
 msgid "Gathering timber"
 msgstr "Recoge madera"
 
@@ -20797,7 +20815,7 @@ msgstr ""
 msgid "Getting to know the pieces"
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:108
+#: lib/power_empires/map_keys.rb:130
 msgid "Give a priority order now or add it to the queue"
 msgstr "Dar una orden con prioridad o añadirla a la cola"
 
@@ -20808,7 +20826,7 @@ msgstr ""
 msgid "Give everyone the same chance before deciding the winner"
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:112
+#: lib/power_empires/map_keys.rb:134
 msgid "Give or queue the default order with priority"
 msgstr "Dar la orden predeterminada con prioridad o añadirla a la cola"
 
@@ -20816,7 +20834,7 @@ msgstr "Dar la orden predeterminada con prioridad o añadirla a la cola"
 msgid "Give the chosen order or open the order list"
 msgstr "Dar la orden elegida o abrir la lista de órdenes"
 
-#: lib/power_empires/map_keys.rb:105
+#: lib/power_empires/map_keys.rb:127
 msgid "Give the chosen order or take control of the indicated unit"
 msgstr "Dar la orden elegida o tomar el mando de la unidad señalada"
 
@@ -20869,11 +20887,11 @@ msgstr ""
 msgid "Going around the board"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:906
+#: lib/power_empires/playfield.rb:925
 msgid "Going to cast: %{spell}, %{place}."
 msgstr "Se dirige a lanzar: %{spell}, %{place}."
 
-#: lib/power_empires/editor_actions.rb:318 lib/power_empires/map_editor.rb:278 lib/power_empires/map_keys.rb:122 lib/power_empires/playfield.rb:1105 lib/power_empires/spectator_field.rb:70
+#: lib/power_empires/editor_actions.rb:318 lib/power_empires/map_editor.rb:278 lib/power_empires/map_keys.rb:144 lib/power_empires/playfield.rb:1124 lib/power_empires/spectator_field.rb:70
 msgid "Gold"
 msgstr "Oro"
 
@@ -20885,7 +20903,7 @@ msgstr "Oro %{count}"
 msgid "Gold %{value}"
 msgstr "Oro %{value}"
 
-#: lib/power_empires/field_navigation.rb:186 lib/power_empires/field_navigation.rb:194 lib/power_empires/playfield.rb:547 lib/power_empires/spectator_field.rb:86
+#: lib/power_empires/field_navigation.rb:191 lib/power_empires/field_navigation.rb:199 lib/power_empires/playfield.rb:555 lib/power_empires/spectator_field.rb:86
 msgid "Gold deposit: %{count}."
 msgstr "Oro en el yacimiento: %{count}."
 
@@ -20893,7 +20911,7 @@ msgstr "Oro en el yacimiento: %{count}."
 msgid "Gold rush"
 msgstr "La fiebre del oro"
 
-#: lib/power_empires/playfield.rb:459
+#: lib/power_empires/playfield.rb:467
 msgid "Gold: %{count}."
 msgstr "Oro: %{count}."
 
@@ -20921,7 +20939,7 @@ msgstr "Buena mano"
 msgid "Good!"
 msgstr "¡Bien!"
 
-#: lib/power_empires/playfield.rb:794
+#: lib/power_empires/playfield.rb:812
 msgid "Great dragon"
 msgstr "Gran dragón"
 
@@ -20959,7 +20977,7 @@ msgstr ""
 msgid "Group %{number}"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:449
+#: lib/power_empires/playfield.rb:457
 msgid "Group %{number} saved."
 msgstr "Grupo %{number} guardado."
 
@@ -20967,7 +20985,7 @@ msgstr "Grupo %{number} guardado."
 msgid "Group and knockout planning is not available yet."
 msgstr ""
 
-#: lib/power_empires/building_menu.rb:96 lib/power_empires/playfield.rb:521
+#: lib/power_empires/building_menu.rb:96 lib/power_empires/playfield.rb:529
 msgid "Group building orders"
 msgstr "Agrupar órdenes de construcción"
 
@@ -20979,7 +20997,7 @@ msgstr ""
 msgid "Group matches in progress"
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:159
+#: lib/power_empires/map_keys.rb:181
 msgid "Group matching units here: all, half, a third, a quarter or a fifth"
 msgstr "Seleccionar las unidades del mismo tipo en el sector: todas, la mitad, un tercio, un cuarto o un quinto"
 
@@ -21003,11 +21021,11 @@ msgstr "Fase de grupos"
 msgid "Group stage: %{state}"
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:160
+#: lib/power_empires/map_keys.rb:182
 msgid "Group that share across the map"
 msgstr "Seleccionar esa proporción en todo el mapa"
 
-#: lib/power_empires/playfield.rb:511 lib/power_empires/playfield.rb:782
+#: lib/power_empires/playfield.rb:519 lib/power_empires/playfield.rb:800
 msgid "Groups"
 msgstr "Grupos"
 
@@ -21039,7 +21057,7 @@ msgstr "Grupos de tres o cuatro, preferiblemente cuatro. Para las plazas adicion
 msgid "Groups use the confirmed roster order. Group results and qualification must be completed before knockout matches are planned."
 msgstr "Los grupos siguen el orden confirmado de participantes. Antes de planificar las eliminatorias deben quedar resueltos los resultados de los grupos y la clasificación."
 
-#: lib/power_empires/fleet_presentation.rb:115 lib/power_empires/fleet_presentation.rb:119 lib/power_empires/playfield.rb:1001
+#: lib/power_empires/fleet_presentation.rb:130 lib/power_empires/fleet_presentation.rb:134 lib/power_empires/playfield.rb:1020
 msgid "Growth paused. No free population slot."
 msgstr "Crecimiento en pausa. No hay plazas libres."
 
@@ -21276,7 +21294,7 @@ msgctxt "Sound RTS map"
 msgid "Heal"
 msgstr "Curar"
 
-#: lib/power_empires/field_navigation.rb:229
+#: lib/power_empires/field_navigation.rb:234
 msgid "Health %{percent}%%."
 msgstr "Salud %{percent}%%."
 
@@ -21284,7 +21302,7 @@ msgstr "Salud %{percent}%%."
 msgid "Health (given as a percentage)"
 msgstr "Salud (en porcentaje)"
 
-#: lib/power_empires/field_navigation.rb:229
+#: lib/power_empires/field_navigation.rb:234
 msgid "Health below 10%."
 msgstr "Salud inferior al 10%."
 
@@ -21296,11 +21314,11 @@ msgstr "Consultar la salud de la selección"
 msgid "Health, mana, passengers and upgrade progress"
 msgstr "Salud, maná, pasajeros y progreso de mejora"
 
-#: lib/power_empires/map_keys.rb:118
+#: lib/power_empires/map_keys.rb:140
 msgid "Health, mana, passengers, research and upgrade progress"
 msgstr "Salud, maná, pasajeros y progreso de investigaciones y mejoras"
 
-#: lib/power_empires/fleet_presentation.rb:109 lib/power_empires/playfield.rb:1218
+#: lib/power_empires/fleet_presentation.rb:123 lib/power_empires/playfield.rb:1236
 msgid "Health: %{current} of %{maximum}."
 msgstr "Salud: %{current} de %{maximum}."
 
@@ -21337,7 +21355,7 @@ msgstr "Hélice"
 msgid "Help"
 msgstr "Ayuda"
 
-#: lib/power_empires/playfield.rb:1341
+#: lib/power_empires/playfield.rb:1361
 msgid "Help build: %{name}"
 msgstr "Ayudar a construir: %{name}"
 
@@ -21368,7 +21386,7 @@ msgstr "Central hidroeléctrica de Đerdap"
 msgid "High card"
 msgstr "Carta alta"
 
-#: lib/power_empires/editor_actions.rb:121 lib/power_empires/map_editor.rb:310 lib/power_empires/playfield.rb:1080 lib/power_empires/playfield.rb:1101 lib/power_empires/spectator_field.rb:60
+#: lib/power_empires/editor_actions.rb:121 lib/power_empires/map_editor.rb:310 lib/power_empires/playfield.rb:1099 lib/power_empires/playfield.rb:1120 lib/power_empires/spectator_field.rb:60
 msgid "High ground"
 msgstr "Terreno elevado"
 
@@ -21427,7 +21445,7 @@ msgstr "Afición"
 msgid "Hold Ctrl with R T Y U I O P or F G H J K L ; to select that troop type across the map. Ctrl+S selects the whole army. Shift+S or Alt+S selects everyone in this sector; add Ctrl for the whole map."
 msgstr "Mantén Ctrl y pulsa R T Y U I O P o F G H J K L y punto y coma para seleccionar las tropas de ese tipo en todo el mapa. Ctrl+S selecciona todo el ejército. Mayús+S o Alt+S selecciona a trabajadores y tropas del sector; añade Ctrl para abarcar todo el mapa."
 
-#: lib/power_empires/playfield.rb:1330
+#: lib/power_empires/playfield.rb:1350
 msgid "Hold position"
 msgstr "Mantener la posición"
 
@@ -21451,7 +21469,7 @@ msgstr "Tiempo de control en segundos de juego"
 msgid "Hold'em uses blinds: forced bets made before seeing the hand develop. The small blind defaults to 5 and the big blind to 10. Both must be positive, and the big blind cannot be smaller. Five-card draw normally uses an ante of 5 from everyone instead. Its amount must be positive and no greater than the starting stack. Use blinds in five-card draw replaces that ante with blinds. Even with ante, the base big-blind value supplies the minimum betting unit."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:891 lib/power_empires/playfield.rb:892
+#: lib/power_empires/playfield.rb:910 lib/power_empires/playfield.rb:911
 msgid "Holding position"
 msgstr "Mantiene la posición"
 
@@ -21596,7 +21614,7 @@ msgstr "Hora"
 msgid "Houses, hotels and selling evenly"
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:125
+#: lib/power_empires/map_keys.rb:147
 msgid "Housing"
 msgstr "Alojamiento"
 
@@ -21612,7 +21630,7 @@ msgstr "Límite de alojamiento (máximo de plazas para las unidades de cada juga
 msgid "Housing needed: %{count}."
 msgstr "Plazas necesarias: %{count}."
 
-#: lib/power_empires/playfield.rb:471
+#: lib/power_empires/playfield.rb:479
 msgid "Housing: %{used} of %{total}."
 msgstr "Alojamiento ocupado: %{used} de %{total}."
 
@@ -21777,7 +21795,7 @@ msgstr "Cartas idénticas: las cartas idénticas pueden formar una combinación"
 msgid "Identities, off by default, also permits three or four identical cards: the same rank and suit from different decks. This is different from an ordinary set, whose suits must differ. An identity combination gains an extra 10 points per card when scoring melds; the elimination mode still does not award points for melds."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1223 lib/power_empires/playfield.rb:881
+#: lib/power_empires/playfield.rb:1241 lib/power_empires/playfield.rb:900
 msgid "Idle"
 msgstr "Sin tarea"
 
@@ -22876,7 +22894,7 @@ msgstr ""
 msgid "Incendiary arrows"
 msgstr "Flechas incendiarias"
 
-#: lib/power_empires/map_keys.rb:178
+#: lib/power_empires/map_keys.rb:200
 msgid "Include buildings without orders"
 msgstr "Incluir edificios sin órdenes"
 
@@ -23035,11 +23053,11 @@ msgstr "Insecto"
 msgid "Inspect the board"
 msgstr "Examinar el tablero"
 
-#: lib/power_empires/playfield.rb:505
+#: lib/power_empires/playfield.rb:513
 msgid "Inspect the selection"
 msgstr "Consultar la selección"
 
-#: lib/power_empires/map_keys.rb:119 lib/power_empires/playfield.rb:482 lib/power_empires/spectator_field.rb:39
+#: lib/power_empires/map_keys.rb:141 lib/power_empires/playfield.rb:490 lib/power_empires/spectator_field.rb:39
 msgid "Inspect this sector"
 msgstr "Examinar este sector"
 
@@ -23492,7 +23510,7 @@ msgstr "Quedártela"
 msgid "Keep going until you make a mistake or go five seconds without a key press while answering. Everyone finishes their own attempt. Your longest complete tune is your score; the winner takes one feather from each opponent for every note of advantage."
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:161
+#: lib/power_empires/map_keys.rb:183
 msgid "Keep one unit from the selection"
 msgstr "Conservar una unidad de la selección"
 
@@ -23523,7 +23541,7 @@ msgstr "Conservar esta mano"
 msgid "Keep this hand: %{hand}"
 msgstr "Conservar esta mano: %{hand}"
 
-#: lib/power_empires/playfield.rb:1349
+#: lib/power_empires/playfield.rb:1369
 msgid "Keep training: %{name}"
 msgstr "Reclutamiento continuo: %{name}"
 
@@ -23682,7 +23700,7 @@ msgstr ""
 msgid "Knockout seeding"
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:150
+#: lib/power_empires/map_keys.rb:172
 msgid "Known deposits"
 msgstr "Yacimientos conocidos"
 
@@ -23834,7 +23852,7 @@ msgctxt "categories"
 msgid "Lake, sea or ocean"
 msgstr "Lago, mar u océano"
 
-#: lib/power_empires/playfield.rb:561
+#: lib/power_empires/playfield.rb:569
 msgid "Land exits: %{places}."
 msgstr "Pasos por tierra: %{places}."
 
@@ -23928,11 +23946,11 @@ msgstr ""
 msgid "Last game history"
 msgstr "Historial de la última partida"
 
-#: lib/power_empires/playfield.rb:1083
+#: lib/power_empires/playfield.rb:1102
 msgid "Last known enemies: %{units}"
 msgstr "Últimos enemigos avistados: %{units}"
 
-#: lib/power_empires/playfield.rb:966
+#: lib/power_empires/playfield.rb:985
 msgid "Last line of defence. Only your defensive structures remain."
 msgstr "Última línea de defensa. Solo te quedan las estructuras defensivas."
 
@@ -23951,7 +23969,7 @@ msgstr "Última tirada: %{dice}"
 msgid "Last roll: %{dice}."
 msgstr "Última tirada: %{dice}."
 
-#: lib/power_empires/playfield.rb:1079
+#: lib/power_empires/playfield.rb:1098
 msgid "Last seen: %{terrain}"
 msgstr "Último terreno conocido: %{terrain}"
 
@@ -23971,7 +23989,7 @@ msgstr "Último día del torneo"
 msgid "Last update"
 msgstr "Última actualización"
 
-#: lib/power_empires/playfield.rb:1229
+#: lib/power_empires/playfield.rb:1247
 msgid "Last waypoint: %{place}."
 msgstr "Último punto de la ruta: %{place}."
 
@@ -24220,7 +24238,7 @@ msgstr ""
 msgid "Legendary"
 msgstr "Legendario"
 
-#: lib/power_empires/playfield.rb:795
+#: lib/power_empires/playfield.rb:813
 msgid "Legendary dragon"
 msgstr "Dragón legendario"
 
@@ -24316,7 +24334,7 @@ msgstr "Localiza al pato por el sonido y pulsa la cifra correspondiente, desde e
 msgid "Listen for the quack and press its position on keys 1 to 9. Key 1 is far left, 5 is the centre and 9 is far right."
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:131
+#: lib/power_empires/map_keys.rb:153
 msgid "Listen from the selected unit"
 msgstr "Escuchar desde la unidad seleccionada"
 
@@ -24627,7 +24645,7 @@ msgstr "Textos locales y progreso"
 msgid "Local tournament tests"
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:117
+#: lib/power_empires/map_keys.rb:139
 msgid "Locate and inspect the selection"
 msgstr "Localizar y describir la selección"
 
@@ -24681,7 +24699,7 @@ msgstr "Pierde por incomparecencia"
 msgid "Loss for %{player}: %{amount}."
 msgstr "%{player} pierde %{amount}."
 
-#: lib/power_empires/playfield.rb:994
+#: lib/power_empires/playfield.rb:1013
 msgid "Losses %{place}, %{units}."
 msgstr "Bajas en %{place}: %{units}."
 
@@ -24958,7 +24976,7 @@ msgctxt "Sound RTS map"
 msgid "Mail armour"
 msgstr "Cota de malla"
 
-#: lib/power_empires/playfield.rb:907
+#: lib/power_empires/playfield.rb:926
 msgid "Maintaining Conversion"
 msgstr "Mantiene la Conversión"
 
@@ -25086,23 +25104,23 @@ msgctxt "categories"
 msgid "Mammal"
 msgstr "Mamífero"
 
-#: lib/power_empires/playfield.rb:1362
+#: lib/power_empires/playfield.rb:1382
 msgid "Man all posts"
 msgstr "Ocupar todos los puestos"
 
-#: lib/power_empires/playfield.rb:1364
+#: lib/power_empires/playfield.rb:1384
 msgid "Man the post %{name}"
 msgstr "Ocupar el puesto %{name}"
 
-#: lib/power_empires/playfield.rb:1363
+#: lib/power_empires/playfield.rb:1383
 msgid "Man the posts"
 msgstr "Ocupar los puestos"
 
-#: lib/power_empires/fleet_presentation.rb:86 lib/power_empires/fleet_presentation.rb:96
+#: lib/power_empires/fleet_presentation.rb:100 lib/power_empires/fleet_presentation.rb:110
 msgid "Mana %{count}"
 msgstr "Maná %{count}"
 
-#: lib/power_empires/fleet_presentation.rb:138
+#: lib/power_empires/fleet_presentation.rb:153
 msgid "Mana %{current} of %{maximum}"
 msgstr "Maná %{current} de %{maximum}"
 
@@ -25184,7 +25202,7 @@ msgstr "Nombre del mapa"
 msgid "Map projects"
 msgstr "Proyectos de mapas"
 
-#: lib/power_empires/playfield.rb:525 lib/power_empires/practice_view.rb:37
+#: lib/power_empires/playfield.rb:533 lib/power_empires/practice_view.rb:37
 msgid "Map view"
 msgstr "Vista del mapa"
 
@@ -25582,7 +25600,7 @@ msgstr "Combinación %{number}: %{cards}"
 msgid "Melds on the table"
 msgstr "Combinaciones en la mesa"
 
-#: lib/power_empires/playfield.rb:1038
+#: lib/power_empires/playfield.rb:1057
 msgid "Melee at %{place}"
 msgstr "Combate cuerpo a cuerpo en %{place}"
 
@@ -25699,7 +25717,7 @@ msgstr "Molino"
 msgid "Mine"
 msgstr "Mina"
 
-#: lib/power_empires/playfield.rb:1337 lib/power_empires/playfield.rb:1351
+#: lib/power_empires/playfield.rb:1357 lib/power_empires/playfield.rb:1371
 msgid "Mine gold"
 msgstr "Extraer oro"
 
@@ -25719,7 +25737,7 @@ msgstr "Puntuación mínima para guardar los puntos de un turno"
 msgid "Minimum score to enter the game"
 msgstr "Puntuación mínima para entrar en la partida"
 
-#: lib/power_empires/playfield.rb:885
+#: lib/power_empires/playfield.rb:904
 msgid "Mining gold"
 msgstr "Extrae oro"
 
@@ -25995,7 +26013,7 @@ msgstr "Avanza o retrocede una cantidad aleatoria de casillas, entre %{first} y 
 msgid "Move from sector"
 msgstr "Trasladar desde el sector"
 
-#: lib/power_empires/map_keys.rb:126 lib/power_empires/playfield.rb:1314
+#: lib/power_empires/map_keys.rb:148 lib/power_empires/playfield.rb:1332
 msgid "Move here"
 msgstr "Moverse aquí"
 
@@ -26019,7 +26037,7 @@ msgstr "Mover a la persona seleccionada hacia abajo"
 msgid "Move the selected person up"
 msgstr "Mover a la persona seleccionada hacia arriba"
 
-#: lib/power_empires/playfield.rb:1315
+#: lib/power_empires/playfield.rb:1333
 msgid "Move to %{place}"
 msgstr "Ir a %{place}"
 
@@ -26072,7 +26090,7 @@ msgstr "Los comandos de movimiento no están disponibles en esta vista del juego
 msgid "Moving"
 msgstr "En marcha"
 
-#: lib/power_empires/playfield.rb:892 lib/power_empires/playfield.rb:913
+#: lib/power_empires/playfield.rb:911 lib/power_empires/playfield.rb:932
 msgctxt "Power Empires unit activity"
 msgid "Moving"
 msgstr "En marcha"
@@ -26097,7 +26115,7 @@ msgstr ""
 msgid "Moving backwards can take you into an earlier lap. For example, one square back from square 1 of lap 2 puts you on square 30 of lap 1. You cannot go back past the very start of the race."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:897
+#: lib/power_empires/playfield.rb:916
 msgid "Moving into siege position at %{place}"
 msgstr "En camino para iniciar el asedio en %{place}"
 
@@ -26461,19 +26479,19 @@ msgstr "Siguiente objetivo de bingo: %{goal}."
 msgid "Next cushion in the called route"
 msgstr "Siguiente banda de la trayectoria declarada"
 
-#: lib/power_empires/map_keys.rb:218
+#: lib/power_empires/map_keys.rb:243
 msgid "Next event channel"
 msgstr "Canal de sucesos siguiente"
 
-#: lib/power_empires/map_keys.rb:216 lib/power_empires/playfield.rb:600
+#: lib/power_empires/map_keys.rb:241 lib/power_empires/playfield.rb:608
 msgid "Next event in this channel"
 msgstr "Suceso siguiente de este canal"
 
-#: lib/power_empires/map_keys.rb:181 lib/power_empires/map_keys.rb:186 lib/power_empires/playfield.rb:495
+#: lib/power_empires/map_keys.rb:203 lib/power_empires/map_keys.rb:208 lib/power_empires/playfield.rb:503
 msgid "Next idle worker"
 msgstr "Siguiente trabajador libre"
 
-#: lib/power_empires/playfield.rb:483
+#: lib/power_empires/playfield.rb:491
 msgid "Next object here"
 msgstr "Siguiente objeto del sector"
 
@@ -26493,7 +26511,7 @@ msgstr "Siguiente ronda"
 msgid "Next set"
 msgstr "Set siguiente"
 
-#: lib/power_empires/playfield.rb:1250
+#: lib/power_empires/playfield.rb:1268
 msgid "Next: %{unit}."
 msgstr "A continuación: %{unit}."
 
@@ -26591,15 +26609,15 @@ msgstr ""
 msgid "No accepted knockout pairings were found for this group plan."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1004
+#: lib/power_empires/playfield.rb:1023
 msgid "No accessible gold storage at %{place}."
 msgstr "%{place}. No hay almacén de oro accesible."
 
-#: lib/power_empires/playfield.rb:1006
+#: lib/power_empires/playfield.rb:1025
 msgid "No accessible stone storage at %{place}."
 msgstr "%{place}. No hay almacén de piedra accesible."
 
-#: lib/power_empires/playfield.rb:1005
+#: lib/power_empires/playfield.rb:1024
 msgid "No accessible timber storage at %{place}."
 msgstr "%{place}. No hay almacén de madera accesible."
 
@@ -26833,7 +26851,7 @@ msgstr "No hay unidades de este propietario aptas para la guarnición en el sect
 msgid "No errors found."
 msgstr "No se han encontrado errores."
 
-#: lib/power_empires/playfield.rb:609
+#: lib/power_empires/playfield.rb:617
 msgid "No events in this channel."
 msgstr "No hay sucesos en este canal."
 
@@ -26884,11 +26902,11 @@ msgstr "Sin infierno"
 msgid "No houses in the bank: sell all buildings in %{group} at half price"
 msgstr "No hay casas en el banco: vender todos los edificios de %{group} a mitad de precio"
 
-#: lib/power_empires/playfield.rb:617
+#: lib/power_empires/playfield.rb:625
 msgid "No idle catapults."
 msgstr "No hay catapultas desocupadas."
 
-#: lib/power_empires/playfield.rb:426
+#: lib/power_empires/playfield.rb:434
 msgid "No idle workers."
 msgstr "No hay trabajadores libres."
 
@@ -26896,7 +26914,7 @@ msgstr "No hay trabajadores libres."
 msgid "No items."
 msgstr "No hay elementos."
 
-#: lib/power_empires/playfield.rb:563
+#: lib/power_empires/playfield.rb:571
 msgid "No land exits."
 msgstr "No hay salidas terrestres."
 
@@ -26978,7 +26996,7 @@ msgstr "No hay ninguna propiedad que coincida."
 msgid "No matching sector."
 msgstr "No hay sectores de ese tipo."
 
-#: lib/power_empires/fortification_menu.rb:74 lib/power_empires/fortification_menu.rb:98 lib/power_empires/playfield.rb:426 lib/power_empires/playfield.rb:629 lib/power_empires/playfield.rb:919
+#: lib/power_empires/fortification_menu.rb:74 lib/power_empires/fortification_menu.rb:98 lib/power_empires/playfield.rb:434 lib/power_empires/playfield.rb:637 lib/power_empires/playfield.rb:938
 msgid "No matching units."
 msgstr "No tienes unidades de ese tipo."
 
@@ -27021,7 +27039,7 @@ msgstr "No quedan bolas objetivo en la mesa."
 msgid "No object balls within 5 degrees of the shot line."
 msgstr "No hay bolas objetivo a menos de 5 grados de la línea de tiro."
 
-#: lib/power_empires/field_navigation.rb:328
+#: lib/power_empires/field_navigation.rb:339
 msgid "No objects in sight here."
 msgstr "No hay objetos a la vista."
 
@@ -27053,7 +27071,7 @@ msgstr "Ningún rival tiene fichas para igualar una subida."
 msgid "No opposing piece attacks %{field}."
 msgstr "Ninguna pieza rival ataca %{field}."
 
-#: lib/power_empires/building_menu.rb:52 lib/power_empires/field_navigation.rb:77 lib/power_empires/fortification_menu.rb:39 lib/power_empires/playfield.rb:582 lib/power_empires/playfield.rb:661 lib/power_empires/playfield.rb:671 lib/power_empires/playfield.rb:686
+#: lib/power_empires/building_menu.rb:52 lib/power_empires/field_navigation.rb:77 lib/power_empires/fortification_menu.rb:39 lib/power_empires/playfield.rb:590 lib/power_empires/playfield.rb:669 lib/power_empires/playfield.rb:679 lib/power_empires/playfield.rb:694
 msgid "No orders of this kind are available here."
 msgstr "Aquí no hay órdenes de este tipo."
 
@@ -27152,11 +27170,11 @@ msgstr "Sin alquiler: esta propiedad está hipotecada."
 msgid "No results"
 msgstr "No hay resultados"
 
-#: lib/power_empires/playfield.rb:974
+#: lib/power_empires/playfield.rb:993
 msgid "No room for %{unit} at %{place}. The cost has been refunded."
 msgstr "No hay sitio para %{unit} en %{place}. Se han devuelto los recursos."
 
-#: lib/power_empires/playfield.rb:975
+#: lib/power_empires/playfield.rb:994
 msgid "No room to disembark %{place}."
 msgstr "No hay espacio para desembarcar en %{place}."
 
@@ -27231,7 +27249,7 @@ msgstr "No hay unidades ni edificios iniciales."
 msgid "No statistics were collected for this period."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1393
+#: lib/power_empires/playfield.rb:1415
 msgid "No store for this resource can be reached."
 msgstr "No hay ningún almacén accesible para este recurso."
 
@@ -27294,7 +27312,7 @@ msgstr "No hay torres de vigilancia sin mejorar."
 msgid "No water route to %{place}."
 msgstr "No hay ruta acuática a %{place}."
 
-#: lib/power_empires/client.rb:152 lib/power_empires/playfield.rb:968
+#: lib/power_empires/client.rb:152 lib/power_empires/playfield.rb:987
 msgid "No way to fight or rebuild. You lose this match."
 msgstr "No puedes luchar ni reconstruir tu economía. Pierdes la partida."
 
@@ -27392,7 +27410,7 @@ msgstr ""
 msgid "Normally, Space draws one tile. You may start drawing only once in a turn. If a legal play is available afterwards, you can make it; if none is available, your turn ends. Without any playable tile and with an empty boneyard, the game passes automatically. Having drawn is not permission to keep pressing Space for more tiles."
 msgstr ""
 
-#: games/bridge/presentation.rb:240 lib/power_empires/field_navigation.rb:297 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:102
+#: games/bridge/presentation.rb:240 lib/power_empires/field_navigation.rb:306 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:102
 msgid "North"
 msgstr "Norte"
 
@@ -27452,19 +27470,19 @@ msgstr "Muy pocas bolas tocaron banda en el saque."
 msgid "Not enough cushion contacts before the second object ball."
 msgstr "No hubo suficientes contactos con bandas antes de la segunda bola objetivo."
 
-#: lib/power_empires/playfield.rb:1385
+#: lib/power_empires/playfield.rb:1405
 msgid "Not enough gold or timber."
 msgstr "No hay suficiente oro o madera."
 
-#: lib/power_empires/playfield.rb:1385
+#: lib/power_empires/playfield.rb:1405
 msgid "Not enough gold, timber or stone."
 msgstr "No hay suficiente oro, madera o piedra."
 
-#: lib/power_empires/playfield.rb:1386
+#: lib/power_empires/playfield.rb:1406
 msgid "Not enough housing."
 msgstr "No hay suficiente alojamiento."
 
-#: lib/power_empires/playfield.rb:1396
+#: lib/power_empires/playfield.rb:1418
 msgid "Not enough mana."
 msgstr "No hay suficiente maná."
 
@@ -27496,7 +27514,7 @@ msgstr "Nota para el autor"
 msgid "Nothing changes hands until the recipient accepts. Both sides must still afford their payments and own the offered properties. Mortgaged properties and streets in a group with buildings cannot be traded. A bot may decline an apparently fair face-value purchase because the property completes or protects an important group; the printed price is not a promise that the owner will sell."
 msgstr ""
 
-#: lib/power_empires/fleet_presentation.rb:107 lib/power_empires/keyboard_commands.rb:124 lib/power_empires/playfield.rb:1178 lib/power_empires/playfield.rb:359 lib/power_empires/playfield.rb:404
+#: lib/power_empires/fleet_presentation.rb:121 lib/power_empires/keyboard_commands.rb:124 lib/power_empires/playfield.rb:1197 lib/power_empires/playfield.rb:367 lib/power_empires/playfield.rb:412
 msgid "Nothing selected."
 msgstr "No hay nada seleccionado."
 
@@ -27637,7 +27655,7 @@ msgstr "Perspectiva del espectador"
 msgid "Observers: %{players}."
 msgstr ""
 
-#: lib/power_empires/fortification_menu.rb:60 lib/power_empires/playfield.rb:1198
+#: lib/power_empires/fortification_menu.rb:60 lib/power_empires/playfield.rb:1217
 msgid "Observing %{player}: %{units}."
 msgstr "Observas a %{player}: %{units}."
 
@@ -27683,7 +27701,7 @@ msgstr "Desactivado"
 msgid "Off the water"
 msgstr "Fuera del agua"
 
-#: lib/power_empires/playfield.rb:1317
+#: lib/power_empires/playfield.rb:1335
 msgid "Offensive stance"
 msgstr "Actitud ofensiva"
 
@@ -27743,7 +27761,7 @@ msgstr ""
 msgid "On a wall draw, 3000 points move from noten to tenpai hands, unless everyone or nobody is tenpai. After each hand everyone confirms readiness. The selected rounds decide the end; this version does not stop early for a negative score or a leading final dealer. Highest final points wins, with tied highest scores a draw."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:848
+#: lib/power_empires/playfield.rb:867
 msgid "On board: %{name}"
 msgstr "A bordo: %{name}"
 
@@ -27766,7 +27784,7 @@ msgstr "En la línea de salida"
 msgid "On the water"
 msgstr "Sobre el agua"
 
-#: lib/power_empires/playfield.rb:852
+#: lib/power_empires/playfield.rb:871
 msgid "On the way to unload at %{place}"
 msgstr "De camino a desembarcar en %{place}"
 
@@ -28064,7 +28082,7 @@ msgstr "Abre un tipo de apuesta con las flechas e Intro. Al pulsar Intro sobre u
 msgid "Open a black chest"
 msgstr "Abrir un cofre negro"
 
-#: lib/power_empires/map_keys.rb:138
+#: lib/power_empires/map_keys.rb:160
 msgid "Open battle ending options"
 msgstr "Abrir las opciones para finalizar la batalla"
 
@@ -28088,7 +28106,7 @@ msgstr "Abrir proyecto"
 msgid "Open registration"
 msgstr "Abrir inscripciones"
 
-#: lib/power_empires/map_keys.rb:137
+#: lib/power_empires/map_keys.rb:159
 msgid "Open the battle menu"
 msgstr "Abrir el menú del campo de batalla"
 
@@ -28096,7 +28114,7 @@ msgstr "Abrir el menú del campo de batalla"
 msgid "Open the score sheet"
 msgstr "Abrir la tabla de puntuación"
 
-#: lib/power_empires/map_keys.rb:142 lib/power_empires/spectator_field.rb:33
+#: lib/power_empires/map_keys.rb:164 lib/power_empires/spectator_field.rb:33
 msgid "Open the table chat"
 msgstr "Abrir el chat de la mesa"
 
@@ -28308,7 +28326,7 @@ msgstr "Las confirmaciones indican la orden aceptada, también con la acción pr
 msgid "Order given."
 msgstr "Orden dada."
 
-#: lib/power_empires/playfield.rb:980
+#: lib/power_empires/playfield.rb:999
 msgid "Order partially carried out."
 msgstr "Orden cumplida parcialmente."
 
@@ -28328,15 +28346,15 @@ msgstr "Ordena los sonidos de grave a agudo. Las teclas 1–8 los reproducen; Sh
 msgid "Order the sounds."
 msgstr "Ordena los sonidos."
 
-#: lib/power_empires/keyboard_commands.rb:85 lib/power_empires/playfield.rb:584
+#: lib/power_empires/keyboard_commands.rb:85 lib/power_empires/playfield.rb:592
 msgid "Orders"
 msgstr "Órdenes"
 
-#: lib/power_empires/playfield.rb:581
+#: lib/power_empires/playfield.rb:589
 msgid "Orders are loading."
 msgstr "Cargando las órdenes disponibles."
 
-#: lib/power_empires/playfield.rb:490
+#: lib/power_empires/playfield.rb:498
 msgid "Orders for the selection"
 msgstr "Órdenes para la selección"
 
@@ -28604,7 +28622,7 @@ msgstr "PT Telkom Indonesia"
 msgid "Packets"
 msgstr "Grupos de cartas"
 
-#: lib/power_empires/playfield.rb:894
+#: lib/power_empires/playfield.rb:913
 msgid "Packing up the catapult"
 msgstr "Recogiendo la catapulta"
 
@@ -28687,7 +28705,7 @@ msgstr "Palifico. Los unos no son comodines."
 msgid "Paper"
 msgstr "Papel"
 
-#: lib/power_empires/playfield.rb:1100
+#: lib/power_empires/playfield.rb:1119
 msgid "Partial visibility"
 msgstr "Visibilidad parcial"
 
@@ -28796,11 +28814,11 @@ msgstr "Pasa tres cartas a la izquierda. Selecciona cada una con Intro."
 msgid "Pass three cards to the right. Select each with Enter."
 msgstr "Pasa tres cartas a la derecha. Selecciona cada una con Intro."
 
-#: lib/power_empires/editor_actions.rb:294 lib/power_empires/editor_claims.rb:18 lib/power_empires/editor_garrison.rb:28 lib/power_empires/field_navigation.rb:278
+#: lib/power_empires/editor_actions.rb:294 lib/power_empires/editor_claims.rb:18 lib/power_empires/editor_garrison.rb:28 lib/power_empires/field_navigation.rb:283
 msgid "Passage to %{place}"
 msgstr "Paso a %{place}"
 
-#: lib/power_empires/editor_actions.rb:449 lib/power_empires/field_navigation.rb:275 lib/power_empires/keyboard_commands.rb:58
+#: lib/power_empires/editor_actions.rb:449 lib/power_empires/field_navigation.rb:280 lib/power_empires/keyboard_commands.rb:58
 msgid "Passage to %{place} is blocked."
 msgstr "El paso hacia %{place} está bloqueado."
 
@@ -28808,7 +28826,7 @@ msgstr "El paso hacia %{place} está bloqueado."
 msgid "Passed: %{players}."
 msgstr "Han pasado: %{players}."
 
-#: lib/power_empires/fleet_presentation.rb:140 lib/power_empires/playfield.rb:868
+#: lib/power_empires/fleet_presentation.rb:155 lib/power_empires/playfield.rb:887
 msgid "Passengers: %{count}"
 msgstr "Pasajeros: %{count}"
 
@@ -28858,11 +28876,11 @@ msgstr "Sendero"
 msgid "Path to a local Liblouis table"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1335
+#: lib/power_empires/playfield.rb:1355
 msgid "Patrol to this sector and back"
 msgstr "Patrullar hasta este sector y volver"
 
-#: lib/power_empires/playfield.rb:910
+#: lib/power_empires/playfield.rb:929
 msgid "Patrolling"
 msgstr "Patrulla"
 
@@ -29077,11 +29095,11 @@ msgctxt "categories"
 msgid "Phone brand"
 msgstr "Marca de teléfonos"
 
-#: lib/power_empires/playfield.rb:1363
+#: lib/power_empires/playfield.rb:1383
 msgid "Pick up units here"
 msgstr "Recoger las unidades de aquí"
 
-#: lib/power_empires/playfield.rb:1364
+#: lib/power_empires/playfield.rb:1384
 msgid "Pick up: %{name}"
 msgstr "Recoger: %{name}"
 
@@ -29219,6 +29237,10 @@ msgstr "Los puestos se deciden por la puntuación tras la última mano terminada
 #: lib/tournaments/server_forfeit_screen.rb:18
 msgid "Places are based on the scores after the last completed round."
 msgstr "Los puestos se deciden por la puntuación tras la última ronda terminada."
+
+#: lib/power_empires/fleet_presentation.rb:79
+msgid "Places occupied: %{used} of %{capacity}"
+msgstr "Plazas ocupadas %{used} de %{capacity}"
 
 msgid "Placing a disc"
 msgstr ""
@@ -29497,7 +29519,7 @@ msgstr "Palabras jugadas"
 msgid "Player"
 msgstr "Jugador"
 
-#: games/duck_racing_support/challenge_presentation.rb:238 lib/power_empires/map_editor.rb:277 lib/power_empires/playfield.rb:971
+#: games/duck_racing_support/challenge_presentation.rb:238 lib/power_empires/map_editor.rb:277 lib/power_empires/playfield.rb:990
 msgid "Player %{number}"
 msgstr "Jugador %{number}"
 
@@ -30007,7 +30029,7 @@ msgstr "Pool: One Pocket"
 msgid "Poor!"
 msgstr "¡Flojo!"
 
-#: lib/power_empires/field_navigation.rb:277 lib/power_empires/playfield.rb:558
+#: lib/power_empires/field_navigation.rb:282 lib/power_empires/playfield.rb:566
 msgid "Portal to %{place}"
 msgstr "Portal a %{place}"
 
@@ -30015,7 +30037,7 @@ msgstr "Portal a %{place}"
 msgid "Position %{number}"
 msgstr "Puesto %{number}"
 
-#: lib/power_empires/fleet_menus.rb:31 lib/power_empires/fleet_presentation.rb:44 lib/power_empires/fleet_presentation.rb:78
+#: lib/power_empires/fleet_menus.rb:31 lib/power_empires/fleet_presentation.rb:44 lib/power_empires/fleet_presentation.rb:92
 msgid "Position %{number}: %{unit}"
 msgstr "Puesto %{number}: %{unit}"
 
@@ -30043,7 +30065,7 @@ msgstr "Al leer las posiciones se anuncia primero el jugador y luego la casilla,
 msgid "Posting the proposal was not confirmed. Retry to check its status."
 msgstr "No se ha confirmado la publicación. Vuelve a intentarlo para comprobar su estado."
 
-#: lib/power_empires/editor_garrison.rb:20 lib/power_empires/fortification_menu.rb:56 lib/power_empires/playfield.rb:824
+#: lib/power_empires/editor_garrison.rb:20 lib/power_empires/fortification_menu.rb:56 lib/power_empires/playfield.rb:843
 msgid "Posts: %{count} of %{capacity}"
 msgstr "Puestos: %{count} de %{capacity}"
 
@@ -30620,19 +30642,19 @@ msgstr "Acción anterior"
 msgid "Previous alert"
 msgstr "Alerta anterior"
 
-#: lib/power_empires/playfield.rb:498
+#: lib/power_empires/playfield.rb:506
 msgid "Previous building"
 msgstr "Edificio anterior"
 
-#: lib/power_empires/map_keys.rb:217
+#: lib/power_empires/map_keys.rb:242
 msgid "Previous event channel"
 msgstr "Canal de sucesos anterior"
 
-#: lib/power_empires/map_keys.rb:215 lib/power_empires/playfield.rb:599
+#: lib/power_empires/map_keys.rb:240 lib/power_empires/playfield.rb:607
 msgid "Previous event in this channel"
 msgstr "Suceso anterior de este canal"
 
-#: lib/power_empires/playfield.rb:484
+#: lib/power_empires/playfield.rb:492
 msgid "Previous object here"
 msgstr "Objeto anterior del sector"
 
@@ -30660,7 +30682,7 @@ msgstr "Resultados de la fase anterior del torneo"
 msgid "Previous trick: %{cards}. Won by %{seat}."
 msgstr "Baza anterior: %{cards}. La ganó %{seat}."
 
-#: lib/power_empires/playfield.rb:500
+#: lib/power_empires/playfield.rb:508
 msgid "Previous troop group"
 msgstr "Grupo de tropas anterior"
 
@@ -31019,7 +31041,7 @@ msgstr ""
 msgid "Qualifying places per group"
 msgstr "Plazas de clasificación por grupo"
 
-#: lib/power_empires/playfield.rb:1337 lib/power_empires/playfield.rb:1351
+#: lib/power_empires/playfield.rb:1357 lib/power_empires/playfield.rb:1371
 msgid "Quarry stone"
 msgstr "Extraer piedra"
 
@@ -31138,11 +31160,11 @@ msgstr "Preguntas del borrador"
 msgid "Questions: %{count}"
 msgstr "Preguntas: %{count}"
 
-#: lib/power_empires/map_keys.rb:111
+#: lib/power_empires/map_keys.rb:133
 msgid "Queue the default order for the target"
 msgstr "Añadir a la cola la orden predeterminada para el objetivo"
 
-#: lib/power_empires/playfield.rb:773
+#: lib/power_empires/playfield.rb:791
 msgid "Queued: %{order}"
 msgstr "En cola: %{order}"
 
@@ -31424,7 +31446,7 @@ msgstr "Palabras aleatorias, supervivencia"
 msgid "Randomly"
 msgstr "Aleatoriamente"
 
-#: lib/power_empires/playfield.rb:1037
+#: lib/power_empires/playfield.rb:1056
 msgid "Ranged attack at %{place}"
 msgstr "Ataque a distancia en %{place}"
 
@@ -31550,7 +31572,7 @@ msgstr "Leer la modalidad, las bolas válidas y el estado"
 msgid "Read the first contact on the shot line"
 msgstr "Leer el primer contacto en la línea de tiro"
 
-#: lib/power_empires/map_keys.rb:143 lib/power_empires/spectator_field.rb:34
+#: lib/power_empires/map_keys.rb:165 lib/power_empires/spectator_field.rb:34
 msgid "Read the names of the players"
 msgstr "Leer los nombres de los jugadores"
 
@@ -31753,7 +31775,7 @@ msgstr ""
 msgid "Recruit three archers, then hold the settlement through the raid."
 msgstr "Recluta a tres arqueros y defiende el poblado durante la incursión."
 
-#: lib/power_empires/playfield.rb:1015
+#: lib/power_empires/playfield.rb:1034
 msgid "Recruited: %{name}, %{place}."
 msgstr "Reclutamiento completado: %{name}, %{place}."
 
@@ -32224,15 +32246,15 @@ msgstr ""
 msgid "Reorganised and edited the README in all five languages. Game rules remain in the separate rulebooks."
 msgstr "Se ha reorganizado y revisado el README en los cinco idiomas. Las reglas de los juegos siguen en documentos separados."
 
-#: lib/power_empires/playfield.rb:1343
+#: lib/power_empires/playfield.rb:1363
 msgid "Repair all buildings"
 msgstr "Reparar todos los edificios"
 
-#: lib/power_empires/playfield.rb:1342
+#: lib/power_empires/playfield.rb:1362
 msgid "Repair: %{name}"
 msgstr "Reparar: %{name}"
 
-#: lib/power_empires/playfield.rb:887
+#: lib/power_empires/playfield.rb:906
 msgid "Repairing"
 msgstr "Repara"
 
@@ -32256,7 +32278,7 @@ msgstr ""
 msgid "Repeat a melody that gets longer each round. The player who remembers the longest sequence wins."
 msgstr "Repite una melodía que se alarga en cada ronda. Gana quien recuerde la secuencia más larga."
 
-#: lib/power_empires/map_keys.rb:116
+#: lib/power_empires/map_keys.rb:138
 msgid "Repeat an order, or queue it; targeted orders still need a target"
 msgstr "Repetir la orden o añadirla a la cola. Si necesita un objetivo, hay que indicarlo."
 
@@ -32275,6 +32297,10 @@ msgstr "Repite el ritmo."
 #: lib/game_surfaces/taboo_surface.rb:19
 msgid "Repeat this turn because of a technical problem"
 msgstr "Repetir este turno por un problema técnico"
+
+#: lib/power_empires/map_keys.rb:234
+msgid "Repeat within 0.7 seconds to select subgroups, also with Ctrl. Dragons go from oldest to youngest."
+msgstr "Repite en 0,7 segundos para seleccionar subgrupos, también con Ctrl. Los dragones se eligen de mayor a menor edad."
 
 #: games/duck_racing_support/challenge_presentation.rb:288
 msgid "Repeat."
@@ -32390,7 +32416,7 @@ msgstr "Reponer y sacar tú"
 msgid "Rerack and let the opponent break"
 msgstr "Reponer y dejar sacar al rival"
 
-#: lib/power_empires/playfield.rb:996
+#: lib/power_empires/playfield.rb:1015
 msgid "Research complete: %{name}."
 msgstr "Investigación completada: %{name}."
 
@@ -32398,11 +32424,11 @@ msgstr "Investigación completada: %{name}."
 msgid "Research paused: %{name}"
 msgstr "Investigación pausada: %{name}"
 
-#: lib/power_empires/fleet_presentation.rb:100 lib/power_empires/playfield.rb:1236 lib/power_empires/playfield.rb:1344
+#: lib/power_empires/fleet_presentation.rb:114 lib/power_empires/playfield.rb:1254 lib/power_empires/playfield.rb:1364
 msgid "Research: %{name}"
 msgstr "Investigar: %{name}"
 
-#: lib/power_empires/fleet_presentation.rb:132
+#: lib/power_empires/fleet_presentation.rb:147
 msgid "Research: %{name}, %{percent}%%."
 msgstr "Investigación: %{name}, %{percent}%%."
 
@@ -32442,35 +32468,35 @@ msgstr "Recurso"
 msgid "Resource deposits"
 msgstr "Yacimientos de recursos"
 
-#: lib/power_empires/playfield.rb:862
+#: lib/power_empires/playfield.rb:881
 msgid "Resource shuttle: carrying loads to the store"
 msgstr "Transporte de recursos: llevando las cargas al almacén"
 
-#: lib/power_empires/playfield.rb:860
+#: lib/power_empires/playfield.rb:879
 msgid "Resource shuttle: flying the crew to %{place}"
 msgstr "Transporte de recursos: llevando a la tripulación a %{place}"
 
-#: lib/power_empires/playfield.rb:1361
+#: lib/power_empires/playfield.rb:1381
 msgid "Resource shuttle: gold at %{place}"
 msgstr "Transporte de recursos: oro de %{place}"
 
-#: lib/power_empires/playfield.rb:1361
+#: lib/power_empires/playfield.rb:1381
 msgid "Resource shuttle: stone at %{place}"
 msgstr "Transporte de recursos: piedra de %{place}"
 
-#: lib/power_empires/playfield.rb:1361
+#: lib/power_empires/playfield.rb:1381
 msgid "Resource shuttle: timber at %{place}"
 msgstr "Transporte de recursos: madera de %{place}"
 
-#: lib/power_empires/playfield.rb:861
+#: lib/power_empires/playfield.rb:880
 msgid "Resource shuttle: waiting for loads at %{place}"
 msgstr "Transporte de recursos: esperando las cargas en %{place}"
 
-#: lib/power_empires/playfield.rb:863
+#: lib/power_empires/playfield.rb:882
 msgid "Resource shuttle: waiting for the crew at the store"
 msgstr "Transporte de recursos: esperando a la tripulación en el almacén"
 
-#: lib/power_empires/playfield.rb:519
+#: lib/power_empires/playfield.rb:527
 msgid "Resources and housing"
 msgstr "Recursos y alojamiento"
 
@@ -32673,11 +32699,11 @@ msgstr "Volver al sector"
 msgid "Return to the Cue control with Tab. Left and Right turn anticlockwise and clockwise by one degree. Hold Shift for 0.1-degree steps or Ctrl for 0.01 degree. Up and Down change power by one percent, or 0.1 percent with Shift. Releasing an aiming arrow reads a short ball, cushion or pocket description. K reads the exact angle and F the power."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:489
+#: lib/power_empires/playfield.rb:497
 msgid "Return to the map"
 msgstr "Volver al mapa"
 
-#: lib/power_empires/playfield.rb:503
+#: lib/power_empires/playfield.rb:511
 msgid "Return to the selection"
 msgstr "Volver a la selección"
 
@@ -32689,7 +32715,7 @@ msgstr "Volver a la mesa"
 msgid "Return your checkers from the bar before moving another checker."
 msgstr "Antes de mover otra ficha, debes volver a introducir las que tienes en la barra."
 
-#: lib/power_empires/playfield.rb:912
+#: lib/power_empires/playfield.rb:931
 msgid "Returning to %{place}"
 msgstr "Regresando a %{place}"
 
@@ -32928,7 +32954,7 @@ msgstr ""
 msgid "Ripples spread across the pond."
 msgstr "Por el agua se extienden ondas."
 
-#: lib/power_empires/fleet_presentation.rb:80
+#: lib/power_empires/fleet_presentation.rb:94
 msgid "Risk of missing: %{percent} percent"
 msgstr "Riesgo de fallar: %{percent} por ciento"
 
@@ -33835,7 +33861,7 @@ msgstr "Guardar la partida y cerrar la mesa"
 msgid "Save the game at the beginning of a trick, before any person has chosen a card."
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:165 lib/power_empires/playfield.rb:514
+#: lib/power_empires/map_keys.rb:187 lib/power_empires/playfield.rb:522
 msgid "Save the selection as a group"
 msgstr "Guardar la selección como grupo"
 
@@ -34237,7 +34263,7 @@ msgstr "Buscar"
 msgid "Search for a word"
 msgstr "Buscar una palabra"
 
-#: lib/power_empires/playfield.rb:1312
+#: lib/power_empires/playfield.rb:1330
 msgid "Search for the enemy"
 msgstr "Buscar al enemigo"
 
@@ -34245,11 +34271,11 @@ msgstr "Buscar al enemigo"
 msgid "Search results: %{query}"
 msgstr "Resultados de búsqueda: %{query}"
 
-#: lib/power_empires/playfield.rb:964
+#: lib/power_empires/playfield.rb:983
 msgid "Search stopped: no safe route from %{place}."
 msgstr "Búsqueda detenida: no hay ruta segura desde %{place}."
 
-#: lib/power_empires/playfield.rb:908
+#: lib/power_empires/playfield.rb:927
 msgid "Searching for the enemy"
 msgstr "Busca al enemigo"
 
@@ -34305,7 +34331,7 @@ msgstr "Centro del sector"
 msgid "Sector size in metres (the standard size is 12 metres)"
 msgstr "Tamaño del sector en metros (el tamaño estándar es de 12 metros)"
 
-#: lib/power_empires/playfield.rb:1195
+#: lib/power_empires/playfield.rb:1214
 msgid "Sectors: %{count}"
 msgstr "Sectores: %{count}"
 
@@ -34321,11 +34347,11 @@ msgstr "Semillas en cada hoyo"
 msgid "Select"
 msgstr "Seleccionar"
 
-#: lib/power_empires/playfield.rb:497
+#: lib/power_empires/playfield.rb:505
 msgid "Select a building"
 msgstr "Seleccionar un edificio"
 
-#: lib/power_empires/map_keys.rb:177
+#: lib/power_empires/map_keys.rb:199
 msgid "Select a building or Fortifications; Enter opens the group"
 msgstr "Seleccionar un edificio o Fortificaciones; Intro abre el grupo"
 
@@ -34345,7 +34371,7 @@ msgstr "Selecciona una pradera con Tab."
 msgid "Select a meadow, unit group or building with Tab."
 msgstr "Selecciona una pradera, un grupo de unidades o un edificio con Tab."
 
-#: lib/power_empires/map_keys.rb:166 lib/power_empires/playfield.rb:512
+#: lib/power_empires/map_keys.rb:188 lib/power_empires/playfield.rb:520
 msgid "Select a saved group"
 msgstr "Seleccionar un grupo guardado"
 
@@ -34365,31 +34391,31 @@ msgstr "Selecciona a un trabajador, sitúa el cursor en un sector y pulsa Intro 
 msgid "Select all games"
 msgstr "Seleccionar todos los juegos"
 
-#: lib/power_empires/map_keys.rb:196
+#: lib/power_empires/map_keys.rb:218
 msgid "Select all idle catapults"
 msgstr "Seleccionar todas las catapultas desocupadas"
 
-#: lib/power_empires/map_keys.rb:185
+#: lib/power_empires/map_keys.rb:207
 msgid "Select all idle workers"
 msgstr "Seleccionar a todos los trabajadores desocupados"
 
-#: lib/power_empires/map_keys.rb:210
+#: lib/power_empires/map_keys.rb:232
 msgid "Select all local units of the corresponding type"
 msgstr "Seleccionar todas las unidades del tipo correspondiente en el sector"
 
-#: lib/power_empires/map_keys.rb:201
+#: lib/power_empires/map_keys.rb:223
 msgid "Select all troops"
 msgstr "Seleccionar todas las tropas"
 
-#: lib/power_empires/map_keys.rb:194
+#: lib/power_empires/map_keys.rb:216
 msgid "Select all workers"
 msgstr "Seleccionar a todos los trabajadores"
 
-#: lib/power_empires/map_keys.rb:202
+#: lib/power_empires/map_keys.rb:224
 msgid "Select all workers and troops"
 msgstr "Seleccionar a todos los trabajadores y tropas"
 
-#: lib/power_empires/map_keys.rb:179
+#: lib/power_empires/map_keys.rb:201
 msgid "Select an idle building"
 msgstr "Seleccionar un edificio inactivo"
 
@@ -34456,7 +34482,7 @@ msgstr "Selecciona cada carta una sola vez, de tu propia mano."
 msgid "Select every date and time field. Ambiguous or nonexistent local times are not accepted."
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:195
+#: lib/power_empires/map_keys.rb:217
 msgid "Select idle catapults in this sector"
 msgstr "Seleccionar las catapultas desocupadas del sector"
 
@@ -34464,7 +34490,7 @@ msgstr "Seleccionar las catapultas desocupadas del sector"
 msgid "Select idle workers"
 msgstr "Seleccionar trabajadores desocupados"
 
-#: lib/power_empires/map_keys.rb:192
+#: lib/power_empires/map_keys.rb:214
 msgid "Select idle workers in this sector"
 msgstr "Seleccionar a los trabajadores desocupados del sector"
 
@@ -34472,27 +34498,27 @@ msgstr "Seleccionar a los trabajadores desocupados del sector"
 msgid "Select one or more workers and choose a building and a free plot. They work on one site together. A shipyard needs a shore; a wall or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops."
 msgstr "Selecciona uno o varios trabajadores, elige un edificio y señala un solar libre. Todos trabajarán en la misma obra. Un astillero necesita una orilla; una muralla o una puerta, un paso. Si cancelas la construcción, recuperas los recursos. Una granja aporta ocho plazas de población y un ayuntamiento aporta una. El ayuntamiento también cura a las unidades vivas cercanas."
 
-#: lib/power_empires/map_keys.rb:209
+#: lib/power_empires/map_keys.rb:231
 msgid "Select one soldier by type; Shift goes back"
 msgstr "Seleccionar un soldado por tipo; con Mayús se retrocede"
 
-#: lib/power_empires/map_keys.rb:189
+#: lib/power_empires/map_keys.rb:211
 msgid "Select one unit anywhere"
 msgstr "Seleccionar una unidad en cualquier parte del mapa"
 
-#: lib/power_empires/map_keys.rb:187 lib/power_empires/playfield.rb:417 lib/power_empires/playfield.rb:501
+#: lib/power_empires/map_keys.rb:209 lib/power_empires/playfield.rb:425 lib/power_empires/playfield.rb:509
 msgid "Select one unit here"
 msgstr "Seleccionar una unidad de este sector"
 
-#: lib/power_empires/map_keys.rb:180
+#: lib/power_empires/map_keys.rb:202
 msgid "Select one worker"
 msgstr "Seleccionar un trabajador"
 
-#: lib/power_empires/map_keys.rb:211
+#: lib/power_empires/map_keys.rb:233
 msgid "Select that unit type across the map"
 msgstr "Seleccionar todas las unidades de ese tipo en el mapa"
 
-#: lib/power_empires/map_keys.rb:113
+#: lib/power_empires/map_keys.rb:135
 msgid "Select the last order again"
 msgstr "Volver a seleccionar la última orden"
 
@@ -34508,27 +34534,27 @@ msgstr "Seleccionar la bola objetivo anterior"
 msgid "Select this table shortcut for editing"
 msgstr "Seleccionar este atajo de mesa para editarlo"
 
-#: lib/power_empires/playfield.rb:499
+#: lib/power_empires/playfield.rb:507
 msgid "Select troops"
 msgstr "Seleccionar tropas"
 
-#: lib/power_empires/map_keys.rb:197
+#: lib/power_empires/map_keys.rb:219
 msgid "Select troops in this sector"
 msgstr "Seleccionar las tropas de este sector"
 
-#: lib/power_empires/playfield.rb:496
+#: lib/power_empires/playfield.rb:504
 msgid "Select workers"
 msgstr "Seleccionar trabajadores"
 
-#: lib/power_empires/map_keys.rb:198
+#: lib/power_empires/map_keys.rb:220
 msgid "Select workers and troops here"
 msgstr "Seleccionar trabajadores y tropas de este sector"
 
-#: lib/power_empires/map_keys.rb:191
+#: lib/power_empires/map_keys.rb:213
 msgid "Select workers in this sector"
 msgstr "Seleccionar los trabajadores de este sector"
 
-#: lib/power_empires/field_navigation.rb:346 lib/power_empires/field_navigation.rb:75 lib/power_empires/playfield.rb:580 lib/power_empires/playfield.rb:645 lib/power_empires/playfield.rb:686
+#: lib/power_empires/field_navigation.rb:357 lib/power_empires/field_navigation.rb:75 lib/power_empires/playfield.rb:588 lib/power_empires/playfield.rb:653 lib/power_empires/playfield.rb:694
 msgid "Select workers, troops or a building first."
 msgstr "Primero selecciona trabajadores, tropas o un edificio."
 
@@ -34569,7 +34595,7 @@ msgstr "Seleccionar dados y anotar una puntuación"
 msgid "Selecting, bidding and paying"
 msgstr "Seleccionar, pujar y pagar"
 
-#: lib/power_empires/playfield.rb:494
+#: lib/power_empires/playfield.rb:502
 msgid "Selection"
 msgstr "Selección de unidades"
 
@@ -34811,7 +34837,7 @@ msgstr "Establecer una fecha límite"
 msgid "Set details"
 msgstr "Datos del conjunto"
 
-#: lib/power_empires/playfield.rb:1351
+#: lib/power_empires/playfield.rb:1371
 msgid "Set the rally point here"
 msgstr "Fijar aquí el punto de reunión"
 
@@ -34846,7 +34872,7 @@ msgstr "Sets necesarios para ganar"
 msgid "Sets: %{own} to %{opponent}."
 msgstr "Sets: %{own} a %{opponent}."
 
-#: lib/power_empires/playfield.rb:898
+#: lib/power_empires/playfield.rb:917
 msgid "Setting up the catapult to besiege %{place}"
 msgstr "Preparando la catapulta para el asedio en %{place}"
 
@@ -34874,7 +34900,7 @@ msgstr "Ajustes guardados. Reinicia ELTEN para aplicar las preferencias de idiom
 msgid "Settle disputes before the next turn"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:233
+#: lib/power_empires/playfield.rb:238
 msgid "Settlement at %{place}. Workers: %{count}."
 msgstr "Poblado en %{place}. Trabajadores: %{count}."
 
@@ -35477,7 +35503,7 @@ msgstr "Shift+Z: ficha anterior que se pueda jugar; realizar automáticamente la
 msgid "Shift+Z: select the previous legally playable tile, without playing it."
 msgstr "Shift+Z: seleccionar la ficha permitida anterior, sin jugarla."
 
-#: games/generated/rulebooks/power_empires.rb:48 lib/power_empires/map_keys.rb:169
+#: games/generated/rulebooks/power_empires.rb:48 lib/power_empires/map_keys.rb:191
 msgid "Shift+arrows: move the map cursor five sectors."
 msgstr "Mayús+flechas: desplazar el cursor cinco sectores."
 
@@ -35523,7 +35549,7 @@ msgstr "Al disparar a un pato se oye el disparo en la posición estéreo elegida
 msgid "Shore to the %{direction}"
 msgstr "Orilla al %{direction}"
 
-#: lib/power_empires/field_navigation.rb:290 lib/power_empires/map_editor.rb:301
+#: lib/power_empires/field_navigation.rb:299 lib/power_empires/map_editor.rb:301
 msgid "Shore: %{direction}, towards %{place}"
 msgstr "Orilla %{direction}, hacia %{place}"
 
@@ -35562,7 +35588,7 @@ msgstr "Ferrocarril Short Line"
 msgid "Shortened the Quiz confirmation to Answer sent. Removed the redundant Quiz heading and Collecting the answers announcement."
 msgstr "La confirmación del Quiz se ha acortado a «Respuesta enviada.». Se han eliminado el encabezado Quiz y el anuncio de recopilación de respuestas."
 
-#: lib/power_empires/playfield.rb:1278 lib/power_empires/playfield.rb:763
+#: lib/power_empires/playfield.rb:1296 lib/power_empires/playfield.rb:781
 msgid "Shortfall: %{resources}."
 msgstr "Falta: %{resources}."
 
@@ -35642,11 +35668,11 @@ msgstr "Indicaciones sonoras de las paredes laterales: desactivadas."
 msgid "Side-wall cues: tones."
 msgstr "Indicaciones sonoras de las paredes laterales: tonos."
 
-#: lib/power_empires/playfield.rb:1032
+#: lib/power_empires/playfield.rb:1051
 msgid "Siege. %{building} %{number}, %{place}. Under fire from %{source}."
 msgstr "Asedio. %{building} %{number}, %{place}. Disparos desde %{source}."
 
-#: lib/power_empires/playfield.rb:1331
+#: lib/power_empires/playfield.rb:1351
 msgid "Siege: %{name}"
 msgstr "Asedio: %{name}"
 
@@ -35975,7 +36001,7 @@ msgstr "Algunas rondas ya se guardaron sin listas de intentos. Solo puedes publi
 msgid "Some tournament information could not be read. Refresh before making changes."
 msgstr "No se ha podido leer parte de la información de los torneos. Actualiza antes de hacer cambios."
 
-#: lib/power_empires/playfield.rb:1400
+#: lib/power_empires/playfield.rb:1422
 msgid "Some units could no longer carry out that order."
 msgstr "Algunas unidades ya no podían cumplir la orden."
 
@@ -36062,7 +36088,7 @@ msgstr "Fuente (opcional)"
 msgid "Source: %{source}"
 msgstr "Fuente: %{source}"
 
-#: games/bridge/presentation.rb:242 lib/power_empires/field_navigation.rb:297 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:103
+#: games/bridge/presentation.rb:242 lib/power_empires/field_navigation.rb:306 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:103
 msgid "South"
 msgstr "Sur"
 
@@ -36278,11 +36304,11 @@ msgstr ""
 msgid "Speed limit"
 msgstr "Límite de velocidad"
 
-#: lib/power_empires/playfield.rb:983
+#: lib/power_empires/playfield.rb:1002
 msgid "Spell cast: %{spell}, %{place}, %{casters}."
 msgstr "Hechizo lanzado: %{spell}, %{place}, %{casters}."
 
-#: lib/power_empires/playfield.rb:985
+#: lib/power_empires/playfield.rb:1004
 msgid "Spell cast: %{spell}, %{place}."
 msgstr "Hechizo lanzado: %{spell}, %{place}."
 
@@ -36351,11 +36377,11 @@ msgstr "Reponer la bola válida más cercana fuera de la cabecera"
 msgid "Spotted balls go from the foot spot toward the right end along the centre line, then backward if space runs out. They may become the next cue ball. The larger balls and narrow jaws need more precise aim than pool; a line toward a pocket is not a promise that the ball will pass its jaws."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1329
+#: lib/power_empires/playfield.rb:1347
 msgid "Spread wings"
 msgstr "Desplegar las alas"
 
-#: lib/power_empires/playfield.rb:890
+#: lib/power_empires/playfield.rb:909
 msgid "Spreading wings"
 msgstr "Desplegando las alas"
 
@@ -36709,11 +36735,11 @@ msgstr "Armas de acero"
 msgid "Still choosing: %{players}."
 msgstr ""
 
-#: lib/power_empires/editor_actions.rb:318 lib/power_empires/map_editor.rb:278 lib/power_empires/map_keys.rb:123 lib/power_empires/playfield.rb:1105 lib/power_empires/spectator_field.rb:70
+#: lib/power_empires/editor_actions.rb:318 lib/power_empires/map_editor.rb:278 lib/power_empires/map_keys.rb:145 lib/power_empires/playfield.rb:1124 lib/power_empires/spectator_field.rb:70
 msgid "Stone"
 msgstr "Piedra"
 
-#: lib/power_empires/field_navigation.rb:112 lib/power_empires/playfield.rb:465
+#: lib/power_empires/field_navigation.rb:112 lib/power_empires/playfield.rb:473
 msgid "Stone %{count}"
 msgstr "Piedra %{count}"
 
@@ -36727,7 +36753,7 @@ msgctxt "Sound RTS map"
 msgid "Stone golem"
 msgstr "Gólem de piedra"
 
-#: lib/power_empires/field_navigation.rb:117 lib/power_empires/field_navigation.rb:186 lib/power_empires/field_navigation.rb:194 lib/power_empires/playfield.rb:549 lib/power_empires/spectator_field.rb:86
+#: lib/power_empires/field_navigation.rb:117 lib/power_empires/field_navigation.rb:191 lib/power_empires/field_navigation.rb:199 lib/power_empires/playfield.rb:557 lib/power_empires/spectator_field.rb:86
 msgid "Stone: %{count}."
 msgstr "Piedra: %{count}."
 
@@ -36739,19 +36765,19 @@ msgstr "Capturas: negras %{black}, blancas %{white}."
 msgid "Stop after the current unit"
 msgstr "Detener al terminar la unidad actual"
 
-#: lib/power_empires/playfield.rb:1346
+#: lib/power_empires/playfield.rb:1366
 msgid "Stop attaching the tower"
 msgstr "Cancelar la anexión de la torre"
 
-#: lib/power_empires/playfield.rb:1352
+#: lib/power_empires/playfield.rb:1372
 msgid "Stop automatic recruitment"
 msgstr "Detener el reclutamiento continuo"
 
-#: lib/power_empires/playfield.rb:504
+#: lib/power_empires/playfield.rb:512
 msgid "Stop following"
 msgstr "Dejar de seguir"
 
-#: lib/power_empires/playfield.rb:1336
+#: lib/power_empires/playfield.rb:1356
 msgid "Stop here"
 msgstr "Detenerse aquí"
 
@@ -36828,6 +36854,11 @@ msgstr "Submarino"
 msgctxt "Sound RTS map"
 msgid "Submarine"
 msgstr "Submarino"
+
+#: lib/power_empires/fleet_presentation.rb:74
+msgctxt "Power Empires submarine"
+msgid "Submerged"
+msgstr "Sumergido"
 
 #: lib/quiz_contributions/views.rb:120
 msgid "Submission to finish"
@@ -36967,11 +36998,30 @@ msgstr ""
 msgid "Surat Railway Station"
 msgstr "Estación de Surat"
 
+#: lib/power_empires/playfield.rb:1348
+msgctxt "Power Empires submarine order"
+msgid "Surface"
+msgstr "Salir a la superficie"
+
+#: lib/power_empires/playfield.rb:1409
+msgid "Surface the submarine first."
+msgstr "Primero saca el submarino a la superficie."
+
+#: lib/power_empires/fleet_presentation.rb:75
+msgctxt "Power Empires submarine"
+msgid "Surfaced"
+msgstr "En la superficie"
+
+#: lib/power_empires/fleet_presentation.rb:73
+msgctxt "Power Empires submarine"
+msgid "Surfacing"
+msgstr "Subiendo a la superficie"
+
 #: games/categories.rb:1387
 msgid "Surname"
 msgstr "Apellido"
 
-#: games/krowa_support/presentation.rb:53 lib/power_empires/playfield.rb:391
+#: games/krowa_support/presentation.rb:53 lib/power_empires/playfield.rb:399
 msgid "Surrender"
 msgstr "Rendirse"
 
@@ -37043,7 +37093,7 @@ msgstr[1] ""
 msgid "Switch between degrees and clock directions"
 msgstr "Alternar entre grados y posiciones del reloj"
 
-#: lib/power_empires/map_keys.rb:16 lib/power_empires/map_keys.rb:176 lib/power_empires/spectator_field.rb:31
+#: lib/power_empires/map_keys.rb:16 lib/power_empires/map_keys.rb:198 lib/power_empires/spectator_field.rb:31
 msgid "Switch between the battle map and table controls"
 msgstr "Alternar entre el mapa y la mesa"
 
@@ -37318,7 +37368,7 @@ msgstr "Lleva una unidad a C1. Tus sacerdotes pueden lanzar exorcismos."
 msgid "Take breaks. If you start losing concentration or feel discomfort in your hands, stop practicing and rest."
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:190
+#: lib/power_empires/map_keys.rb:212
 msgid "Take control of the indicated unit"
 msgstr "Seleccionar la unidad propia señalada"
 
@@ -37726,11 +37776,11 @@ msgstr "No tienes esa letra en el atril."
 msgid "That letter is not on the board."
 msgstr "Esa letra no está en el tablero."
 
-#: lib/power_empires/field_navigation.rb:350 lib/power_empires/field_navigation.rb:362
+#: lib/power_empires/field_navigation.rb:361 lib/power_empires/field_navigation.rb:373
 msgid "That object is no longer here."
 msgstr "Ese objeto ya no está aquí."
 
-#: lib/power_empires/building_menu.rb:58 lib/power_empires/fleet_menus.rb:51 lib/power_empires/fortification_menu.rb:27 lib/power_empires/playfield.rb:1406 lib/power_empires/worker_menu.rb:27 lib/power_empires/worker_menu.rb:32
+#: lib/power_empires/building_menu.rb:58 lib/power_empires/fleet_menus.rb:51 lib/power_empires/fortification_menu.rb:27 lib/power_empires/playfield.rb:1428 lib/power_empires/worker_menu.rb:27 lib/power_empires/worker_menu.rb:32
 msgid "That order is no longer available."
 msgstr "Esta orden ya no está disponible."
 
@@ -37746,15 +37796,15 @@ msgstr "Desde este lado no se puede dirigir la bola directamente a esa tronera."
 msgid "That scoring category has already been used."
 msgstr "Esa categoría de puntuación ya se ha utilizado."
 
-#: lib/power_empires/playfield.rb:1395
+#: lib/power_empires/playfield.rb:1417
 msgid "That spell is not ready yet."
 msgstr "Todavía no puedes volver a lanzar ese hechizo."
 
-#: lib/power_empires/playfield.rb:419
+#: lib/power_empires/playfield.rb:427
 msgid "That unit has moved."
 msgstr "La unidad ha cambiado de posición."
 
-#: lib/power_empires/fleet_menus.rb:28 lib/power_empires/fortification_menu.rb:109 lib/power_empires/playfield.rb:1380 lib/power_empires/playfield.rb:939
+#: lib/power_empires/fleet_menus.rb:28 lib/power_empires/fortification_menu.rb:109 lib/power_empires/playfield.rb:1400 lib/power_empires/playfield.rb:958
 msgid "That unit is no longer available."
 msgstr "Esa unidad ya no está disponible."
 
@@ -38057,7 +38107,7 @@ msgstr ""
 msgid "The base score is then multiplied by that accuracy factor twice."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1405
+#: lib/power_empires/playfield.rb:1427
 msgid "The battle is paused."
 msgstr "La batalla está en pausa."
 
@@ -38474,7 +38524,7 @@ msgstr "No se pudo guardar el comprobante de envío."
 msgid "The delivery status could not be checked. Your draft has been kept."
 msgstr "No se pudo comprobar si el mensaje llegó. El borrador se ha conservado."
 
-#: lib/power_empires/playfield.rb:995
+#: lib/power_empires/playfield.rb:1014
 msgid "The deposit at %{place} is exhausted."
 msgstr "Se ha agotado el yacimiento de %{place}."
 
@@ -38529,11 +38579,11 @@ msgstr "El borrador solo está guardado en este equipo. Puedes seguir editándol
 msgid "The draft operation could not be completed. Reopen the list to check the saved state."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1387
+#: lib/power_empires/playfield.rb:1407
 msgid "The dragon cannot land here."
 msgstr "El dragón no puede aterrizar aquí."
 
-#: lib/power_empires/playfield.rb:1388
+#: lib/power_empires/playfield.rb:1408
 msgid "The dragon cannot take off here."
 msgstr "El dragón no puede despegar aquí."
 
@@ -39542,7 +39592,7 @@ msgstr "El puesto avanzado de los orcos"
 msgid "The order from strongest to weakest is ace, ten, king, queen, jack, nine. A trump beats every non-trump. With no trump in the trick, the highest card of the led suit wins. At the beginning of the deal there is no trump suit."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1391
+#: lib/power_empires/playfield.rb:1413
 msgid "The order queue is full."
 msgstr "La cola de órdenes está llena."
 
@@ -39933,7 +39983,7 @@ msgstr "El ganador de la ronda obtiene otros 500 puntos si todos los rivales o e
 msgid "The round winner gets zero points. Others add the points of cards left in their hands: number cards their value, coloured action cards 20, and wild cards 50. Eliminate a player at this score defaults to 500 (50–5000). Reaching or exceeding it eliminates that player; the remaining players start another round. The last remaining player wins the whole game."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1390
+#: lib/power_empires/playfield.rb:1412
 msgid "The route already has eight waypoints."
 msgstr "La ruta ya tiene ocho puntos adicionales."
 
@@ -40132,7 +40182,7 @@ msgstr "No se puede usar el texto seleccionado. Comprueba sus caracteres y tama�
 msgid "The selected text is no longer available on this computer. Choose it again in the table settings before starting."
 msgstr "El texto seleccionado ya no está disponible en este ordenador. Vuelve a elegirlo en los ajustes de la mesa antes de empezar."
 
-#: lib/power_empires/playfield.rb:1401
+#: lib/power_empires/playfield.rb:1423
 msgid "The selected unit is being upgraded."
 msgstr "Se está mejorando la unidad seleccionada."
 
@@ -40306,6 +40356,10 @@ msgstr "La mejor jugada se lleva el bote; los empatados lo reparten y las fichas
 #: games/generated/rulebooks/dice_poker.rb:20
 msgid "The strongest hand wins the pot and ties split it. Odd chips are handed out in round order. You cannot win more from another player than you put in yourself. Any part of a bet nobody matched is returned. If everyone but one player folds, that player gets the pot without further play. Highest balance wins at the round limit or when only one player still has chips. If nobody is eligible for a pot, the bets in it are returned. Equal highest balances draw."
 msgstr "La mejor jugada se lleva el bote; los empatados lo reparten y las fichas sobrantes se asignan por orden de turno. De otro jugador solo puedes ganar hasta lo que hayas aportado. Se devuelve la parte que nadie igualó. Si queda una sola persona, gana el bote sin seguir jugando. Tras la última ronda, o cuando solo una persona conserva fichas, gana el saldo más alto. Si nadie puede ganar un bote, se devuelven sus apuestas. Si coinciden los mejores saldos, hay empate."
+
+#: lib/power_empires/playfield.rb:1410
+msgid "The submarine cannot change depth right now."
+msgstr "El submarino no puede cambiar de profundidad ahora."
 
 #: lib/quiz_contributions/drafts.rb:58
 msgid "The submission no longer matches this draft."
@@ -40848,7 +40902,7 @@ msgstr "No hay colores entre los que elegir"
 msgid "There are no contacts available to invite."
 msgstr "No hay contactos disponibles a los que invitar."
 
-#: lib/power_empires/playfield.rb:1394
+#: lib/power_empires/playfield.rb:1416
 msgid "There are no damaged buildings within reach."
 msgstr "No hay edificios dañados al alcance de los trabajadores."
 
@@ -40863,7 +40917,7 @@ msgstr "No hay combinaciones en la mesa."
 msgid "There are no non-empty answers to review"
 msgstr "No hay respuestas con contenido para evaluar"
 
-#: lib/power_empires/map_editor.rb:376
+#: lib/power_empires/field_navigation.rb:339 lib/power_empires/map_editor.rb:376
 msgid "There are no objects here."
 msgstr "Aquí no hay objetos."
 
@@ -40903,7 +40957,7 @@ msgstr "No tienes borradores guardados."
 msgid "There are no saved projects."
 msgstr "No hay proyectos guardados."
 
-#: lib/power_empires/playfield.rb:618
+#: lib/power_empires/playfield.rb:626
 msgid "There are no troops of yours here."
 msgstr "No tienes tropas aquí."
 
@@ -41025,11 +41079,11 @@ msgstr "Todavía no hay ninguna pregunta que marcar."
 msgid "There is no rejected word to propose yet."
 msgstr "Todavía no hay ninguna palabra rechazada para proponer."
 
-#: lib/power_empires/playfield.rb:1402
+#: lib/power_empires/playfield.rb:1424
 msgid "There is no room for more passengers."
 msgstr "No hay sitio para más pasajeros."
 
-#: lib/power_empires/playfield.rb:1389
+#: lib/power_empires/playfield.rb:1411
 msgid "There is no route to that sector."
 msgstr "No hay ninguna ruta hasta ese sector."
 
@@ -41040,11 +41094,11 @@ msgstr "No hay ninguna pieza que puedas seleccionar en esta casilla."
 msgid "There is no separate inactivity timer here, because the music itself sets the time limit for each word."
 msgstr ""
 
-#: lib/power_empires/field_navigation.rb:97 lib/power_empires/playfield.rb:1397
+#: lib/power_empires/field_navigation.rb:97 lib/power_empires/playfield.rb:1419
 msgid "There is no space to build here."
 msgstr "Aquí no hay sitio para construir."
 
-#: lib/power_empires/playfield.rb:1392
+#: lib/power_empires/playfield.rb:1414
 msgid "There is no suitable target here."
 msgstr "Aquí no hay ningún objetivo adecuado."
 
@@ -41401,7 +41455,7 @@ msgstr "Esta casilla ya está ocupada."
 msgid "This field is not an available destination."
 msgstr "Esta casilla no es un destino disponible."
 
-#: lib/power_empires/playfield.rb:180
+#: lib/power_empires/playfield.rb:184
 msgid "This field is not available in this mission."
 msgstr "Este campo no está disponible en esta misión."
 
@@ -42045,15 +42099,15 @@ msgstr "Fichas del tablero"
 msgid "Tiles left: %{count}."
 msgstr "Fichas restantes: %{count}."
 
-#: lib/power_empires/map_editor.rb:278 lib/power_empires/map_keys.rb:123 lib/power_empires/playfield.rb:1105 lib/power_empires/spectator_field.rb:70
+#: lib/power_empires/map_editor.rb:278 lib/power_empires/map_keys.rb:145 lib/power_empires/playfield.rb:1124 lib/power_empires/spectator_field.rb:70
 msgid "Timber"
 msgstr "Madera"
 
-#: lib/power_empires/field_navigation.rb:111 lib/power_empires/playfield.rb:464
+#: lib/power_empires/field_navigation.rb:111 lib/power_empires/playfield.rb:472
 msgid "Timber %{count}"
 msgstr "Madera %{count}"
 
-#: lib/power_empires/field_navigation.rb:186 lib/power_empires/field_navigation.rb:194 lib/power_empires/playfield.rb:467 lib/power_empires/playfield.rb:548 lib/power_empires/spectator_field.rb:86
+#: lib/power_empires/field_navigation.rb:191 lib/power_empires/field_navigation.rb:199 lib/power_empires/playfield.rb:475 lib/power_empires/playfield.rb:556 lib/power_empires/spectator_field.rb:86
 msgid "Timber: %{count}."
 msgstr "Madera: %{count}."
 
@@ -42292,7 +42346,7 @@ msgstr "Silenciar o restaurar los sonidos de Power Games"
 msgid "Toggle announcements of placed and removed letters"
 msgstr ""
 
-#: lib/power_empires/map_keys.rb:135
+#: lib/power_empires/map_keys.rb:157
 msgid "Toggle audible simulation ticks"
 msgstr "Activar o desactivar el sonido de los pasos de simulación"
 
@@ -42300,7 +42354,7 @@ msgstr "Activar o desactivar el sonido de los pasos de simulación"
 msgid "Toggle short card announcements"
 msgstr "Alternar los anuncios breves de cartas"
 
-#: lib/power_empires/map_keys.rb:134
+#: lib/power_empires/map_keys.rb:156
 msgid "Toggle the minute bell"
 msgstr "Activar o desactivar la señal de cada minuto"
 
@@ -42669,7 +42723,7 @@ msgstr "Los torneos no están disponibles sin acceso a las tablas del servidor."
 msgid "Tournaments whose deadline has passed stay in Current, in the same order, with the status Deadline passed. Only tournaments with all required matches resolved move to Completed."
 msgstr "Los torneos cuyo plazo ha vencido conservan su lugar entre los actuales, con el estado «Plazo vencido». Solo pasan a los terminados cuando se resuelven todos los encuentros necesarios."
 
-#: lib/power_empires/playfield.rb:997
+#: lib/power_empires/playfield.rb:1016
 msgid "Tower attached: %{name}, %{place}."
 msgstr "Torre anexada: %{name}, %{place}."
 
@@ -42711,7 +42765,7 @@ msgstr "Intercambiar con"
 msgid "Trade with %{player}: %{details}"
 msgstr "Intercambio con %{player}: %{details}"
 
-#: lib/power_empires/playfield.rb:1348
+#: lib/power_empires/playfield.rb:1368
 msgid "Train: %{name}"
 msgstr "Entrenar: %{name}"
 
@@ -42746,7 +42800,7 @@ msgstr ""
 msgid "Translation support by balteam (budyn1211): each language now has one editable PO file for interface text, game rules and the changelog, making it easier to add and maintain translations without changing game logic."
 msgstr "balteam (budyn1211) ha mejorado el sistema de traducción: cada idioma dispone ahora de un único archivo PO editable para el texto de la interfaz, las reglas de los juegos y el historial de cambios. Así resulta más fácil añadir y mantener traducciones sin modificar la lógica de los juegos."
 
-#: lib/power_empires/playfield.rb:872
+#: lib/power_empires/playfield.rb:891
 msgid "Transport"
 msgstr "Transporte"
 
@@ -43406,7 +43460,7 @@ msgstr "Pregunta ambigua"
 msgid "Undenufe: low cards win, no trumps"
 msgstr "Undenufe: sin triunfo, ganan las cartas bajas"
 
-#: lib/power_empires/playfield.rb:879
+#: lib/power_empires/playfield.rb:898
 msgid "Under construction"
 msgstr "En construcción"
 
@@ -43446,11 +43500,11 @@ msgstr "Aliados recelosos"
 msgid "Unequal distances to the claim sector in land crossings."
 msgstr "El número de pasos terrestres hasta el sector de captura varía según el jugador."
 
-#: lib/power_empires/playfield.rb:1077
+#: lib/power_empires/playfield.rb:1096
 msgid "Unexplored"
 msgstr "Sin explorar"
 
-#: lib/power_empires/map_keys.rb:152
+#: lib/power_empires/map_keys.rb:174
 msgid "Unexplored sectors"
 msgstr "Sectores sin explorar"
 
@@ -43645,19 +43699,19 @@ msgstr "Actualizando la mesa"
 msgid "Updating table status"
 msgstr "Actualizando el estado de la mesa"
 
-#: lib/power_empires/playfield.rb:1235 lib/power_empires/playfield.rb:903
+#: lib/power_empires/playfield.rb:1253 lib/power_empires/playfield.rb:922
 msgid "Upgrade in progress"
 msgstr "Mejora en curso"
 
-#: lib/power_empires/fleet_presentation.rb:52 lib/power_empires/playfield.rb:904 lib/power_empires/playfield.rb:905
+#: lib/power_empires/fleet_presentation.rb:52 lib/power_empires/playfield.rb:923 lib/power_empires/playfield.rb:924
 msgid "Upgrade paused"
 msgstr "Mejora pausada"
 
-#: lib/power_empires/playfield.rb:1347
+#: lib/power_empires/playfield.rb:1367
 msgid "Upgrade to %{name}"
 msgstr "Mejorar a %{name}"
 
-#: lib/power_empires/fleet_presentation.rb:126
+#: lib/power_empires/fleet_presentation.rb:141
 msgid "Upgrade: %{percent}%%."
 msgstr "Mejora: %{percent}%%."
 
@@ -43873,11 +43927,11 @@ msgstr "Forma una palabra con las letras y pulsa Enter. Puedes enviar más palab
 msgid "Use the number keys to select dice by face value and Space to hear them. Enter rolls selected dice or opens the score sheet when none are selected. After the third roll, Enter opens the sheet. B also opens it. Use Up and Down to change rows and Left and Right to move between cells. After rolling, move to the scoring cell of a row with space and press Enter. Escape closes the sheet. S reads game points and Shift+S reads the raw total. Both are in the last row."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:485
+#: lib/power_empires/playfield.rb:493
 msgid "Use the selected object"
 msgstr "Actuar sobre el objeto seleccionado"
 
-#: lib/power_empires/map_keys.rb:109
+#: lib/power_empires/map_keys.rb:131
 msgid "Use the selected object or move to this sector"
 msgstr "Usar el objeto señalado o moverse a este sector"
 
@@ -44183,11 +44237,11 @@ msgstr "Visibilidad"
 msgid "Visible dora in your hand: %{count}; not included above. Dora require a winning hand with yaku."
 msgstr "Dora visibles en tu mano: %{count}; no incluidas arriba. Las dora requieren una mano ganadora con yaku."
 
-#: lib/power_empires/map_keys.rb:151
+#: lib/power_empires/map_keys.rb:173
 msgid "Visible enemies"
 msgstr "Enemigos visibles"
 
-#: lib/power_empires/map_keys.rb:149
+#: lib/power_empires/map_keys.rb:171
 msgid "Visible sectors"
 msgstr "Sectores visibles"
 
@@ -44393,11 +44447,11 @@ msgstr "Esperando reclamaciones sobre el kong: %{tile}."
 msgid "Waiting for every participant to be ready."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1242
+#: lib/power_empires/playfield.rb:1260
 msgid "Waiting for gold."
 msgstr "El reclutamiento espera a que haya oro."
 
-#: lib/power_empires/playfield.rb:1241
+#: lib/power_empires/playfield.rb:1259
 msgid "Waiting for housing."
 msgstr "El reclutamiento espera a que haya alojamiento."
 
@@ -44413,7 +44467,7 @@ msgstr ""
 msgid "Waiting for participants to accept"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:846
+#: lib/power_empires/playfield.rb:865
 msgid "Waiting for passengers"
 msgstr "Esperando pasajeros"
 
@@ -44433,7 +44487,7 @@ msgstr "Esperando a los jugadores."
 msgid "Waiting for responses from: %{players}."
 msgstr "Esperando respuestas de: %{players}."
 
-#: lib/power_empires/playfield.rb:1244
+#: lib/power_empires/playfield.rb:1262
 msgid "Waiting for stone."
 msgstr "Esperando piedra."
 
@@ -44541,7 +44595,7 @@ msgstr "Esperando a que se guarde el punto."
 msgid "Waiting for the private solution."
 msgstr "Esperando la solución por vía privada."
 
-#: lib/power_empires/playfield.rb:1245
+#: lib/power_empires/playfield.rb:1263
 msgid "Waiting for the required building."
 msgstr "Falta el edificio necesario."
 
@@ -44549,7 +44603,7 @@ msgstr "Falta el edificio necesario."
 msgid "Waiting for these players: %{players}."
 msgstr "Esperando a estos jugadores: %{players}."
 
-#: lib/power_empires/playfield.rb:1243
+#: lib/power_empires/playfield.rb:1261
 msgid "Waiting for timber."
 msgstr "El reclutamiento espera a que haya madera."
 
@@ -44669,7 +44723,7 @@ msgstr "Arma"
 msgid "Welcome to the audio tutorial. Here you will learn the sounds used in this game. Use the arrow keys to browse. Press Space or Enter to play a sound."
 msgstr "Te damos la bienvenida al tutorial de audio. Aquí conocerás los sonidos que se utilizan en este juego. Usa las flechas para recorrerlos. Pulsa Espacio o Enter para reproducir un sonido."
 
-#: games/bridge/presentation.rb:243 lib/power_empires/field_navigation.rb:298 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:102
+#: games/bridge/presentation.rb:243 lib/power_empires/field_navigation.rb:307 lib/power_empires/keyboard_commands.rb:23 lib/power_empires/map_editor.rb:279 lib/power_empires/map_vocabulary.rb:102
 msgid "West"
 msgstr "Oeste"
 
@@ -45154,7 +45208,7 @@ msgstr "Victoria: 2 puntos; empate: 1 punto; derrota: 0 puntos."
 msgid "Windows: %{windows}"
 msgstr ""
 
-#: lib/power_empires/editor_actions.rb:366 lib/power_empires/field_navigation.rb:180 lib/power_empires/playfield.rb:806
+#: lib/power_empires/editor_actions.rb:366 lib/power_empires/field_navigation.rb:185 lib/power_empires/playfield.rb:824
 msgid "Wings folded"
 msgstr "Alas plegadas"
 
@@ -45339,7 +45393,7 @@ msgstr "Retirarse de esta subasta"
 msgid "Withdraw readiness"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:394
+#: lib/power_empires/playfield.rb:402
 msgid "Withdraw your army from this battle?"
 msgstr "¿Quieres retirar tu ejército de esta batalla?"
 
@@ -45498,7 +45552,7 @@ msgstr ""
 msgid "Words: %{words}. Errors: %{errors}. WPM: %{wpm}."
 msgstr "Palabras: %{words}. Errores: %{errors}. Palabras por minuto: %{wpm}."
 
-#: lib/power_empires/playfield.rb:1316
+#: lib/power_empires/playfield.rb:1334
 msgid "Work here: build, repair and gather"
 msgstr "Trabajar aquí: construir, reparar y recoger recursos"
 
@@ -45532,7 +45586,7 @@ msgstr "Trabajador"
 msgid "Workers and supplies"
 msgstr "Trabajadores y suministros"
 
-#: lib/power_empires/playfield.rb:888
+#: lib/power_empires/playfield.rb:907
 msgid "Working in this sector"
 msgstr "Trabaja en este sector"
 
@@ -45679,7 +45733,7 @@ msgstr "Ya estás en otra mesa."
 msgid "You are already at this table."
 msgstr "Ya estás en esta mesa."
 
-#: lib/power_empires/playfield.rb:390
+#: lib/power_empires/playfield.rb:398
 msgid "You are already observing this battle."
 msgstr "Ya estás observando esta batalla."
 
@@ -46072,13 +46126,13 @@ msgstr "Diriges un asentamiento en tiempo real. En una escaramuza gana el últim
 msgid "You command six necromancers at A1. Use Deadly fog to weaken the enemy troops. It also harms your living units, but does not damage buildings."
 msgstr "Mandas a seis nigromantes en A1. Usa Niebla mortal para debilitar a las tropas enemigas. También daña a tus unidades vivas, pero no a los edificios."
 
-#: lib/power_empires/playfield.rb:1200
+#: lib/power_empires/playfield.rb:1219
 msgid "You control %{count} dragon"
 msgid_plural "You control %{count} dragons"
 msgstr[0] "Controlas %{count} dragón"
 msgstr[1] "Controlas %{count} dragones"
 
-#: lib/power_empires/playfield.rb:1202
+#: lib/power_empires/playfield.rb:1221
 msgid "You control %{count} unit"
 msgid_plural "You control %{count} units"
 msgstr[0] "Controlas %{count} unidad"
@@ -46280,7 +46334,7 @@ msgstr "No te queda ningún barco de esa longitud."
 msgid "You have no tournaments in this view."
 msgstr "No tienes torneos en esta vista."
 
-#: lib/power_empires/playfield.rb:413
+#: lib/power_empires/playfield.rb:421
 msgid "You have no units here."
 msgstr "No tienes unidades en este sector."
 
@@ -46649,7 +46703,7 @@ msgctxt "categories"
 msgid "YouTuber"
 msgstr "Youtuber"
 
-#: lib/power_empires/playfield.rb:796
+#: lib/power_empires/playfield.rb:814
 msgid "Young dragon"
 msgstr "Dragón joven"
 
@@ -46836,7 +46890,7 @@ msgstr "Tu flota: %{left} de %{total} casillas a flote."
 msgid "Your flower and season follow your seat wind, not the round wind. Number 1 is East, 2 South, 3 West, 4 North. A complete family replaces its own-tile bonus; the two families score separately."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:235
+#: lib/power_empires/playfield.rb:240
 msgid "Your force starts at %{place}."
 msgstr "Tus tropas comienzan en %{place}."
 
@@ -47081,7 +47135,7 @@ msgstr ""
 msgid "Your power: you may swap your hand with your pile with C."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1404
+#: lib/power_empires/playfield.rb:1426
 msgid "Your previous orders are still being sent."
 msgstr "Aún se están enviando tus órdenes anteriores."
 
@@ -47165,19 +47219,19 @@ msgstr "Tu puntuación: %{total}."
 msgid "Your train and the trains you share"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1026
+#: lib/power_empires/playfield.rb:1045
 msgid "Your troops: attack at %{place}"
 msgstr "Tus tropas: ataque en %{place}"
 
-#: lib/power_empires/playfield.rb:1023
+#: lib/power_empires/playfield.rb:1042
 msgid "Your troops: dragon attack at %{place}"
 msgstr "Tus tropas: ataque de dragones en %{place}"
 
-#: lib/power_empires/playfield.rb:1025
+#: lib/power_empires/playfield.rb:1044
 msgid "Your troops: melee at %{place}"
 msgstr "Tus tropas: combate cuerpo a cuerpo en %{place}"
 
-#: lib/power_empires/playfield.rb:1024
+#: lib/power_empires/playfield.rb:1043
 msgid "Your troops: ranged attack at %{place}"
 msgstr "Tus tropas: ataque a distancia en %{place}"
 
@@ -47192,7 +47246,7 @@ msgstr "Tu turno."
 msgid "Your turn. Press B to make your bid."
 msgstr "Tu turno. Pulsa B para declarar tus bazas."
 
-#: lib/power_empires/playfield.rb:1104
+#: lib/power_empires/playfield.rb:1123
 msgid "Your units: %{units}"
 msgstr "Tus unidades: %{units}"
 
@@ -47416,7 +47470,7 @@ msgstr "aceptar el intercambio"
 msgid "ace"
 msgstr "as"
 
-#: lib/power_empires/playfield.rb:1055
+#: lib/power_empires/playfield.rb:1074
 msgctxt "Power Empires group"
 msgid "air transports"
 msgstr "transportes aéreos"
@@ -47461,7 +47515,7 @@ msgstr "cualquier tirada"
 msgid "apostrophe"
 msgstr "apóstrofo"
 
-#: lib/power_empires/playfield.rb:1052
+#: lib/power_empires/playfield.rb:1071
 msgctxt "Power Empires group"
 msgid "archers"
 msgstr "arqueros"
@@ -47527,7 +47581,7 @@ msgstr "base"
 msgid "base %{gate}"
 msgstr "base %{gate}"
 
-#: lib/power_empires/playfield.rb:1063
+#: lib/power_empires/playfield.rb:1082
 msgctxt "Power Empires group"
 msgid "battleships"
 msgstr "acorazados"
@@ -47763,7 +47817,7 @@ msgstr "acento circunflejo"
 msgid "cash: %{amount}"
 msgstr "efectivo: %{amount}"
 
-#: lib/power_empires/playfield.rb:1054
+#: lib/power_empires/playfield.rb:1073
 msgctxt "Power Empires group"
 msgid "catapults"
 msgstr "catapultas"
@@ -47929,7 +47983,7 @@ msgstr "reglas personalizadas; ocho fichas por jugador"
 msgid "custom rules; four pawns per player"
 msgstr "reglas personalizadas; cuatro fichas por jugador"
 
-#: lib/power_empires/playfield.rb:1065
+#: lib/power_empires/playfield.rb:1084
 msgctxt "Power Empires group"
 msgid "dark archers"
 msgstr "arqueros oscuros"
@@ -47963,7 +48017,7 @@ msgstr "anunciar UNO o señalar a quien no lo haya dicho"
 msgid "describe the selected card"
 msgstr "describir la carta seleccionada"
 
-#: lib/power_empires/playfield.rb:1062
+#: lib/power_empires/playfield.rb:1081
 msgctxt "Power Empires group"
 msgid "destroyers"
 msgstr "destructores"
@@ -48035,7 +48089,7 @@ msgstr[1] "%{count} multas"
 msgid "draft"
 msgstr "provisional"
 
-#: lib/power_empires/playfield.rb:1057
+#: lib/power_empires/playfield.rb:1076
 msgctxt "Power Empires group"
 msgid "dragons"
 msgstr "dragones"
@@ -48278,7 +48332,7 @@ msgstr "grupo verde"
 msgid "guessed"
 msgstr "adivinada"
 
-#: lib/power_empires/playfield.rb:1056
+#: lib/power_empires/playfield.rb:1075
 msgctxt "Power Empires group"
 msgid "gunships"
 msgstr "aeronaves de combate"
@@ -48378,7 +48432,7 @@ msgstr "incorrecta, 0 puntos"
 msgid "individual play"
 msgstr "juego individual"
 
-#: lib/power_empires/playfield.rb:1051
+#: lib/power_empires/playfield.rb:1070
 msgctxt "Power Empires group"
 msgid "infantry"
 msgstr "infantería"
@@ -48523,7 +48577,7 @@ msgstr[1] "cumplido con %{count} sobrebazas"
 msgid "magenta group"
 msgstr "grupo magenta"
 
-#: lib/power_empires/playfield.rb:1058
+#: lib/power_empires/playfield.rb:1077
 msgctxt "Power Empires group"
 msgid "mages"
 msgstr "magos"
@@ -48595,7 +48649,7 @@ msgstr "hipotecada"
 msgid "navigate the board"
 msgstr "recorrer el tablero"
 
-#: lib/power_empires/playfield.rb:1060
+#: lib/power_empires/playfield.rb:1079
 msgctxt "Power Empires group"
 msgid "necromancers"
 msgstr "nigromantes"
@@ -48736,7 +48790,7 @@ msgstr "naranja"
 msgid "orange group"
 msgstr "grupo naranja"
 
-#: lib/power_empires/playfield.rb:1070
+#: lib/power_empires/playfield.rb:1089
 msgctxt "Power Empires group"
 msgid "orc warriors"
 msgstr "guerreros orcos"
@@ -48746,7 +48800,7 @@ msgctxt "Sound RTS group"
 msgid "orc warriors"
 msgstr "guerreros orcos"
 
-#: lib/power_empires/playfield.rb:1069
+#: lib/power_empires/playfield.rb:1088
 msgctxt "Power Empires group"
 msgid "orc workers"
 msgstr "trabajadores orcos"
@@ -48898,7 +48952,7 @@ msgstr "anterior carta que puedes jugar"
 msgid "previous playable tile"
 msgstr "ficha anterior que puedes jugar"
 
-#: lib/power_empires/playfield.rb:1059
+#: lib/power_empires/playfield.rb:1078
 msgctxt "Power Empires group"
 msgid "priests"
 msgstr "sacerdotes"
@@ -49573,7 +49627,7 @@ msgstr "cambio de sentido"
 msgid "reviewing answers"
 msgstr "evaluando respuestas"
 
-#: lib/power_empires/playfield.rb:1053
+#: lib/power_empires/playfield.rb:1072
 msgctxt "Power Empires group"
 msgid "riders"
 msgstr "jinetes"
@@ -49691,7 +49745,7 @@ msgstr "barco"
 msgid "side pot %{number}"
 msgstr "bote secundario %{number}"
 
-#: lib/power_empires/playfield.rb:1068
+#: lib/power_empires/playfield.rb:1087
 msgctxt "Power Empires group"
 msgid "skeletons"
 msgstr "esqueletos"
@@ -49757,7 +49811,7 @@ msgstr "girar la rueda"
 msgid "starting a turn without cards"
 msgstr "empezar un turno sin cartas"
 
-#: lib/power_empires/playfield.rb:1066
+#: lib/power_empires/playfield.rb:1085
 msgctxt "Power Empires group"
 msgid "stone golems"
 msgstr "gólems de piedra"
@@ -49783,7 +49837,7 @@ msgstr "escalera de color"
 msgid "striped balls"
 msgstr "bolas rayadas"
 
-#: lib/power_empires/playfield.rb:1064
+#: lib/power_empires/playfield.rb:1083
 msgctxt "Power Empires group"
 msgid "submarines"
 msgstr "submarinos"
@@ -49946,7 +50000,7 @@ msgstr "recorrido"
 msgid "track %{position}"
 msgstr "recorrido %{position}"
 
-#: lib/power_empires/playfield.rb:1061
+#: lib/power_empires/playfield.rb:1080
 msgctxt "Power Empires group"
 msgid "transport boats"
 msgstr "barcos de transporte"
@@ -50190,7 +50244,7 @@ msgstr ""
 msgid "without interceptions"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1050
+#: lib/power_empires/playfield.rb:1069
 msgctxt "Power Empires group"
 msgid "workers"
 msgstr "trabajadores"
@@ -50230,7 +50284,7 @@ msgstr "sí"
 msgid "zlotys"
 msgstr "eslotis"
 
-#: lib/power_empires/playfield.rb:1067
+#: lib/power_empires/playfield.rb:1086
 msgctxt "Power Empires group"
 msgid "zombies"
 msgstr "zombis"

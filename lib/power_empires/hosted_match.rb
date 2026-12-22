@@ -25,6 +25,9 @@ module GameRoomPowerEmpires
     # Version 22 restores the guarded-deposit planner (strategy 12).
     # Version 24 is the first stable journal of strategy 13. Test builds
     # wrote 23 with several different planners, so 23 is always refused.
+    # Version 25 adds destroyer sonar and submarine transport and surfacing.
+    # Version 26 changes submarine housing and destroyer coastal combat.
+    # Version 27 schedules landings in waves. Strategy 14 waits for the last wave.
     MAX_ORDERS=16_384
     MAX_TICKS=345_600
     CHUNK=480
@@ -61,7 +64,7 @@ module GameRoomPowerEmpires
       @seats=@names.map(&:downcase).each_with_index.to_h
       raise Invalid,'missing authority' if @owner.strip.empty?
       @mode,@history,@bytes=:running,[],0
-      @journal_version=24
+      @journal_version=27
       @computer_digest=Digest::SHA256.new
       slots=Commander.planning_slots(bots.keys,seed)
       @commanders=bots.sort.to_h { |s,level| [s,Commander.new(seat(s),difficulty:level,seed:seed+s,slot:slots[s])] }
@@ -254,7 +257,7 @@ module GameRoomPowerEmpires
       head,rows=doc
       valid_header=head.is_a?(Array) && head.first.is_a?(Integer) && case head.first
       when 4 then head.size==3
-      when 5..22,24
+      when 5..22,24..27
         shape=head.first>=17 ? head.size==5 && head[4].eql?(@world.opening_ticks) : head.size==4
         shape && head[3].is_a?(String) && /\A[a-f0-9]{64}\z/.match?(head[3])
       else false
@@ -262,6 +265,9 @@ module GameRoomPowerEmpires
       raise Invalid,'different match' unless valid_header && head[1]==@params &&
         head[2].is_a?(Integer) && head[2].between?(0,MAX_TICKS) && rows.is_a?(Array) && rows.size<=MAX_ORDERS
       @journal_version=head.first
+      @world.legacy_landings! if @journal_version<27
+      @world.legacy_coastal_rules! if @journal_version<26
+      @world.legacy_submarine_rules! if @journal_version<25
       @world.legacy_surrender_rules! if @journal_version<24
       @world.legacy_air_sight! if @journal_version<21
       @world.legacy_march! if @journal_version<20
@@ -273,7 +279,8 @@ module GameRoomPowerEmpires
       @world.legacy_gathering_rules! if @journal_version<8
       @world.legacy_worker_rules! if @journal_version<7
       strategy=case @journal_version
-      when 24 then 13
+      when 27 then 14
+      when 24..26 then 13
       when 22 then 12
       when 21 then 11
       when 19..20 then 10

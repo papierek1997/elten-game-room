@@ -2,6 +2,7 @@
 require_relative '../../../lib/power_empires/hosted_match'
 require_relative '../../../lib/power_empires/mission_journal'
 require_relative '../../../lib/power_empires/campaign'
+require_relative '../../../lib/power_empires/controls'
 require_relative '../../support/assertions'
 include GameRoomTest::Assertions
 R=GameRoomPowerEmpires
@@ -111,6 +112,40 @@ s.order(:modified,[u.id,v.id],[:build,[:farm,4],1])
 300.times { w.step; break unless plans(w).empty? }
 s.order(:stop,[u.id,v.id]); assert(plans(w).empty?)
 assert_equal([1000,1000],s.summary.values_at(:gold,:wood))
+
+# A queued build retains its own point. The next order is automatic and
+# must not erase the first order's choice or reuse the same point.
+w,s,u=game
+view=R::Controls.new(s)
+view.goto(4); view.directory_select([u.id])
+view.object=[4,[:plot,NORTH]]
+plan=->(kind) { view.actions.find { |op,arg| op==:build && arg.first==kind } }
+assert_equal([:watchpost,4],plan.call(:watchpost)[1])
+assert_equal(:ok,s.order(:move,[u.id],7))
+assert_equal(:ok,view.execute(plan.call(:farm),flags:1))
+assert_equal(nil,view.object)
+assert_equal([:mill,4],plan.call(:mill)[1])
+assert_equal(:ok,view.execute(plan.call(:mill),flags:1))
+1200.times { w.step; break if s.roster.any? { |r| r[1]==:mill && !r[4] } }
+projects=w.instance_variable_get(:@sites)[4].values.select(&:on_meadow)
+assert_equal([:farm,:mill],projects.map(&:kind))
+assert_equal(NORTH,projects.first.plot)
+assert_equal(2,projects.map(&:plot).uniq.size)
+assert(projects.none?(&:unfinished))
+
+# If another worker took the indicated meadow, reject that order. A fresh
+# order can use the nearest remaining plot without another Tab press.
+w,s,u=game
+view=R::Controls.new(s)
+view.goto(4); view.directory_select([u.id])
+view.object=[4,[:plot,NORTH]]
+chosen=plan.call(:farm)
+w.send(:create,0,:farm,4,plot:NORTH)
+assert_equal(:site,view.execute(chosen))
+assert_equal(nil,view.object)
+assert_equal([:farm,4],plan.call(:farm)[1])
+assert_equal(:ok,view.execute(plan.call(:farm)))
+assert_equal(SOUTH,wait_site(w,u.order[1]).plot)
 
 # Historical saves retain their old instant foundation and first-plot rule.
 w,s,u=game; w.legacy_worker_rules!

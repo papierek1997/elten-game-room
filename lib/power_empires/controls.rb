@@ -10,6 +10,7 @@ module GameRoomPowerEmpires
     include FleetControls
     attr_reader :sector,:confirmed_orders
     attr_accessor :aim, :object
+    EXIT_BUILDINGS=%i[earthwork wall gate].freeze
     # clientgame.units(sort=True) orders by the original short title's
     # message numbers and unit number, not translated/internal identifiers.
     TITLE_KEYS={
@@ -23,7 +24,7 @@ module GameRoomPowerEmpires
       skeleton:[4296],stone_golem:[9000]
     }.transform_values(&:freeze).freeze
     ORDER_INDEX={move:1,position:1,advance:1,waypoint:1,fold_wings:1.5,spread_wings:1.5,patrol:2,work:3,embark:3,load:3,load_all:3,unload_here:3,unload:3,deliver:3,shuttle:3.05,
-      deck_mode:3.1,deck_crew:3.2,deck_assign:3.2,cast:4,deck_cast:4.1,build:5,repair:6,resume_build:6,train_once:7,research:8,pause_research:8.1,resume_research:8.1,refit:9,upgrade:9,auto_gather:9.4,
+      surface:1.5,submerge:1.5,deck_mode:3.1,deck_crew:3.2,deck_assign:3.2,cast:4,deck_cast:4.1,build:5,repair:6,resume_build:6,train_once:7,research:8,pause_research:8.1,resume_research:8.1,refit:9,upgrade:9,auto_gather:9.4,
       auto_repair:9.5,pause_upgrade:9.1,resume_upgrade:9.1,mode_offensive:10,mode_defensive:10,cancel_training:10,cancel_job:10,
       rally:11,stop:12,train:13,stop_training:13,repair_all:13}.freeze
     def initialize(seat)
@@ -67,6 +68,10 @@ module GameRoomPowerEmpires
     def available
       @seat.roster.reject { |r| r[5]&.first==:aboard }
     end
+    def self.research_taken?(tech,kind)
+      tech[:known].include?(kind) || Array(tech[:ordered_research]).include?(kind) ||
+        tech[:researching].any? { |_,job| job.first==kind }
+    end
     def dragon_stage(id)
       (@seat.automation_flags(id)&.[](5) if @seat.respond_to?(:automation_flags)) || 0
     end
@@ -76,6 +81,9 @@ module GameRoomPowerEmpires
       data if data.is_a?(Array)
     end
     def post_capacity(row)
+      if row[1]==:submarine
+        return unless @seat.respond_to?(:fleet_status) && @seat.fleet_status(row[0])&.[](:depth)==:surfaced
+      end
       if (state=tower_status(row))
         return if TowerAssembly::WORK.key?(row[1])
         count=state[0]+state[1]
@@ -149,9 +157,10 @@ module GameRoomPowerEmpires
     end
 
     # Original SoundRTS keyboard families, after applying our unit aliases.
+    VEHICLES=%i[boat destroyer battleship submarine air_transport gunship].freeze
     FAMILIES=[%i[infantry grunt zombie stone_golem],%i[archer dark_archer skeleton],%i[rider],
-      %i[catapult],%i[dragon],%i[mage priest necromancer],%i[boat destroyer battleship submarine air_transport gunship]].map(&:freeze).freeze
-    def keyboard_selection(kind,step:1,local:false,all:false,&within)
+      %i[catapult],%i[dragon],%i[mage priest necromancer],VEHICLES].map(&:freeze).freeze
+    def keyboard_selection(kind,step:1,local:false,all:false,subgroup:0,&within)
       tech=@seat.technologies if [:unit,:idle_building].include?(kind)
       rows=available.select do |r|
         next false if local && r[2]!=@sector
@@ -160,6 +169,7 @@ module GameRoomPowerEmpires
         when :workers then World::WORKERS.include?(r[1])
         when :idle then World::WORKERS.include?(r[1]) && !r[5]
         when :idle_catapults then r[1]==:catapult && !r[5]
+        when :vehicle_group then VEHICLES.include?(r[1])
         when :troops then World::TROOPS.key?(r[1]) && !World::WORKERS.include?(r[1])
         when :mobile then World::TROOPS.key?(r[1])
         when :unit then !r[4] && (World::TROOPS.key?(r[1]) || offers_building_order?(r,tech))
@@ -171,6 +181,18 @@ module GameRoomPowerEmpires
       end
       return false if rows.empty?
       rows.sort_by! { |r| [TITLE_KEYS.fetch(r[1],[]),number(r)] }
+      return select_vehicle_group(rows,local ? @sector : :global) if kind==:vehicle_group
+      if all && subgroup.positive?
+        # Rebuild from the current roster. Index zero is always the full
+        # family, including when a type is lost or a dragon matures.
+        groups=if rows.first[1]==:dragon
+          rows.group_by { |row| dragon_stage(row[0]) }.sort.reverse.map(&:last)
+        else
+          rows.group_by { |row| row[1] }.values
+        end
+        index=subgroup%(groups.size+1)
+        rows=groups[index-1] if index.positive?
+      end
       unless all
         old=rows.index { |r| r[0]==@ids.first }
         row=if old then rows[(old+step)%rows.size]
@@ -178,6 +200,19 @@ module GameRoomPowerEmpires
         rows=[row]
       end
       directory_select(rows.map(&:first))
+    end
+    # Follow the same order as P. Expand a single vehicle or change scope
+    # before advancing. Other selections replace @ids and end this cycle.
+    private def select_vehicle_group(rows,scope)
+      groups=rows.group_by { |row| row[1] }
+      types=selection.map { |row| row[1] }.uniq
+      index=types.one? && groups.keys.index(types.first)
+      if index && @vehicle_selection.equal?(@ids) && @vehicle_scope==scope
+        index=(index+1)%groups.size
+      end
+      @ids=groups.values[index || 0].map(&:first)
+      @vehicle_selection,@vehicle_scope=@ids,scope
+      true
     end
     def portion(divisor,global:false,&within)
       selected=selection
@@ -258,7 +293,14 @@ module GameRoomPowerEmpires
       local=roster.select { |r| r[2]==@sector }
       cargo=roster.select { |r| r[5]&.first==:aboard }.group_by { |r| r[5][1] }
       carrier_kinds=roster.to_h { |r| [r[0],r[1]] }
-      context={local:local,ships:local.select { |r| !r[4] && post_capacity(r) },
+      # A ship and its passengers are on opposite sides of the same shore.
+      # Use the inspected shore list, without moving the remote subscription.
+      shores=place[:ground] ? Array(place[:shores]) : []
+      ships=roster.select do |r|
+        (r[2]==@sector || (shores.include?(r[2]) && World::TROOPS[r[1]]&.last==:water)) &&
+          !r[4] && post_capacity(r)
+      end
+      context={local:local,ships:ships,
         cargo:cargo,occupied:cargo.to_h { |id,group| [id,group.sum { |r| MagicRules.passenger_volume(carrier_kinds[id],r[1]) }] }}
       groups=rows.group_by do |r|
         id,k,s,_,site,job=r
@@ -319,6 +361,7 @@ module GameRoomPowerEmpires
         add_unit_spells(options,rows,tech,place,context,obj,ids)
         if rows.all? { |r| World::TROOPS[r[1]][5] == :land }
           context[:ships].each do |ship|
+            next if ship[2]!=@sector && rows.first[2]!=@sector
             occupied=context[:occupied].fetch(ship[0],0)
             options<<[:embark,ship[0],ids] if rows.any? { |r| MagicRules.accepts?(ship[1],r[1]) && occupied+MagicRules.passenger_volume(ship[1],r[1])<=post_capacity(ship) }
           end
@@ -442,7 +485,12 @@ module GameRoomPowerEmpires
         free=capacity-context[:occupied].fetch(ids.first,0)
         reachable=case World::TROOPS[rows.first[1]]&.last
           when :air then place[:ground]
-          when :water then place[:ground] && !place[:high] && distance(rows.first[2],@sector)==1
+          when :water
+            if rows.first[1]==:submarine
+              place[:ground] && Array(place[:shores]).include?(rows.first[2])
+            else
+              place[:ground] && !place[:high] && distance(rows.first[2],@sector)==1
+            end
           else rows.first[2]==@sector end
         if reachable
           options<<[:load_all,@sector,ids] if free.positive?
@@ -495,7 +543,14 @@ module GameRoomPowerEmpires
         return :unavailable unless OrderQueue::MODIFIABLE.include?(command)
         command,argument=:modified,[command,argument,flags]
       end
-      submit_order(command,ids,argument)
+      result=submit_order(command,ids,argument)
+      # A selected meadow belongs to this project only. This also covers
+      # queued jobs and remote orders before their foundations appear.
+      if current.first==:build && @object && @object.last.first==:plot &&
+          !EXIT_BUILDINGS.include?(current[1].first) && %i[ok queued site].include?(result)
+        @object=nil
+      end
+      result
     end
 
     def default_order(descriptor)
@@ -518,10 +573,12 @@ module GameRoomPowerEmpires
           options << [:tend,@sector,ids] unless rows.all? { |r| r[5]==[:tend,@sector] }
           (context[:build] ||= @seat.build_choices(@sector)).each do |kind|
             next unless @seat.tree.list(rows.first[1],'can_build').include?(kind)
-            if %i[earthwork wall gate].include?(kind)
+            if EXIT_BUILDINGS.include?(kind)
               Array(place[:wall_exits]).each { |dst| options << [:build,[kind,@sector,dst],ids] }
             else
-              options << [:build,obj && obj[0]==:plot ? [kind,@sector,obj[1]] : [kind,@sector],ids]
+              target=[kind,@sector]
+              target<<obj[1] if obj && obj[0]==:plot && @seat.tree.property(kind,'is_buildable_anywhere')!='1'
+              options << [:build,target,ids]
             end
           end
         end
@@ -583,7 +640,7 @@ module GameRoomPowerEmpires
     private
     def research_options(id,kind,tech)
       tech[:available].select { |t| Development::TECH.fetch(t).first==kind &&
-        !tech[:known].include?(t) && !tech[:researching].values.any? { |r| r.first==t } }
+        !Controls.research_taken?(tech,t) }
     end
     # Use the same capabilities as the order list, without changing the
     # remote factory focus or querying every building while cycling with W.

@@ -71,6 +71,7 @@ module GameRoomPowerEmpires
     end
 
     def point_in_sight?(team,s,point,hidden=false)
+      hidden=false if hidden==:submarine && @destroyer_sonar&.dig(team,s).to_i.positive?
       hidden=false if hidden && (@detection[team][s].positive? || detected_by_aircraft?(team,s,point,hidden))
       return true if !hidden && @vision[team].key?(s)
       sources=@dragon_views[team][s]

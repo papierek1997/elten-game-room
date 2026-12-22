@@ -100,6 +100,10 @@ module GameRoomPowerEmpires
         next unless code && pressed[code]
         hit=entries.find { |source,_| action_source_pressed?(source) }
         if hit
+          # A held key must not scroll through several groups on auto-repeat.
+          if %i[local_vehicles global_vehicles].include?(hit.last) || MapKeys.subgroup_key?(hit.last,hit.first)
+            return unless raw_key_first_pressed?(code)
+          end
           cancel_pending_alt_menu if Array(hit.first).include?(:option)
           return hit
         end
@@ -204,7 +208,8 @@ module GameRoomPowerEmpires
         update_detail
         speak_location
       end
-      @grid.on(:action) { |p| dispatch(p[0]) }
+      @grid.on(:action) { |p| dispatch_map_key(p[0],p[1]) }
+      @grid.on(:blur) { @group_key=nil }
       bind_battle_context
       sync_grid
     end
@@ -328,11 +333,12 @@ module GameRoomPowerEmpires
         return browse_landmark(kind,direction=='next' ? 1 : -1)
       end
       if %i[clear locate zoom older_alert newer_alert].include?(key)
-        @target=@chosen_order=nil
+        @target=@view.object=@chosen_order=nil
         stop_follow
       end
       if (m=/\A(one|prev|local|global)_type([0-6])\z/.match(key.to_s))
-        return choose_units(m[2].to_i,step:m[1]=='prev' ? -1 : 1,local:m[1]=='local',all:%w[local global].include?(m[1]))
+        return choose_units(m[2].to_i,step:m[1]=='prev' ? -1 : 1,local:m[1]=='local',
+          all:%w[local global].include?(m[1]),subgroup:key==@group_key ? @group_taps : 0)
       elsif (m=/\A(global_)?portion([1-5])\z/.match(key.to_s))
         filter=->(r){ r[2]==@view.sector && in_detail?(@seat.owned_point(r[0])) } if @detail
         return finish_selection(@view.portion(m[2].to_i,global:!!m[1],&filter))
@@ -343,6 +349,8 @@ module GameRoomPowerEmpires
         choose_units({all_idle: :idle,local_idle: :idle,all_workers: :workers,all_troops: :troops,all_mobile: :mobile}.fetch(key),local:key==:local_idle,all:true)
       when :local_idle_catapults,:all_idle_catapults
         choose_units(:idle_catapults,local:key==:local_idle_catapults,all:true)
+      when :local_vehicles,:global_vehicles
+        choose_units(:vehicle_group,local:key==:local_vehicles,all:true)
       when :idle_building then choose_units(:idle_building)
       when :any_one,:any_prev then choose_units(:unit,step:key==:any_one ? 1 : -1)
       when :command_object,:examine,:escape_map,:hush_history,:pick_mnemonic,:immersion,:battle_clock,:toggle_bell,:toggle_tick,:louder,:quieter,:battle_menu
@@ -663,7 +671,7 @@ module GameRoomPowerEmpires
         return issue_order(choice,flags)
       end
       if [:repeat_order,:repeat_now,:repeat_queue].include?(key)
-        choice=options.find { |c| order_signature(c).first(2)==@previous_order }
+        choice=options.find { |c| repeat_signature(c)==@previous_order }
         @chosen_order=choice && order_signature(choice)
         if choice && key!=:repeat_order && targetless_order?(choice)
           return browse_orders(key==:repeat_queue ? :queue_order : :validate,true)
@@ -698,7 +706,7 @@ module GameRoomPowerEmpires
       tech=@seat.technologies
       rows.map { |r| r[1] }.uniq.flat_map { |kind| @seat.tree&.plans(kind) || [] }.uniq.filter_map do |plan|
         op,kind=plan
-        next if present[[op,kind]] || (op==:research && (tech[:known].include?(kind) || tech[:researching].values.any? { |job| job.first==kind }))
+        next if present[[op,kind]] || (op==:research && Controls.research_taken?(tech,kind))
         next if op==:upgrade && rows.all? { |r| upgrade_target(r[5])==kind }
         [:unavailable_plan,plan,ids]
       end
@@ -726,7 +734,16 @@ module GameRoomPowerEmpires
       current[0]==signature[0] && current[1]==signature[1] &&
         (current[2]==signature[2] || current[2].intersect?(signature[2]))
     end
+    # Repeat the building type at the current destination. Only defences
+    # on a passage need the previous exit to disambiguate their orders.
+    def repeat_signature(choice)
+      if choice.first==:build && !Controls::EXIT_BUILDINGS.include?(choice[1].first)
+        return [:build,choice[1].first]
+      end
+      order_signature(choice).first(2)
+    end
     def clear_map_intent
+      @group_key=nil
       @fortifications_pending=false
       @pending_selection=nil
       @view.object=nil
@@ -742,7 +759,8 @@ module GameRoomPowerEmpires
       return unless confirm_wall_upgrade(choice)
       origin=order_origin
       result=@view.execute(choice,flags:flags)
-      @previous_order=(choice.first==:deck_assign ? [:deck_crew,nil] : order_signature(choice).first(2)) if [:queued,:ok].include?(result)
+      @target=nil if choice.first==:build && !@view.object && @target&.last&.first==:plot
+      @previous_order=(choice.first==:deck_assign ? [:deck_crew,nil] : repeat_signature(choice)) if [:queued,:ok].include?(result)
       speak_order_result(result,flags,origin,@view.confirmed_orders) unless result==:queued
       refresh_cell
     end
@@ -818,6 +836,7 @@ module GameRoomPowerEmpires
       words.join(', ') unless words.empty?
     end
     def garrison_line(row)
+      return submarine_description(row) if row[1]==:submarine
       capacity=@view.post_capacity(row) if World::BUILDINGS.key?(row[1])
       return unless capacity && !row[4]
       update_garrison_counts
@@ -1203,8 +1222,7 @@ module GameRoomPowerEmpires
       else
         groups.join(', ')
       end
-      words=[selected]
-      words<<garrison_line(rows.first) if rows.one? && garrison_line(rows.first)
+      words=[selected,rows.one? ? garrison_line(rows.first) : nil].compact
       attachment=attachment_line(rows.first) if rows.one?
       words<<attachment if attachment
       words<<(rows.one? ? own_place(rows.first,position) : position)
@@ -1327,6 +1345,8 @@ module GameRoomPowerEmpires
       when :block then _('Block the passage to %{place}') % {place:@grid.coordinate_label(target[1]%@seat.width,target[1]/@seat.width)}
       when :fold_wings then _('Fold wings')
       when :spread_wings then _('Spread wings')
+      when :surface then p_('Power Empires submarine order','Surface')
+      when :submerge then p_('Power Empires submarine order','Dive')
       when :hold then _('Hold position')
       when :siege then _('Siege: %{name}') % {name:own_label(target[2])}
       when :focus_fire then _('Concentrate fire on: %{name}') % {name:target[2] ? own_label(target[2]) : label(target[1])}
@@ -1386,6 +1406,8 @@ module GameRoomPowerEmpires
       when :housing then _('Not enough housing.')
       when :cannot_land then _('The dragon cannot land here.')
       when :cannot_take_off then _('The dragon cannot take off here.')
+      when :surface_first then _('Surface the submarine first.')
+      when :submarine_busy then _('The submarine cannot change depth right now.')
       when :route,:shore then _('There is no route to that sector.')
       when :route_full then _('The route already has eight waypoints.')
       when :queue_full then _('The order queue is full.')

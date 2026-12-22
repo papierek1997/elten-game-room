@@ -9,6 +9,12 @@ module GameRoomPowerEmpires
       return [] unless status
       return [[:cancel_refit,nil,[id]]] if status[:refit]
       options=[]
+      if kind==:submarine
+        options<<[:surface,nil,[id]] if status[:depth]==:submerged
+        if status[:depth]==:surfaced && !Submarines::LOCKED_ORDERS.include?(rows.first[5]&.first)
+          options<<[:submerge,nil,[id]]
+        end
+      end
       if FleetRules::TRANSPORTS.include?(kind)
         flags=@seat.automation_flags(id) if @seat.respond_to?(:automation_flags)
         options<<[:mode_defensive,nil,[id]] unless flags && flags[2]==:defensive

@@ -116,6 +116,7 @@ assert_equal(:ok,nav.order(:embark,[low.id],ship.id))
 assert_equal(ship.id,low.aboard)
 assert_equal(:shore,nav.order(:unload,[ship.id],2))
 assert_equal(:ok,nav.order(:unload,[ship.id],0))
+4.times { ports.step }
 assert_equal([nil,0],[low.aboard,low.sector])
 assert_equal(:ok,nav.order(:load_all,[ship.id],0))
 400.times { ports.step;break if low.aboard }

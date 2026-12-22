@@ -15,9 +15,9 @@ module GameRoomPowerEmpires
     SYMBOLS=(World::TROOPS.keys+World::BUILDINGS.keys+Development::TECH.keys+Development::MAGIC.keys+
       Match::KINDS.values+Terrain::TYPES+%i[packing_siege converting conversion_attempt conversion_started conversion_interrupted search_contact search_complete search_blocked aboard board_wait housing wood gold stone prerequisite visible remembered unknown plain lake sea pass
       mountain river path bridge portal teleport ford forest marsh depleted built lost under_attack attack offensive sector_secured sector_defended sector_harassed sector_progress spell melee ranged mixed surrender eliminated defeat no_recovery researched queue_failed no_launch_space unload_blocked return_delivery shuttle dig drop draw default archers magic paused_research paused_upgrade fire panic retreat retrofitted spell_failed]).uniq.to_h { |k| [k.to_s,k] }.freeze
-    STATUS=%w[ok paused selection invalid route route_full shore no_target cooldown site prerequisite resources housing finished
+    STATUS=%w[ok paused selection invalid route route_full shore no_target cooldown site prerequisite resources housing finished surface_first submarine_busy
       duplicate gap sequence unavailable sector spell mana busy upgrading transport passengers workers deposit research building known store no_repairs queue_full rune_keeper cannot_land cannot_take_off].to_h { |v| [v,v.to_sym] }.freeze
-    DEFAULT_TECH={known:[].freeze,researching:{}.freeze,available:[].freeze,upgrades:{}.freeze,spells:[].freeze}.freeze
+    DEFAULT_TECH={known:[].freeze,researching:{}.freeze,ordered_research:[].freeze,available:[].freeze,upgrades:{}.freeze,spells:[].freeze}.freeze
     LOADING={visibility: :loading}.freeze
     LIMIT=64
     attr_reader :width,:height,:roster,:summary,:technologies,:number,:revision,:notice_tick,:public_result
@@ -430,8 +430,7 @@ module GameRoomPowerEmpires
         @water_edges=Array(data['water_edges']).select { |s| s.is_a?(Integer) && s.between?(0,@width*@height-1) }
         @wrap_exits=sector_numbers(data['wrap_exits'])
         @wrap_only_exits=sector_numbers(data['wrap_only_exits'])
-        @shores=Array(data['shores']).select { |s| s.is_a?(Integer) && s.between?(0,@width*@height-1) &&
-          (s%@width-@sector%@width).abs+(s/@width-@sector/@width).abs==1 }
+        @shores=shore_numbers(data['shores'])
         @wall_exits=Array(data['wall_exits']).select { |s| s.is_a?(Integer) && s.between?(0,@width*@height-1) }
         @exits=Array(data['exits']).filter_map do |r|
           next unless r.is_a?(Array) && r.size==3 && r[0].is_a?(Integer) && r[0].between?(0,@width*@height-1)
@@ -466,8 +465,9 @@ module GameRoomPowerEmpires
     # Geography is sent on the first page only; later contact pages must
     # not turn its exits into an empty (impassable) remembered map.
     def remembered_navigation_page(data)
-      return @seen.slice(:wrap_exits,:wrap_only_exits,:water_edges,:exits,:fresh_exits) if data['page']!=0 && @seen
+      return @seen.slice(:wrap_exits,:wrap_only_exits,:water_edges,:shores,:exits,:fresh_exits) if data['page']!=0 && @seen
       {wrap_exits:sector_numbers(data['wrap_exits']),wrap_only_exits:sector_numbers(data['wrap_only_exits']),
+        shores:shore_numbers(data['shores']),
         water_edges:sector_numbers(data['water_edges']),fresh_exits:sector_numbers(data['fresh_exits']),
         exits:Array(data['exits']).filter_map do |r|
           [r[0],enum(r[1]) || :path,r[2]==1] if r.is_a?(Array) && r.size==3 &&
@@ -477,8 +477,13 @@ module GameRoomPowerEmpires
 
     def remember_navigation
       @navigation_memory[@sector]={visibility: :remembered,terrain:@seen[:terrain],
+        shores:Array(@seen[:shores]).dup,
         exits:Array(@seen[:exits]).map { |s,k,_| [s,k,true] },
         wrap_exits:Array(@seen[:wrap_exits]).dup,wrap_only_exits:Array(@seen[:wrap_only_exits]).dup,water_edges:Array(@seen[:water_edges]).dup}
+    end
+
+    def shore_numbers(values)
+      sector_numbers(values).select { |s| (s%@width-@sector%@width).abs+(s/@width-@sector/@width).abs==1 }.uniq
     end
 
     def sector_numbers(values)
@@ -518,6 +523,7 @@ module GameRoomPowerEmpires
         return unless data.is_a?(Hash)
         kinds=->(key){Array(data[key]).filter_map { |v| enum(v) }}
         @technologies={known:kinds.call('known'),forbidden:kinds.call('forbidden'),available:kinds.call('available'),spells:kinds.call('spells'),
+          ordered_research:kinds.call('ordered_research'),
           upgrades:(data['upgrades'].is_a?(Hash) ? data['upgrades'] : {}).to_h { |k,v| [enum(k),Array(v).filter_map { |name| enum(name) if name.is_a?(String) }] },
           researching:Array(data['research']).to_h { |id,kind,t| [id,[enum(kind),t]] }}
       when :alerts
@@ -613,6 +619,10 @@ module GameRoomPowerEmpires
       if result==:ok
         @sequence=row[4]
         group[:accepted]+=1
+        if row[0]==:research || (row[0]==:modified && row[2].first==:research) ||
+            (row[0]==:cancel_job && (row[2].nil? || row[2]==:research))
+          @next[:technology]=0.0
+        end
         if data[2].is_a?(Array)
           data[2].first(64).each do |op,target,ids,_,missing|
             kind=Match::KINDS[op.to_s]

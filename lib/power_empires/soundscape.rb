@@ -98,6 +98,20 @@ module GameRoomPowerEmpires
       end
       gain *= @program.send(:game_room_sound_volume,key) if @program.respond_to?(:game_room_sound_volume,true)
       return false if gain <= 0
+      # The two trumpet calls share one voice. An incoming alarm can
+      # replace a charge already playing, including during replay.
+      if id==Cues::EVENTS[:offensive_signal].first
+        alarm=@handles[Cues::EVENTS[:attack_alert].first]
+        return false if alarm.respond_to?(:playing?) && alarm.playing?
+        return false if h.respond_to?(:playing?) && h.playing?
+      elsif id==Cues::EVENTS[:attack_alert].first
+        charge=@handles[Cues::EVENTS[:offensive_signal].first]
+        if charge.respond_to?(:playing?) && charge.playing? && charge.respond_to?(:stop)
+          charge.stop
+          @active_effects.delete(charge)
+        end
+        return false if h.respond_to?(:playing?) && h.playing?
+      end
       if h.respond_to?(:playing?) && h.playing?
         spare=@paired[id]
         spare=Array(@extra[id]).find { |v| !v.playing? } if !spare || spare.playing?
@@ -393,6 +407,7 @@ module GameRoomPowerEmpires
       selected = []
       movement_played=false
       ranked.each do |importance,distance,sector,dx,dy,cue,point|
+        next if cue==:offensive_signal && selected.any? { |r| r[2]==:attack_alert || r[2]==:offensive_signal }
         movement=Cues::MOVEMENT.include?(cue)
         next if movement && movement_played
         key=[sector,cue,point.div(101).div(20), (point%101).div(20)]

@@ -21,9 +21,10 @@ module GameRoomPowerEmpires
         @stock[sector]&.[](material).to_i.positive?
       crew=(@passengers[ship.id] || {}).keys.filter_map { |id| @entities[id] }
       return :passengers unless crew.any? { |u| World::WORKERS.include?(u.kind) }
-      return :shore unless unloading_destination(ship,sector)
+      destination=unloading_destination(ship,sector)
+      return :shore unless destination
       return :store unless shuttle_home(ship,material)
-      set_order(ship,[:shuttle,sector,material,:out])
+      start_delivery(ship,[:shuttle,sector,material,:out],destination)
       (@shuttle_crew||={})[ship.id]=crew.to_h { |u| [u.id,true] }
       @shuttle_of||={}
       crew.each { |u| @shuttle_of[u.id]=ship.id }
@@ -81,7 +82,7 @@ module GameRoomPowerEmpires
 
     def shuttle_outward(ship,crew,sector,material)
       return unless approach_unloading(ship,sector)
-      finish_transport(ship,:unload,sector,nil)
+      return unless finish_transport(ship,:unload,sector,nil)
       crew.each { |u| set_order(u,World::WORKERS.include?(u.kind) ? [:gather,sector,material] : nil) unless u.aboard }
       ship.order=[:shuttle,sector,material,:dig,nil]
     end
@@ -108,7 +109,7 @@ module GameRoomPowerEmpires
       home=shuttle_home(ship,crew.find(&:cargo)&.cargo&.first || material)
       return abandon_shuttle(ship,crew,sector,material) unless home
       return unless approach_unloading(ship,home)
-      finish_transport(ship,:unload,home,nil)
+      return unless finish_transport(ship,:unload,home,nil)
       ship.order=[:shuttle,sector,material,:drop,home]
       crew.each do |u|
         next if u.aboard
@@ -123,6 +124,12 @@ module GameRoomPowerEmpires
     def shuttle_drop(ship,crew,sector,material)
       # A longer walk can end at another landing, see shuttle_landing.
       return unless approach_unloading(ship,ship.order[4])
+      # The deposit ran out. Do not send the first wave back aboard while
+      # waiting for the rest of the crew to leave the carrier.
+      if ship.work.positive?
+        end_shuttle(ship) if finish_transport(ship,:unload,ship.order[4],nil)
+        return
+      end
       ashore=crew.reject { |u| u.aboard==ship.id }
       ashore.each do |u|
         next unless u.cargo ? !store_for(u,u.cargo.first) : u.order&.first!=:gather
@@ -138,8 +145,7 @@ module GameRoomPowerEmpires
       elsif @stock[sector][material].positive?
         ship.order=[:shuttle,sector,material,:out]
       else
-        finish_transport(ship,:unload,ship.order[4],nil)
-        end_shuttle(ship)
+        end_shuttle(ship) if finish_transport(ship,:unload,ship.order[4],nil)
       end
     end
 

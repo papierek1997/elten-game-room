@@ -59,6 +59,7 @@ assert_equal('ok',order.call('move',[ship],10))
 360.times { battle.step; break if battle.roster(0).any? { |u| u[0]==ship && u[2]==10 } }
 assert_equal(10,battle.roster(0).find { |u| u[0] == w1 }[2])
 assert_equal('ok',order.call('unload',[ship],3))
+100.times { battle.step; break if battle.roster(0).none? { |u| u[5]==[:aboard,ship] } }
 assert_equal([3,3],battle.roster(0).select { |u| [w1,w2].include?(u[0]) }.map { |u| u[2] })
 assert_equal(hall,lookup.call(:keep),'Upgrading the town hall must preserve its location and identity')
 assert_equal(2,battle.factory(0,hall)[:rally],'Upgrading a building must preserve its rally point')

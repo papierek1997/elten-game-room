@@ -6,6 +6,7 @@ module GameRoomPowerEmpires
   module TransportDelivery
     private
     def issue_transport_order(ship,action,target)
+      return :surface_first unless accessible_deck?(ship)
       case action
       when :unload_here then target.nil? ? unload_here(ship) : :invalid
       when :deliver then delivery_order(ship,target)
@@ -22,7 +23,7 @@ module GameRoomPowerEmpires
       end
     end
     def mobile_transport?(ship)
-      World::TRANSPORT.key?(ship.kind) && World::TROOPS.key?(ship.kind)
+      World::TROOPS.key?(ship.kind) && !capacity_of(ship).nil?
     end
 
     def unload_here(ship)
@@ -34,6 +35,8 @@ module GameRoomPowerEmpires
           min_by { |s| [boarding_shore_distance(ship,s),s] }
       end
       return :shore unless target && loading_ground?(ship,target)
+      return carry_order(ship,:unload,target) unless @legacy_landings
+      return carry_order(ship,:unload,target) if ship.kind==:submarine && !at_boarding_shore?(ship,target)
       set_order(ship,nil)
       finish_transport(ship,:unload,target,nil)
       :ok
@@ -41,9 +44,19 @@ module GameRoomPowerEmpires
 
     def delivery_order(ship,target)
       return :transport unless mobile_transport?(ship) && @passengers[ship.id]&.any?
-      return :shore unless unloading_destination(ship,target)
-      set_order(ship,[:deliver,target,[ship.sector,ship.plot]])
+      destination=unloading_destination(ship,target)
+      return :shore unless destination
+      start_delivery(ship,[:deliver,target,[ship.sector,ship.plot]],destination)
       :ok
+    end
+
+    # A carrier already at the drop point starts its first second when
+    # the order is given, just as it does for a local landing.
+    def start_delivery(ship,order,destination)
+      set_order(ship,order)
+      return if @legacy_landings || ship.sector!=destination[0]
+      ready=ship.medium==:water ? at_boarding_shore?(ship,order[1]) : ship.plot==destination[1]
+      ship.work=@tick+TransportOrders::LANDING_TICKS if ready
     end
 
     def unloading_destination(ship,target)
@@ -70,6 +83,10 @@ module GameRoomPowerEmpires
       (x-(50+dx*48))**2+(y-(50+dy*48))**2
     end
 
+    def at_boarding_shore?(ship,s)
+      boarding_shore_distance(ship,s)<=metres(1)**2
+    end
+
     def drive_delivery_return(ship,sector,point)
       if ship.sector!=sector
         return if move(ship,sector)
@@ -81,8 +98,8 @@ module GameRoomPowerEmpires
 
     def drive_delivery(ship,target,origin)
       return unless approach_unloading(ship,target)
-      finish_transport(ship,:unload,target,nil)
-      # One attempt at the destination: any passengers that could not land
+      return unless finish_transport(ship,:unload,target,nil)
+      # One visit to the destination: any passengers that could not land
       # stay aboard and return with the vehicle. Never load a fresh group.
       set_order(ship,[:return_delivery,*origin])
     end
@@ -99,7 +116,8 @@ module GameRoomPowerEmpires
         move(ship,sector)
         return false
       end
-      walk_to(ship,point)
+      radius=!@legacy_landings && ship.medium==:water ? metres(1) : 0
+      walk_to(ship,point,radius)
     end
   end
 end

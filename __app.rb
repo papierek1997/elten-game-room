@@ -54,7 +54,7 @@
       "power_empires_6106", "power_empires_6107", "power_empires_6108", "power_empires_6109", "power_empires_6110",
       "power_empires_6111", "power_empires_6112", "power_empires_6113", "power_empires_6114",
       "power_empires_6115", "power_empires_6116", "power_empires_6117", "power_empires_6118",
-      "power_empires_6119", "power_empires_6120", "power_empires_6121", "power_empires_6122",
+      "power_empires_6119", "power_empires_6120", "power_empires_6121", "power_empires_6122", "power_empires_6123",
       "power_empires_11100", "power_empires_11194",
       "power_empires_11195", "power_empires_11196", "power_empires_11200", "power_empires_11309", "power_empires_11310",
       "power_empires_16000", "power_empires_16001", "power_empires_16002", "power_empires_16003", "power_empires_16004",

@@ -69,7 +69,7 @@ module GameRoomPowerEmpires
     end
 
     def passenger_can_fire?(u,platform)
-      return false if platform.kind==:rune_circle
+      return false if platform.kind==:rune_circle || platform.kind==:submarine
       return true unless FleetRules::TRANSPORTS.include?(platform.kind)
       return false unless deck_equipped?(platform) && !@refits.dig(platform.id,:active) && !@panic.key?(platform.id)
       (@deck_slots[platform.id] || []).any? { |slot| slot && slot[0]==u.id && slot[1]<=@tick }

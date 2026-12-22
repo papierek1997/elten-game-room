@@ -80,7 +80,7 @@ module GameRoomPowerEmpires
           spawn = map.adjacent(spawn).find { |s| map.occupiable?(s, medium) } unless map.occupiable?(spawn, medium)
           point=free_landings(spawn,medium,origin:(spawn==producer.sector ? producer.plot : Terrain::CENTER),maximum:1).first if spawn
           unless spawn && point
-            gold,wood,food,_,stone=Training::UNITS.fetch(type)
+            gold,wood,food,_,stone=bank.price_for(type)
             bank.release_unit(food)
             bank.deposit(gold,wood,stone || 0)
             notice(seat,:no_launch_space,producer.sector,type)
@@ -88,6 +88,7 @@ module GameRoomPowerEmpires
           end
           unit = create(seat, type, spawn)
           unit.plot=point
+          start_depth_change(unit,:diving) if type==:submarine && !@legacy_submarines
           @scores[seat][0]+=1
           start_rally(unit,rally)
           notice(seat, :trained, producer.sector, type)
