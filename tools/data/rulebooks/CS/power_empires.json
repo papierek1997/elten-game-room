@@ -348,6 +348,9 @@
           "cs": "Dopravit a vrátit se A7 provede jedinou přepravu a vrátí vozidlo na místo, kde rozkaz začalo plnit. Pasažéři, pro které není na souši místo, se vrátí na palubě; nedostatek místa oznámí hlášení. Další oddíl se automaticky nenakládá. Nový rozkaz nahradí přepravu nebo návrat. Běžný boj nezastaví cestu na celou dobu střetu, ale požár a panika mohou pohyb narušit."
         },
         {
+          "cs": "„Svoz surovin: zlato z A7“, nebo dřevo či kámen, vyžaduje dělníky na palubě. Vozidlo vysadí posádku u ložiska a čeká tam, vystavené útoku, dokud každý dělník nevytěží jeden náklad a nenastoupí s ním zpět. Potom posádku odveze do nejbližšího skladu, kde dělníci jako obvykle odevzdají náklad a znovu nastoupí; cyklus se opakuje, dokud se ložisko nevyčerpá. U ložiska není potřeba radnice a dovezený náklad nezískává bonus skladu. Vojáci na volných místech vystoupí s dělníky, hlídají je a nastupují poslední. Loď vysadí posádku na břehu nejblíže ložisku a skladu. Nový rozkaz vozidlu svoz ukončí."
+        },
+        {
           "cs": "Cestující musí dojít k místu nástupu, než se dostanou dovnitř. Transport čeká a přicházející vojáci zůstávají na mapě, kde je nepřítel může napadnout. U břehu přicházejí ze souše, zatímco loď připlouvá z vody. Jiný rozkaz transportu zruší čekající nástupy. Při běžném přesunu zadaném Backspace transport pokračuje k cíli bez pronásledování a zastavování kvůli boji; oprávnění cestující vybaveného transportu mohou dál střílet."
         }
       ]

@@ -348,6 +348,9 @@
           "en": "Deliver and return A7 makes one delivery, then returns to the point where the vehicle began that order. Passengers who cannot fit ashore stay aboard and return; a notice explains that there is no room to disembark. The vehicle does not collect another group automatically. A new order replaces the delivery or return. Ordinary combat does not hold up the whole journey, although fire and panic can disrupt movement."
         },
         {
+          "en": "Resource shuttle: gold at A7, or timber or stone, needs workers aboard. The vehicle lands its crew at the deposit and waits there, open to attack, while each worker mines one load and boards with it. It then carries the crew to the nearest store, where they deliver their loads as usual and board again, and the cycle repeats until the deposit runs out. No town hall is needed at the deposit, and shuttled loads earn no storage bonus. Soldiers in the spare places land with the workers to guard them and board last. A boat lands the crew on the shore nearest the deposit and the store. A new order to the vehicle ends the shuttle."
+        },
+        {
           "en": "Passengers must reach the loading point before boarding. The transport waits, and approaching soldiers remain on the map where enemies can attack them. At a shore they approach from the land side while the boat comes alongside from the water. Issuing another order to the transport cancels the waiting pickups. During ordinary travel ordered with Backspace, an equipped transport continues to its destination without chasing enemies or stopping to fight; eligible passengers may keep firing."
         }
       ]

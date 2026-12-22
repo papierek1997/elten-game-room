@@ -348,6 +348,9 @@
           "es": "Transportar y regresar de A7 hace una sola entrega y devuelve el vehículo al punto donde empezó esa orden. Los pasajeros que no quepan en tierra regresan a bordo; un aviso indica que falta espacio para desembarcar. El vehículo no recoge otro grupo automáticamente. Una nueva orden sustituye la entrega o el regreso. El combate ordinario no detiene todo el trayecto, aunque el fuego y el pánico pueden interrumpir el movimiento."
         },
         {
+          "es": "«Transporte de recursos: oro de A7», o madera o piedra, necesita trabajadores a bordo. El vehículo desembarca a la tripulación junto al yacimiento y espera allí, expuesto a ataques, mientras cada trabajador extrae una carga y vuelve a bordo con ella. Después lleva a la tripulación al almacén más cercano, donde entregan las cargas como siempre y vuelven a embarcar, y el ciclo se repite hasta agotar el yacimiento. No hace falta un ayuntamiento junto al yacimiento, y las cargas transportadas no reciben la bonificación del almacén. Los soldados en las plazas libres desembarcan con los trabajadores para protegerlos y embarcan los últimos. Un barco deja a la tripulación en la orilla más cercana al yacimiento y al almacén. Una nueva orden al vehículo termina el transporte."
+        },
+        {
           "es": "Los pasajeros deben llegar al punto de embarque antes de entrar. El transporte espera y los soldados que se acercan permanecen en el mapa, expuestos al enemigo. En la costa se acercan por tierra mientras el barco se aproxima desde el agua. Otra orden al transporte cancela las recogidas pendientes. Durante un desplazamiento normal ordenado con Retroceso, el transporte sigue hacia su destino sin perseguir enemigos ni detenerse a combatir; los pasajeros habilitados pueden seguir disparando si dispone del equipo necesario."
         }
       ]

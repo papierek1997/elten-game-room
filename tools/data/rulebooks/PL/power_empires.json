@@ -348,6 +348,9 @@
           "pl": "„Dostarcz i wróć A7” wykonuje jedną dostawę i odsyła pojazd do miejsca, w którym zaczął wykonywać ten rozkaz. Gdy nie wszyscy mieszczą się na lądzie, pozostali wracają na pokładzie; usłyszysz „Brak miejsca na desant A7”. Pojazd nie zabiera sam kolejnego oddziału. Nowy rozkaz zastępuje dostawę lub powrót. Zwykła walka nie zatrzymuje dojazdu na całą potyczkę, lecz pożar i panika mogą utrudnić ruch."
         },
         {
+          "pl": "„Dowóz surowców: złoto z pola A7”, albo drewno lub kamień, wymaga robotników na pokładzie. Pojazd wysadza załogę przy złożu i czeka tam, narażony na atak, aż każdy robotnik wykopie jeden ładunek i wróci z nim na pokład. Potem zawozi załogę do najbliższego magazynu, gdzie robotnicy jak zwykle oddają urobek i znów wsiadają, a cykl powtarza się do wyczerpania złoża. Przy złożu nie trzeba stawiać ratusza, a przywieziony urobek nie dostaje premii magazynu. Żołnierze na wolnych miejscach wysiadają razem z robotnikami, pilnują ich i wsiadają na końcu. Łódź wysadza załogę na brzegu najbliższym złożu i magazynowi. Nowy rozkaz dla pojazdu kończy dowóz."
+        },
+        {
           "pl": "Pasażerowie muszą podejść do miejsca załadunku, zanim wejdą do środka. Transport czeka, a podchodzący żołnierze nadal są na mapie i mogą zostać zaatakowani. Przy brzegu podchodzą od strony lądu, a łódź podpływa od strony wody. Inny rozkaz dla transportu anuluje oczekujące odbiory. Podczas zwykłego przejazdu zleconego Backspace transport zmierza do celu bez pogoni i zatrzymywania się na walkę. Uprawnieni pasażerowie wyposażonego transportu mogą nadal strzelać."
         }
       ]

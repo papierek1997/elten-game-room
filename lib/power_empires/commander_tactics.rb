@@ -240,7 +240,7 @@ module GameRoomPowerEmpires
       army=send_claim_party(army,turn.tick) unless @objectives.empty?
       boats=turn.boats.select { |u| field_unit?(u) }
       ferry_ids=ferry(boats,turn.units,army,turn.home,turn.island,turn.tick,turn.exhausted)
-      carriers=turn.units.select { |u| u[1]==:air_transport && field_unit?(u) && !@detector_ids&.key?(u[0]) }
+      carriers=turn.units.select { |u| u[1]==:air_transport && field_unit?(u) && !@detector_ids&.key?(u[0]) && !shuttle_carrier?(u) }
       ferry_ids.merge!(airlift(carriers,turn.units,army,turn.home,turn.island,turn.tick)) unless carriers.empty?
       army=army.reject { |u| ferry_ids[u[0]] }
       groups=army.group_by do |u|

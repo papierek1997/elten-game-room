@@ -250,6 +250,7 @@ module GameRoomPowerEmpires
 
     def assign_economy(turn)
       gold_jobs=economy_sites(turn,0)
+      plan_shuttles(turn,gold_jobs)
       turn.exhausted=turn.economy[:gold]<Training::UNITS.fetch(turn.foot)[0] && gold_jobs.empty?
       turn.exhausted=false if turn.quarries && (!turn.quarries.empty? || turn.economy[:stone]>=GOLEM_STONE)
       last_stand=turn.exhausted && turn.army.empty? && (!@pace || turn.tick>=@pace.first) && !turn.sea_plan && !turn.isolated

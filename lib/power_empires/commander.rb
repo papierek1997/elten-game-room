@@ -8,6 +8,7 @@ require_relative 'commander_tactics'
 require_relative 'commander_magic'
 require_relative 'commander_fortifications'
 require_relative 'commander_detection'
+require_relative 'commander_shuttle'
 require_relative 'commander_tempo'
 
 module GameRoomPowerEmpires
@@ -91,6 +92,7 @@ module GameRoomPowerEmpires
     include CommanderMagic
     include CommanderFortifications
     include CommanderDetection
+    include CommanderShuttle
     include CommanderTempo
     INTERVAL = {easy: 24, normal: 16, hard: 10}.freeze
     # Accepted orders per planning pass. Unlimited passes peaked at 13-14 on
@@ -240,6 +242,7 @@ module GameRoomPowerEmpires
       turn.flight=turn.isolated || (!turn.orcs && turn.units.any? { |u| u[1]==:lair })
       turn.kinds=turn.units.map { |u| u[1] }.tally
       turn.workers = turn.units.select { |u| u[1] == turn.worker }
+      turn.workers.reject! { |u| shuttle_worker?(u) } if @shuttle_workers
       mages=(turn.kinds[:mage] || @spell_wave && turn.kinds[:tower]) && !turn.kinds[:lair] && (turn.isolated || turn.kinds[:workshop] || @spell_wave)
       turn.tech=@seat.technologies
       turn.spell_route=mages && (turn.tech[:available].include?(:summon_dragon) || turn.tech[:known].include?(:summon_dragon))
@@ -510,7 +513,7 @@ module GameRoomPowerEmpires
       end
       recruit_siege(turn) if @strategy<2
       yards=turn.units.select { |u| u[1]==:shipyard && !u[4] }
-      turn.boats=turn.units.select { |u| u[1]==:boat }
+      turn.boats=turn.units.select { |u| u[1]==:boat && !shuttle_carrier?(u) }
       yards.each do |yard|
         type=turn.boats.empty? ? :boat : (turn.army.count { |u| u[1]==:destroyer }<2 ? :destroyer : nil)
         production(yard[0],turn.saving ? nil : type)
@@ -544,7 +547,7 @@ module GameRoomPowerEmpires
         field_army=field_army.reject { |u| threatened.include?(u[2]) || (u[5]&.first==:advance && threatened.include?(u[5][1])) } unless threatened.empty?
       end
       ferry_ids=ferry(turn.boats,turn.units,field_army,turn.home,turn.island,turn.tick,turn.exhausted)
-      carriers=turn.units.select { |u| u[1]==:air_transport && u[5]&.first!=:refit }
+      carriers=turn.units.select { |u| u[1]==:air_transport && u[5]&.first!=:refit && !shuttle_carrier?(u) }
       ferry_ids.merge!(airlift(carriers,turn.units,field_army,turn.home,turn.island,turn.tick)) unless carriers.empty?
       ready=field_army.reject { |u| ferry_ids[u[0]] || %i[embark aboard].include?(u[5]&.first) }
       direct_groups(turn, ready)

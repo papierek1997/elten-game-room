@@ -22,7 +22,7 @@ module GameRoomPowerEmpires
       boat:[4358],destroyer:[4359],battleship:[4360],submarine:[4361],dark_archer:[4283],zombie:[4295],
       skeleton:[4296],stone_golem:[9000]
     }.transform_values(&:freeze).freeze
-    ORDER_INDEX={move:1,position:1,advance:1,waypoint:1,fold_wings:1.5,spread_wings:1.5,patrol:2,work:3,embark:3,load:3,load_all:3,unload_here:3,unload:3,deliver:3,
+    ORDER_INDEX={move:1,position:1,advance:1,waypoint:1,fold_wings:1.5,spread_wings:1.5,patrol:2,work:3,embark:3,load:3,load_all:3,unload_here:3,unload:3,deliver:3,shuttle:3.05,
       deck_mode:3.1,deck_crew:3.2,deck_assign:3.2,cast:4,deck_cast:4.1,build:5,repair:6,resume_build:6,train_once:7,research:8,pause_research:8.1,resume_research:8.1,refit:9,upgrade:9,auto_gather:9.4,
       auto_repair:9.5,pause_upgrade:9.1,resume_upgrade:9.1,mode_offensive:10,mode_defensive:10,cancel_training:10,cancel_job:10,
       rally:11,stop:12,train:13,stop_training:13,repair_all:13}.freeze
@@ -455,6 +455,10 @@ module GameRoomPowerEmpires
           if place[:ground] && (World::TROOPS.fetch(rows.first[1]).last!=:water || !place[:high])
             options<<[:unload,@sector,ids]
             options<<[:deliver,@sector,ids]
+            # Workers aboard can shuttle loads from this deposit to a store.
+            if cargo.any? { |r| World::WORKERS.include?(r[1]) }
+              Array(place[:deposits]).each_with_index { |q,i| options<<[:shuttle,[@sector,i],ids] if q.to_i.positive? }
+            end
           end
         end
         # A building releases its own guard locally; the inspected square

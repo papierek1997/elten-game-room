@@ -343,8 +343,23 @@ use the authoritative command and replay path. Boats approach a reachable low
 shore and land cargo on its landward edge. Partial disembarkation returns the
 remaining cargo with the carrier and reports the space shortage once.
 Replacement orders cancel the journey; queued deliveries remember their origin
-when they start. Normal combat does not block the delivery or return leg. There
-is no automatic pickup or repeated shuttle cycle.
+when they start. Normal combat does not block the delivery or return leg.
+
+A resource shuttle (`:shuttle`, target `[sector, material]`,
+`TransportShuttle`) needs workers aboard and repeats four legs: out (land the
+crew at the deposit), dig (wait, exposed, until each worker has mined one
+load and boarded; guards board last, after at most `GUARD_WAIT` ticks), home
+(land the crew beside the nearest store of the material; boats use the
+store land's closest low shore) and drop (workers deliver as usual and board
+again). No town hall is needed at the deposit; shuttled loads carry a
+`:shuttle` mark and earn no storage bonus. The cycle ends when the deposit
+runs out, when no worker remains in the crew, or on any new vehicle order;
+a crew member given another order leaves the crew. Every leg, boarding,
+riding and the passenger count are part of the spoken unit line.
+Computer players (strategy 13) start one air-transport shuttle with up to
+four workers once their home island has no gold to mine and they know gold
+elsewhere (`CommanderShuttle`); its vehicle and crew are reserved from
+airlift, scouting and detection.
 
 Visible low coastlines are selectable boundary landmarks on land and water.
 Their default action chooses the correct side for each selected unit's medium.

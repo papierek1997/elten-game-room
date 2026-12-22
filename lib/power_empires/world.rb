@@ -19,6 +19,7 @@ require_relative 'movement'
 require_relative 'transport_orders'
 require_relative 'boarding'
 require_relative 'transport_delivery'
+require_relative 'transport_shuttle'
 require_relative 'field_mechanics'
 require_relative 'order_queue'
 require_relative 'construction'
@@ -62,6 +63,7 @@ module GameRoomPowerEmpires
     include Boarding
     include TransportOrders
     include TransportDelivery
+    include TransportShuttle
     include FieldMechanics
     include Fleet
     include FleetCombat
@@ -687,7 +689,7 @@ module GameRoomPowerEmpires
         rider=@owned[seat][target]
         return :ok unless rider && rider.order==[:embark,list.first.id] && !rider.aboard
         return carry_order(list.first,:load,rider.id)
-      when :load,:load_all,:unload,:unload_here,:deliver
+      when :load,:load_all,:unload,:unload_here,:deliver,:shuttle
         return :transport unless list.one?
         if target.nil? && %i[load_all unload].include?(action) && BUILDINGS.key?(list.first.kind)
           target=list.first.sector
@@ -1039,6 +1041,7 @@ module GameRoomPowerEmpires
     end
 
     def gather_resources(unit, target, material, doing)
+      return if @shuttle_of && shuttle_worker(unit)
       if unit.cargo
         # A worker may keep a load when re-tasked. Do not invent resources
         # or unload at a destroyed base.
@@ -1057,6 +1060,7 @@ module GameRoomPowerEmpires
         return unless walk_to(unit,base.plot,metres(1))
         kind, amount = unit.cargo
         bonus=@depots[unit.seat].each_value.map { |v| @tree.list(v.kind,'storage_bonus')[kind].to_i }.max || 0
+        bonus=0 if unit.cargo[2]==:shuttle # carried from another field
         amount+=bonus
         @scores[unit.seat][5+kind]+=amount
         @economies[unit.seat].deposit(kind.zero? ? amount : 0, kind == 1 ? amount : 0, kind==2 ? amount : 0)
@@ -1488,6 +1492,7 @@ module GameRoomPowerEmpires
       detach_search(unit) if unit.order!=order
       release_automatic_repair(unit.id)
       release_construction_worker(unit.order[1],unit.id) if unit.order&.first==:build && unit.order!=order
+      forget_shuttle(unit) if unit.order&.first==:shuttle && order&.first!=:shuttle
       release_boarding(unit) if unit.order!=order
       cancel_boarding(unit) if @boarding&.key?(unit.id)
       cancel_refit(unit) if @refits.key?(unit.id) && order&.first!=:refit
@@ -1687,6 +1692,7 @@ module GameRoomPowerEmpires
       when :repair
         repair_unit(unit, target)
       when :load,:load_all,:unload,:deliver,:return_delivery then transport_work(unit,task,target,material)
+      when :shuttle then drive_shuttle(unit,target,material)
       when :board_wait then drive_boarding(unit)
       when :embark then approach_boarding(unit,target)
       end
