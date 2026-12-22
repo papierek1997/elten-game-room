@@ -80,7 +80,10 @@ assert_equal(:draw,isolated.outcome)
 # Strategy 4 avoids the neutral dragons' hauling routes. Keep the original
 # flight deadline and check continued action across the old ending deadline;
 # winning the safer economic game can take longer than the old direct rush.
-{'kel6'=>12000,'qc3'=>14000,'js11'=>12000}.each do |id,time_limit|
+# On JS11, computer players limited to a human number of orders per pass
+# win the contest after about 50 minutes and then still have to raze the
+# loser's remaining buildings with archers. Allow for that demolition.
+{'kel6'=>12000,'qc3'=>14000,'js11'=>16000}.each do |id,time_limit|
   game=GameRoomPowerEmpires::HostedMatch.new(match_id:'late-game',layout:id,seed:7,accounts:%w[A B],owner:'A',bots:{0=>:normal,1=>:normal})
   game.extend(PowerEmpiresAcceptedOrders)
   recovery=nil

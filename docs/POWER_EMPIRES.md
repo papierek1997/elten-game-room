@@ -771,6 +771,34 @@ over the normal interval. The seat list and seed determine the phases,
 including after a handoff. Scouting decisions use the same seeded shuffle in
 Ruby and in ELTEN.
 
+A human gives every order through a menu, so a planning pass may issue only
+a limited number of accepted orders: easy 6, normal 8, hard 10
+(`Commander::ORDER_BUDGET`, enforced by `OrderBudget`). Orders of one kind
+to the same target in a pass count once, as a human sends several workers to
+one mine as a group. Further orders in that pass return `:busy` and are
+planned again in the next pass; surrender is never held back, and scripted
+campaign opponents are not limited. Unlimited passes peaked at 13-14 accepted
+orders on every level in bot-against-bot matches on crossroads, highlands and
+kel6.
+
+Finishing a match (planner strategy 13):
+
+- A neutral guard more than twice as strong as the force is not an
+  expedition goal (`pursuable?`); the army hunts the living opponent instead.
+  Enemy memory records whether a player, not only neutrals, was seen there.
+- With nothing armed nearby, targets are workers first, then buildings that
+  provide survival, most damaged first, then other structures
+  (`victim_rank`).
+- An idle air transport collects troops stranded on land without a known
+  enemy (`collect_stranded`) and sets loaded troops down only beside an enemy
+  the whole army can beat, otherwise on home ground (`landing_goal`). It is
+  not sent hunting hidden attackers while troops wait for transport.
+
+Computer players exhaust their home island and do not yet ferry workers to
+other islands for gold. The island layouts jl6 and jl7 therefore carry 25%
+more gold than the original (`OriginalBoard::GOLD_PERCENT`), which lets every
+measured bot-against-bot match on them resolve.
+
 ### Economy and workers
 
 Commanders recruit workers against observed reachable jobs, shortages,

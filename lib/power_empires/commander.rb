@@ -42,6 +42,7 @@ module GameRoomPowerEmpires
     def fleet_status(id); @world.fleet_status(@seat,id); end
     def technologies; @world.technologies(@seat); end
     def original_board?; @world.original_board?; end
+    def player_count; @world.player_count; end
     def sector_metres; @world.map.sector_width; end
     def can_build?(kind,sector); @world.can_plan_build?(@seat,kind,sector); end
     def build_choices(sector); @world.build_choices(@seat,sector); end
@@ -60,6 +61,29 @@ module GameRoomPowerEmpires
     end
   end
 
+  # A human gives each order through a menu. A planning pass may therefore
+  # issue only a limited number of accepted orders; the rest wait for the
+  # next pass, which re-reads the field anyway. Surrender is never held back.
+  # A human sends several workers to one mine as a single group order, so
+  # orders of one kind to the same target in a pass cost one decision.
+  class OrderBudget
+    def initialize(seat); @seat,@left,@given=seat,nil,{}; end
+    def refill(count); @left=count; @given.clear; end
+    def order(kind,ids,target=nil)
+      decision=[kind,target]
+      grouped=@given.key?(decision)
+      return :busy if @left && @left<=0 && kind!=:resign && !grouped
+      result=@seat.order(kind,ids,target)
+      if @left && result==:ok && !grouped
+        @left-=1
+        @given[decision]=true
+      end
+      result
+    end
+    def method_missing(name,...); @seat.public_send(name,...); end
+    def respond_to_missing?(name,include_private=false); @seat.respond_to?(name,include_private); end
+  end
+
   class Commander
     include CommanderDevelopment
     include CommanderEconomy
@@ -69,6 +93,9 @@ module GameRoomPowerEmpires
     include CommanderDetection
     include CommanderTempo
     INTERVAL = {easy: 24, normal: 16, hard: 10}.freeze
+    # Accepted orders per planning pass. Unlimited passes peaked at 13-14 on
+    # every level (bot against bot, crossroads, highlands and kel6).
+    ORDER_BUDGET = {easy: 6, normal: 8, hard: 10}.freeze
     # Simulation ticks, not wall time. Defence and the civilian economy do
     # not stop during the opening. Expedition membership is deterministic
     # and is reconstructed by the ordinary host-transfer replay.
@@ -91,7 +118,9 @@ module GameRoomPowerEmpires
 
     def initialize(seat, difficulty: :normal, seed: 0, scripted:false,strategy:scripted ? 1 : 13,slot:nil)
       @strategy=strategy
-      @seat = seat
+      # Scripted campaign opponents keep the pace their missions were tuned for.
+      @budget=ORDER_BUDGET.fetch(difficulty) unless scripted
+      @seat = @budget ? OrderBudget.new(seat) : seat
       seat.computer_control if seat.respond_to?(:computer_control)
       @interval = INTERVAL.fetch(difficulty)
       @phase=strategy>=13 && slot ? slot[0]*@interval/slot[1] : 0
@@ -116,6 +145,7 @@ module GameRoomPowerEmpires
       tick = economy[:tick]
       return if economy[:outcome] || tick < @next
       @planning_tick=tick
+      @seat.refill(@budget) if @budget
       @next = tick + @interval + @phase
       @phase=0
       units = @seat.roster
@@ -174,6 +204,7 @@ module GameRoomPowerEmpires
     private
     def survey_front(turn)
       turn.visible=@seat.visible_sectors
+      players=@seat.player_count if @strategy>=13 && @seat.respond_to?(:player_count)
       turn.visible.each do |s|
         observed = @seat.survey(s)
         @chart.observe(s,observed,turn.tick)
@@ -187,7 +218,8 @@ module GameRoomPowerEmpires
             hostile.any? { |(_owner,k),_v| World::TROOPS[k]&.last == :air },
             hostile.sum { |(_owner,k),n| World::TROOPS[k] && !World::WORKERS.include?(k) ? n : 0 },
             hostile.any? { |(_owner,k),_| %i[hall keep castle great_hall tower].include?(k) },
-            hostile.sum { |(_owner,k),n| FORTIFICATIONS.include?(k) ? n : 0 }]
+            hostile.sum { |(_owner,k),n| FORTIFICATIONS.include?(k) ? n : 0 },
+            players && hostile.any? { |(owner,_),_| owner.is_a?(Integer) && owner<players }]
         end
       end
       @enemy.delete_if { |_s,(last,building,_)| !building && turn.tick-last > 80 }
@@ -646,6 +678,8 @@ module GameRoomPowerEmpires
           if @strategy>=8
             sky=@chart.travelled(:air,at)
             destination=@enemy.keys.any? { |s| !island.key?(s) && @chart.land?(s) && sky.key?(s) }
+            destination&&=beatable_targets(army,island).any? { |s| !island.key?(s) && sky.key?(s) } if @strategy>=13
+            next if !destination && @strategy>=13 && collect_stranded(ship,army,reserved,sky)
             next unless destination || @chart.frontier(sky,:air).any? { |s| s!=at }
           end
           if at!=home
@@ -666,7 +700,11 @@ module GameRoomPowerEmpires
         end
         sky=@chart.travelled(:air,at)
         goal=@air_routes[id]
-        unless goal
+        if !goal && @strategy>=13
+          goal=landing_goal(at,island,sky,army+cargo)
+          @air_routes[id]=goal if goal
+        end
+        unless goal || @strategy>=13
           enemy=@enemy.keys.select { |s| !island.key?(s) && @chart.land?(s) }.min_by { |s| [@enemy[s][1] ? 0 : 1,distance(home,s),s] }
           if enemy
             shore=@chart.travelled(:land,enemy)
@@ -696,6 +734,54 @@ module GameRoomPowerEmpires
       end
       reserved
     end
+    # Known enemy positions the whole army could take. A neutral guard of a
+    # hundred dragons is not a destination for a handful of archers.
+    def beatable_targets(army,island)
+      power=[force_power(army.select { |u| World::TROOPS[u[1]]&.last==:land }),1.0].max
+      @enemy.keys.select { |s| @chart.land?(s) && hostile_power(s,:land)<=power*1.5 }
+    end
+
+    # Where a loaded carrier sets its troops down: beside a beatable enemy,
+    # preferably off the home island, otherwise back on home ground. Never
+    # tour the map with an army on board.
+    def landing_goal(at,island,sky,army)
+      targets=beatable_targets(army,island)
+      away=targets.reject { |s| island.key?(s) }
+      enemy=(away.empty? ? targets : away).min_by { |s| [@enemy[s][1] ? 0 : 1,distance(at,s),s] }
+      if enemy
+        shore=@chart.travelled(:land,enemy)
+        goal=shore.keys.select { |s| sky.key?(s) && @chart.land?(s) }.
+          min_by { |s| [@enemy.key?(s) ? 1 : 0,shore[s],sky[s],s] }
+        return goal if goal
+      end
+      island.keys.select { |s| sky.key?(s) && @chart.land?(s) }.min_by { |s| [s==at ? 0 : 1,sky[s],s] }
+    end
+
+    # Land troops whose region holds no known enemy are out of the war:
+    # an earlier landing, or an enemy destroyed there. Bring them back.
+    def stranded?(u)
+      u && World::TROOPS[u[1]]&.last==:land && !World::WORKERS.include?(u[1]) && !@enemy.empty? &&
+        @chart.travelled(:land,u[2]).keys.none? { |s| @enemy.key?(s) }
+    end
+
+    def collect_stranded(ship,army,reserved,sky)
+      id,_,at=ship
+      waiting=army.select { |u| !reserved[u[0]] && field_unit?(u) && sky.key?(u[2]) && stranded?(u) }
+      return false if waiting.empty?
+      pickup=waiting.map { |u| u[2] }.uniq.min_by { |s| [s==at ? 0 : 1,sky[s],s] }
+      unless pickup==at
+        @seat.order(:move,[id],pickup) unless ship[5]==[:move,pickup]
+        return true
+      end
+      room=World::TRANSPORT.fetch(ship[1])
+      troops=waiting.select { |u| u[2]==at }.sort_by(&:first).select do |u|
+        vol=World::VOLUME.fetch(u[1]); next if vol>room
+        room-=vol; true
+      end
+      troops.each { |u| reserved[u[0]]=true } if troops.any? && @seat.order(:embark,troops.map(&:first),id)==:ok
+      true
+    end
+
     def ferry(boats,units,army,home,island,tick,exhausted)
       reserved={}
       boats.each do |ship|

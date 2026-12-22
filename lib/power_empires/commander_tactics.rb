@@ -77,10 +77,9 @@ module GameRoomPowerEmpires
         end
         @scouts[id]=goal
         next if u[5]==[:scout,goal]
-        next if @seat.order(:scout,[id],goal)==:ok
-        # The chart can promise a route the world refuses, such as one
-        # through a closed gate. Pick another goal next time instead of
-        # waiting forever for an order that was never given.
+        # :busy only means this pass used its orders. A refusal means the
+        # chart promised a route the world denies, e.g. through a closed gate.
+        next if %i[ok busy].include?(@seat.order(:scout,[id],goal))
         @scout_cooldown[goal]=turn.tick+240 unless goal==turn.home
         @scouts[id]=nil
       end
@@ -366,9 +365,18 @@ module GameRoomPowerEmpires
         sectors.sum { |s| hostile_power(s,medium) }<op[:failed_threat]*0.7
     end
 
+    # A neutral guard far stronger than this force is no expedition goal.
+    # Waiting for it would keep a winning army home instead of hunting the
+    # remains of a living opponent elsewhere on the map.
+    def pursuable?(s,units,medium)
+      entry=@enemy[s]
+      return true if @strategy<13 || !entry || entry[6]!=false
+      hostile_power(s,medium)<=force_power(units,s)*2
+    end
+
     def expedition_goal(op,medium,units,origin,reach)
-      goal=op && op[:state]!=:gather && @enemy.key?(op[:goal]) && (@strategy<4 || reach.key?(op[:goal])) ? op[:goal] :
-        @enemy.keys.select { |s| reach.key?(s) }.min_by { |s| [hostile_power(s,medium)/[force_power(units,s),1.0].max+reach[s]*0.05+(@enemy[s][1] ? 0 : 0.2),s] }
+      goal=op && op[:state]!=:gather && @enemy.key?(op[:goal]) && (@strategy<4 || reach.key?(op[:goal])) && pursuable?(op[:goal],units,medium) ? op[:goal] :
+        @enemy.keys.select { |s| reach.key?(s) && pursuable?(s,units,medium) }.min_by { |s| [hostile_power(s,medium)/[force_power(units,s),1.0].max+reach[s]*0.05+(@enemy[s][1] ? 0 : 0.2),s] }
       if !goal && medium==:land
         # A visible closed exit is a front too. Evaluate its defenders
         # before ordering the siege; never feed lone archers into it.
@@ -389,6 +397,19 @@ module GameRoomPowerEmpires
       front=reach.keys.select { |s| s!=origin && @chart.age(s)<turn.tick-240 } if front.empty?
       goal=front.min_by { |s| [@chart.age(s)<0 ? 0 : 1,@chart.age(s),reach[s],s] }
       march(units,goal,turn.tick) if goal
+    end
+
+    # Armed units and towers first. Once nothing armed is near, finish the
+    # opponent: workers before they rebuild, then the buildings that keep
+    # the player alive, the most damaged first, and other structures last.
+    def victim_rank(r)
+      kind=r[3]
+      if @strategy<13
+        return [World::WORKERS.include?(kind) ? 2 : (kind_power(kind).positive? ? 0 : 1),-kind_power(kind)]
+      end
+      return [0,-kind_power(kind)] if kind_power(kind).positive? && !World::WORKERS.include?(kind)
+      return [1,0] if World::WORKERS.include?(kind)
+      [@seat.tree.property(kind,'provides_survival','1')!='0' ? 2 : 3,r[8] || 100]
     end
 
     def advance_operation(turn,medium,units,goal,operation:nil)
@@ -418,8 +439,7 @@ module GameRoomPowerEmpires
             select { |s,r| units.all? { |u| @chart.travelled(medium,u[2]).key?(s) } &&
               (World::TROOPS[r[3]]&.last!=:air || units.all? { |u| @seat.tree.list(u[1],'target_types').include?('air') }) }.
             reject { |s,r| World::WORKERS.include?(r[3]) && s!=goal && units.none? { |u| u[2]==s } }.
-            min_by { |s,r| [World::WORKERS.include?(r[3]) ? 2 : (kind_power(r[3]).positive? ? 0 : 1),
-              -kind_power(r[3]),units.map { |u| @chart.travelled(medium,u[2])[s] }.max,r[1]] }
+            min_by { |s,r| [*victim_rank(r),units.map { |u| @chart.travelled(medium,u[2])[s] }.max,r[1]] }
           operation[:contact]=[victim[0],victim[1][3],victim[1][1]] if victim
         end
         if (target=operation[:contact])

@@ -135,6 +135,8 @@ module GameRoomPowerEmpires
     def goals(seat); @scripts&.goals&.fetch(seat)&.values || []; end
     def take_narration; @narration&.shift(@narration.size) || []; end
     def original_board?; !!@board; end
+    # Seats below this number are players; higher seats are neutral sides.
+    def player_count; @public_seats; end
     def starting_effect(seat,kind,s)
       case kind
       when :holy_vision then sight_spell(seat,s,40)

@@ -45,6 +45,9 @@ module GameRoomPowerEmpires
       goals.select! { |s| @chart.air?(s) } if @strategy>=11
       @detector_ids={}
       return if goals.empty? || @level==:easy && turn.tick<960
+      # Transport comes first: never send the only carriers hunting for a
+      # hidden attacker while troops wait to be brought back into the war.
+      return if @strategy>=13 && turn.units.any? { |u| field_unit?(u) && stranded?(u) }
       carriers=turn.units.select { |u| u[1]==:air_transport && field_unit?(u) &&
         !turn.units.any? { |r| r[5]==[:aboard,u[0]] || r[5]==[:embark,u[0]] } }.sort_by(&:first)
       if carriers.empty?
