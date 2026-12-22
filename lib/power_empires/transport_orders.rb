@@ -36,6 +36,8 @@ module GameRoomPowerEmpires
         # A refused destination must leave the existing passengers on their
         # way to the carrier. set_order already releases them for valid moves.
         cancel_boarding(ship)
+        # Unloading on the spot sets no order of its own.
+        end_shuttle(ship) if ship.order&.first==:shuttle
         finish_transport(ship,action,s,rider)
       end
       :ok

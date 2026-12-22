@@ -57,6 +57,7 @@ module GameRoomPowerEmpires
       # land beyond it is not. Stand on it before assuming the island ends.
       route.keys.select { |s| !@visited.key?(s) && (medium==:land ? Array(@exits[s])+adjacent(s) : adjacent(s)).any? { |v| !@seen.key?(v) } }
     end
+    def neighbours(medium,s); medium==:land ? Array(@exits[s]) : adjacent(s); end
     def age(s); @visited.fetch(s,-1); end
     # All shortest known approaches, including ties. An economic order must
     # not assume the engine will pick the safe branch of an equal-length fork.

@@ -12,7 +12,7 @@ source.hold_for('Bob')
 transfer=source.transfer(recipient:'Bob',confirmed_owner:'Bob')
 bytes=(0...transfer.parts).map { |i| Base64.strict_decode64(transfer.part(i)['body']) }.join
 head,rows=JSON.parse(bytes)
-assert_equal(23,head[0])
+assert_equal(24,head[0])
 assert_equal(20,head[4])
 assert_equal(1,rows.length,'Bot movement filled the human command journal')
 assert_equal(0,rows.first[1])
@@ -25,6 +25,9 @@ recover=->(document) do
   receiver.recover(confirmed_owner:'Bob',**config)
 end
 assert_raises(k::Invalid) { recover.call([head.take(4)+[80],rows]) }
+# Version 23 was written by unreleased builds with other shuttle, surrender
+# and planner rules. It is refused at once, not after a long replay.
+assert_raises(k::Invalid) { recover.call([[23,*head.drop(1)],rows]) }
 copy=recover.call([head,rows])
 until copy.restore_step(budget:16);end
 3.times { |seat| assert_equal(source.world.roster(seat),copy.world.roster(seat)) }
@@ -35,6 +38,7 @@ assert_raises(k::Invalid) { until tampered.restore_step(budget:16);end }
 [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22].each do |version|
   legacy=k.new(**config,owner:'Alice')
   legacy.instance_variable_set(:@journal_version,version)
+  legacy.world.legacy_surrender_rules!
   legacy.world.legacy_air_sight! if version<21
   legacy.world.legacy_march! if version<20
   legacy.world.legacy_opening! if version<17

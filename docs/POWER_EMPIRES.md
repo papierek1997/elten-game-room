@@ -257,7 +257,10 @@ Mobile assets quietly desert in five batches over five game minutes;
 passengers leave with their carrier, with no corpses or combat scores.
 Captured units leave this schedule and captured buildings resume normal
 operation. Map-authored neutral armies, including those on JS11, are not
-treated as abandoned. Table departure and army surrender are separate; see
+treated as abandoned. JS11 and SG2 require defeating them: a rival's surrender
+and a rival's elimination both leave the battle running until the neutral
+army is gone too, and only then name a winner (`World#neutral_stage?`,
+`ScenarioEvents#neutral_objective?`). Table departure and army surrender are separate; see
 [the realtime contract](REALTIME.md).
 
 ### Dragons
@@ -354,7 +357,10 @@ store land's closest low shore) and drop (workers deliver as usual and board
 again). No town hall is needed at the deposit; shuttled loads carry a
 `:shuttle` mark and earn no storage bonus. The cycle ends when the deposit
 runs out, when no worker remains in the crew, or on any new vehicle order;
-a crew member given another order leaves the crew. Every leg, boarding,
+a crew member given another order, including stop, leaves the crew. A refused
+order leaves the cycle running. A crew walks back to the shore when the store
+lies inland. If the store falls, the load goes to another one; with none left
+the player hears one notice and the cycle ends with the load kept. Every leg, boarding,
 riding and the passenger count are part of the spoken unit line.
 Computer players (strategy 13) start one air-transport shuttle with up to
 four workers once their home island has no gold to mine and they know gold
@@ -813,6 +819,17 @@ Finishing a match (planner strategy 13):
   the whole army can beat, otherwise on home ground (`landing_goal`). It is
   not sent hunting hidden attackers while troops wait for transport.
 
+Neutral stronghold (`CommanderStronghold`, planner strategy 13): once all
+rivals are out on a map that still demands a neutral army, the commander
+stops scouting and keeps armies and workers out of the camp's reach
+(`safe_leg`), collects gold, and trains a dedicated force. Catapults clear the
+ground units; gunships, one per dragon, follow against the flyers. Each wave
+musters three sectors from the camp with an ordinary move, which spreads it
+over the square, and attacks when everybody has arrived. A force stacked on
+one point loses to the dragons' area fire.
+Town halls stay out of reach of the camp and scouts keep looking for gold. SG2 is outside this plan: its
+camps destroy both computers within two minutes.
+
 Computer players exhaust their home island and do not yet ferry workers to
 other islands for gold. The island layouts jl6 and jl7 therefore carry 25%
 more gold than the original (`OriginalBoard::GOLD_PERCENT`), which lets every
@@ -1001,14 +1018,14 @@ All participants and spectators need the same revision.
 | --- | --- | --- |
 | Private simulation dialect | `pg-power-empires-private-17` | `Radio::DIALECT`, `lib/power_empires/radio.rb` |
 | Referee handoff events | `pg-power-empires-handoff-5` | `lib/power_empires/table_handoff.rb` |
-| Handover journal version written | 23 | `HostedMatch`, `lib/power_empires/hosted_match.rb` |
-| Handover journal versions restored | 4–23 | `HostedMatch#prepare_restore` |
+| Handover journal version written | 24 | `HostedMatch`, `lib/power_empires/hosted_match.rb` |
+| Handover journal versions restored | 4–22, 24 | `HostedMatch#prepare_restore` |
 | Mission save format written | 11 | `MissionJournal`, `lib/power_empires/mission_journal.rb` |
 | Mission save formats loaded | 5–11 | `MissionJournal#load` |
 
 From version 5 a handover journal stores human orders and a SHA-256 digest of
 computer orders; from version 17 its header also carries the opening-truce
-tick. Restore selects the planner strategy from the journal version: 23 uses
+tick. Restore selects the planner strategy from the journal version: 24 uses
 strategy 13, 22 strategy 12, 21 strategy 11, 19–20 strategy 10, 18 strategy 9,
 15–17 strategy 8, 10–14 strategies 3–7, 6–9 strategy 2 and 4–5 strategy 1.
 Earlier versions also switch off later rule sets through the `legacy_*` world
@@ -1160,7 +1177,8 @@ Model, native-control, translation, staged-package and replay tests live in
 `test/games/power_empires/`. Notable groups:
 
 - Computer commanders and replay: `commander_blockade_test.rb`,
-  `original_maps_test.rb`, `strategy_replay_test.rb`, `handover_test.rb` and
+  `original_maps_test.rb`, `neutral_stronghold_test.rb`,
+  `strategy_replay_test.rb`, `handover_test.rb` and
   `session_handover_test.rb`.
 - Speech: `automatic_speech_native_test.rb`, `campaign_result_native_test.rb`
   and `speech_priority_test.rb`, together with the alert, loss-window,

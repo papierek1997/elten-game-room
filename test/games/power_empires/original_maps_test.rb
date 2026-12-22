@@ -117,12 +117,11 @@ assert_equal(:draw,isolated.outcome)
     end
   end
   if id=='js11' && !game.world.outcome
-    # JS11 explicitly requires defeating its neutral army of 100 dragons.
-    # An older run ended through the public-participant resignation shortcut,
-    # not by beating those dragons. Do not require the safer economy to send
-    # an inferior army into that defence just to reproduce the old ending.
-    # The player contest must still resolve, and the economy/army must have
-    # progressed during the recovery interval checked above.
+    # JS11 also requires defeating its neutral army of 100 units, which
+    # takes the survivor far longer than this deadline: see
+    # neutral_stronghold_test.rb for that part. The player contest must
+    # resolve here, and the economy/army must have progressed during the
+    # recovery interval checked above.
     alive=(0..1).reject { |seat| game.seat(seat).eliminated? }
     assert_equal(1,alive.size,'JS11: the contest between participants stalled')
     scripts=game.world.instance_variable_get(:@scripts)

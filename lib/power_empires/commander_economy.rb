@@ -49,10 +49,14 @@ module GameRoomPowerEmpires
       candidates=@deposits.keys.filter_map do |s|
         next unless turn.island.key?(s) && @deposits[s]&.[](resource).to_i.positive? &&
           (mine_danger(s).zero? || local_haul_safe?(turn,s,resource))
-        pair=stores.select { |u,reach| reach.key?(s) && (@strategy<4 || economic_route_safe?(s,u[2])) }.
+        open=stores.select { |_,reach| reach.key?(s) }
+        # Workers haul to the nearest store, whether or not the way is safe.
+        nearest=open.map { |_,reach| reach[s] }.min if @camp_zone
+        pair=open.select { |u,reach| (!nearest || reach[s]==nearest) && (@strategy<4 || economic_route_safe?(s,u[2])) }.
           min_by { |u,reach| [reach[s],@seat.unit_number(u[0]),u[0]] }
         [s,pair.last[s],pair.first[0]] if pair
       end
+      (@safe_sites||={})[resource]=candidates.to_h { |s,_,_| [s,true] }
       visible=candidates.select { |s,_,_| turn.visible.include?(s) }
       visible.empty? ? candidates : visible
     end
@@ -61,6 +65,7 @@ module GameRoomPowerEmpires
       path=@chart.route_sectors(:land,from,to)
       !path.empty? && path.none? do |s|
         next false if escaping && s==from && from!=to
+        next true if @camp_zone&.key?(s)
         @enemy.dig(s,3).to_i.positive? || @contact_counts.any? do |at,types|
           d=distance(s,at)
           d<=1 && types.any? do |kind,n|
@@ -69,6 +74,13 @@ module GameRoomPowerEmpires
           end
         end
       end
+    end
+
+    # A walk to a new workplace may bend around a strong camp. Hauling, which
+    # the engine routes by itself, may not: see economy_sites.
+    def worker_way_safe?(from,to)
+      leg=safe_leg(:land,from,to)
+      !!leg && economic_route_safe?(from,leg,escaping:true)
     end
 
     GOLEM_STONE=Training::UNITS.fetch(:stone_golem)[4]
@@ -148,13 +160,21 @@ module GameRoomPowerEmpires
     end
 
     def expansion_site(turn)
+      return unless expansion_funded?(turn)
+      expansion_candidate(turn)
+    end
+
+    def expansion_funded?(turn)
+      turn.economy[:gold]>=World::BUILDINGS.fetch(turn.hall)[0]+5
+    end
+
+    def expansion_candidate(turn)
       return unless turn.base && turn.workers.size>=3 && !turn.isolated && !turn.sea_plan
-      return unless turn.economy[:gold]>=World::BUILDINGS.fetch(turn.hall)[0]+5
       stores=turn.units.select { |u| [turn.hall,:keep,:castle].include?(u[1]) }
-      return if stores.any? { |u| u[4] } || stores.size>={easy:1,normal:2,hard:3}.fetch(@level)
+      return if stores.any? { |u| u[4] } || stores.size>={easy:1,normal:2,hard:3}.fetch(@level)+(@stronghold ? CommanderStronghold::STORM_EXPANSIONS : 0)
       local=turn.island.keys.sum { |s| stores.any? { |u| distance(u[2],s)<=1 } ? @deposits[s]&.first.to_i : 0 }
       return if local>{easy:0,normal:240,hard:600}.fetch(@level)
-      turn.visible.select do |s|
+      turn.visible.reject { |s| beside_camp?(s) }.select do |s|
         turn.island.key?(s) && @deposits[s]&.first.to_i>=80 && mine_danger(s).zero? &&
           stores.none? { |u| distance(u[2],s)<=1 } && @seat.can_build?(turn.hall,s)
       end.min_by { |s| [turn.island[s],s] }
@@ -270,11 +290,7 @@ module GameRoomPowerEmpires
       end
       sites=[gold_jobs,economy_sites(turn,1)]
       sites<<turn.quarries if turn.quarries
-      @worker_destinations||={}
-      @worker_destinations.select! do |id,(s,r)|
-        worker=turn.gatherers.find { |u| u[0]==id }
-        worker && sites[r]&.any? { |v| v[0]==s } && (@strategy<4 || economic_route_safe?(worker[2],s,escaping:true))
-      end
+      keep_worker_trips(turn,sites)
       roles=quarry_roles(turn,sites) if turn.quarries
       assigned=assigned_gatherers(turn)
       priority=if turn.economy[:wood]>turn.economy[:gold]*2+30 && sites[0].any?
@@ -282,6 +298,8 @@ module GameRoomPowerEmpires
       elsif turn.economy[:gold]>turn.economy[:wood]*2+40 && sites[1].any?
         1
       end
+      # Siege engines are paid mostly in gold. Stop felling once it waits.
+      stocked=@stronghold && priority==0 && turn.economy[:wood]>=CommanderStronghold::STORM_TIMBER
       turn.gatherers.each_with_index do |u,i|
         job=u[5]
         role=roles && roles[u[0]]
@@ -290,16 +308,11 @@ module GameRoomPowerEmpires
           @worker_destinations.delete(u[0])
         end
         if (trip=@worker_destinations[u[0]])
-          if turn.visible.include?(trip[0])
-            @seat.order(:work,[u[0]],trip)
-            @worker_destinations.delete(u[0])
-          else
-            @seat.order(:scout,[u[0]],trip[0]) unless job==[:scout,trip[0]]
-          end
+          follow_worker_trip(turn,u,trip)
           next
         end
         rebalance=priority && job&.first==:gather && job[2]!=priority &&
-          assigned.sum { |(_s,r),n| r==priority ? n : 0 }<(turn.gatherers.size*2.0/3).ceil
+          assigned.sum { |(_s,r),n| r==priority ? n : 0 }<(turn.gatherers.size*(stocked ? 1.0 : 2.0/3)).ceil
         rebalance=job[2]!=role if role && job&.first==:gather
         if job&.first==:gather && turn.visible.include?(job[1]) &&
             @deposits[job[1]][job[2]].to_i.positive? && !rebalance &&
@@ -308,13 +321,16 @@ module GameRoomPowerEmpires
           next
         end
         assigned[[job[1],job[2]]]-=1 if job&.first==:gather
-        resource=role || (rebalance ? priority : (turn.economy[:wood]*2<turn.economy[:gold] || i%3==1 ? 1 : 0))
+        resource=role || (rebalance || stocked ? priority : (turn.economy[:wood]*2<turn.economy[:gold] || i%3==1 ? 1 : 0))
         reach=@chart.travelled(:land,u[2])
         goal=worker_resource_goal(u,sites,assigned,resource,reach)
         if goal
-          if turn.visible.include?(goal[0])
-            @seat.order(:work,[u[0]],goal)
-          elsif @seat.order(:scout,[u[0]],goal[0])==:ok
+          leg=safe_leg(:land,u[2],goal[0])
+          if turn.visible.include?(goal[0]) && leg==goal[0]
+            # The same order again would restart the extraction on every
+            # pass, and a slow planner cadence would never see a load.
+            @seat.order(:work,[u[0]],goal) unless @neutral_goal && job==[:gather,*goal]
+          elsif leg && @seat.order(:scout,[u[0]],leg)==:ok
             # Remembered deposits are leads, not live resource information.
             # Walk into sight before issuing the ordinary work command.
             @worker_destinations[u[0]]=goal
@@ -324,6 +340,27 @@ module GameRoomPowerEmpires
         elsif job&.first==:gather && !mine_danger(job[1]).zero?
           @seat.order(:scout,[u[0]],turn.home)
         end
+      end
+    end
+
+    def keep_worker_trips(turn,sites)
+      @worker_destinations||={}
+      @worker_destinations.select! do |id,(s,r)|
+        worker=turn.gatherers.find { |u| u[0]==id }
+        # A deposit that comes into view elsewhere hides the remembered ones
+        # from sites. It must not call back workers already on their way.
+        known=@neutral_goal ? @safe_sites.dig(r,s) : sites[r]&.any? { |v| v[0]==s }
+        worker && known && (@strategy<4 || worker_way_safe?(worker[2],s))
+      end
+    end
+
+    def follow_worker_trip(turn,u,trip)
+      leg=safe_leg(:land,u[2],trip[0])
+      if turn.visible.include?(trip[0]) && leg==trip[0]
+        @seat.order(:work,[u[0]],trip)
+        @worker_destinations.delete(u[0])
+      else
+        @seat.order(:scout,[u[0]],leg) unless !leg || u[5]==[:scout,leg]
       end
     end
 
@@ -340,7 +377,7 @@ module GameRoomPowerEmpires
 
     def worker_resource_goal(unit,sites,assigned,resource,reach)
       (resource==2 ? [2,0,1] : [resource,1-resource]).each do |r|
-        candidate=sites[r].select { |s,_,_| reach.key?(s) && (@strategy<4 || economic_route_safe?(unit[2],s,escaping:true)) }.min_by do |s,haul,store|
+        candidate=sites[r].select { |s,_,_| reach.key?(s) && (@strategy<4 || worker_way_safe?(unit[2],s)) }.min_by do |s,haul,store|
           [haul+assigned[[s,r]],reach[s],@seat.unit_number(store),store,s]
         end
         next unless candidate

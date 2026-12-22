@@ -94,6 +94,7 @@ module GameRoomPowerEmpires
       # An explicit boarding order requests collection; one bounded set of
       # reservations replaces one pickup-queue item per soldier.
       ship.engaged_until=@tick
+      forget_shuttle(ship)
       ship.order=[:board_wait]
       @order_queues[ship.id]&.reject! { |row| row.first==:pickup }
       @order_queues.delete(ship.id) if @order_queues[ship.id]&.empty?

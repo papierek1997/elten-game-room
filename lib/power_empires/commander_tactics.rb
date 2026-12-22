@@ -30,7 +30,7 @@ module GameRoomPowerEmpires
       end
       candidates=turn.units.select do |u|
         field_unit?(u) && World::TROOPS[u[1]] && !%i[catapult priest mage necromancer boat air_transport destroyer battleship submarine].include?(u[1]) &&
-          (u[5].nil? || u[5]&.first==:scout) && !@scouts.key?(u[0]) &&
+          (u[5].nil? || u[5]&.first==:scout) && !@scouts.key?(u[0]) && !(@stronghold && (u[1]==:gunship || storming?(u))) &&
           (!World::WORKERS.include?(u[1]) || turn.workers.size>1) &&
           (!reserve_flight || World::TROOPS[u[1]].last!=:air) &&
           @operations.values.none? { |op| %i[attack retreat].include?(op[:state]) && op[:ids].include?(u[0]) }
@@ -60,26 +60,28 @@ module GameRoomPowerEmpires
           safe=reach.keys.reject { |s| @enemy.key?(s) || mine_danger(s).positive? }.
             min_by { |s| [distance(s,turn.home),reach[s],s] }
           goal=safe || turn.home
-        elsif goal && u[2]!=goal && reach.key?(goal) && !@enemy.key?(goal) && u[5]==[:scout,goal]
+        elsif goal && u[2]!=goal && reach.key?(goal) && !@enemy.key?(goal) && u[5]&.first==:scout &&
+            u[5][1]==safe_leg(medium,u[2],goal)
           next
         else
           # Easy commanders never scout (see the guard at the top).
           radius=@seat.width+@seat.height
-          choices=@chart.frontier(reach,medium).reject { |s| s==u[2] || @scout_cooldown.key?(s) ||
+          choices=@chart.frontier(reach,medium).reject { |s| s==u[2] || @scout_cooldown.key?(s) || !safe_leg(medium,u[2],s) ||
             @enemy.key?(s) || mine_danger(s).positive? || distance(s,turn.home)>radius || @scouts.values.include?(s) }
           # Revisiting a remembered front refreshes intelligence, without
           # reading hidden entities or idling on an enemy's town centre.
-          choices=reach.keys.select { |s| s!=u[2] && @chart.seen[s].to_i<turn.tick-240 &&
+          choices=reach.keys.select { |s| s!=u[2] && @chart.seen[s].to_i<turn.tick-240 && safe_leg(medium,u[2],s) &&
             distance(s,turn.home)<=radius && !@scout_cooldown.key?(s) && mine_danger(s).zero? && !@enemy.key?(s) } if choices.empty?
           goal=@objectives.empty? ? nil : scout_objective(u,reach,choices)
           goal||=choices.min_by { |s| [@chart.age(s)<0 ? 0 : 1,@level==:hard ? @chart.age(s) : reach[s],reach[s],s] }
           goal||=turn.home
         end
         @scouts[id]=goal
-        next if u[5]==[:scout,goal]
+        leg=safe_leg(medium,u[2],goal) || goal
+        next if u[5]==[:scout,leg]
         # :busy only means this pass used its orders. A refusal means the
         # chart promised a route the world denies, e.g. through a closed gate.
-        next if %i[ok busy].include?(@seat.order(:scout,[id],goal))
+        next if %i[ok busy].include?(@seat.order(:scout,[id],leg))
         @scout_cooldown[goal]=turn.tick+240 unless goal==turn.home
         @scouts[id]=nil
       end
@@ -192,7 +194,9 @@ module GameRoomPowerEmpires
     end
 
     def retreat_to(units,goal)
-      units.reject { |u| u[5]==[:scout,goal] }.each_slice(64) { |batch| @seat.order(:scout,batch.map(&:first),goal) }
+      units.group_by { |u| safe_leg(World::TROOPS[u[1]].last,u[2],goal) || goal }.each do |leg,group|
+        group.reject { |u| u[5]==[:scout,leg] }.each_slice(64) { |batch| @seat.order(:scout,batch.map(&:first),leg) }
+      end
     end
 
     def ground_incursion?(turn)
@@ -230,6 +234,12 @@ module GameRoomPowerEmpires
       # Reconnaissance has already run, but no expedition starts early.
       return if @pace && turn.tick<@pace.first
       army=army.reject { |u| defenders[u[0]] }
+      if @stronghold
+        # Troops already at sea or in the air still have to be landed.
+        ferry(turn.boats.select { |u| field_unit?(u) },turn.units,[],turn.home,turn.island,turn.tick,false)
+        @operations.clear
+        return storm_stronghold(turn,army)
+      end
       army=lay_sieges(turn,army) if @strategy>=13
       army=opening_expedition(turn,army)
       # Defend settlements as usual, but keep the summoning force off
@@ -424,8 +434,8 @@ module GameRoomPowerEmpires
     def explore_with_army(turn,medium,units,reach,origin)
       return if units.size<2
       return if units.any? { |u| u[5]&.first==:advance && u[2]!=u[5][1] }
-      front=@chart.frontier(reach,medium).reject { |s| s==origin }
-      front=reach.keys.select { |s| s!=origin && @chart.age(s)<turn.tick-240 } if front.empty?
+      front=@chart.frontier(reach,medium).reject { |s| s==origin || !safe_leg(medium,origin,s) }
+      front=reach.keys.select { |s| s!=origin && @chart.age(s)<turn.tick-240 && safe_leg(medium,origin,s) } if front.empty?
       goal=front.min_by { |s| [@chart.age(s)<0 ? 0 : 1,@chart.age(s),reach[s],s] }
       march(units,goal,turn.tick) if goal
     end
@@ -459,7 +469,7 @@ module GameRoomPowerEmpires
           operation.delete(:contact) unless reachable
         end
         unless operation[:contact]
-          nearby=turn.visible.select { |s| @enemy.key?(s) && units.any? { |u| distance(s,u[2])<=1 } }
+          nearby=turn.visible.select { |s| @enemy.key?(s) && !shunned_camp?(s) && units.any? { |u| distance(s,u[2])<=1 } }
           # Do not divert a short-lived strike into a stronger patrol
           # once its exposed objective is visible and within one move.
           if operation[:summoned] && nearby.include?(goal) && @enemy[goal][1] && hostile_power(goal,medium).zero?
@@ -487,7 +497,7 @@ module GameRoomPowerEmpires
         # A shot from across a sector edge can keep an ordinary advance
         # engaged outside melee range. Focus the observed blocker so the
         # normal attack-destination resolver carries the group across.
-        nearby=turn.visible.select { |s| distance(s,at)<=1 && @enemy.key?(s) }
+        nearby=turn.visible.select { |s| distance(s,at)<=1 && @enemy.key?(s) && !shunned_camp?(s) }
         victim=nearby.flat_map { |s| @seat.objects(s).select { |r| r[0]==0 && !@seat.allied?(r[2]) }.map { |r| [s,r] } }.
           select { |s,r| route.key?(s) && (World::TROOPS[r[3]]&.last!=:air || group.all? { |u| @seat.tree.list(u[1],'target_types').include?('air') }) }.
           reject { |s,r| @strategy>=4 && World::WORKERS.include?(r[3]) && s!=at && s!=goal }.

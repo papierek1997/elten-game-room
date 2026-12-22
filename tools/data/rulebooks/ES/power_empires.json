@@ -26,7 +26,7 @@
           "es": "El aviso indica el sector: ataque a distancia para armas de alcance, combate cuerpo a cuerpo para ataques cercanos y ataque cuando coinciden ambos tipos. Los avisos de distintos sectores se anuncian con una pausa entre ellos y el sonido del juego baja brevemente mientras se leen."
         },
         {
-          "es": "El ordenador puede capitular cuando ya no tiene tropas ni puede reconstruir su ejército. Si una capitulación pone fin a la batalla, la pantalla final la indica como motivo de la victoria y nombra al jugador que ha capitulado."
+          "es": "El ordenador puede capitular cuando ya no tiene tropas ni puede reconstruir su ejército. Si una capitulación pone fin a la batalla, la pantalla final la indica como motivo de la victoria y nombra al jugador que ha capitulado. En los mapas que también exigen derrotar a un ejército neutral, como JS11, ni la capitulación ni la eliminación de un rival terminan la batalla mientras ese ejército exista."
         },
         {
           "es": "Cuando tu ejército queda eliminado, oyes un aviso de derrota, que también se guarda en Todo, Combate y Avisos. Los demás comandantes siguen luchando. En una escaramuza de eliminación, cuando todo tu equipo queda fuera, puedes explorar el resto de la batalla sin controlar sus ejércitos. Mientras siga jugando algún aliado, solo conservas la visión de tu equipo. El resultado final aparece cuando termina toda la batalla."

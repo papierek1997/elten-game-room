@@ -10,6 +10,7 @@ require_relative 'commander_fortifications'
 require_relative 'commander_detection'
 require_relative 'commander_shuttle'
 require_relative 'commander_tempo'
+require_relative 'commander_stronghold'
 
 module GameRoomPowerEmpires
   # The same seat boundary as a human. Never give the strategy a world
@@ -43,6 +44,7 @@ module GameRoomPowerEmpires
     def fleet_status(id); @world.fleet_status(@seat,id); end
     def technologies; @world.technologies(@seat); end
     def original_board?; @world.original_board?; end
+    def neutral_stage?; @world.neutral_stage?(@seat); end
     def player_count; @world.player_count; end
     def sector_metres; @world.map.sector_width; end
     def can_build?(kind,sector); @world.can_plan_build?(@seat,kind,sector); end
@@ -94,6 +96,7 @@ module GameRoomPowerEmpires
     include CommanderDetection
     include CommanderShuttle
     include CommanderTempo
+    include CommanderStronghold
     INTERVAL = {easy: 24, normal: 16, hard: 10}.freeze
     # Accepted orders per planning pass. Unlimited passes peaked at 13-14 on
     # every level (bot against bot, crossroads, highlands and kel6).
@@ -182,13 +185,16 @@ module GameRoomPowerEmpires
       else
         []
       end
-      scout_front(turn) if @strategy>=3
-      plan_summons(turn)
-      plan_army_research(turn)
-      plan_magic_defence(turn) if @strategy>=3
-      plan_detection(turn)
-      plan_fleet_refits(turn)
-      plan_fortifications(turn) if @strategy>=3
+      stage=plan_stronghold(turn)
+      mark_camp_zone(turn)
+      if stage
+        # The force is paid for with gold from the whole map, much of it
+        # unseen, and a town hall needs a deposit in sight.
+        scout_front(turn)
+        research_for_storm(turn)
+      else
+        plan_expeditions(turn)
+      end
       plan_quarries(turn) if @strategy>=9 && turn.economy.key?(:stone)
       plan_construction(turn)
       # Account for paid recruits before budgeting repairs. Leave other
@@ -204,6 +210,17 @@ module GameRoomPowerEmpires
     end
 
     private
+    # Reconnaissance and investments of an ordinary, two-sided war.
+    def plan_expeditions(turn)
+      scout_front(turn) if @strategy>=3
+      plan_summons(turn)
+      plan_army_research(turn)
+      plan_magic_defence(turn) if @strategy>=3
+      plan_detection(turn)
+      plan_fleet_refits(turn)
+      plan_fortifications(turn) if @strategy>=3
+    end
+
     def survey_front(turn)
       turn.visible=@seat.visible_sectors
       players=@seat.player_count if @strategy>=13 && @seat.respond_to?(:player_count)
@@ -224,7 +241,10 @@ module GameRoomPowerEmpires
             players && hostile.any? { |(owner,_),_| owner.is_a?(Integer) && owner<players }]
         end
       end
-      @enemy.delete_if { |_s,(last,building,_)| !building && turn.tick-last > 80 }
+      # A neutral camp stays where it is. Once it is the only goal left,
+      # remember it even without a building.
+      @neutral_goal=@strategy>=13 && @seat.respond_to?(:neutral_stage?) && @seat.neutral_stage?
+      @enemy.delete_if { |_s,e| !e[1] && turn.tick-e[0]>80 && !(@neutral_goal && e[6]==false) }
       @contact_counts.select! { |s,_| @enemy.key?(s) } if @strategy>=3
       turn.home_threat=@enemy.any? { |s,e| distance(s,turn.home)<=1 && e[3].to_i.positive? }
       @bad_goals.delete_if { |_s, expiry| turn.tick >= expiry }
@@ -350,6 +370,8 @@ module GameRoomPowerEmpires
         turn.farm
       elsif !turn.orcs && !turn.kinds.key?(:mill)
         :mill
+      elsif @stronghold && storm_building(turn)
+        storm_building(turn)
       elsif turn.development_build
         turn.development_build
       elsif !turn.orcs && turn.kinds.fetch(:archer,0)>=4 && !turn.kinds.key?(:forge)
@@ -478,7 +500,7 @@ module GameRoomPowerEmpires
         end
       end
       recruit_golems(turn) if turn.quarries
-      if turn.flight
+      if turn.flight && !@stronghold
         turn.units.each do |u|
           next if u[4]
           type=({lair: :dragon,workshop: :gunship})[u[1]]
@@ -509,6 +531,7 @@ module GameRoomPowerEmpires
         type=nil if turn.flight && !turn.coast && @enemy.keys.none? { |s| turn.island.key?(s) } && land_count>=2
         type=nil if turn.air_blockade && type==turn.foot && !ground_incursion?(turn)
         type=nil if turn.saving
+        type=storm_wants?(turn,:archer) ? :archer : nil if @stronghold && !turn.home_threat
         production(fort[0],type)
       end
       recruit_siege(turn) if @strategy<2
@@ -661,6 +684,8 @@ module GameRoomPowerEmpires
       first=units.first
       key=[World::TROOPS[first[1]].last,first[2],goal]
       return if @bad_goals[key]
+      goal=safe_leg(key[0],key[1],goal)
+      return unless goal
       units.reject { |u| u[2]==goal || u[5]==[:advance,goal] }.each_slice(64) do |group|
         @bad_goals[key]=tick+120 if @seat.order(:advance,group.map(&:first),goal)==:route
       end

@@ -26,7 +26,7 @@
           "cs": "Varování označí sektor: střelba znamená útok na dálku, boj zblízka kontaktní boj a útok oba druhy současně. Varování z různých sektorů se čtou s odstupem a zvuky hry se během hlášení na chvíli ztlumí."
         },
         {
-          "cs": "Počítač může kapitulovat, když mu nezůstaly žádné jednotky a nemůže obnovit armádu. Pokud kapitulace ukončí bitvu, závěrečná obrazovka ji uvede jako důvod vítězství spolu se jménem hráče, který kapituloval."
+          "cs": "Počítač může kapitulovat, když mu nezůstaly žádné jednotky a nemůže obnovit armádu. Pokud kapitulace ukončí bitvu, závěrečná obrazovka ji uvede jako důvod vítězství spolu se jménem hráče, který kapituloval. Na mapách, které vyžadují i porážku neutrální armády, například JS11, neukončí bitvu kapitulace ani vyřazení soupeře, dokud tato armáda existuje."
         },
         {
           "cs": "Když je tvá armáda vyřazena, uslyšíš oznámení o porážce. Najdeš ho také v kanálech Vše, Boj a Varování. Ostatní velitelé bojují dál. Ve vyřazovací potyčce můžeš po vyřazení celého svého týmu sledovat zbývající bitvu, ale nemůžeš ovládat její vojska. Dokud některý spojenec hraje, zůstává ti pouze výhled tvého týmu. Konečný výsledek se zobrazí po skončení celé bitvy."

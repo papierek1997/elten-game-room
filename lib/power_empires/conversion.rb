@@ -6,6 +6,13 @@ module GameRoomPowerEmpires
     CONVERSION_AWARE=%i[mage necromancer priest dark_archer rider dragon catapult
       air_transport gunship boat destroyer battleship submarine stone_golem].freeze
 
+    # Before journal 24 a surrender ended the battle although the map also
+    # demanded the defeat of its neutral army.
+    def legacy_surrender_rules!
+      raise ArgumentError, 'surrender rules already in use' unless @tick.zero?
+      @legacy_surrender=true
+    end
+
     def legacy_strategy_rules!
       raise ArgumentError, 'strategy rules already in use' unless @tick.zero?
       @legacy_strategy_rules=true

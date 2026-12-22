@@ -26,7 +26,7 @@
           "pl": "Alarm wskazuje sektor: „Ostrzał” oznacza atak z broni dystansowej, „Walka” — walkę wręcz, a „Atak” — oba rodzaje jednocześnie. Alarmy z różnych sektorów są odczytywane w odstępach, przy chwilowo przyciszonych dźwiękach gry."
         },
         {
-          "pl": "Komputer może skapitulować, gdy nie ma już jednostek i nie może odbudować armii. Jeśli kapitulacja kończy bitwę, ekran końcowy wskazuje ją jako powód zwycięstwa i podaje nazwę gracza, który skapitulował."
+          "pl": "Komputer może skapitulować, gdy nie ma już jednostek i nie może odbudować armii. Jeśli kapitulacja kończy bitwę, ekran końcowy wskazuje ją jako powód zwycięstwa i podaje nazwę gracza, który skapitulował. Na mapach, które każą pokonać także armię neutralną, np. JS11, ani kapitulacja, ani eliminacja rywala nie kończy bitwy, dopóki ta armia istnieje."
         },
         {
           "pl": "Gdy twoja armia odpada, usłyszysz komunikat o porażce, dostępny również w kanałach Wszystko, Walka i Alerty. Pozostali dowódcy walczą dalej. W potyczce na wyniszczenie po odpadnięciu całej twojej drużyny możesz przeglądać pozostałą część bitwy, bez sterowania jej wojskami. Dopóki walczy sojusznik, zachowujesz tylko widok swojej drużyny. Wynik końcowy pojawia się po zakończeniu całej bitwy."
