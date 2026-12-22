@@ -230,6 +230,7 @@ module GameRoomPowerEmpires
       # Reconnaissance has already run, but no expedition starts early.
       return if @pace && turn.tick<@pace.first
       army=army.reject { |u| defenders[u[0]] }
+      army=lay_sieges(turn,army) if @strategy>=13
       army=opening_expedition(turn,army)
       # Defend settlements as usual, but keep the summoning force off
       # expeditions when flyers are blocking access to supplies.
@@ -334,6 +335,36 @@ module GameRoomPowerEmpires
         end
       end
       cover
+    end
+
+    # A catapult outranges every tower. Siege the nearest enemy building it
+    # can drive to: armed buildings first, then those that keep the player
+    # alive. The referee picks a firing position; when the target is out
+    # of sight, drive beside it first. Returns the army without catapults
+    # that received such a task.
+    def lay_sieges(turn,army)
+      busy={}
+      army.select { |u| u[1]==:catapult && field_unit?(u) }.each do |u|
+        if u[5]&.first==:siege
+          busy[u[0]]=true
+          next
+        end
+        reach=@chart.travelled(:land,u[2])
+        sites=@enemy.select { |s,e| e[1] && reach.key?(s) }.keys
+        next if sites.empty?
+        seen=sites.select { |s| turn.visible.include?(s) }
+        target=seen.flat_map { |s| @seat.objects(s).filter_map { |r| [s,r] if r[0]==0 && World::BUILDINGS.key?(r[3]) && !@seat.allied?(r[2]) } }.
+          min_by { |s,r| [kind_power(r[3]).positive? ? 0 : (@seat.tree.property(r[3],'provides_survival','1')!='0' ? 1 : 2),reach[s],r[1]] }
+        if target
+          s,r=target
+          busy[u[0]]=true if @seat.order(:siege,[u[0]],[s,r[3],r[1]])==:ok
+        else
+          goal=sites.min_by { |s| [reach[s],s] }
+          near=@chart.adjacent(goal).select { |s| reach.key?(s) && !@enemy.key?(s) }.min_by { |s| [reach[s],s] } || goal
+          busy[u[0]]=true if u[5]==[:move,near] || @seat.order(:move,[u[0]],near)==:ok
+        end
+      end
+      army.reject { |u| busy[u[0]] }
     end
 
     def ground_operation(key,medium,goal,op)

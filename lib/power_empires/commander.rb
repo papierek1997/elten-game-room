@@ -738,7 +738,9 @@ module GameRoomPowerEmpires
     # hundred dragons is not a destination for a handful of archers.
     def beatable_targets(army,island)
       power=[force_power(army.select { |u| World::TROOPS[u[1]]&.last==:land }),1.0].max
-      @enemy.keys.select { |s| @chart.land?(s) && hostile_power(s,:land)<=power*1.5 }
+      # A catapult outranges towers: a base held only by buildings falls to it.
+      siege=army.any? { |u| u[1]==:catapult }
+      @enemy.keys.select { |s| @chart.land?(s) && (hostile_power(s,:land)<=power*1.5 || siege && @enemy[s][1] && @enemy[s][3].to_i.zero?) }
     end
 
     # Where a loaded carrier sets its troops down: beside a beatable enemy,

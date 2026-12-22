@@ -789,6 +789,10 @@ Finishing a match (planner strategy 13):
 - With nothing armed nearby, targets are workers first, then buildings that
   provide survival, most damaged first, then other structures
   (`victim_rank`).
+- Catapults (range 12 m against 6-7 m for towers) receive siege orders on
+  the nearest visible enemy building they can drive to, armed buildings
+  first; out of sight, they first drive beside it (`lay_sieges`). With a
+  catapult in the army, a base held only by buildings counts as beatable.
 - An idle air transport collects troops stranded on land without a known
   enemy (`collect_stranded`) and sets loaded troops down only beside an enemy
   the whole army can beat, otherwise on home ground (`landing_goal`). It is
