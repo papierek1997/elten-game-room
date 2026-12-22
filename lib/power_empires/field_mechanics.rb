@@ -172,6 +172,9 @@ module GameRoomPowerEmpires
         visible_stock(seat,s)[i].positive? && (point.nil? || @resource_nodes && visible_nodes(seat,s).any? { |m,q,p| m==i && q.positive? && p==point })
     end
 
+    DefaultTarget = Struct.new(:square, :flags, :point, :entity, :resource, :passage, :shore)
+    private_constant :DefaultTarget
+
     # Backspace designates one target, not one action for every selected
     # type. Resolve it once on the referee, then let each original unit
     # interpret it (worker gathers, barracks rallies, footman moves).
@@ -180,82 +183,120 @@ module GameRoomPowerEmpires
       return :selection unless ids.is_a?(Array) && ids.size.between?(1,256) && ids.uniq.size==ids.size
       units=ids.map { |id| @owned[seat][id] }
       return :selection unless units.all? { |u| u && !u.aboard && !u.unfinished }
+      target=resolve_default_target(seat,descriptor)
+      return target if target.is_a?(Symbol)
+
+      accepted=false
+      failure=:unavailable
+      units.each do |unit|
+        action,arg=default_action_for(seat,unit,target)
+        next unless action
+        result=issue_default_order(seat,unit,action,arg,target.flags)
+        if result==:ok
+          accepted=true
+        else
+          failure=result
+        end
+      end
+      accepted ? :ok : failure
+    end
+
+    def resolve_default_target(seat,descriptor)
       return :invalid unless descriptor.is_a?(Array) && descriptor.size.between?(3,5) && descriptor.all? { |n| n.is_a?(Integer) }
       square,flags,tag,*args=descriptor
       return :invalid unless map.sector?(square) && flags.between?(0,3)
       # Shore orders validate both known squares below, even in fog.
       return :no_target unless tag==0 || tag==1 || tag==6 || visible?(seat,square)
+      target=DefaultTarget.new(square,flags)
       case tag
-      when 0 then return :invalid unless args.empty?
-      when 1 then return :invalid unless args.one? && args[0].between?(0,10200)
-        point=args[0]
+      when 0
+        return :invalid unless args.empty?
+      when 1
+        return :invalid unless args.one? && args[0].between?(0,10200)
+        target.point=args[0]
       when 2
         entity=@sites[square][args[0]]
         return :no_target unless args.one? && entity && perceived?(seat,entity)
-        point=entity.plot
+        target.entity=entity
+        target.point=entity.plot
       when 3
         resource=[square,*args]
         return :no_target unless resource_target?(seat,resource)
-        point=args[1] || terrain_marks(seat,square)[args[0]]
+        target.resource=resource
+        target.point=args[1] || terrain_marks(seat,square)[args[0]]
       when 4
         return :no_target unless args.one? && map.sector?(args[0]) && map.crossing(square,args[0]) && map.passable?(square,args[0],@teams[seat])
-        passage=[square,args[0]]
+        target.passage=[square,args[0]]
       when 5
         return :no_target unless args.one? && @free_plots[square].include?(args[0])
-        point=args[0]
+        target.point=args[0]
       when 6
         return :no_target unless args.one? && shores(seat,square).include?(args[0])
-        shore=[square,args[0]]
+        target.shore=[square,args[0]]
       else return :invalid
       end
-      successes=0
-      failure=:unavailable
-      units.each do |u|
-        id=u.id
-        action,arg=if shore
-          destination=shore_destination(u,shore)
-          World::TROOPS.key?(u.kind) ? [:position,destination] : [:rally,destination.first]
-        elsif passage
-          [:block,passage]
-        elsif flags>=2 && entity && !allied?(seat,entity.seat) && @weapons.key?(u.kind) && World::TROOPS.key?(u.kind)
-          [:focus_fire,[square,entity.kind,entity.id]]
-        elsif entity && allied?(seat,entity.seat) && entity.unfinished && World::WORKERS.include?(u.kind)
-          [:resume_build,entity.id]
-        elsif entity && entity.seat==seat && capacity_of(u) && World::TROOPS[entity.kind]&.last==:land && MagicRules.accepts?(u.kind,entity.kind) && room_in(u)>=MagicRules.passenger_volume(u.kind,entity.kind)
-          [:load,entity.id]
-        elsif entity && entity.seat==seat && !entity.unfinished && capacity_of(entity) && World::TROOPS[u.kind]&.last==:land && MagicRules.accepts?(entity.kind,u.kind) && room_in(entity)>=MagicRules.passenger_volume(entity.kind,u.kind)
-          [:embark,entity.id]
-        elsif resource && World::WORKERS.include?(u.kind)
-          [:work,resource]
-        elsif entity && allied?(seat,entity.seat) && World::WORKERS.include?(u.kind) && (entity.unfinished || wounded?(entity))
-          [entity.unfinished ? :resume_build : :repair,entity.id]
-        elsif Training::BUILDINGS.key?(u.kind) && @economies[seat].status(id)
-          [:rally,resource || square]
-        elsif u.kind==:gunship && u.stance==:offensive && !point
-          [:advance,square]
-        elsif World::TROOPS.key?(u.kind)
-          point ? [:position,[square,point]] : [:move,square]
-        end
-        next unless action
-        result=flags.zero? ? apply_order(seat,action,[id],arg) : dispatch_modified(seat,[id],[action,arg,flags])
-        if result==:ok
-          remember_confirmed_order(seat,action,arg,[id])
-          successes+=1
-          if flags.zero?
-            clear_order_queue(id)
-            if FleetRules::TRANSPORTS.include?(u.kind) && %i[move position].include?(action)
-              set_priority(u,true)
-              u.engaged_until=@tick
-            else
-              @imperative_orders.delete(id)
-            end
-          end
-        else
-          failure=result
-        end
-      end
-      successes.positive? ? :ok : failure
+      target
     end
+
+    def default_action_for(seat,unit,target)
+      square=target.square
+      if target.shore
+        destination=shore_destination(unit,target.shore)
+        return World::TROOPS.key?(unit.kind) ? [:position,destination] : [:rally,destination.first]
+      end
+      return [:block,target.passage] if target.passage
+      if target.entity
+        action=default_entity_action(seat,unit,target)
+        return action if action
+      end
+      return [:work,target.resource] if target.resource && World::WORKERS.include?(unit.kind)
+      if Training::BUILDINGS.key?(unit.kind) && @economies[seat].status(unit.id)
+        [:rally,target.resource || square]
+      elsif unit.kind==:gunship && unit.stance==:offensive && !target.point
+        [:advance,square]
+      elsif World::TROOPS.key?(unit.kind)
+        target.point ? [:position,[square,target.point]] : [:move,square]
+      end
+    end
+
+    def default_entity_action(seat,unit,target)
+      entity=target.entity
+      unless allied?(seat,entity.seat)
+        return unless target.flags>=2 && @weapons.key?(unit.kind) && World::TROOPS.key?(unit.kind)
+        return [:focus_fire,[target.square,entity.kind,entity.id]]
+      end
+      worker=World::WORKERS.include?(unit.kind)
+      return [:resume_build,entity.id] if worker && entity.unfinished
+      if entity.seat==seat
+        return [:load,entity.id] if default_passenger_fits?(unit,entity)
+        return [:embark,entity.id] if !entity.unfinished && default_passenger_fits?(entity,unit)
+      end
+      [:repair,entity.id] if worker && wounded?(entity)
+    end
+
+    def default_passenger_fits?(carrier,passenger)
+      capacity_of(carrier) && World::TROOPS[passenger.kind]&.last==:land &&
+        MagicRules.accepts?(carrier.kind,passenger.kind) &&
+        room_in(carrier)>=MagicRules.passenger_volume(carrier.kind,passenger.kind)
+    end
+
+    def issue_default_order(seat,unit,action,arg,flags)
+      id=unit.id
+      result=flags.zero? ? apply_order(seat,action,[id],arg) : dispatch_modified(seat,[id],[action,arg,flags])
+      return result unless result==:ok
+      remember_confirmed_order(seat,action,arg,[id])
+      return :ok unless flags.zero?
+
+      clear_order_queue(id)
+      if FleetRules::TRANSPORTS.include?(unit.kind) && %i[move position].include?(action)
+        set_priority(unit,true)
+        unit.engaged_until=@tick
+      else
+        @imperative_orders.delete(id)
+      end
+      :ok
+    end
+
     def start_rally(u,arg)
       if arg.is_a?(Array)
         s,material,point=arg

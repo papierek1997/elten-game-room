@@ -316,25 +316,48 @@ module GameRoomPowerEmpires
       @alerts.user_input(@seat.summary[:tick].to_i) unless delayed
       @pending_selection=nil
       return keyboard_command(:escape_map) if key==:escape_map
-      if @seat.respond_to?(:roster_complete?) && !@seat.roster_complete? &&
-          (key.to_s.start_with?('global_','local_','all_','one_type','prev_type') ||
-           %i[any_one any_prev directory buildings previous_building].include?(key))
+      if waiting_for_roster?(key)
         clear_failed_selection
         @pending_selection=key
         return
       end
+      prepare_map_command(key)
+      if (landmark=/\A(next|prev)_(resources|scouted|enemy|unexplored)\z/.match(key.to_s))
+        return browse_landmark(landmark[2],landmark[1]=='next' ? 1 : -1)
+      end
+      dispatch_field_command(key,delayed)
+    end
+
+    private def waiting_for_roster?(key)
+      return false unless @seat.respond_to?(:roster_complete?) && !@seat.roster_complete?
+      key.to_s.start_with?('global_','local_','all_','one_type','prev_type') ||
+        %i[any_one any_prev directory buildings previous_building].include?(key)
+    end
+
+    private def prepare_map_command(key)
       @terrain_when_ready=nil
       @history_read=false unless [:hush_history,:older_alert,:newer_alert].include?(key)
       @pending_menu=nil
       @pending_object=nil
       @seat.cancel_landmark if @seat.respond_to?(:cancel_landmark)
-      if key.to_s.match?(/\A(?:next|prev)_(?:resources|scouted|enemy|unexplored)\z/)
-        direction,kind=key.to_s.split('_',2)
-        return browse_landmark(kind,direction=='next' ? 1 : -1)
-      end
       if %i[clear locate zoom older_alert newer_alert].include?(key)
         @target=@view.object=@chosen_order=nil
         stop_follow
+      end
+    end
+
+    GROUP_SELECTIONS = {
+      local_idle: :idle, all_idle: :idle,
+      local_workers: :workers, all_workers: :workers,
+      local_troops: :troops, all_troops: :troops,
+      local_all: :mobile, all_mobile: :mobile,
+      local_idle_catapults: :idle_catapults, all_idle_catapults: :idle_catapults,
+      local_vehicles: :vehicle_group, global_vehicles: :vehicle_group
+    }.freeze
+
+    private def dispatch_field_command(key,delayed)
+      if (group=GROUP_SELECTIONS[key])
+        return choose_units(group,local:key.to_s.start_with?('local_'),all:true)
       end
       if (m=/\A(one|prev|local|global)_type([0-6])\z/.match(key.to_s))
         return choose_units(m[2].to_i,step:m[1]=='prev' ? -1 : 1,local:m[1]=='local',
@@ -345,49 +368,49 @@ module GameRoomPowerEmpires
       end
       case key
       when :useful_target,:previous_useful then browse_object(key==:useful_target ? 1 : -1,useful:true)
-      when :all_idle,:local_idle,:all_workers,:all_troops,:all_mobile
-        choose_units({all_idle: :idle,local_idle: :idle,all_workers: :workers,all_troops: :troops,all_mobile: :mobile}.fetch(key),local:key==:local_idle,all:true)
-      when :local_idle_catapults,:all_idle_catapults
-        choose_units(:idle_catapults,local:key==:local_idle_catapults,all:true)
-      when :local_vehicles,:global_vehicles
-        choose_units(:vehicle_group,local:key==:local_vehicles,all:true)
       when :idle_building then choose_units(:idle_building)
       when :any_one,:any_prev then choose_units(:unit,step:key==:any_one ? 1 : -1)
-      when :command_object,:examine,:escape_map,:hush_history,:pick_mnemonic,:immersion,:battle_clock,:toggle_bell,:toggle_tick,:louder,:quieter,:battle_menu
+      when :command_object,:examine,:hush_history,:pick_mnemonic,:immersion,
+           :battle_clock,:toggle_bell,:toggle_tick,:louder,:quieter,:battle_menu
         keyboard_command(key)
       when :worker_one,:worker_prev then choose_units(:workers,step:key==:worker_one ? 1 : -1)
       when :idle_prev then choose_units(:idle,step:-1)
       when :local_one,:local_prev then choose_units(:unit,step:key==:local_one ? 1 : -1,local:true)
-      when :local_workers,:local_troops,:local_all
-        choose_units({local_workers: :workers,local_troops: :troops,local_all: :mobile}.fetch(key),local:true,all:true)
       when :ungroup
         row=@view.selection.first
         finish_selection(row && @view.directory_select([row[0]]))
-      when :unit_status
-        return @say.call([coordinate,_('Nothing selected.')].join('. ')) if @view.selection.empty?
-        row=group_head || @view.selection.first
-        locate_row(row) unless choosing_destination?
-        @follow_stamp=nil
-        @following=row[0]
-        @say.call(describe_selection(details:true))
+      when :unit_status then report_unit_status
       when :health
         @say.call(health_readout(@view.selection))
       when :gold,:wood,:housing,:economy
         @say.call(resource_readout(key))
-      when :next_order,:prev_order,:next_unavailable,:prev_unavailable,:repeat_order,:repeat_now,:repeat_queue,:validate,:queue_order,:force_order,:force_queue then browse_orders(key,delayed)
-      when :next_object,:previous_object
-        if @fortifications_pending && !eliminated?
-          @all_fortifications=!@all_fortifications
-          @chosen_order=nil
-          browse_fortification_orders(:next_order)
-        else
-          browse_object(key==:next_object ? 1 : -1)
-        end
+      when :next_order,:prev_order,:next_unavailable,:prev_unavailable,:repeat_order,
+           :repeat_now,:repeat_queue,:validate,:queue_order,:force_order,:force_queue
+        browse_orders(key,delayed)
+      when :next_object,:previous_object then cycle_map_object(key)
       when :use_target,:queue_default,:force_default,:force_queue_default
         use_target({use_target:0,queue_default:1,force_default:2,force_queue_default:3}.fetch(key))
       when :follow then toggle_follow
       else dispatch_panel_command(key, delayed)
       end
+    end
+
+    private def report_unit_status
+      return @say.call([coordinate,_('Nothing selected.')].join('. ')) if @view.selection.empty?
+      row=group_head || @view.selection.first
+      locate_row(row) unless choosing_destination?
+      @follow_stamp=nil
+      @following=row[0]
+      @say.call(describe_selection(details:true))
+    end
+
+    private def cycle_map_object(key)
+      unless @fortifications_pending && !eliminated?
+        return browse_object(key==:next_object ? 1 : -1)
+      end
+      @all_fortifications=!@all_fortifications
+      @chosen_order=nil
+      browse_fortification_orders(:next_order)
     end
 
     private def dispatch_panel_command(key, delayed)
