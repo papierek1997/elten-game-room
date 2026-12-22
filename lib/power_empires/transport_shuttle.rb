@@ -7,7 +7,8 @@ module GameRoomPowerEmpires
   # exposed, while each worker mines one load and boards with it; guards
   # board last. Home: fly to the store and land the crew. Drop: workers
   # carry their loads into the store as usual and board again. A shuttled
-  # load earns no storage bonus. A new order to the vehicle ends the cycle.
+  # load earns no storage bonus. A new order to the vehicle ends the cycle;
+  # a new order to a crew member, including stop, takes it out of the crew.
   module TransportShuttle
     # Ticks the vehicle waits for guards once every worker is aboard.
     GUARD_WAIT=40
@@ -42,19 +43,31 @@ module GameRoomPowerEmpires
 
     # A crew member stays in the cycle while it follows the cycle: aboard,
     # walking to the vehicle, gathering this deposit or carrying a load.
-    # Any other order from the player takes it out of the crew.
+    # Player orders release members in release_retasked_crew.
     def shuttle_crew(ship)
       ids=@shuttle_crew&.fetch(ship.id,nil) || {}
       ids.keys.filter_map do |id|
         u=@entities[id]
         member=u && u.seat==ship.seat && (u.aboard==ship.id || u.order.nil? || u.order==[:embark,ship.id] ||
           u.order&.first==:gather && u.order[1]==ship.order[1])
-        unless member
-          ids.delete(id)
-          @shuttle_of&.delete(id)
-        end
+        leave_shuttle(id) unless member
         u if member
       end
+    end
+
+    def leave_shuttle(id)
+      ship_id=@shuttle_of&.delete(id)
+      @shuttle_crew[ship_id]&.delete(id) if ship_id
+    end
+
+    # Yields to an accepted player order. A unit that was stopped or given
+    # different work no longer belongs to a shuttle's crew.
+    def release_retasked_crew(action,units)
+      return yield unless @shuttle_of && !@shuttle_of.empty?
+      before=units.compact.select { |u| @shuttle_of.key?(u.id) }.to_h { |u| [u,u.order] }
+      result=yield
+      before.each { |u,order| leave_shuttle(u.id) if action==:stop || u.order!=order } if result==:ok
+      result
     end
 
     def end_shuttle(ship)
@@ -77,35 +90,52 @@ module GameRoomPowerEmpires
       left=@stock[sector][material].positive?
       workers,guards=crew.partition { |u| World::WORKERS.include?(u.kind) }
       # A worker boards with its load, or empty-handed once the deposit is gone.
-      workers.each { |u| reserve_boarding(ship,u) if !u.aboard && (u.cargo || !left) }
+      # Those still walking or mining get here through shuttle_worker.
+      workers.each do |u|
+        next if u.aboard
+        return_to_shuttle(ship,u) if u.order.nil? || (u.cargo || !left) && shuttle_boarding_ground?(ship,u.sector)
+      end
       return unless workers.all? { |u| u.aboard==ship.id }
       ship.order[4] ||= @tick
-      guards.each { |u| reserve_boarding(ship,u) unless u.aboard }
+      guards.each { |u| return_to_shuttle(ship,u) unless u.aboard }
       return unless guards.all? { |u| u.aboard==ship.id } || @tick-ship.order[4]>=GUARD_WAIT
-      guards.reject { |u| u.aboard==ship.id }.each { |u| @shuttle_crew[ship.id].delete(u.id); @shuttle_of.delete(u.id) }
+      guards.reject { |u| u.aboard==ship.id }.each { |u| leave_shuttle(u.id) }
       cancel_boarding(ship)
       ship.order=[:shuttle,sector,material,:home]
     end
 
     def shuttle_homeward(ship,crew,sector,material)
-      home=shuttle_home(ship,material)
-      return end_shuttle(ship) unless home
+      home=shuttle_home(ship,crew.find(&:cargo)&.cargo&.first || material)
+      return abandon_shuttle(ship,crew,sector,material) unless home
       return unless approach_unloading(ship,home)
       finish_transport(ship,:unload,home,nil)
+      ship.order=[:shuttle,sector,material,:drop,home]
       crew.each do |u|
         next if u.aboard
         if World::WORKERS.include?(u.kind) && u.cargo
           set_order(u,[:gather,sector,material])
         else
-          reserve_boarding(ship,u)
+          return_to_shuttle(ship,u)
         end
       end
-      ship.order=[:shuttle,sector,material,:drop,home]
     end
 
     def shuttle_drop(ship,crew,sector,material)
-      return unless crew.all? { |u| u.aboard==ship.id }
-      if @stock[sector][material].positive?
+      # A longer walk can end at another landing, see shuttle_landing.
+      return unless approach_unloading(ship,ship.order[4])
+      ashore=crew.reject { |u| u.aboard==ship.id }
+      ashore.each do |u|
+        next unless u.cargo ? !store_for(u,u.cargo.first) : u.order&.first!=:gather
+        # The store is gone. Take the load to another one, if there is any.
+        if u.cargo && [nil,ship.order[4]].include?(shuttle_home(ship,u.cargo.first))
+          return abandon_shuttle(ship,crew,sector,u.cargo.first)
+        end
+        return_to_shuttle(ship,u)
+      end
+      return unless ashore.empty?
+      if crew.any? { |u| World::WORKERS.include?(u.kind) && u.cargo }
+        ship.order=[:shuttle,sector,material,:home]
+      elsif @stock[sector][material].positive?
         ship.order=[:shuttle,sector,material,:out]
       else
         finish_transport(ship,:unload,ship.order[4],nil)
@@ -122,14 +152,55 @@ module GameRoomPowerEmpires
       case ship.order[3]
       when :dig
         return false unless unit.cargo
-        unit.cargo=[*unit.cargo.first(2),:shuttle]
-        reserve_boarding(ship,unit)
       when :drop
         return false if unit.cargo
-        reserve_boarding(ship,unit)
       else return false
       end
+      return_to_shuttle(ship,unit)
       true
+    end
+
+    # Boarding needs the vehicle's own square, or its shore for a boat. Walk
+    # there first when the store or the work lies further inland. The only
+    # place where a crew boards with a load, so every such load is marked.
+    def return_to_shuttle(ship,unit)
+      unit.cargo=[*unit.cargo.first(2),:shuttle] if unit.cargo
+      return reserve_boarding(ship,unit) if shuttle_boarding_ground?(ship,unit.sector)
+      place=World::TROOPS.fetch(ship.kind).last==:water ? shuttle_landing(ship,unit) : ship.sector
+      # Keep the gathering order: it calls shuttle_worker on every step.
+      if World::WORKERS.include?(unit.kind) && unit.order&.first!=:gather
+        set_order(unit,[:gather,ship.order[1],ship.order[2]])
+      end
+      return if place && move(unit,place)
+      leave_shuttle(unit.id)
+      set_order(unit,nil)
+      notice(unit.seat,:queue_failed,unit.sector,unit.kind)
+    end
+
+    def shuttle_boarding_ground?(ship,s)
+      World::TROOPS.fetch(ship.kind).last==:water ? loading_ground?(ship,s) : ship.sector==s
+    end
+
+    # The shore where the crew landed, or a new one when the way back has
+    # closed. The boat follows unless a colleague can still use the old one.
+    def shuttle_landing(ship,unit)
+      drop=ship.order[3]==:drop
+      current=drop ? ship.order[4] : ship.order[1]
+      team=@teams[ship.seat]
+      return current if map.next_step(unit.sector,current,:land,team)
+      return unless drop
+      others=shuttle_crew(ship).reject { |u| u.aboard || u==unit }
+      return if others.any? { |u| map.next_step(u.sector,current,:land,team) }
+      place=shuttle_shore(ship,unit.sector)
+      ship.order=[*ship.order.first(4),place] if place
+      place
+    end
+
+    # Tell the player once why the cycle stopped. Loads stay with the crew.
+    def abandon_shuttle(ship,crew,sector,material)
+      worker=crew.find { |u| World::WORKERS.include?(u.kind) }
+      report_missing_store(worker,sector,material)
+      end_shuttle(ship)
     end
 
     # Where the vehicle lands its crew near the nearest store of the
@@ -141,15 +212,19 @@ module GameRoomPowerEmpires
         select { |v| !v.unfinished && @tree.list(v.kind,'storable_resource_types').include?(material.to_s) }
       if World::TROOPS.fetch(ship.kind).last==:water
         stores.filter_map do |v|
-          flow=map.flow(v.sector,:land,team)
-          land=flow ? flow.each_index.select { |s| flow[s] } : [v.sector]
-          walk=->(s) { s==v.sector ? 0 : map.distance(s,v.sector) }
-          landing=land.select { |s| unloading_destination(ship,s) }.min_by { |s| [walk.(s),s] }
-          [walk.(landing),map.distance(ship.sector,landing),v.id,landing] if landing
+          landing=shuttle_shore(ship,v.sector)
+          [map.distance(landing,v.sector),map.distance(ship.sector,landing),v.id,landing] if landing
         end.min&.last
       else
         stores.select { |v| unloading_destination(ship,v.sector) }.min_by { |v| [map.distance(ship.sector,v.sector),v.id] }&.sector
       end
+    end
+
+    # The low shore nearest to a square of the same land.
+    def shuttle_shore(ship,inland)
+      flow=map.flow(inland,:land,@teams[ship.seat])
+      land=flow ? flow.each_index.select { |s| flow[s] } : [inland]
+      land.select { |s| unloading_destination(ship,s) }.min_by { |s| [s==inland ? 0 : map.distance(s,inland),s] }
     end
   end
 end

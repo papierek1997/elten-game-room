@@ -1390,6 +1390,7 @@ module GameRoomPowerEmpires
       when :route_full then _('The route already has eight waypoints.')
       when :queue_full then _('The order queue is full.')
       when :no_target then _('There is no suitable target here.')
+      when :store then _('No store for this resource can be reached.')
       when :no_repairs then _('There are no damaged buildings within reach.')
       when :cooldown then _('That spell is not ready yet.')
       when :mana then _('Not enough mana.')

@@ -299,6 +299,12 @@ module GameRoomPowerEmpires
       return [] unless valid_seat?(seat) && @eliminated[seat]
       (0...@public_seats).select { |s| s!=seat && allied?(seat,s) && !@eliminated[s] }
     end
+    # Every rival player is out and the map still demands a neutral army.
+    # All of it is public: the fates are announced, the goal is the map's.
+    def neutral_stage?(seat)
+      return false unless @scripts && seat<@public_seats
+      (0...@public_seats).all? { |s| allied?(seat,s) || @eliminated[s] } && @scripts.neutral_objective?(self,@teams[seat])
+    end
     def victory_surrenders; Array(@victory_surrenders).dup; end
 
     # A computer can concede an economically dead position, not a losing
@@ -622,11 +628,13 @@ module GameRoomPowerEmpires
     end
     private def command_group(seat,action,ids,target)
       if action==:modified
-        result=dispatch_modified(seat,ids,target)
+        units=ids.is_a?(Array) ? ids.map { |id| @owned[seat][id] } : []
+        result=release_retasked_crew(action,units) { dispatch_modified(seat,ids,target) }
         remember_confirmed_order(seat,target[0],target[1],ids) if result==:ok
         return result
       end
-      result=apply_order(seat,action,ids,target)
+      units=ids.is_a?(Array) ? ids.map { |id| @owned[seat][id] } : []
+      result=release_retasked_crew(action,units) { apply_order(seat,action,ids,target) }
       remember_confirmed_order(seat,action,target,ids) if result==:ok
       if result==:ok && action!=:waypoint
         ids.each { |id| clear_order_queue(id); @imperative_orders.delete(id) } unless %i[train_once auto_gather auto_repair repeat_search mode_defensive mode_offensive].include?(action)
@@ -722,7 +730,7 @@ module GameRoomPowerEmpires
       if @withdrawal_pending
         @withdrawal_pending=false
         teams=(0...@public_seats).filter_map { |seat| @teams[seat] unless @owned[seat].empty? || @withdrawn[seat] }.uniq
-        if teams.size<=1
+        if teams.size<=1 && !(@scripts && !@legacy_surrender && @scripts.neutral_objective?(self,teams.first))
           @outcome=teams.first || :draw
           @victory_surrenders=@pending_surrenders
           update_eliminations
@@ -1040,6 +1048,14 @@ module GameRoomPowerEmpires
       end
     end
 
+    def report_missing_store(unit,target,material)
+      @missing_stores||={}
+      key=[unit.seat,target,material]
+      notice(unit.seat,:no_store,target,material) unless @missing_stores[key]
+      @missing_stores[key]=true
+      nil
+    end
+
     def gather_resources(unit, target, material, doing)
       return if @shuttle_of && shuttle_worker(unit)
       if unit.cargo
@@ -1049,11 +1065,7 @@ module GameRoomPowerEmpires
         base=store_for(unit,material_id)
         # One incident per collection area, even if workers arrive on different ticks.
         if !base
-          @missing_stores||={}
-          key=[unit.seat,target,material_id]
-          notice(unit.seat,:no_store,target,material_id) unless @missing_stores[key]
-          @missing_stores[key]=true
-          return
+          return report_missing_store(unit,target,material_id)
         end
         @missing_stores.delete([unit.seat,target,material_id]) if @missing_stores && !@missing_stores.empty?
         return move(unit, base.sector) unless unit.sector == base.sector
@@ -1736,6 +1748,8 @@ module GameRoomPowerEmpires
       @repair_rescues.delete(u.id)
       release_construction_worker(u.order[1],u.id) if u.order&.first==:build
       record_neutralization(u,killer) unless cancelled || passenger_loss
+      forget_shuttle(u)
+      leave_shuttle(u.id)
       release_boarding(u)
       cancel_boarding(u)
       forget_fleet_unit(u)

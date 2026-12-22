@@ -6928,7 +6928,7 @@ msgstr ""
 msgid "A little puddle splashes under your feet."
 msgstr "Pod nohama ti šplouchá malá louže."
 
-#: lib/power_empires/field_navigation.rb:89 lib/power_empires/playfield.rb:1398
+#: lib/power_empires/field_navigation.rb:89 lib/power_empires/playfield.rb:1399
 msgid "A mage or priest must remain in this sector during construction."
 msgstr "Během stavby musí v tomto sektoru zůstat mág nebo kněz."
 
@@ -7371,7 +7371,7 @@ msgstr ""
 msgid "A word must contain at least two letters."
 msgstr "Slovo musí obsahovat alespoň dvě písmena."
 
-#: lib/power_empires/playfield.rb:1402
+#: lib/power_empires/playfield.rb:1403
 msgid "A worker is needed in this sector."
 msgstr "V tomto sektoru je potřeba dělník."
 
@@ -9061,7 +9061,7 @@ msgstr "Oznamování položených a odebraných písmen je zapnuté."
 msgid "Announcer volume"
 msgstr "Hlasitost komentátora"
 
-#: lib/power_empires/playfield.rb:1397
+#: lib/power_empires/playfield.rb:1398
 msgid "Another building is required first."
 msgstr "Nejdřív postav potřebnou budovu."
 
@@ -27343,6 +27343,10 @@ msgstr "Chybí počáteční jednotky i budovy."
 msgid "No statistics were collected for this period."
 msgstr ""
 
+#: lib/power_empires/playfield.rb:1393
+msgid "No store for this resource can be reached."
+msgstr "Pro tuto surovinu není dostupný žádný sklad."
+
 #: games/dice_poker.rb:41
 msgid "No straights; ones are aces and rank highest"
 msgstr "Bez postupek; jedničky jsou nejvyšší esa"
@@ -27573,7 +27577,7 @@ msgstr "Není dost zlata, dřeva nebo kamene."
 msgid "Not enough housing."
 msgstr "Pro jednotky není dost místa."
 
-#: lib/power_empires/playfield.rb:1395
+#: lib/power_empires/playfield.rb:1396
 msgid "Not enough mana."
 msgstr "Nedostatek many."
 
@@ -36088,7 +36092,7 @@ msgstr "Některá kola už jsou uložená bez seznamů pokusů. Tento výsledek 
 msgid "Some tournament information could not be read. Refresh before making changes."
 msgstr "Některé údaje o turnajích se nepodařilo načíst. Před provedením změn seznam obnovte."
 
-#: lib/power_empires/playfield.rb:1399
+#: lib/power_empires/playfield.rb:1400
 msgid "Some units could no longer carry out that order."
 msgstr "Některé jednotky už rozkaz nemohly splnit."
 
@@ -37844,7 +37848,7 @@ msgstr "Toto písmeno není na herním plánu."
 msgid "That object is no longer here."
 msgstr "Tento objekt už tu není."
 
-#: lib/power_empires/building_menu.rb:58 lib/power_empires/fleet_menus.rb:51 lib/power_empires/fortification_menu.rb:27 lib/power_empires/playfield.rb:1405 lib/power_empires/worker_menu.rb:27 lib/power_empires/worker_menu.rb:32
+#: lib/power_empires/building_menu.rb:58 lib/power_empires/fleet_menus.rb:51 lib/power_empires/fortification_menu.rb:27 lib/power_empires/playfield.rb:1406 lib/power_empires/worker_menu.rb:27 lib/power_empires/worker_menu.rb:32
 msgid "That order is no longer available."
 msgstr "Tento rozkaz už není k dispozici."
 
@@ -37860,7 +37864,7 @@ msgstr "Z této strany nelze kouli přímo nasměrovat do této kapsy."
 msgid "That scoring category has already been used."
 msgstr "Tato bodovací kategorie již byla použita."
 
-#: lib/power_empires/playfield.rb:1394
+#: lib/power_empires/playfield.rb:1395
 msgid "That spell is not ready yet."
 msgstr "Toto kouzlo zatím nelze seslat znovu."
 
@@ -38171,7 +38175,7 @@ msgstr ""
 msgid "The base score is then multiplied by that accuracy factor twice."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1404
+#: lib/power_empires/playfield.rb:1405
 msgid "The battle is paused."
 msgstr "Bitva je pozastavena."
 
@@ -40249,7 +40253,7 @@ msgstr "Vybraný text nelze použít. Zkontroluj jeho znaky a velikost a vyber h
 msgid "The selected text is no longer available on this computer. Choose it again in the table settings before starting."
 msgstr "Vybraný text už není v tomto počítači dostupný. Před začátkem ho znovu vyber v nastavení stolu."
 
-#: lib/power_empires/playfield.rb:1400
+#: lib/power_empires/playfield.rb:1401
 msgid "The selected unit is being upgraded."
 msgstr "Vybraná jednotka se právě vylepšuje."
 
@@ -40965,7 +40969,7 @@ msgstr "Nejsou k dispozici žádné barvy na výběr"
 msgid "There are no contacts available to invite."
 msgstr "Nejsou k dispozici žádné kontakty, které by bylo možné pozvat."
 
-#: lib/power_empires/playfield.rb:1393
+#: lib/power_empires/playfield.rb:1394
 msgid "There are no damaged buildings within reach."
 msgstr "V dosahu dělníků nejsou poškozené budovy."
 
@@ -41143,7 +41147,7 @@ msgstr "Zatím není žádná otázka k označení."
 msgid "There is no rejected word to propose yet."
 msgstr "Zatím nebylo odmítnuto žádné slovo, které by šlo navrhnout."
 
-#: lib/power_empires/playfield.rb:1401
+#: lib/power_empires/playfield.rb:1402
 msgid "There is no room for more passengers."
 msgstr "Pro další cestující není místo."
 
@@ -41158,7 +41162,7 @@ msgstr "Na tomto poli není žádná figura, kterou lze vybrat."
 msgid "There is no separate inactivity timer here, because the music itself sets the time limit for each word."
 msgstr ""
 
-#: lib/power_empires/field_navigation.rb:97 lib/power_empires/playfield.rb:1396
+#: lib/power_empires/field_navigation.rb:97 lib/power_empires/playfield.rb:1397
 msgid "There is no space to build here."
 msgstr "Na stavbu tu není místo."
 
@@ -47205,7 +47209,7 @@ msgstr ""
 msgid "Your power: you may swap your hand with your pile with C."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1403
+#: lib/power_empires/playfield.rb:1404
 msgid "Your previous orders are still being sent."
 msgstr "Předchozí rozkazy se ještě odesílají."
 

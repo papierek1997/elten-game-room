@@ -11,6 +11,17 @@ module GameRoomPowerEmpires
       @playing[seat]=false
       @wait[seat].clear
     end
+    # The map tells this team to defeat every enemy, and an authored neutral
+    # army still stands. The property of a player who surrendered belongs to
+    # an added owner outside @playing and never counts here.
+    def neutral_objective?(w,team)
+      return false unless team
+      seats=(0...@public_seats).select { |i| @playing[i] && w.team_for(i)==team }
+      seats.any? do |seat|
+        @wait[seat].any? { |condition,action| condition.first=='no_enemy_left' && action.first=='victory' } &&
+          (@public_seats...@playing.size).any? { |i| @playing[i] && !w.allied?(i,seat) }
+      end
+    end
     def initialize(board,sides,public_seats)
       fallback=board.players.all? { |s| s[2].empty? } && board.neutrals.all? { |s| s[2].empty? } &&
         !board.id.include?('/')

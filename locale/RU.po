@@ -6997,7 +6997,7 @@ msgstr "Линия может проходить по ряду, по колон�
 msgid "A little puddle splashes under your feet."
 msgstr "Под лапками брызжет маленькая лужа."
 
-#: lib/power_empires/field_navigation.rb:89 lib/power_empires/playfield.rb:1398
+#: lib/power_empires/field_navigation.rb:89 lib/power_empires/playfield.rb:1399
 msgid "A mage or priest must remain in this sector during construction."
 msgstr "Во время строительства в этом секторе должен находиться маг или жрец."
 
@@ -7440,7 +7440,7 @@ msgstr "Деревянный звук отмечает край круглой �
 msgid "A word must contain at least two letters."
 msgstr "Слово должно содержать как минимум две буквы."
 
-#: lib/power_empires/playfield.rb:1402
+#: lib/power_empires/playfield.rb:1403
 msgid "A worker is needed in this sector."
 msgstr "В этом секторе нужен рабочий."
 
@@ -9136,7 +9136,7 @@ msgstr "Объявления о размещении и снятии букв в
 msgid "Announcer volume"
 msgstr "Громкость диктора"
 
-#: lib/power_empires/playfield.rb:1397
+#: lib/power_empires/playfield.rb:1398
 msgid "Another building is required first."
 msgstr "Сначала постройте необходимое здание."
 
@@ -27522,6 +27522,10 @@ msgstr "Нет начальных войск и зданий."
 msgid "No statistics were collected for this period."
 msgstr "За этот период статистика не собиралась."
 
+#: lib/power_empires/playfield.rb:1393
+msgid "No store for this resource can be reached."
+msgstr "Нет доступного хранилища для этого ресурса."
+
 #: games/dice_poker.rb:41
 msgid "No straights; ones are aces and rank highest"
 msgstr "Без последовательностей; единицы — старшие тузы"
@@ -27752,7 +27756,7 @@ msgstr "Не хватает золота, древесины или камня."
 msgid "Not enough housing."
 msgstr "Не хватает жилья."
 
-#: lib/power_empires/playfield.rb:1395
+#: lib/power_empires/playfield.rb:1396
 msgid "Not enough mana."
 msgstr "Недостаточно маны."
 
@@ -36339,7 +36343,7 @@ msgstr "Некоторые раунды уже сохранены без спи�
 msgid "Some tournament information could not be read. Refresh before making changes."
 msgstr "Не удалось прочитать часть данных турниров. Обновите список перед внесением изменений."
 
-#: lib/power_empires/playfield.rb:1399
+#: lib/power_empires/playfield.rb:1400
 msgid "Some units could no longer carry out that order."
 msgstr "Часть отряда уже не могла выполнить приказ."
 
@@ -38106,7 +38110,7 @@ msgstr "Эта буква отсутствует на доске."
 msgid "That object is no longer here."
 msgstr "Этого объекта здесь уже нет."
 
-#: lib/power_empires/building_menu.rb:58 lib/power_empires/fleet_menus.rb:51 lib/power_empires/fortification_menu.rb:27 lib/power_empires/playfield.rb:1405 lib/power_empires/worker_menu.rb:27 lib/power_empires/worker_menu.rb:32
+#: lib/power_empires/building_menu.rb:58 lib/power_empires/fleet_menus.rb:51 lib/power_empires/fortification_menu.rb:27 lib/power_empires/playfield.rb:1406 lib/power_empires/worker_menu.rb:27 lib/power_empires/worker_menu.rb:32
 msgid "That order is no longer available."
 msgstr "Этот приказ больше недоступен."
 
@@ -38122,7 +38126,7 @@ msgstr "С этой стороны нельзя направить шар пря
 msgid "That scoring category has already been used."
 msgstr "Эта категория уже использована."
 
-#: lib/power_empires/playfield.rb:1394
+#: lib/power_empires/playfield.rb:1395
 msgid "That spell is not ready yet."
 msgstr "Это заклинание пока нельзя применить снова."
 
@@ -38433,7 +38437,7 @@ msgstr "Бочка всегда начинается на 120 очков ниж�
 msgid "The base score is then multiplied by that accuracy factor twice."
 msgstr "Затем базовый результат дважды умножается на этот коэффициент точности."
 
-#: lib/power_empires/playfield.rb:1404
+#: lib/power_empires/playfield.rb:1405
 msgid "The battle is paused."
 msgstr "Сражение приостановлено."
 
@@ -40518,7 +40522,7 @@ msgstr "Выбранный текст нельзя использовать. П�
 msgid "The selected text is no longer available on this computer. Choose it again in the table settings before starting."
 msgstr "Выбранный текст больше недоступен на этом компьютере. Перед началом выберите его заново в настройках стола."
 
-#: lib/power_empires/playfield.rb:1400
+#: lib/power_empires/playfield.rb:1401
 msgid "The selected unit is being upgraded."
 msgstr "Выбранная единица сейчас улучшается."
 
@@ -41237,7 +41241,7 @@ msgstr "Нет цветов для выбора"
 msgid "There are no contacts available to invite."
 msgstr "Нет контактов, которых можно пригласить."
 
-#: lib/power_empires/playfield.rb:1393
+#: lib/power_empires/playfield.rb:1394
 msgid "There are no damaged buildings within reach."
 msgstr "В пределах досягаемости рабочих нет повреждённых зданий."
 
@@ -41417,7 +41421,7 @@ msgstr "Пока нет вопроса, который можно отметит
 msgid "There is no rejected word to propose yet."
 msgstr "Пока нет отклонённого слова для отправки."
 
-#: lib/power_empires/playfield.rb:1401
+#: lib/power_empires/playfield.rb:1402
 msgid "There is no room for more passengers."
 msgstr "Нет мест для новых пассажиров."
 
@@ -41432,7 +41436,7 @@ msgstr "На этом поле нет фигуры, которую можно в
 msgid "There is no separate inactivity timer here, because the music itself sets the time limit for each word."
 msgstr "Отдельного таймера бездействия здесь нет, поскольку время на каждое слово задаёт сама музыка."
 
-#: lib/power_empires/field_navigation.rb:97 lib/power_empires/playfield.rb:1396
+#: lib/power_empires/field_navigation.rb:97 lib/power_empires/playfield.rb:1397
 msgid "There is no space to build here."
 msgstr "Здесь нет места для строительства."
 
@@ -47520,7 +47524,7 @@ msgstr "Ваша способность: C сообщает число карт 
 msgid "Your power: you may swap your hand with your pile with C."
 msgstr "Ваша способность: C меняет карты на руке с вашей выигранной стопкой."
 
-#: lib/power_empires/playfield.rb:1403
+#: lib/power_empires/playfield.rb:1404
 msgid "Your previous orders are still being sent."
 msgstr "Предыдущие приказы ещё отправляются."
 

@@ -6875,7 +6875,7 @@ msgstr ""
 msgid "A little puddle splashes under your feet."
 msgstr ""
 
-#: lib/power_empires/field_navigation.rb:89 lib/power_empires/playfield.rb:1398
+#: lib/power_empires/field_navigation.rb:89 lib/power_empires/playfield.rb:1399
 msgid "A mage or priest must remain in this sector during construction."
 msgstr ""
 
@@ -7318,7 +7318,7 @@ msgstr ""
 msgid "A word must contain at least two letters."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1402
+#: lib/power_empires/playfield.rb:1403
 msgid "A worker is needed in this sector."
 msgstr ""
 
@@ -9013,7 +9013,7 @@ msgstr ""
 msgid "Announcer volume"
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1397
+#: lib/power_empires/playfield.rb:1398
 msgid "Another building is required first."
 msgstr ""
 
@@ -27360,6 +27360,10 @@ msgstr ""
 msgid "No statistics were collected for this period."
 msgstr ""
 
+#: lib/power_empires/playfield.rb:1393
+msgid "No store for this resource can be reached."
+msgstr ""
+
 #: games/dice_poker.rb:41
 msgid "No straights; ones are aces and rank highest"
 msgstr ""
@@ -27589,7 +27593,7 @@ msgstr ""
 msgid "Not enough housing."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1395
+#: lib/power_empires/playfield.rb:1396
 msgid "Not enough mana."
 msgstr ""
 
@@ -36166,7 +36170,7 @@ msgstr ""
 msgid "Some tournament information could not be read. Refresh before making changes."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1399
+#: lib/power_empires/playfield.rb:1400
 msgid "Some units could no longer carry out that order."
 msgstr ""
 
@@ -37927,7 +37931,7 @@ msgstr ""
 msgid "That object is no longer here."
 msgstr ""
 
-#: lib/power_empires/building_menu.rb:58 lib/power_empires/fleet_menus.rb:51 lib/power_empires/fortification_menu.rb:27 lib/power_empires/playfield.rb:1405 lib/power_empires/worker_menu.rb:27 lib/power_empires/worker_menu.rb:32
+#: lib/power_empires/building_menu.rb:58 lib/power_empires/fleet_menus.rb:51 lib/power_empires/fortification_menu.rb:27 lib/power_empires/playfield.rb:1406 lib/power_empires/worker_menu.rb:27 lib/power_empires/worker_menu.rb:32
 msgid "That order is no longer available."
 msgstr ""
 
@@ -37943,7 +37947,7 @@ msgstr ""
 msgid "That scoring category has already been used."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1394
+#: lib/power_empires/playfield.rb:1395
 msgid "That spell is not ready yet."
 msgstr ""
 
@@ -38254,7 +38258,7 @@ msgstr ""
 msgid "The base score is then multiplied by that accuracy factor twice."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1404
+#: lib/power_empires/playfield.rb:1405
 msgid "The battle is paused."
 msgstr ""
 
@@ -40336,7 +40340,7 @@ msgstr ""
 msgid "The selected text is no longer available on this computer. Choose it again in the table settings before starting."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1400
+#: lib/power_empires/playfield.rb:1401
 msgid "The selected unit is being upgraded."
 msgstr ""
 
@@ -41055,7 +41059,7 @@ msgstr ""
 msgid "There are no contacts available to invite."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1393
+#: lib/power_empires/playfield.rb:1394
 msgid "There are no damaged buildings within reach."
 msgstr ""
 
@@ -41232,7 +41236,7 @@ msgstr ""
 msgid "There is no rejected word to propose yet."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1401
+#: lib/power_empires/playfield.rb:1402
 msgid "There is no room for more passengers."
 msgstr ""
 
@@ -41247,7 +41251,7 @@ msgstr ""
 msgid "There is no separate inactivity timer here, because the music itself sets the time limit for each word."
 msgstr ""
 
-#: lib/power_empires/field_navigation.rb:97 lib/power_empires/playfield.rb:1396
+#: lib/power_empires/field_navigation.rb:97 lib/power_empires/playfield.rb:1397
 msgid "There is no space to build here."
 msgstr ""
 
@@ -47311,7 +47315,7 @@ msgstr ""
 msgid "Your power: you may swap your hand with your pile with C."
 msgstr ""
 
-#: lib/power_empires/playfield.rb:1403
+#: lib/power_empires/playfield.rb:1404
 msgid "Your previous orders are still being sent."
 msgstr ""
 

@@ -63,7 +63,15 @@ module GameRoomPowerEmpires
       turn.saving=true
     end
 
+    def recruit_storm(turn)
+      kind=%i[catapult gunship].find { |k| @seat.can_train?(k) && storm_wants?(turn,k) }
+      # A town hall costs less than one engine and shortens every later haul.
+      kind=nil if !expansion_funded?(turn) && expansion_candidate(turn)
+      turn.units.each { |u| production(u[0],kind) if u[1]==:workshop && !u[4] }
+    end
+
     def recruit_siege(turn)
+      return recruit_storm(turn) if @stronghold
       return if turn.orcs || turn.flight
       turn.units.select { |u| u[1]==:workshop && !u[4] }.each do |shop|
         siege=turn.army.count { |u| u[1]==:catapult }
