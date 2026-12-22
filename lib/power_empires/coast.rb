@@ -4,7 +4,7 @@ module GameRoomPowerEmpires
     def shores(seat,s,omniscient:false)
       return [] unless omniscient || visible?(seat,s)
       map.adjacent(s).select do |other|
-        (omniscient || @observing[seat] || @explored[@teams[seat]].key?(other)) && shore_between?(s,other)
+        (omniscient || @charting[seat] || @explored[@teams[seat]].key?(other)) && shore_between?(s,other)
       end
     end
 

@@ -26,12 +26,19 @@ assert(w.outcome.nil?,'Elimination ended the whole four-player battle')
 assert_equal(1,notes.count { |row| row[1]==:defeat })
 assert(field.economic_defeat?, 'Lost elimination cause')
 assert(w.roster(0).empty?,'Eliminated player still owns units')
-assert(w.visible?(0,enemy[2]),'Defeated free-for-all player cannot observe the remaining battle')
-assert_equal(:visible,w.survey(0,enemy[2])[:visibility])
+# The whole map's geography opens, but never the surviving armies: an
+# eliminated friend must not relay their moves to another player by chat.
+assert(!w.visible?(0,enemy[2]),'Defeated free-for-all player still sees the remaining battle')
+assert_equal(:remembered,w.survey(0,enemy[2])[:visibility],'Defeated player lost the map geography')
+assert_equal(w.map.types[enemy[2]],w.survey(0,enemy[2])[:terrain])
+assert(w.map.width*w.map.height>1 && (0...w.map.width*w.map.height).all? { |s| w.survey(0,s)[:visibility]!=:unknown },'Part of the map stayed unexplored')
 wire=r::Match.new(w,%w[A B C D])
 view=JSON.parse(JSON.generate(wire.view('A',sector:enemy[2])))
-assert_equal('visible',view['visibility'])
-assert(!view['objects'].empty?,'Remote observation has no visible objects')
+assert_equal('remembered',view['visibility'])
+assert_equal([],view['rows'],'Remote view revealed surviving units')
+owner=(1..3).find { |i| w.roster(i).any? { |u| u[0]==enemy[0] } }
+live=JSON.parse(JSON.generate(wire.view(%w[A B C D][owner],sector:enemy[2])))
+assert(!live['rows'].empty?,'The owner should still see the army the eliminated player cannot')
 assert_equal([],w.roster(0),'Observation transferred control of enemy troops')
 assert_equal([1,'selection'],wire.receive('A',{'cmd'=>'move','ids'=>[enemy[0]],'target'=>14,'n'=>1}))
 field.receive_notices(notes,tick:w.tick)
@@ -56,9 +63,9 @@ assert_equal(notes.select { |row| row[1]==:defeat },remote.take_notices)
 
 allied=make.call([0,0,1,2])
 destroy.call(allied,0); allied.step
-assert(!allied.instance_variable_get(:@observing)[0],'Living allies gained an omniscient scout')
+assert(!allied.instance_variable_get(:@charting)[0],'Living allies gained an omniscient scout')
 destroy.call(allied,1); allied.step
-assert(allied.instance_variable_get(:@observing)[0] && allied.instance_variable_get(:@observing)[1], 'Defeated team did not enter observation')
+assert(allied.instance_variable_get(:@charting)[0] && allied.instance_variable_get(:@charting)[1], 'Defeated team did not enter observation')
 
 # A scripted/custom objective can still have reinforcements after an empty roster.
 campaign=r::World.new(map:r::Terrain.new(3,1,types:[:plain]*3,passages:[[0,1],[1,2]]),
@@ -66,10 +73,10 @@ campaign=r::World.new(map:r::Terrain.new(3,1,types:[:plain]*3,passages:[[0,1],[1
 destroy.call(campaign,0);campaign.step
 assert(campaign.take_events(0).none? { |row| row[1]==:defeat },'Empty campaign army was declared eliminated before its objective')
 
-{'pl'=>'Wszystkie twoje jednostki zostały pokonane. Przegrywasz tą partię. Nadal możesz obserwować zmagania pozostałych dowódców.',
- 'cs'=>'Všechny tvé jednotky byly poraženy. Tuto partii prohráváš. Stále můžeš sledovat boje ostatních velitelů.',
- 'es'=>'Todas tus unidades han sido derrotadas. Pierdes esta partida. Puedes seguir observando los combates de los demás comandantes.',
- 'ru'=>'Все твои войска разбиты. Ты проигрываешь эту партию. Ты можешь продолжить наблюдать за сражениями остальных командиров.'}.each do |lang,text|
+{'pl'=>'Wszystkie twoje jednostki zostały pokonane. Przegrywasz tę partię. Nadal możesz przeglądać mapę i śledzić sojusznika, który pozostał w grze.',
+ 'cs'=>'Všechny tvé jednotky byly poraženy. Tuto partii prohráváš. Stále můžeš procházet mapu a sledovat spojence, který zůstal ve hře.',
+ 'es'=>'Todas tus unidades han sido derrotadas. Pierdes esta partida. Todavía puedes explorar el mapa y observar a un aliado que siga en la partida.',
+ 'ru'=>'Все твои войска разбиты. Ты проигрываешь эту партию. Ты можешь изучать карту и следить за союзником, который ещё в игре.'}.each do |lang,text|
   GameRoomLocalization.boot(directory:File.expand_path('../../../locale',__dir__),settings:{'interface_language'=>lang})
   assert_equal(text,field.send(:alert_text,[1,:defeat,0,nil,1]))
   if lang=='pl'

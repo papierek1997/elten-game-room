@@ -13,6 +13,10 @@ module GameRoomPowerEmpires
       'big_bridge'=>:bridge,'mountain_pass'=>:pass,'mountain'=>:mountain,'river'=>:river,
       'lake'=>:lake,'sea'=>:sea,'ocean'=>:ocean,'ford'=>:ford,'marsh'=>:marsh}.freeze
     RESOURCE={'goldmine'=>0,'wood'=>1,'quarry'=>2}.freeze
+    # Gold in percent of the original layout. On these island maps computer
+    # players exhaust their home island and never ferry workers elsewhere,
+    # so two normal commanders could stall with no gold left to fight.
+    GOLD_PERCENT={'jl6'=>125,'jl7'=>125}.freeze
     INTS=%w[square_width nb_columns nb_lines nb_meadows_by_square nb_players_min nb_players_max
       timer_coefficient global_food_limit scenario].freeze
     COLLECTIONS=%w[starting_squares starting_units additional_meadows remove_meadows water ground no_air high_grounds].freeze
@@ -20,7 +24,7 @@ module GameRoomPowerEmpires
     attr_reader :map, :players, :neutrals, :min, :max, :limit, :objectives, :intro, :timer, :exits,
       :deposits, :objects, :cuts, :id, :branches
 
-    def initialize(id, rng:Random.new, choices:nil)
+    def initialize(id, rng:, choices:nil)
       @id=id.to_s
       data=JSON.parse(Zlib.inflate(Base64.strict_decode64(OriginalLayouts::DATA.fetch(@id))))
       @ints={'square_width'=>12,'nb_players_min'=>1,'nb_players_max'=>1,'nb_meadows_by_square'=>0,
@@ -162,6 +166,7 @@ module GameRoomPowerEmpires
       @deposit_specs.each do |name,material,qty|
         s=number(name)
         next unless s # The original ignores deposits outside the board.
+        qty=(qty*GOLD_PERCENT.fetch(@id,100)+50)/100 if material==RESOURCE['goldmine']
         @objects[s] << [material,qty]
         (@deposits[s] ||= Array.new(mats,0))[material]+=qty
       end

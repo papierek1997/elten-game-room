@@ -107,13 +107,7 @@ module GameRoomPowerEmpires
           @loss_groups[entry[2]]=entry
           @loss_groups.shift while @loss_groups.size>ALL_KEEP
         end
-        CHANNELS.each do |name,kinds|
-          next if kinds && !kinds.include?(entry[1])
-          rows=@logs.fetch(name)
-          position=rows.bsearch_index { |row| row[0]>entry[0] } || rows.size
-          rows.insert(position,entry)
-          rows.shift while rows.size>(name==:all ? ALL_KEEP : KEEP)
-        end
+        log_entry(entry)
         if %i[army_only defences_only defeat].include?(entry[1])
           @pending.delete_if { |_,row| %i[army_only defences_only].include?(row[1]) }
         end
@@ -139,6 +133,17 @@ module GameRoomPowerEmpires
         end
       end
       select_notice(tick,now,audible)
+    end
+
+    # File an entry, in time order, in every history channel that takes it.
+    private def log_entry(entry)
+      CHANNELS.each do |name,kinds|
+        next if kinds && !kinds.include?(entry[1])
+        rows=@logs.fetch(name)
+        position=rows.bsearch_index { |row| row[0]>entry[0] } || rows.size
+        rows.insert(position,entry)
+        rows.shift while rows.size>(name==:all ? ALL_KEEP : KEEP)
+      end
     end
 
     private def select_notice(tick,now,audible)

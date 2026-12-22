@@ -9,6 +9,7 @@ module GameRoomPowerEmpires
       case action
       when :unload_here then target.nil? ? unload_here(ship) : :invalid
       when :deliver then delivery_order(ship,target)
+      when :shuttle then shuttle_order(ship,target)
       else carry_order(ship,action,target)
       end
     end

@@ -141,7 +141,7 @@ module GameRoomPowerEmpires
     def needs_worker?(turn)
       pending=turn.units.sum do |u|
         next 0 unless [turn.hall,:keep,:castle].include?(u[1]) && !u[4]
-        @seat.factory(u[0])[:recruitment].to_h.fetch(turn.worker,0)
+        @seat.factory(u[0])&.dig(:recruitment).to_h.fetch(turn.worker,0)
       end
       idle=turn.workers.count { |u| u[5].nil? && !@scouts.key?(u[0]) }
       turn.workers.size+pending<worker_target(turn) && (idle<2 || turn.workers.size<2) && (!turn.saving || turn.workers.size<2)
@@ -250,9 +250,10 @@ module GameRoomPowerEmpires
 
     def assign_economy(turn)
       gold_jobs=economy_sites(turn,0)
+      plan_shuttles(turn,gold_jobs)
       turn.exhausted=turn.economy[:gold]<Training::UNITS.fetch(turn.foot)[0] && gold_jobs.empty?
       turn.exhausted=false if turn.quarries && (!turn.quarries.empty? || turn.economy[:stone]>=GOLEM_STONE)
-      last_stand=turn.exhausted && turn.army.empty? && turn.tick>=@pace.first && !turn.sea_plan && !turn.isolated
+      last_stand=turn.exhausted && turn.army.empty? && (!@pace || turn.tick>=@pace.first) && !turn.sea_plan && !turn.isolated
       turn.workers.each { |u| @scouts.delete(u[0]) } if last_stand
       turn.gatherers=turn.workers.reject do |u|
         u==turn.builder || @scouts.key?(u[0]) || %i[build embark aboard repair repair_all].include?(u[5]&.first)
@@ -275,12 +276,7 @@ module GameRoomPowerEmpires
         worker && sites[r]&.any? { |v| v[0]==s } && (@strategy<4 || economic_route_safe?(worker[2],s,escaping:true))
       end
       roles=quarry_roles(turn,sites) if turn.quarries
-      assigned=Hash.new(0)
-      turn.gatherers.each do |u|
-        job=u[5]
-        assigned[[job[1],job[2]]]+=1 if job&.first==:gather
-        assigned[@worker_destinations[u[0]]]+=1 if @worker_destinations.key?(u[0])
-      end
+      assigned=assigned_gatherers(turn)
       priority=if turn.economy[:wood]>turn.economy[:gold]*2+30 && sites[0].any?
         0
       elsif turn.economy[:gold]>turn.economy[:wood]*2+40 && sites[1].any?
@@ -329,6 +325,17 @@ module GameRoomPowerEmpires
           @seat.order(:scout,[u[0]],turn.home)
         end
       end
+    end
+
+    # Gatherers already working or heading to each [sector, resource].
+    def assigned_gatherers(turn)
+      assigned=Hash.new(0)
+      turn.gatherers.each do |u|
+        job=u[5]
+        assigned[[job[1],job[2]]]+=1 if job&.first==:gather
+        assigned[@worker_destinations[u[0]]]+=1 if @worker_destinations.key?(u[0])
+      end
+      assigned
     end
 
     def worker_resource_goal(unit,sites,assigned,resource,reach)

@@ -21,6 +21,9 @@ module GameRoomPowerEmpires
       @program,@game,@clock,@channel_factory=program,game,clock,channel_factory
       @presentation=PresentationSettings.new(program)
       @boot=Random.urandom(8).unpack1('H*')
+      # Mixed into the board seed. The boot token is public, and a seed
+      # derived from it alone lets any client recompute enemy starts.
+      @seed_secret=Random.urandom(16).unpack1('H*')
       @fates={}; @local_history=[]; @local_history_revision=0
     end
     def bind_screen(session_id:,table_id:,owner:,viewer:,members:)
@@ -155,7 +158,7 @@ module GameRoomPowerEmpires
       showing_here=true
       choice=DefeatDialog.show(program:@program,progress:@progress,parent:@view_form,
         cause_first:@economic_defeat,
-        text:@economic_defeat ? economic_loss_text : _('All your units have been defeated. You lose this match. You can still watch the remaining commanders fight.'),
+        text:@economic_defeat ? economic_loss_text : _('All your units have been defeated. You lose this match. You can still explore the map and follow a surviving ally.'),
         announce:->(line) { @loss_presented=true; speak(line,stop:false,break_sequence:false) })
       return if @closed || @end_status || !@battle
       target=choice==:watch ? @battle.field&.grid : @view_form.send(:power_empires_chat_field,@view_form.fields.compact)
@@ -238,7 +241,7 @@ module GameRoomPowerEmpires
       {match_id:@match,layout:options.fetch('map').to_sym,accounts:replay.players,bots:bots,
        teams:@game.team_assignment(options,players:replay.players)&.seats,spectators:options['spectator_view']==true,
        speed:options.fetch('speed',1),
-       seed:Digest::SHA256.hexdigest(@match+replay.state[:boot])[0,8].to_i(16)&0x7fff_ffff}
+       seed:Digest::SHA256.hexdigest(@match+replay.state[:boot]+@seed_secret)[0,8].to_i(16)&0x7fff_ffff}
     end
     def channel_for(lane,owner,members)
       args={program:@program,match:lane,owner:owner,viewer:@viewer,clock:@clock,members:members}

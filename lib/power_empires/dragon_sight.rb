@@ -86,7 +86,7 @@ module GameRoomPowerEmpires
 
     def partial_sight?(seat,s)
       team=@teams[seat]
-      !@observing[seat] && !@vision[team].key?(s) && @dragon_views[team].key?(s)
+      !@vision[team].key?(s) && @dragon_views[team].key?(s)
     end
 
     def visible_plots(seat,s,omniscient=false)

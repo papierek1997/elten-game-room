@@ -22,7 +22,7 @@ module GameRoomPowerEmpires
       boat:[4358],destroyer:[4359],battleship:[4360],submarine:[4361],dark_archer:[4283],zombie:[4295],
       skeleton:[4296],stone_golem:[9000]
     }.transform_values(&:freeze).freeze
-    ORDER_INDEX={move:1,position:1,advance:1,waypoint:1,fold_wings:1.5,spread_wings:1.5,patrol:2,work:3,embark:3,load:3,load_all:3,unload_here:3,unload:3,deliver:3,
+    ORDER_INDEX={move:1,position:1,advance:1,waypoint:1,fold_wings:1.5,spread_wings:1.5,patrol:2,work:3,embark:3,load:3,load_all:3,unload_here:3,unload:3,deliver:3,shuttle:3.05,
       deck_mode:3.1,deck_crew:3.2,deck_assign:3.2,cast:4,deck_cast:4.1,build:5,repair:6,resume_build:6,train_once:7,research:8,pause_research:8.1,resume_research:8.1,refit:9,upgrade:9,auto_gather:9.4,
       auto_repair:9.5,pause_upgrade:9.1,resume_upgrade:9.1,mode_offensive:10,mode_defensive:10,cancel_training:10,cancel_job:10,
       rally:11,stop:12,train:13,stop_training:13,repair_all:13}.freeze
@@ -301,7 +301,7 @@ module GameRoomPowerEmpires
           options << [grounded ? :spread_wings : :fold_wings,nil,ids]
         end
         options << [:search,nil,ids]
-        options << [:repeat_search,!(flags && flags.first[3]),ids]
+        options << [:repeat_search,!flags&.first&.[](3),ids]
         if rows.all? { |u| !u[5] || %i[move advance].include?(u[5][0]) } &&
             rows.any? { |u| (u[5]&.[](3) || u[5]&.[](1) || u[2])!=@sector }
           options << [:waypoint,@sector,ids]
@@ -314,39 +314,7 @@ module GameRoomPowerEmpires
           options<<[:mode_offensive,nil,ids] unless flags && !flags.empty? && flags.all? { |f| f[2]==:offensive }
           Array(place[:exits]).each { |to,_,open| options<<[:block,[@sector,to],ids] if open && (grounded || rows.all? { |r| World::TROOPS[r[1]].last==:land }) }
         end
-        if rows.all? { |r| World::TROOPS[r[1]][1].positive? }
-          options << [:hold,nil,ids] unless rows.all? { |r| r[5]&.first==:hold }
-          if rows.first[1]==:catapult && place[:visibility]==:visible && @seat.respond_to?(:objects)
-            targets=context[:siege_targets] ||= @seat.objects(@sector).select do |r|
-              r[0]==0 && World::BUILDINGS.key?(r[3]) && !@seat.allied?(r[2])
-            end
-            building=obj&.first==:entity ? targets.find { |r| r[1]==obj[1] } : nil
-            building ||= targets.first if targets.one?
-            options << [:siege,[@sector,building[3],building[1]],ids] if building
-          end
-          # Reading another sector through RemoteSeat#survey would move
-          # the subscription away from the target. Use disclosed geography.
-          _,kind,origin=rows.first
-          under=if FleetRules::SHIPS.include?(kind)
-            locations=context[:origins]||={@sector=>place}
-            info=locations[origin] ||= @seat.respond_to?(:navigation_survey) ? @seat.navigation_survey(origin) : @seat.survey(origin)
-            info[:terrain]==:bridge
-          end
-          layer=Combat.bridge_filter(kind,kind,under)
-          (place[:counts] || {}).keys.filter_map { |owner,type| type unless @seat.allied?(owner) }.uniq.each do |type|
-            if World::TROOPS[type]&.last==:air && rows.any? { |r| !TechTree.for.list(r[1],'target_types').include?('air') }
-              next unless type==:dragon && @seat.respond_to?(:objects)
-              grounded_targets=context[:grounded_targets] ||= @seat.objects(@sector).select { |r|
-                r[0]==0 && r[3]==:dragon && r[10] && !@seat.allied?(r[2]) }
-              next if grounded_targets.empty?
-              if obj && obj[0]==:entity && obj[3]==type && !@seat.allied?(obj[2])
-                next unless grounded_targets.any? { |r| r[1]==obj[1] }
-              end
-            end
-            next if Combat.bridge_blocks?(layer,type,place[:terrain]==:bridge)
-            options << [:focus_fire,obj && obj[0]==:entity && obj[3]==type && !@seat.allied?(obj[2]) ? [@sector,type,obj[1]] : [@sector,type],ids]
-          end
-        end
+        add_engagement_orders(options,rows,ids,place,context,obj) if rows.all? { |r| World::TROOPS[r[1]][1].positive? }
         add_worker_orders(options, rows, ids, place, context, obj, flags)
         add_unit_spells(options,rows,tech,place,context,obj,ids)
         if rows.all? { |r| World::TROOPS[r[1]][5] == :land }
@@ -356,36 +324,7 @@ module GameRoomPowerEmpires
           end
         end
       elsif rows.size == 1
-        id,kind = rows.first
-        if (limit=TowerAssembly::LIMIT[kind]) && @ids.one?
-          state=tower_status(rows.first)
-          if state && state[2]
-            options<<[:cancel_attachment,nil,ids]
-          elsif !state || state[0]+state[1]<limit
-            @seat.roster.each do |tower|
-              next unless tower[2]==rows.first[2] && TowerAssembly::WORK.key?(tower[1]) &&
-                !tower[4] && !tower[5] && !tower_status(tower) && !context[:cargo].key?(tower[0])
-              options<<[:attach_tower,tower[0],ids]
-            end
-          end
-        end
-        factory=@seat.respond_to?(:order_factory) ? @seat.order_factory(id) : @seat.factory(id)
-        if factory && factory[:paused_upgrade]
-          options<<[:resume_upgrade,nil,ids] unless factory[:upgrade_resuming]
-          options<<[:cancel_job,:upgrade,ids]
-        end
-        options.concat(building_research_orders(id,kind,tech,factory))
-        if factory && Training::BUILDINGS.key?(kind)
-          options << [:rally,@sector,ids]
-          Array(place[:deposits]).each_with_index { |q,i| options<<[:rally,obj && obj[0]==:node && obj[1]==i ? [@sector,i,obj[2]] : [@sector,i],ids] if q.positive? && @seat.tree&.list(kind,'can_train')&.any? { |k| World::WORKERS.include?(k) } }
-          (Training::BUILDINGS.fetch(kind) & (@seat.tree&.list(kind,'can_train') || [])).each do |unit|
-            next unless @seat.can_train?(unit)
-            options << [:train_once,unit,ids]
-            options << [:train,unit,ids] if unit != factory[:repeat]
-          end
-          options << [:stop_training,nil,ids] if factory[:repeat]
-          options << [:cancel_training,nil,ids] if !factory[:cancel_research] && (factory[:training] || factory[:queued].to_i>0)
-        end
+        factory=add_single_unit_orders(options,rows,ids,tech,place,context,obj)
       end
       options.concat(transport_orders(rows,place,context,obj))
       filter_worker_combat_orders(options,rows,flags)
@@ -393,6 +332,77 @@ module GameRoomPowerEmpires
         (tech[:upgrades][rows.first[1]] || []).each { |k| options << [:upgrade,k,ids] }
       end
       options
+    end
+
+    # Hold, siege and focus-fire orders for a selection that can fight.
+    private def add_engagement_orders(options,rows,ids,place,context,obj)
+      options << [:hold,nil,ids] unless rows.all? { |r| r[5]&.first==:hold }
+      if rows.first[1]==:catapult && place[:visibility]==:visible && @seat.respond_to?(:objects)
+        targets=context[:siege_targets] ||= @seat.objects(@sector).select do |r|
+          r[0]==0 && World::BUILDINGS.key?(r[3]) && !@seat.allied?(r[2])
+        end
+        building=obj&.first==:entity ? targets.find { |r| r[1]==obj[1] } : nil
+        building ||= targets.first if targets.one?
+        options << [:siege,[@sector,building[3],building[1]],ids] if building
+      end
+      # Reading another sector through RemoteSeat#survey would move
+      # the subscription away from the target. Use disclosed geography.
+      _,kind,origin=rows.first
+      under=if FleetRules::SHIPS.include?(kind)
+        locations=context[:origins]||={@sector=>place}
+        info=locations[origin] ||= @seat.respond_to?(:navigation_survey) ? @seat.navigation_survey(origin) : @seat.survey(origin)
+        info[:terrain]==:bridge
+      end
+      layer=Combat.bridge_filter(kind,kind,under)
+      (place[:counts] || {}).keys.filter_map { |owner,type| type unless @seat.allied?(owner) }.uniq.each do |type|
+        if World::TROOPS[type]&.last==:air && rows.any? { |r| !TechTree.for.list(r[1],'target_types').include?('air') }
+          next unless type==:dragon && @seat.respond_to?(:objects)
+          grounded_targets=context[:grounded_targets] ||= @seat.objects(@sector).select { |r|
+            r[0]==0 && r[3]==:dragon && r[10] && !@seat.allied?(r[2]) }
+          next if grounded_targets.empty?
+          if obj && obj[0]==:entity && obj[3]==type && !@seat.allied?(obj[2])
+            next unless grounded_targets.any? { |r| r[1]==obj[1] }
+          end
+        end
+        next if Combat.bridge_blocks?(layer,type,place[:terrain]==:bridge)
+        options << [:focus_fire,obj && obj[0]==:entity && obj[3]==type && !@seat.allied?(obj[2]) ? [@sector,type,obj[1]] : [@sector,type],ids]
+      end
+    end
+
+    # Tower attachment, upgrade, research and training orders for one
+    # selected building or unit. Returns its factory for the caller.
+    private def add_single_unit_orders(options,rows,ids,tech,place,context,obj)
+      id,kind = rows.first
+      if (limit=TowerAssembly::LIMIT[kind]) && @ids.one?
+        state=tower_status(rows.first)
+        if state && state[2]
+          options<<[:cancel_attachment,nil,ids]
+        elsif !state || state[0]+state[1]<limit
+          @seat.roster.each do |tower|
+            next unless tower[2]==rows.first[2] && TowerAssembly::WORK.key?(tower[1]) &&
+              !tower[4] && !tower[5] && !tower_status(tower) && !context[:cargo].key?(tower[0])
+            options<<[:attach_tower,tower[0],ids]
+          end
+        end
+      end
+      factory=@seat.respond_to?(:order_factory) ? @seat.order_factory(id) : @seat.factory(id)
+      if factory && factory[:paused_upgrade]
+        options<<[:resume_upgrade,nil,ids] unless factory[:upgrade_resuming]
+        options<<[:cancel_job,:upgrade,ids]
+      end
+      options.concat(building_research_orders(id,kind,tech,factory))
+      if factory && Training::BUILDINGS.key?(kind)
+        options << [:rally,@sector,ids]
+        Array(place[:deposits]).each_with_index { |q,i| options<<[:rally,obj && obj[0]==:node && obj[1]==i ? [@sector,i,obj[2]] : [@sector,i],ids] if q.positive? && @seat.tree&.list(kind,'can_train')&.any? { |k| World::WORKERS.include?(k) } }
+        (Training::BUILDINGS.fetch(kind) & (@seat.tree&.list(kind,'can_train') || [])).each do |unit|
+          next unless @seat.can_train?(unit)
+          options << [:train_once,unit,ids]
+          options << [:train,unit,ids] if unit != factory[:repeat]
+        end
+        options << [:stop_training,nil,ids] if factory[:repeat]
+        options << [:cancel_training,nil,ids] if !factory[:cancel_research] && (factory[:training] || factory[:queued].to_i>0)
+      end
+      factory
     end
 
     private def add_unit_spells(options,rows,tech,place,context,obj,ids)
@@ -445,6 +455,10 @@ module GameRoomPowerEmpires
           if place[:ground] && (World::TROOPS.fetch(rows.first[1]).last!=:water || !place[:high])
             options<<[:unload,@sector,ids]
             options<<[:deliver,@sector,ids]
+            # Workers aboard can shuttle loads from this deposit to a store.
+            if cargo.any? { |r| World::WORKERS.include?(r[1]) }
+              Array(place[:deposits]).each_with_index { |q,i| options<<[:shuttle,[@sector,i],ids] if q.to_i.positive? }
+            end
           end
         end
         # A building releases its own guard locally; the inspected square

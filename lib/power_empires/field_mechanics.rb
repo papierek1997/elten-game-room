@@ -267,7 +267,7 @@ module GameRoomPowerEmpires
     def cancel_job(seat,u)
       bank=@economies[seat]
       if u.unfinished
-        g,w=World::BUILDINGS.fetch(u.kind)
+        g,w=@unpaid_sites&.key?(u.id) ? [0,0] : World::BUILDINGS.fetch(u.kind)
         kill(u,cancelled:true)
       elsif (job=@upgrades.delete(u.id) || @paused_upgrades.delete(u.id))
         @resume_upgrades.delete(u.id)

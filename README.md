@@ -111,7 +111,9 @@ Jeszcze przed dołączeniem, na liście stołów lub w widgecie, możesz użyć:
 Przy stole Ctrl+I otwiera zapraszanie osób będących online, a Ctrl+Shift+I
 pozwala wybrać kogoś z kontaktów. Zaproszenie przyjmiesz przez powiadomienie
 ELTEN-a, menu kontekstowe albo Ctrl+J. Ten ostatni skrót działa w całym
-Power Games, również w widgecie.
+Power Games, również w widgecie. Wyjątkiem jest mapa Power Empires, gdzie
+Ctrl+J zaznacza katapulty. Tam przyjmiesz zaproszenie z menu kontekstowego
+albo przez Ctrl+J po przejściu na czat.
 
 Jeśli gra dopuszcza obserwatorów, możesz śledzić partię bez zajmowania
 miejsca gracza. Obserwowanie nie daje dostępu do ukrytych kart ani odpowiedzi.

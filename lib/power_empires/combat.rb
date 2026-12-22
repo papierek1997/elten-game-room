@@ -7,6 +7,9 @@ module GameRoomPowerEmpires
   # 24-metre square just because the two armies can see one another.
   module Combat
     Weapon=Struct.new(:max,:min,:air,:ballistic,:longbow,:splash,:power,:period,:cue,:impact)
+    # One shooter's attack this tick, and what all attacks of the tick add up to.
+    Shot=Struct.new(:unit,:platform,:victim,:weapon,:power,:atk,:attack_mode,:besieging)
+    Tally=Struct.new(:exchanges,:attacks,:harm,:dealers)
 
     # A passenger fires from the carrier's level. Even a dark archer
     # needs a clear path for the arrow before its magical component hits.
@@ -237,6 +240,7 @@ module GameRoomPowerEmpires
       sieges=nil
       exchanges={}
       lists={}; solutions={}; harm=Hash.new(0); dealers={}; approaches=[]; splashes={}; weight={}; attacks=Hash.new(0); outgoing=Hash.new(0)
+      tally=Tally.new(exchanges,attacks,harm,dealers)
       each_combatant do |u|
         weapon=active_weapon(u)
         next unless ready_combatant?(u,weapon)
@@ -281,43 +285,9 @@ module GameRoomPowerEmpires
 
         atk=@known[u.seat]; boosts=@bonuses.fetch(u.kind)
         power=weapon.power+(atk[:steel] ? boosts[0] : 0)+(atk[:shafts] ? boosts[1] : 0)
-        struck=if weapon.splash>0
-          # A shell can land above or below the deck, never on both levels.
-          split=@bridges && @bridges[victim.sector] && !FleetRules::CASTERS.include?(u.kind)
-          level=split ? FleetRules::SHIPS.include?(victim.kind) : nil
-          splashes[[@teams[u.seat],victim.sector,victim.plot,weapon.splash,weapon.air,level]] ||= begin
-            cx,cy=victim.plot.divmod(101)
-            @sites[victim.sector].each_value.select do |v|
-              next false if allied?(v.seat,u.seat) || !weapon.air && v.medium==:air
-              next false if split && FleetRules::SHIPS.include?(v.kind)!=level
-              xx,yy=v.plot.divmod(101); (xx-cx)**2+(yy-cy)**2<=weapon.splash**2
-            end
-          end
-        else
-          [victim]
-        end
+        struck=weapon.splash>0 ? splash_targets(u,victim,weapon,splashes) : [victim]
         struck.each do |v|
-          provoke_abandoned(v,u)
-          exchanges[[u.seat,platform.sector,v.seat,v.sector]]=true
-          record_incoming(u,v,weapon)
-          if !@legacy_march && World::TROOPS.key?(v.kind) && @teams[u.seat]!=@teams[v.seat]
-            v.incoming_until=@tick+weapon.period if v.incoming_until.to_i<@tick+weapon.period
-          end
-          # A shot in range is an attack even when it misses or the hull
-          # absorbs it. Keep the same incident alive through inaccurate fire.
-          attacks[[v.seat,v.sector]] |= besieging && v.seat==victim.seat ? 4 : attack_mode
-          damage=hit_damage(u,v,power)
-          unless shot_hits?(platform,weapon,v,passenger:!!u.aboard,shooter:u)
-            activity(v.sector,:miss,v.plot,source:v)
-            next
-          end
-          harm[v.id]+=damage
-          ignite(u,v)
-          dealers[v.id]=u.seat if harm[v.id]>=v.hp && !dealers.key?(v.id)
-          impact=weapon.impact
-          impact=:steel_hit if impact==:melee && atk[:steel]
-          impact=:shaft_hit if impact==:arrow_hit && atk[:shafts]
-          activity(v.sector,impact,v.plot,source:v) if impact
+          strike(Shot.new(u,platform,victim,weapon,power,atk,attack_mode,besieging),v,tally)
         end
         u.engaged_id=victim.id
         u.engaged_until=u.attack_at=@tick+weapon.period
@@ -331,6 +301,49 @@ module GameRoomPowerEmpires
           kill(u,killer:dealers[id])
         end
       end
+    end
+
+    # Everyone a splash weapon reaches around its victim. Results are shared
+    # by shooters of one team aiming at the same spot in the same tick.
+    def splash_targets(u,victim,weapon,splashes)
+      # A shell can land above or below the deck, never on both levels.
+      split=@bridges && @bridges[victim.sector] && !FleetRules::CASTERS.include?(u.kind)
+      level=split ? FleetRules::SHIPS.include?(victim.kind) : nil
+      splashes[[@teams[u.seat],victim.sector,victim.plot,weapon.splash,weapon.air,level]] ||= begin
+        cx,cy=victim.plot.divmod(101)
+        @sites[victim.sector].each_value.select do |v|
+          next false if allied?(v.seat,u.seat) || !weapon.air && v.medium==:air
+          next false if split && FleetRules::SHIPS.include?(v.kind)!=level
+          xx,yy=v.plot.divmod(101); (xx-cx)**2+(yy-cy)**2<=weapon.splash**2
+        end
+      end
+    end
+
+    # One shot, fired from its platform at its victim, landing on v.
+    def strike(shot,v,tally)
+      u,platform,victim,weapon,power,atk=shot.unit,shot.platform,shot.victim,shot.weapon,shot.power,shot.atk
+      exchanges,attacks,harm,dealers=tally.to_a
+      provoke_abandoned(v,u)
+      exchanges[[u.seat,platform.sector,v.seat,v.sector]]=true
+      record_incoming(u,v,weapon)
+      if !@legacy_march && World::TROOPS.key?(v.kind) && @teams[u.seat]!=@teams[v.seat]
+        v.incoming_until=@tick+weapon.period if v.incoming_until.to_i<@tick+weapon.period
+      end
+      # A shot in range is an attack even when it misses or the hull
+      # absorbs it. Keep the same incident alive through inaccurate fire.
+      attacks[[v.seat,v.sector]] |= shot.besieging && v.seat==victim.seat ? 4 : shot.attack_mode
+      damage=hit_damage(u,v,power)
+      unless shot_hits?(platform,weapon,v,passenger:!!u.aboard,shooter:u)
+        activity(v.sector,:miss,v.plot,source:v)
+        return
+      end
+      harm[v.id]+=damage
+      ignite(u,v)
+      dealers[v.id]=u.seat if harm[v.id]>=v.hp && !dealers.key?(v.id)
+      impact=weapon.impact
+      impact=:steel_hit if impact==:melee && atk[:steel]
+      impact=:shaft_hit if impact==:arrow_hit && atk[:shafts]
+      activity(v.sector,impact,v.plot,source:v) if impact
     end
 
     def report_combat_activity(exchanges,attacks,outgoing,sieges)

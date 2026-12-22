@@ -55,7 +55,7 @@
         },
         {
           "en": "Select one or more workers and choose a building and a free plot. They work on one site together. A shipyard needs a shore; a wall or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops.",
-          "pl": "Wybierz jednego lub kilku robotników, a następnie budynek i wolne miejsce pod budowę. Robotnicy pracują razem na jednym placu. Stocznia wymaga brzegu, a mur lub brama – przejścia. Gdy anulujesz budowę, odzyskasz wydane surowce. Gospodarstwo zapewnia osiem miejsc dla jednostek, a ratusz jedno. Ratusz leczy też pobliskie żywe jednostki."
+          "pl": "Wybierz jednego lub kilku robotników, a następnie budynek i wolne miejsce pod budowę. Robotnicy pracują razem na jednym placu. Stocznia wymaga brzegu, a mur lub brama – przejścia. Gdy anulujesz budowę, odzyskasz wydane surowce. Farma zapewnia osiem miejsc dla jednostek, a ratusz jedno. Ratusz leczy też pobliskie żywe jednostki."
         }
       ]
     },
@@ -80,11 +80,11 @@
         },
         {
           "en": "Training and research in the same building take turns. The count from 0 to 10 tells you how far the current job has progressed. If you cancel the last order, you get its cost back.",
-          "pl": "Ten sam budynek szkoli jednostki i prowadzi badania po kolei. Liczenie od 0 do 10 pozwala usłyszeć postęp bieżącej pracy. Jeśli anulujesz ostatnie zamówienie, odzyskasz jego koszt."
+          "pl": "Ten sam budynek szkoli jednostki i prowadzi badania po kolei. Liczenie od 0 do 10 pozwala usłyszeć postęp bieżącej pracy. Jeśli anulujesz ostatni rozkaz, odzyskasz jego koszt."
         },
         {
           "en": "Select a transport to pick up one passenger or everyone in a sector. Ships board and unload only at a low neighbouring shore. An aircraft can fly to its passengers; a tower can only take in units in its own sector.",
-          "pl": "Wybierz transportowiec, żeby zabrać jednego pasażera lub cały oddział z sektora. Statek zabiera i wysadza pasażerów tylko na sąsiednim, niskim brzegu. Sterowiec może przylecieć po oddział, a do wieży wejdą tylko jednostki z jej sektora."
+          "pl": "Wybierz transportowiec, żeby zabrać jednego pasażera lub cały oddział z sektora. Statek zabiera i wysadza pasażerów tylko na sąsiednim, niskim brzegu. Transportowiec powietrzny może przylecieć po oddział, a do wieży wejdą tylko jednostki z jej sektora."
         },
         {
           "en": "Available recruitment and research orders include their costs. Browsing a building with Tab reads its current training or research without changing the units you control. A group announcement gives the unit types and, for a mixed group, the count of each type.",
@@ -360,11 +360,11 @@
         },
         {
           "en": "C: Housing.",
-          "pl": "C: Miejsca w mieszkaniach."
+          "pl": "C: Miejsca dla jednostek."
         },
         {
           "en": "M: Move here.",
-          "pl": "M: Rusz tutaj."
+          "pl": "M: Idź tutaj."
         },
         {
           "en": "Shift+M: Add this sector to the route.",

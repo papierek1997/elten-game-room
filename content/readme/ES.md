@@ -112,7 +112,9 @@ En la lista de mesas y en el widget puedes consultar, antes de entrar:
 En una mesa, Ctrl+I permite invitar a alguien que esté conectado;
 Ctrl+Shift+I ofrece tus contactos. Acepta invitaciones desde una notificación
 de ELTEN, el menú contextual o Ctrl+J. Ctrl+J funciona en todo Power Games,
-incluido el widget.
+incluido el widget. La excepción es el mapa de Power Empires, donde Ctrl+J
+selecciona las catapultas. Allí acepta las invitaciones desde el menú
+contextual, o pasa al chat y pulsa Ctrl+J.
 
 Si el juego admite espectadores, puedes seguir la partida sin ocupar
 una plaza de jugador. Observar no permite ver cartas ni respuestas ocultas.

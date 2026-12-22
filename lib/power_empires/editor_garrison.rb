@@ -47,7 +47,7 @@ module GameRoomPowerEmpires
         actions[:add]=_('Add to garrison')
         actions[:release]=_('Return to sector') unless @project.garrison(row).empty?
       end
-      actions[:owner]=_('Owner')+': '+owner_label(row[0])
+      actions[:owner]=_('Owner: %{owner}') % {owner:owner_label(row[0])}
       actions[:settings]=_('Building settings')
       actions[:sector]=_('Edit sector')
       index=choose(entry.text,actions.values)

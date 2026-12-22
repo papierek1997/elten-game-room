@@ -839,6 +839,38 @@ module GameRoomPowerEmpires
       return task[1].to_sym if %w[upgrade paused_upgrade].include?(task[0].to_s)
       upgrade_target(task[4]) if task[4].is_a?(Array)
     end
+    # Every leg of a transport journey is spoken: waiting for passengers,
+    # walking to the vehicle, riding in it and carrying passengers around.
+    def transport_activity(r,task)
+      case task&.first
+      when :board_wait then [_('Waiting for passengers'),passenger_count(r)].compact.join('. ')
+      when :embark then _('Boarding: %{name}') % {name:carrier_name(task[1])}
+      when :aboard then _('On board: %{name}') % {name:carrier_name(task[1])}
+      when :shuttle then [shuttle_activity(task),passenger_count(r)].compact.join('. ')
+      when :deliver,:unload
+        place=@grid.coordinate_label(task[1]%@seat.width,task[1]/@seat.width)
+        text=task.first==:deliver ? _('Delivering to %{place}, then returning') : _('On the way to unload at %{place}')
+        [text % {place:place},passenger_count(r)].compact.join('. ')
+      when nil then passenger_count(r) if World::TRANSPORT.key?(r[1]) && World::TROOPS.key?(r[1])
+      end
+    end
+    def shuttle_activity(task)
+      place=@grid.coordinate_label(task[1]%@seat.width,task[1]/@seat.width)
+      case task[3].to_s
+      when 'out' then _('Resource shuttle: flying the crew to %{place}') % {place:place}
+      when 'dig' then _('Resource shuttle: waiting for loads at %{place}') % {place:place}
+      when 'home' then _('Resource shuttle: carrying loads to the store')
+      else _('Resource shuttle: waiting for the crew at the store')
+      end
+    end
+    def passenger_count(r)
+      count=@seat.roster.count { |x| x[5]==[:aboard,r[0]] }
+      _('Passengers: %{count}') % {count:count} if count.positive?
+    end
+    def carrier_name(id)
+      row=@seat.roster.find { |x| x[0]==id }
+      row ? _('%{unit} %{number}') % {unit:unit_type_name(row),number:@view.number(row)} : _('Transport')
+    end
     def unit_activity(r,task)
       if r[4]
         if r[1]==:rune_circle && @seat.roster.none? { |u| u[2]==r[2] && MagicRules::KEEPERS.include?(u[1]) && u[5]&.first!=:aboard }
@@ -847,6 +879,7 @@ module GameRoomPowerEmpires
           _('Under construction')
         end
         elsif World::WORKERS.include?(r[1]) && !task then _('Idle')
+        elsif (journey=transport_activity(r,task)) then journey
         elsif task
           case task.first
           when :gather then task[2]==0 ? _('Mining gold') : (task[2]==1 ? _('Gathering timber') : _('Gathering resources'))
@@ -918,6 +951,7 @@ module GameRoomPowerEmpires
       _,what,sector,kind,amount=item
       place=@grid.coordinate_label(sector % @seat.width,sector / @seat.width)
       return fleet_alert(what,kind,place) if %i[retrofitted fire panic retreat spell_failed].include?(what)
+      return combat_alert_text(what,kind,place) if %i[offensive siege_alert attack under_attack].include?(what)
       case what
       when :army_claimed then _('%{place}. Neutral army %{number} joined you.') % {place:place,number:kind}
       when :conversion_attempt,:conversion_started
@@ -932,29 +966,7 @@ module GameRoomPowerEmpires
       when :defences_only then _('Last line of defence. Only your defensive structures remain.')
       when :defeat
         return _('No way to fight or rebuild. You lose this match.') if kind==:no_recovery
-        _('All your units have been defeated. You lose this match. You can still watch the remaining commanders fight.')
-      when :offensive
-        text=case kind
-        when :dragon then _('Your troops: dragon attack at %{place}')
-        when :ranged then _('Your troops: ranged attack at %{place}')
-        when :melee then _('Your troops: melee at %{place}')
-        else _('Your troops: attack at %{place}')
-        end
-        text % {place:place}
-      when :siege_alert
-        type,number,origin=kind
-        source=@grid.coordinate_label(origin%@seat.width,origin/@seat.width)
-        _('Siege. %{building} %{number}, %{place}. Under fire from %{source}.') %
-          {building:label(type.to_sym),number:number,place:place,source:source}
-      when :attack
-        text=case kind
-        when :dragon then _('Dragon attack at %{place}')
-        when :ranged then _('Ranged attack at %{place}')
-        when :melee then _('Melee at %{place}')
-        else _('Attack %{place}')
-        end
-        text % {place:place}
-      when :under_attack then _('Attack %{place}') % {place:place}
+        _('All your units have been defeated. You lose this match. You can still explore the map and follow a surviving ally.')
       when :surrender,:eliminated
         name=@participant_name&.call(kind) || (_('Player %{number}') % {number:kind.to_i+1})
         (what==:surrender ? _('%{player} capitulates.') : _('%{player} defeated.')) % {player:name}
@@ -1001,6 +1013,33 @@ module GameRoomPowerEmpires
           _('%{name} is ready at %{place}.') % {name:label(kind),place:place}
         end
       when :trained then _('Recruited: %{name}, %{place}.') % {name:label(kind),place:place}
+      end
+    end
+    # Attack and siege alerts, split out of alert_text.
+    def combat_alert_text(what,kind,place)
+      case what
+      when :offensive
+        text=case kind
+        when :dragon then _('Your troops: dragon attack at %{place}')
+        when :ranged then _('Your troops: ranged attack at %{place}')
+        when :melee then _('Your troops: melee at %{place}')
+        else _('Your troops: attack at %{place}')
+        end
+        text % {place:place}
+      when :siege_alert
+        type,number,origin=kind
+        source=@grid.coordinate_label(origin%@seat.width,origin/@seat.width)
+        _('Siege. %{building} %{number}, %{place}. Under fire from %{source}.') %
+          {building:label(type.to_sym),number:number,place:place,source:source}
+      when :attack
+        text=case kind
+        when :dragon then _('Dragon attack at %{place}')
+        when :ranged then _('Ranged attack at %{place}')
+        when :melee then _('Melee at %{place}')
+        else _('Attack %{place}')
+        end
+        text % {place:place}
+      when :under_attack then _('Attack %{place}') % {place:place}
       end
     end
     # Category names follow the total count, so they do not carry object IDs.
@@ -1246,9 +1285,8 @@ module GameRoomPowerEmpires
       return text unless plan
       text=label(kind) if op==:train_once
       if op==:upgrade && ids.size>1 && World::BUILDINGS.key?(kind)
-        text=_('%{order}. Buildings: %{count}. Total') % {order:text,count:ids.size}
         total=plan_cost_details(plan,compact:true).join(', ')
-        words=[[text,total].join(': ')]
+        words=[_('%{order}. Buildings: %{count}. Total: %{cost}') % {order:text,count:ids.size,cost:total}]
         if (missing=missing_resources(plan))
           gold,wood=plan[2].map { |v| v/ids.size }
           stock=@view.economy
@@ -1318,6 +1356,9 @@ module GameRoomPowerEmpires
       when :unload then return _('Dismiss all guards') if target.nil?
         garrison_order?(choice) ? _('Dismiss the guard') : _('Disembark upon arrival %{place}') % {place:@grid.coordinate_label(target%@seat.width,target/@seat.width)}
       when :deliver then _('Deliver and return %{place}') % {place:@grid.coordinate_label(target%@seat.width,target/@seat.width)}
+      when :shuttle
+        place=@grid.coordinate_label(target[0]%@seat.width,target[0]/@seat.width)
+        (target[1]==1 ? _('Resource shuttle: timber at %{place}') : (target[1]==2 ? _('Resource shuttle: stone at %{place}') : _('Resource shuttle: gold at %{place}'))) % {place:place}
       when :load_all then return _('Man all posts') if target.nil?
         garrison_order?(choice) ? _('Man the posts') : _('Pick up units here')
       when :load then (garrison_order?(choice) ? _('Man the post %{name}') : _('Pick up: %{name}')) % {name:own_label(target)}

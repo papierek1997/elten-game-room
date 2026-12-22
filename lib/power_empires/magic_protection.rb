@@ -3,6 +3,7 @@
 module GameRoomPowerEmpires
   module MagicProtection
     def legacy_magic_rules!
+      raise ArgumentError, 'magic rules already in use' unless @tick.zero?
       @legacy_magic_rules=true
       @forbidden.each { |list| %i[rune_circle magic_protection a_magic_protection].each { |k| list[k]=true } }
     end

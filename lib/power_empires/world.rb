@@ -19,6 +19,7 @@ require_relative 'movement'
 require_relative 'transport_orders'
 require_relative 'boarding'
 require_relative 'transport_delivery'
+require_relative 'transport_shuttle'
 require_relative 'field_mechanics'
 require_relative 'order_queue'
 require_relative 'construction'
@@ -62,6 +63,7 @@ module GameRoomPowerEmpires
     include Boarding
     include TransportOrders
     include TransportDelivery
+    include TransportShuttle
     include FieldMechanics
     include Fleet
     include FleetCombat
@@ -116,8 +118,14 @@ module GameRoomPowerEmpires
     attr_reader :map, :tick, :outcome, :seats
     attr_reader :tree, :opening_ticks
     def opening_truce?; @tick<@opening_ticks; end
-    def legacy_march!; @legacy_march=true; end
-    def legacy_opening!; @opening_ticks=0; end
+    def legacy_march!
+      raise ArgumentError, 'march rules already in use' unless @tick.zero?
+      @legacy_march=true
+    end
+    def legacy_opening!
+      raise ArgumentError, 'opening already in use' unless @tick.zero?
+      @opening_ticks=0
+    end
 
     def initialize(map:, starts:, deposits:, gold: 20, wood: 18, workers: 3, teams: nil, garrisons: nil, objective: nil,
       board:nil,sides:nil,public_seats:nil,seed:0,opening_ticks:0)
@@ -208,7 +216,7 @@ module GameRoomPowerEmpires
     end
 
     def visible?(seat, sector)
-      valid_seat?(seat) && map.sector?(sector) && (@observing[seat] || @vision[@teams[seat]][sector].positive? || @dragon_views[@teams[seat]].key?(sector))
+      valid_seat?(seat) && map.sector?(sector) && (@vision[@teams[seat]][sector].positive? || @dragon_views[@teams[seat]].key?(sector))
     end
 
     # A bounded, seat-private acoustic neighbourhood. Inspect neither armies nor
@@ -244,7 +252,7 @@ module GameRoomPowerEmpires
           end
           # A field full of fallen soldiers is one quiet sound source, not a
           # new voice per casualty. Do not inspect bodies outside current sight.
-          if (body=@corpses[s]&.last) && body[2]>@tick && (omniscient || @observing[seat] || point_in_sight?(@teams[seat],s,body[3]))
+          if (body=@corpses[s]&.last) && body[2]>@tick && (omniscient || point_in_sight?(@teams[seat],s,body[3]))
             lx,ly=Terrain.offset(body[3])
             nature<<[(dx+lx-ear_x)**2+(dy+ly-ear_y)**2,s,:corpse,body[3]]
           end
@@ -339,15 +347,6 @@ module GameRoomPowerEmpires
       @owned[seat].each_value.map { |e| roster_row(e) }
     end
 
-    def roster_page(seat,page)
-      return unless valid_seat?(seat) && page.is_a?(Integer) && page >= 0
-      ids=@roster_indexes[seat] ||= @owned[seat].keys.sort
-      last=[(ids.size-1).div(8),0].max
-      page=[page,last].min
-      {'page'=>page,'last'=>last,'revision'=>@roster_versions[seat],
-        'rows'=>ids.slice(page*8,8).map { |id| roster_row(@owned[seat].fetch(id)) }}
-    end
-
     # Monotonic IDs, with a fixed high-water mark for this sweep. Deaths
     # and new recruits cannot shift a later page or restart a large roster.
     def roster_window(seat,after,ceiling)
@@ -388,7 +387,6 @@ module GameRoomPowerEmpires
 
     def visible_sectors(seat)
       return [] unless valid_seat?(seat)
-      return (0...map.width*map.height).to_a if @observing[seat]
       team=@teams[seat]
       full=@vision.fetch(team).keys
       views=@dragon_views.fetch(team)
@@ -403,8 +401,8 @@ module GameRoomPowerEmpires
       team=@teams[seat]
       squares=case kind
         when 'scouted' then visible_sectors(seat)
-        when 'unexplored' then @observing[seat] ? [] : @sites.each_index.reject { |s| @explored[team].key?(s) }
-        when 'resources' then @observing[seat] ? @stock.select { |_,v| v.any?(&:positive?) }.keys : @charted_deposits[team].keys
+        when 'unexplored' then @charting[seat] ? [] : @sites.each_index.reject { |s| @explored[team].key?(s) }
+        when 'resources' then @charting[seat] ? @stock.keys : @charted_deposits[team].keys
         when 'enemy' then visible_sectors(seat).select { |s| @sites[s].each_value.any? { |u| !allied?(seat,u.seat) && perceived?(seat,u) } }
         end
       return if squares.empty?
@@ -504,10 +502,10 @@ module GameRoomPowerEmpires
     def survey(seat, s, positions:false,omniscient:false)
       return unless valid_seat?(seat) && map.sector?(s)
       team = @teams[seat]
-      return { visibility: :unknown } unless omniscient || @observing[seat] || @explored[team].key?(s)
+      return { visibility: :unknown } unless omniscient || @charting[seat] || @explored[team].key?(s)
       base = { terrain: @map.types[s], visibility: :remembered,wrap_exits:map.wrapped_exits(s).dup,
         wrap_only_exits:map.wrap_only_exits(s).dup }
-      base[:water_edges]=map.adjacent(s).select { |other| (omniscient || @observing[seat] || @explored[team].key?(other)) && map.height_at(other)==map.height_at(s) &&
+      base[:water_edges]=map.adjacent(s).select { |other| (omniscient || @charting[seat] || @explored[team].key?(other)) && map.height_at(other)==map.height_at(s) &&
         (map.occupiable?(s,:water) || map.occupiable?(other,:water)) }
       base[:high]=true if map.height_at(s).positive?
       unless omniscient || visible?(seat,s)
@@ -691,7 +689,7 @@ module GameRoomPowerEmpires
         rider=@owned[seat][target]
         return :ok unless rider && rider.order==[:embark,list.first.id] && !rider.aboard
         return carry_order(list.first,:load,rider.id)
-      when :load,:load_all,:unload,:unload_here,:deliver
+      when :load,:load_all,:unload,:unload_here,:deliver,:shuttle
         return :transport unless list.one?
         if target.nil? && %i[load_all unload].include?(action) && BUILDINGS.key?(list.first.kind)
           target=list.first.sector
@@ -779,16 +777,7 @@ module GameRoomPowerEmpires
       combat
       resolve_entry_claims if @claim_presence&.any?
       report_secured_sectors
-      @local_activity.each do |(square,_cue,hidden_owner,_zone,hidden_kind),pair|
-        observation_effect(nil,pair)
-        @public_seats.times do |seat|
-          next unless visible?(seat,square)
-          hidden=hidden_owner && !allied?(hidden_owner,seat) && hidden_kind
-          next unless @observing[seat] || point_in_sight?(@teams[seat],square,pair[2],hidden)
-          record_sound(seat,pair)
-        end
-      end
-      @local_activity.clear
+      broadcast_local_activity
       living = @owned.each_index.select { |seat| !@owned[seat].empty? && !@abandoned_teams&.key?(@teams[seat]) }.map { |s| @teams[s] }.uniq
       if @scripts
         check_survival
@@ -803,6 +792,20 @@ module GameRoomPowerEmpires
 
     private
 
+    # Let every seat that can see or hear it record this tick's local activity.
+    def broadcast_local_activity
+      @local_activity.each do |(square,_cue,hidden_owner,_zone,hidden_kind),pair|
+        observation_effect(nil,pair)
+        @public_seats.times do |seat|
+          next unless visible?(seat,square)
+          hidden=hidden_owner && !allied?(hidden_owner,seat) && hidden_kind
+          next unless point_in_sight?(@teams[seat],square,pair[2],hidden)
+          record_sound(seat,pair)
+        end
+      end
+      @local_activity.clear
+    end
+
     def initialize_unit_state(objective)
       @entities = {}
       @order_queues={}
@@ -811,7 +814,7 @@ module GameRoomPowerEmpires
       @imperative_orders={}
       @owned = Array.new(@seats) { {} }
       @eliminated = Array.new(@seats,false)
-      @observing = Array.new(@seats,false)
+      @charting = Array.new(@seats,false)
       @number_pools=Array.new(@seats) { {} }
       @roster_versions = Array.new(@seats,0)
       @roster_indexes = Array.new(@seats)
@@ -975,7 +978,7 @@ module GameRoomPowerEmpires
         # Choose gold or wood explicitly when both exist in one sector.
         return :deposit unless resource_target?(seat,target)
         sq, resource = target
-        return :workers unless list.all? { |u| [:worker,:peon].include?(u.kind) }
+        return :workers unless list.all? { |u| WORKERS.include?(u.kind) }
         return :deposit unless visible?(seat, sq) && @stock[sq] && visible_stock(seat,sq)[resource].positive?
         return :route unless list.all? { |u| map.next_step(u.sector, sq, :land,@teams[seat]) }
         list.each { |u| set_order(u, [:gather,*target]) }
@@ -1038,6 +1041,7 @@ module GameRoomPowerEmpires
     end
 
     def gather_resources(unit, target, material, doing)
+      return if @shuttle_of && shuttle_worker(unit)
       if unit.cargo
         # A worker may keep a load when re-tasked. Do not invent resources
         # or unload at a destroyed base.
@@ -1056,6 +1060,7 @@ module GameRoomPowerEmpires
         return unless walk_to(unit,base.plot,metres(1))
         kind, amount = unit.cargo
         bonus=@depots[unit.seat].each_value.map { |v| @tree.list(v.kind,'storage_bonus')[kind].to_i }.max || 0
+        bonus=0 if unit.cargo[2]==:shuttle # carried from another field
         amount+=bonus
         @scores[unit.seat][5+kind]+=amount
         @economies[unit.seat].deposit(kind.zero? ? amount : 0, kind == 1 ? amount : 0, kind==2 ? amount : 0)
@@ -1199,7 +1204,9 @@ module GameRoomPowerEmpires
       alive=(0...@public_seats).filter_map { |seat| @teams[seat] unless @eliminated[seat] }
       @public_seats.times do |seat|
         # A defeated ally retains team vision until the whole team is out.
-        @observing[seat]=true if @eliminated[seat] && !alive.include?(@teams[seat])
+        # Afterwards the whole map's geography opens, never other armies:
+        # an eliminated friend must not relay a survivor's moves by chat.
+        @charting[seat]=true if @eliminated[seat] && !alive.include?(@teams[seat])
       end
     end
 
@@ -1289,7 +1296,7 @@ module GameRoomPowerEmpires
       observation_effect(nil,[sector,theirs,point])
       @public_seats.times do |viewer|
         next unless viewer==owner || (visible?(viewer,sector) &&
-          (source ? perceived?(viewer,source) : @observing[viewer] || point_in_sight?(@teams[viewer],sector,point)))
+          (source ? perceived?(viewer,source) : point_in_sight?(@teams[viewer],sector,point)))
         record_sound(viewer,[sector,viewer==owner ? mine : theirs,point])
       end
     end
@@ -1476,7 +1483,7 @@ module GameRoomPowerEmpires
       ([s]+map.adjacent(s)).each { |p| seen[p]+=delta; seen.delete(p) if seen[p].zero? }
     end
     def perceived?(seat,u)
-      @observing[seat] || allied?(seat,u.seat) ||
+      allied?(seat,u.seat) ||
         point_in_sight?(@teams[seat],u.sector,u.plot,@tree.property(u.kind,'is_invisible','0')=='1' && u.kind)
     end
     def set_order(unit, order)
@@ -1485,6 +1492,7 @@ module GameRoomPowerEmpires
       detach_search(unit) if unit.order!=order
       release_automatic_repair(unit.id)
       release_construction_worker(unit.order[1],unit.id) if unit.order&.first==:build && unit.order!=order
+      forget_shuttle(unit) if unit.order&.first==:shuttle && order&.first!=:shuttle
       release_boarding(unit) if unit.order!=order
       cancel_boarding(unit) if @boarding&.key?(unit.id)
       cancel_refit(unit) if @refits.key?(unit.id) && order&.first!=:refit
@@ -1595,7 +1603,7 @@ module GameRoomPowerEmpires
     end
 
     def damaged_building?(site)
-      site && !site.unfinished && BUILDINGS.key?(site.kind) && site.hp<BUILDINGS.fetch(site.kind)[3]
+      site && !site.unfinished && BUILDINGS.key?(site.kind) && site.hp<maximum_health(site)
     end
     def repair_target(unit,sites)
       sites.select { |v| damaged_building?(v) && map.next_step(unit.sector,v.sector,:land,@teams[unit.seat]) }.
@@ -1684,6 +1692,7 @@ module GameRoomPowerEmpires
       when :repair
         repair_unit(unit, target)
       when :load,:load_all,:unload,:deliver,:return_delivery then transport_work(unit,task,target,material)
+      when :shuttle then drive_shuttle(unit,target,material)
       when :board_wait then drive_boarding(unit)
       when :embark then approach_boarding(unit,target)
       end
@@ -1691,11 +1700,34 @@ module GameRoomPowerEmpires
 
 
 
+    # A lost post sets its garrison down; a lost transport takes its
+    # passengers with it.
+    def release_passengers(u,killer)
+      @passengers.delete(u.id)&.each_key do |id|
+        rider=@entities[id]
+        next unless rider
+        if (TROOPS[u.kind]&.last || :land)==:land
+          leave_rune(rider,u)
+          # As in an ordinary unload: stand where the post stood and wait one
+          # tick. A fixed post never left the sector, so no claim entry.
+          rider.aboard,rider.embarked_at,rider.sector,rider.plot,rider.ready=nil,nil,u.sector,u.plot,@tick+1
+          @sites[u.sector][id]=rider
+          @sector_dirty[u.sector]=true if @sector_dirty
+          visibility(rider.seat,u.sector,1,rider.kind)
+          unit_detector(rider,1)
+        else
+          rider.sector,rider.plot=u.sector,u.plot
+          kill(rider,killer:killer,passenger_loss:true)
+        end
+      end
+    end
+
     def kill(u,cancelled:false,killer:nil,passenger_loss:false,silent:false)
       return unless @entities.key?(u.id)
       claim_casualty(u) if @claim_watch && !cancelled
       stop_assembly(u.id)
       @mounted.delete(u.id)
+      @unpaid_sites&.delete(u.id)
       forget_conversion(u)
       forget_abandonment(u)
       detach_search(u)
@@ -1748,21 +1780,7 @@ module GameRoomPowerEmpires
         visibility(u.seat,u.sector,-1,u.kind,u.medium)
         unit_detector(u,-1)
       end
-      passengers = @passengers.delete(u.id)
-      passengers&.each_key do |id|
-        rider=@entities[id]
-        next unless rider
-        if (TROOPS[u.kind]&.last || :land)==:land
-          leave_rune(rider,u)
-          rider.aboard,rider.embarked_at,rider.sector=nil,nil,u.sector
-          @sites[u.sector][id]=rider
-          visibility(rider.seat,u.sector,1,rider.kind)
-          unit_detector(rider,1)
-        else
-          rider.sector,rider.plot=u.sector,u.plot
-          kill(rider,killer:killer,passenger_loss:true)
-        end
-      end
+      release_passengers(u,killer)
       if BUILDINGS.key?(u.kind)
         decommission(u) unless u.unfinished
       else

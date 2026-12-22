@@ -18,9 +18,11 @@ module GameRoomPowerEmpires
       @known << @known[from].dup
       @standing << Hash.new(0)
       %i[roster_versions group_revision surviving last_seq].each { |name| instance_variable_get("@#{name}") << 0 }
-      @roster_indexes << nil; @eliminated << false; @observing << false
+      @roster_indexes << nil; @eliminated << false; @charting << false
       @scores << Array.new(8,0); @events << []; @sound_frames << Cues::Frame.new
       @landings << {} if @landings
+      # Created lazily at the first combat tick with the seat count of that time.
+      @offensive_alerts << {} if @offensive_alerts
       @economies << Production.new(gold:0,wood:0,capacity:0,occupied:0)
       observe_producer(@economies.last,seat)
       (@abandoned_teams||={})[team]=seat

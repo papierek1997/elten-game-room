@@ -19,7 +19,7 @@ layouts.each do |id,(lo,hi)|
     starts+=1
   end
 end
-ocean=GameRoomPowerEmpires::OriginalBoard.new('jl7').map
+ocean=GameRoomPowerEmpires::OriginalBoard.new('jl7',rng:Random.new(1)).map
 sea=ocean.types.index(:ocean)
 assert_equal(0,ocean.speed(sea,:land))
 assert_equal(25,ocean.speed(sea,:air))

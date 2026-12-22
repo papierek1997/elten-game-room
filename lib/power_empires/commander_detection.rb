@@ -1,7 +1,13 @@
 # frozen_string_literal: true
 module GameRoomPowerEmpires
   module CommanderDetection
+    # A level-three fire burns for three 12-tick steps after the last hit.
+    RECENT_CONTACT_TICKS=48
     private
+    def recent_contact_in?(sector)
+      @recent_contact.key?(sector)
+    end
+
     def active_hostile_counts(sector,counts)
       hostile=counts.reject { |(owner,_),_| @seat.allied?(owner) }
       return hostile if @strategy<6
@@ -18,9 +24,15 @@ module GameRoomPowerEmpires
       @unseen_pressure||={}
       @pressure_points||={}
       previous=@previous_health || {}
+      # A ship set alight keeps burning after a visible fight in its own
+      # sector. Neighbouring contacts do not explain damage: hidden archers
+      # can shoot from beside a visible army.
+      @recent_contact||={}
+      @contact_counts.each { |s,types| @recent_contact[s]=turn.tick unless types.empty? }
+      @recent_contact.delete_if { |_,at| turn.tick-at>RECENT_CONTACT_TICKS }
       turn.units.each do |u|
         old=previous[u[0]]
-        if old && u[3]<old && @contact_counts.fetch(u[2],{}).empty?
+        if old && u[3]<old && !recent_contact_in?(u[2])
           @unseen_pressure[u[2]]=turn.tick
           @pressure_points[u[2]]=@seat.owned_point(u[0]) if @strategy>=11
         end
@@ -33,7 +45,10 @@ module GameRoomPowerEmpires
       goals.select! { |s| @chart.air?(s) } if @strategy>=11
       @detector_ids={}
       return if goals.empty? || @level==:easy && turn.tick<960
-      carriers=turn.units.select { |u| u[1]==:air_transport && field_unit?(u) &&
+      # Transport comes first: never send the only carriers hunting for a
+      # hidden attacker while troops wait to be brought back into the war.
+      return if @strategy>=13 && turn.units.any? { |u| field_unit?(u) && stranded?(u) }
+      carriers=turn.units.select { |u| u[1]==:air_transport && field_unit?(u) && !shuttle_carrier?(u) &&
         !turn.units.any? { |r| r[5]==[:aboard,u[0]] || r[5]==[:embark,u[0]] } }.sort_by(&:first)
       if carriers.empty?
         build=%i[forge workshop].find { |kind| !turn.kinds.key?(kind) }

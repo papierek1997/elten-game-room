@@ -2100,9 +2100,6 @@ class EltenGameRoom < Program
     defaults = {}
     preferences = read_json("game_option_preferences.json", default: {})
     stored = preferences.is_a?(Hash) ? preferences[game.id.to_s] : nil
-    if game.id.to_s == 'power_empires' && preferences.is_a?(Hash) && !preferences.key?('power_empires')
-      stored = preferences['sound_rts']
-    end
     return game.table_creation_options if !stored.is_a?(Hash)
 
     game.remembered_option_definitions(definitions).each do |definition|
@@ -2122,7 +2119,6 @@ class EltenGameRoom < Program
     update_json("game_option_preferences.json", default: {}) do |root|
       root = {} if !root.is_a?(Hash)
       stored = root[game.id.to_s]
-      stored ||= root['sound_rts']&.dup if game.id.to_s == 'power_empires'
       stored = {} if !stored.is_a?(Hash)
       remembered.each do |definition|
         key = definition.key.to_s

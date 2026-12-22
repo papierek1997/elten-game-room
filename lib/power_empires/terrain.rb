@@ -2,8 +2,10 @@
 require_relative 'route_tree'
 
 module GameRoomPowerEmpires
-  # Immutable geography. Joining two adjacent sectors requires a real passage,
-  # not merely adjacent coordinates. Aircraft ignore passages and shorelines.
+  # Geography of one match. Joining two adjacent sectors requires a real
+  # passage, not merely adjacent coordinates. Aircraft ignore passages and
+  # shorelines. Flora, barriers and guards change during play and clear the
+  # route cache, so one Terrain must never be shared between two worlds.
   class Terrain
     MAX_SIDE = 64
     ROUTE_CACHE = 24

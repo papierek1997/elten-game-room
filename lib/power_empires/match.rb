@@ -10,7 +10,7 @@ module GameRoomPowerEmpires
   class Match
     KINDS = [:contextual, :formation, :train, :train_once, :stop_training, :cancel_training, :rally, :build, :upgrade, :attach_tower, :cancel_attachment, :work, :gather,
       :move, :scout, :search, :repeat_search, :position, :tend, :hold, :fold_wings, :spread_wings, :focus_fire, :siege, :advance, :waypoint, :patrol, :resume_build, :stop, :research, :cast, :repair, :repair_all, :embark, :load, :load_all, :unload, :resign, :modified, :cancel_job, :block, :mode_defensive, :mode_offensive, :auto_gather, :auto_repair,
-      :pause_research,:resume_research,:pause_upgrade,:resume_upgrade,:refit,:cancel_refit,:deck_mode,:deck_assign,:deck_cast,:unload_here,:deliver].to_h { |a| [a.to_s.freeze, a] }.freeze
+      :pause_research,:resume_research,:pause_upgrade,:resume_upgrade,:refit,:cancel_refit,:deck_mode,:deck_assign,:deck_cast,:unload_here,:deliver,:shuttle].to_h { |a| [a.to_s.freeze, a] }.freeze
     UNIT_KEYS = Training::UNITS.keys.to_h { |a| [a.to_s.freeze, a] }.freeze
     BUILDING_KEYS = World::BUILDINGS.keys.to_h { |a| [a.to_s.freeze, a] }.freeze
     TECH_KEYS = Development::TECH.keys.to_h { |a| [a.to_s.freeze,a] }.freeze
@@ -190,10 +190,6 @@ module GameRoomPowerEmpires
         view(sender,sector:arg[0],page:arg[1],point:arg[2],listener:arg[3],full:arg.size==5 ? arg[4] : false) if arg.is_a?(Array) && arg.size.between?(2,5)
       when 'landmark'
         { 'sector'=>world.find_sector(seat,*arg) } if arg.is_a?(Array) && arg.size==3
-      when 'roster'
-        # Eight entity rows including their current orders fit even at the
-        # maximum supported ID/coordinate sizes. Each page identifies itself.
-        world.roster_page(seat,arg)
       when 'units'
         world.roster_window(seat,*arg) if arg.is_a?(Array) && arg.size==2
       when 'factory'

@@ -20,7 +20,7 @@ module GameRoomPowerEmpires
       u.hp=[u.hp.div(3),1].max if wounded
       if life
         @summons[u.id]=@tick+life
-        @growing_dragons.delete(u.id) if kind==:dragon
+        @growing_dragons&.delete(u.id) if kind==:dragon
       end
       u
     end
@@ -226,6 +226,9 @@ module GameRoomPowerEmpires
       building=World::BUILDINGS.key?(u.kind)
       if building
         decommission(u) unless u.unfinished
+        # The new owner did not pay for this foundation, so cancelling it
+        # must not refund the original builder's materials to them.
+        (@unpaid_sites||={})[u.id]=true if u.unfinished
       else
         food=u.places
         @economies[from].release_unit(food)
@@ -237,6 +240,8 @@ module GameRoomPowerEmpires
       record_unit_acquisition(to,u.kind,:converted) if acquisition
       if building
         commission(u) unless u.unfinished
+        # commission already refreshes a finished gate. An unfinished gate
+        # still blocks the passage and must change team here.
         if %i[gate massive_gate].include?(u.kind)
           @barriers&.each { |(a,b),gate| map.barrier(a,b,@teams[to]) if gate.equal?(u) }
         end

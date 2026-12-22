@@ -35,7 +35,7 @@
           "pl": "Zapisaną misję można wznowić tylko w zgodnej wersji zasad gry. Niezgodny zapis nie zostanie wczytany; ukończone etapy kampanii pozostają odblokowane. Gracze przy jednym stole potyczki muszą korzystać ze zgodnych wersji gry."
         },
         {
-          "pl": "Po eliminacji pojawia się trwałe okno przegranej. Wybierz „Obserwuj dalej” albo „Wróć do stołu”; pozostałe armie nadal walczą podczas czytania. Przy obserwowaniu skróty wojsk i budynków pokazują armię sojusznika pozostającego w grze, bez wydawania rozkazów. Alt+F11 pozwala wybrać sojusznika. Gdy nie ma już takiego sojusznika, przeglądasz tylko obiekty na mapie w dozwolonym podglądzie. Kapitulacje i eliminacje zostają także w historii stołu."
+          "pl": "Po eliminacji pojawia się trwałe okno przegranej. Wybierz „Obserwuj dalej” albo „Wróć do stołu”; pozostałe armie nadal walczą podczas czytania. Przy obserwowaniu skróty wojsk i budynków pokazują armię sojusznika pozostającego w grze, bez wydawania rozkazów. Alt+F11 pozwala wybrać sojusznika. Gdy nie ma już takiego sojusznika, możesz przeglądać teren całej mapy, ale nie widzisz ani nie słyszysz innych armii. Kapitulacje i eliminacje zostają także w historii stołu."
         },
         {
           "pl": "Przeglądając obiekty Tabem, usłyszysz zdrowie uszkodzonych budynków co dziesięć procent. „50%” oznacza, że pozostała co najmniej połowa zdrowia, a „poniżej 10%” ostrzega przed bliskim zniszczeniem. Pełne zdrowie nie wydłuża opisu."
@@ -346,6 +346,9 @@
         },
         {
           "pl": "„Dostarcz i wróć A7” wykonuje jedną dostawę i odsyła pojazd do miejsca, w którym zaczął wykonywać ten rozkaz. Gdy nie wszyscy mieszczą się na lądzie, pozostali wracają na pokładzie; usłyszysz „Brak miejsca na desant A7”. Pojazd nie zabiera sam kolejnego oddziału. Nowy rozkaz zastępuje dostawę lub powrót. Zwykła walka nie zatrzymuje dojazdu na całą potyczkę, lecz pożar i panika mogą utrudnić ruch."
+        },
+        {
+          "pl": "„Dowóz surowców: złoto z pola A7”, albo drewno lub kamień, wymaga robotników na pokładzie. Pojazd wysadza załogę przy złożu i czeka tam, narażony na atak, aż każdy robotnik wykopie jeden ładunek i wróci z nim na pokład. Potem zawozi załogę do najbliższego magazynu, gdzie robotnicy jak zwykle oddają urobek i znów wsiadają, a cykl powtarza się do wyczerpania złoża. Przy złożu nie trzeba stawiać ratusza, a przywieziony urobek nie dostaje premii magazynu. Żołnierze na wolnych miejscach wysiadają razem z robotnikami, pilnują ich i wsiadają na końcu. Łódź wysadza załogę na brzegu najbliższym złożu i magazynowi. Nowy rozkaz dla pojazdu kończy dowóz."
         },
         {
           "pl": "Pasażerowie muszą podejść do miejsca załadunku, zanim wejdą do środka. Transport czeka, a podchodzący żołnierze nadal są na mapie i mogą zostać zaatakowani. Przy brzegu podchodzą od strony lądu, a łódź podpływa od strony wody. Inny rozkaz dla transportu anuluje oczekujące odbiory. Podczas zwykłego przejazdu zleconego Backspace transport zmierza do celu bez pogoni i zatrzymywania się na walkę. Uprawnieni pasażerowie wyposażonego transportu mogą nadal strzelać."

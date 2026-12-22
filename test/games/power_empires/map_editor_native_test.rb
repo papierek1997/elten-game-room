@@ -472,7 +472,7 @@ Thread.current[:game_room_test_runtime]=old_runtime
   assert_equal('design',opts.last.value)
   if language=='pl'
     assert_equal('Utrzymaj sektor',fort_editor.send(:claim_types,1)[:hold])
-    assert(fort_editor.send(:army_label,posts.cells[1]['army'].first).include?('posterunki 4 z 4'),'Missing garrison')
+    assert(fort_editor.send(:army_label,posts.cells[1]['army'].first).include?('posterunki: 4 z 4'),'Missing garrison')
     island=pe::MapProject.build(name:'Island',width:3,height:3,paths:false)
     coast=pe::MapEditor.new(program,account:'Alice')
     coast.instance_variable_set(:@project,island)
@@ -487,7 +487,7 @@ Thread.current[:game_room_test_runtime]=old_runtime
     assert_equal('Brzegi na północ i południe',coast.send(:description).split('. ').last)
     island.cells[4]['east']='path'
     assert(!coast.send(:description).include?('Brzeg'),'A land exit keeps the normal compact summary')
-    assert_equal(2,coast.send(:objects).count { |r| r.text.start_with?('Brzeg ') })
+    assert_equal(2,coast.send(:objects).count { |r| r.text.match?(/\ABrzeg[ :]/) })
     inputs=[[],[13],[],->(f){
       assert_equal('Ustaw, co chcesz dodać',f.fields.first.header)
       assert_equal('Właściciel',f.fields[3].header)

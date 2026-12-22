@@ -35,7 +35,7 @@
           "cs": "Uloženou misi lze obnovit pouze s kompatibilní verzí pravidel hry. Nekompatibilní uložená hra se nenačte; dokončené etapy kampaně zůstávají odemčené. Hráči u stejného stolu musí používat kompatibilní verze hry."
         },
         {
-          "cs": "Po vyřazení zůstane otevřené okno porážky. Zvolte „Sledovat dál“ nebo „Vrátit se ke stolu“; ostatní armády mezitím pokračují v bitvě. Při sledování klávesy vojsk a budov zobrazují armádu spojence, který je dosud ve hře, bez možnosti vydávat rozkazy. Spojence vyberete klávesami Alt+F11. Pokud žádný nezbývá, můžete procházet pouze objekty na mapě v povoleném pohledu. Kapitulace a vyřazení zůstávají také v historii stolu."
+          "cs": "Po vyřazení zůstane otevřené okno porážky. Zvolte „Sledovat dál“ nebo „Vrátit se ke stolu“; ostatní armády mezitím pokračují v bitvě. Při sledování klávesy vojsk a budov zobrazují armádu spojence, který je dosud ve hře, bez možnosti vydávat rozkazy. Spojence vyberete klávesami Alt+F11. Pokud žádný nezbývá, můžete procházet terén celé mapy, ale ostatní armády neuvidíte ani neuslyšíte. Kapitulace a vyřazení zůstávají také v historii stolu."
         },
         {
           "cs": "Při procházení objektů Tabem se u poškozených budov čte zdraví po deseti procentech. Hodnota 50 % znamená, že zbývá alespoň polovina zdraví; údaj pod 10 % upozorňuje na blížící se zničení. Plné zdraví popis neprodlužuje."
@@ -346,6 +346,9 @@
         },
         {
           "cs": "Dopravit a vrátit se A7 provede jedinou přepravu a vrátí vozidlo na místo, kde rozkaz začalo plnit. Pasažéři, pro které není na souši místo, se vrátí na palubě; nedostatek místa oznámí hlášení. Další oddíl se automaticky nenakládá. Nový rozkaz nahradí přepravu nebo návrat. Běžný boj nezastaví cestu na celou dobu střetu, ale požár a panika mohou pohyb narušit."
+        },
+        {
+          "cs": "„Svoz surovin: zlato z A7“, nebo dřevo či kámen, vyžaduje dělníky na palubě. Vozidlo vysadí posádku u ložiska a čeká tam, vystavené útoku, dokud každý dělník nevytěží jeden náklad a nenastoupí s ním zpět. Potom posádku odveze do nejbližšího skladu, kde dělníci jako obvykle odevzdají náklad a znovu nastoupí; cyklus se opakuje, dokud se ložisko nevyčerpá. U ložiska není potřeba radnice a dovezený náklad nezískává bonus skladu. Vojáci na volných místech vystoupí s dělníky, hlídají je a nastupují poslední. Loď vysadí posádku na břehu nejblíže ložisku a skladu. Nový rozkaz vozidlu svoz ukončí."
         },
         {
           "cs": "Cestující musí dojít k místu nástupu, než se dostanou dovnitř. Transport čeká a přicházející vojáci zůstávají na mapě, kde je nepřítel může napadnout. U břehu přicházejí ze souše, zatímco loď připlouvá z vody. Jiný rozkaz transportu zruší čekající nástupy. Při běžném přesunu zadaném Backspace transport pokračuje k cíli bez pronásledování a zastavování kvůli boji; oprávnění cestující vybaveného transportu mohou dál střílet."
