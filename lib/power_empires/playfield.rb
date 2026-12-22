@@ -839,6 +839,28 @@ module GameRoomPowerEmpires
       return task[1].to_sym if %w[upgrade paused_upgrade].include?(task[0].to_s)
       upgrade_target(task[4]) if task[4].is_a?(Array)
     end
+    # Every leg of a transport journey is spoken: waiting for passengers,
+    # walking to the vehicle, riding in it and carrying passengers around.
+    def transport_activity(r,task)
+      case task&.first
+      when :board_wait then [_('Waiting for passengers'),passenger_count(r)].compact.join('. ')
+      when :embark then _('Boarding: %{name}') % {name:carrier_name(task[1])}
+      when :aboard then _('On board: %{name}') % {name:carrier_name(task[1])}
+      when :deliver,:unload
+        place=@grid.coordinate_label(task[1]%@seat.width,task[1]/@seat.width)
+        text=task.first==:deliver ? _('Delivering to %{place}, then returning') : _('On the way to unload at %{place}')
+        [text % {place:place},passenger_count(r)].compact.join('. ')
+      when nil then passenger_count(r) if World::TRANSPORT.key?(r[1]) && World::TROOPS.key?(r[1])
+      end
+    end
+    def passenger_count(r)
+      count=@seat.roster.count { |x| x[5]==[:aboard,r[0]] }
+      _('Passengers: %{count}') % {count:count} if count.positive?
+    end
+    def carrier_name(id)
+      row=@seat.roster.find { |x| x[0]==id }
+      row ? _('%{unit} %{number}') % {unit:unit_type_name(row),number:@view.number(row)} : _('Transport')
+    end
     def unit_activity(r,task)
       if r[4]
         if r[1]==:rune_circle && @seat.roster.none? { |u| u[2]==r[2] && MagicRules::KEEPERS.include?(u[1]) && u[5]&.first!=:aboard }
@@ -847,6 +869,7 @@ module GameRoomPowerEmpires
           _('Under construction')
         end
         elsif World::WORKERS.include?(r[1]) && !task then _('Idle')
+        elsif (journey=transport_activity(r,task)) then journey
         elsif task
           case task.first
           when :gather then task[2]==0 ? _('Mining gold') : (task[2]==1 ? _('Gathering timber') : _('Gathering resources'))
