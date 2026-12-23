@@ -54,6 +54,8 @@ module GameRoomPowerEmpires
         sides=(0...@public_seats).filter_map { |i| w.team_for(i) if @playing[i] }.uniq
         return sides.empty? ? :draw : (sides.one? ? sides.first : nil)
       end
+      result=simultaneous_defeat(w)
+      return result if result
       @wait.each_with_index do |events,seat|
         next unless @playing[seat]
         events.delete_if do |condition,action|
@@ -86,8 +88,26 @@ module GameRoomPowerEmpires
       end
       nil
     end
+
+    private
+
+    # Losses of one tick are simultaneous, whatever the order of the seats.
+    # Otherwise the last of them would briefly be alone and win.
+    def simultaneous_defeat(w)
+      return if w.legacy_order_rules? || @public_seats<2
+      lost=(0...@public_seats).select do |seat|
+        @playing[seat] && @wait[seat].any? do |(verb,*args),(op,*)|
+          op=='defeat' && %w[no_building_left no_unit_left].include?(verb) && w.map_condition?(seat,verb,args)
+        end
+      end
+      return if lost.size<2
+      lost.each { |seat| @playing[seat]=false }
+      lost.each { |seat| w.remove_side(seat) }
+      :draw if @playing.first(@public_seats).none?
+    end
   end
   module MapEvents
+    def legacy_order_rules?; !!@legacy_order_rules; end
     def map_condition?(seat,op,args)
       case op
       when 'no_unit_left' then @owned[seat].empty?

@@ -60,6 +60,8 @@ module GameRoomPowerEmpires
       @owned[seat].each_value do |u|
         kind=u.kind
         if u.unfinished
+          # Cancelling somebody else's foundation returns nothing.
+          next if !@legacy_order_rules && @unpaid_sites&.key?(u.id)
           g,w=World::BUILDINGS.fetch(kind)
           budget[0]+=g
           budget[1]+=w

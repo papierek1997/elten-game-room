@@ -10,10 +10,8 @@ module GameRoomPowerEmpires
       return [[:cancel_refit,nil,[id]]] if status[:refit]
       options=[]
       if kind==:submarine
-        options<<[:surface,nil,[id]] if status[:depth]==:submerged
-        if status[:depth]==:surfaced && !Submarines::LOCKED_ORDERS.include?(rows.first[5]&.first)
-          options<<[:submerge,nil,[id]]
-        end
+        # Offered while something else runs, too: Shift adds it to the queue.
+        options<<[FleetProjection.deck_open?(status) ? :submerge : :surface,nil,[id]]
       end
       if FleetRules::TRANSPORTS.include?(kind)
         flags=@seat.automation_flags(id) if @seat.respond_to?(:automation_flags)

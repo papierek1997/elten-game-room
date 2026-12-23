@@ -61,10 +61,10 @@
           "pl": "E wybiera robotnika, a Alt+E znajduje bezczynnego. Jeśli w sektorze jest odpowiedni magazyn, wolni robotnicy sami zbierają surowce. Aby wybrać konkretne złoże, wskaż je Tabulatorem i naciśnij Backspace. Robotnik może odnieść ładunek do magazynu sojusznika, ale surowce nadal trafiają do ciebie. Może też naprawiać uszkodzone budynki i maszyny."
         },
         {
-          "pl": "Gdy zlecisz zbieranie surowca bez wskazania konkretnego złoża, robotnik wybierze w docelowym sektorze to, z którego ma najkrótszą dostępną drogę do odpowiedniego magazynu. Uwzględnia położenie obiektów w sektorze i dostępne przejścia. Przy równych odległościach rozstrzyga numer obiektu. Po wyczerpaniu złoża wybierze kolejne na tej samej zasadzie. Ręczne wskazanie złoża pozostaje wiążące."
+          "pl": "Gdy zlecisz zbieranie surowca bez wskazania konkretnego złoża, robotnik wybierze w docelowym sektorze to, z którego ma najkrótszą dostępną drogę do odpowiedniego magazynu. Uwzględnia położenie obiektów w sektorze i dostępne przejścia. Przy równych odległościach rozstrzyga numer obiektu. Po wyczerpaniu złoża wybierze kolejne na tej samej zasadzie. Wskazane ręcznie złoże pozostaje wiążące, dopóki się nie wyczerpie. Potem robotnik przejdzie do najbliższego złoża tego samego surowca w tym sektorze."
         },
         {
-          "pl": "Wybierz jednego lub kilku robotników, przejdź do docelowego sektora i wybierz budynek. Robotnicy pracują razem na jednym placu. Stocznia wymaga brzegu, a wał ziemny lub brama – przejścia. Gdy anulujesz budowę, odzyskasz wydane surowce. Gospodarstwo zapewnia osiem miejsc dla jednostek, a ratusz jedno. Ratusz leczy też pobliskie żywe jednostki."
+          "pl": "Wybierz jednego lub kilku robotników, przejdź do docelowego sektora i wybierz budynek. Robotnicy pracują razem na jednym placu. Stocznia wymaga brzegu, a wał ziemny lub brama – przejścia. Gdy anulujesz budowę, odzyskasz wydane surowce. Farma daje osiem miejsc dla jednostek, a ratusz jedno. Ratusz leczy też pobliskie żywe jednostki."
         },
         {
           "pl": "Rozkaz budowy rezerwuje złoto i drewno. Jeśli robotnik jest w drodze, fundamenty powstaną dopiero po jego wejściu do docelowego sektora. Bez wskazania konkretnej łąki wybierze najbliższą wolną. Przy rozkazie dla grupy miejsce wybiera pierwszy przybyły robotnik, a pozostali pomagają przy tej samej budowie. Łąkę możesz wskazać Tabem przed wydaniem rozkazu. Wybór obowiązuje tylko dla tej budowy. Przy kolejnej, także po Alt+R, robotnicy znów wybiorą miejsce automatycznie, chyba że wskażesz inną łąkę. Jeśli przed powstaniem fundamentów przerwiesz zadanie wszystkim przydzielonym robotnikom, stracisz ich lub zabraknie miejsca, rezerwacja wróci. Rozkaz oczekujący w kolejce rezerwuje materiały dopiero wtedy, gdy robotnik zaczyna go wykonywać."
@@ -99,7 +99,7 @@
       },
       "paragraphs": [
         {
-          "pl": "W wybiera budynek, ale nie przesuwa mapy. W koszarach znajdź jednostkę klawiszem A i naciśnij Enter, żeby ją wyszkolić. Ponów rozkaz, żeby dodać następną do kolejki. Możesz też wybrać szkolenie ciągłe. Trwa, dopóki go nie zatrzymasz; gdy zabraknie surowców lub miejsca, czeka i wznawia się samo."
+          "pl": "W wybiera budynek, ale nie przesuwa mapy. W koszarach znajdź jednostkę klawiszem A i naciśnij Enter, żeby ją wyszkolić. Ponów rozkaz, żeby dodać następną do kolejki. Możesz też wybrać stałą rekrutację. Trwa, dopóki jej nie zatrzymasz; gdy zabraknie surowców lub miejsca, czeka i wznawia się sama."
         },
         {
           "pl": "S wybiera twoje wojsko w sektorze, a M wysyła je w miejsce wskazane kursorem. Klawiszem A przeglądasz rozkazy, a Enterem je wydajesz. Możesz zablokować przejście, zmienić postawę jednostki lub skupić ostrzał na konkretnym widocznym przeciwniku. Jeśli ustawisz punkt zbiórki budynku na złożu, nowi robotnicy od razu zajmą się wydobyciem. Z ukończonych badań korzystają też sojusznicy."
@@ -111,7 +111,7 @@
           "pl": "Ten sam budynek szkoli jednostki i prowadzi badania po kolei. Liczenie od 0 do 10 pozwala usłyszeć postęp bieżącej pracy. Jeśli anulujesz ostatnie zamówienie, odzyskasz jego koszt."
         },
         {
-          "pl": "Wybierz transportowiec, żeby zabrać jednego pasażera lub cały oddział z sektora. Statek zabiera i wysadza pasażerów tylko na sąsiednim, niskim brzegu. Sterowiec może przylecieć po oddział, a do wieży wejdą tylko jednostki z jej sektora."
+          "pl": "Wybierz transportowiec, żeby zabrać jednego pasażera lub cały oddział z sektora. Statek zabiera i wysadza pasażerów tylko na sąsiednim, niskim brzegu. Transportowiec powietrzny może przylecieć po oddział, a do wieży wejdą tylko jednostki z jej sektora."
         },
         {
           "pl": "Rozkazy rekrutacji, badań i ulepszania podają koszt. Przeglądanie budynku Tabulatorem nie zmienia jednostek, którymi sterujesz. Odczyt rekrutacji zlicza wszystkie zamówione jednostki, łącznie z obecnie szkoloną. Gdy kolejka zawiera różne typy, na końcu usłyszysz, który jest rekrutowany teraz. Budynek informuje też, czy ulepszanie trwa, czy jest wstrzymane. Procent ukończenia ulepszenia sprawdzisz pod V, razem ze zdrowiem."
@@ -126,7 +126,7 @@
           "pl": "V podaje również nazwę i postęp bieżącego badania w wybranym budynku, zaokrąglony w dół co 10%. Wstrzymane badanie zachowuje swój procent także podczas rekrutacji."
         },
         {
-          "pl": "Wybierz smoka i pod A lub Shift+A odszukaj „Złóż skrzydła” albo „Rozłóż skrzydła”. Każda zmiana trwa 3 sekundy gry. W tym czasie smok stoi i nie atakuje. Pieszo korzysta z przejść lądowych, może wejść do jaskini i jest podatny na ataki piechoty. Do lądowania potrzebuje lądu. Wystartuje tylko tam, gdzie wolno latać."
+          "pl": "Wybierz smoka i pod A lub Shift+A odszukaj „Złóż skrzydła” albo „Rozłóż skrzydła”. Każda zmiana trwa 3 sekundy gry. W tym czasie smok stoi i nie atakuje. Na ziemi korzysta z przejść lądowych, może wejść do jaskini i jest podatny na ataki piechoty. Do lądowania potrzebuje lądu. Wystartuje tylko tam, gdzie wolno latać."
         },
         {
           "pl": "Młody smok zajmuje 3 miejsca. Po 6 minutach gry staje się dorosły, po 15 wielki, a po 60 legendarny. Wielki smok potrzebuje czwartego miejsca. Jeśli go brakuje, smok czeka i dorasta po zwolnieniu miejsca. Legendarny nadal zajmuje 4 miejsca. Smoki przyzwane przez magów pozostają młode. V podaje wiek. Przy zaznaczaniu grupy i pod V usłyszysz liczebność od legendarnych do młodych. Dorastanie sprawdzisz w Gospodarce. Brak miejsca trafia też do Alertów. Z wiekiem smok zyskuje zdrowie, pancerz i zasięg, szybciej lata i częściej atakuje. Na ziemi zachowuje zdrowie i pancerz, chodzi z prędkością 1 m/s i zadaje połowę obrażeń co 4 sekundy na odległość do 4 m."
@@ -179,7 +179,7 @@
           "pl": "Gdy jesteś jedynym ludzkim graczem, a pozostałymi armiami sterują komputery, Alt+F11 pozwala przełączać mapę między „Widok gracza” a „Cała mapa” także podczas dowodzenia własną armią. Ten podgląd treningowy nie zmienia wiedzy komputerów ani zwykłych wymagań rozkazów. W partii z drugim ludzkim graczem, również sojusznikiem, aktywni gracze nie mają tej opcji, niezależnie od ustawienia podglądu dla obserwatorów."
         },
         {
-          "pl": "Zwiad komputera pozostawia gospodarce co najmniej dwóch robotników. Pracusie unikają rozpoznanych wrogich stanowisk na drodze do złoża i magazynu, a armia podchodzi do zapamiętanego zablokowanego przejścia, zanim zaatakuje widoczną przeszkodę."
+          "pl": "Zwiad komputera pozostawia gospodarce co najmniej dwóch robotników. Robotnicy omijają znane stanowiska wroga w drodze do złoża i magazynu, a armia podchodzi do zapamiętanego zablokowanego przejścia, zanim zaatakuje widoczną przeszkodę."
         },
         {
           "pl": "Aktywny komputer może przygotować transportowce powietrzne jako detektory, gdy rozpozna niewidzialnego przeciwnika albo otrzymuje obrażenia bez widocznego napastnika. Płaci zwykłe koszty i kieruje detektory ku zagrożonej okolicy. Łatwy zaczyna taką odpowiedź najwcześniej po czterech minutach czasu gry. Mroczni łucznicy pozostają niewidzialni podczas strzelania; początkowe neutralne armie mapy nie dostają dodatkowych detektorów."
@@ -204,6 +204,9 @@
         },
         {
           "pl": "W edytorze naciśnij M i wybierz Sprawdź mapę. Usłyszysz ostrzeżenie, gdy brakuje otwartej drogi lądowej do innego startu, złoża lub pola przejęcia albo gdy gracze mają do tego pola różną liczbę przejść. Enter przeniesie cię do wskazanego sektora. Nadal możesz testować mapę. Komputery potrafią szukać pól przejęcia i utrzymywać je. Czas utrzymania sektora liczy się również dla wojsk obecnych od początku. Pierwsze wejście wymaga wkroczenia na pole."
+        },
+        {
+          "pl": "Presja czasowa to dodatkowe ustawienie stołu, domyślnie wyłączone. Kończy zastój remisem, gdy przez wybraną liczbę prawdziwych minut nie ma walk, strat, dostaw surowców, nowych jednostek, budynków ani badań. Każde z tych zdarzeń zaczyna odliczanie od nowa, więc bitwa nigdy nie skończy się w trakcie walki. Minutę przed remisem usłyszysz ostrzeżenie."
         }
       ]
     },
@@ -232,10 +235,10 @@
           "pl": "Ctrl+- czyta poprzedni wpis, a Ctrl+= następny, bez przesuwania widoku mapy. Każdy kanał pamięta miejsce czytania. Na końcu ani początku listy wpis się nie powtarza. Ważne ostrzeżenia nadal są ogłaszane podczas przeglądania innego kanału. F5 i F6 zachowują regulację głośności Eltena."
         },
         {
-          "pl": "Straty z tego samego sektora są łączone w krótkie meldunki, np. „Straty B1, 3 łuczników, 1 mag”. Utrata transportu wymienia pojazd, bez listy pasażerów. Ciągły ostrzał jest jednym zdarzeniem także wtedy, gdy strzały chybiają."
+          "pl": "Straty z tego samego sektora są łączone w krótkie meldunki, np. „Straty na polu B1: 3 łuczników, 1 mag”. Utrata transportu wymienia pojazd, bez listy pasażerów. Ciągły ostrzał jest jednym zdarzeniem także wtedy, gdy strzały chybiają."
         },
         {
-          "pl": "Straty żołnierzy, pojazdów i budynków w jednym sektorze grupują się przez cztery sekundy gry: osiem rzeczywistych sekund przy połowie tempa, cztery przy normalnym, dwie przy podwójnym i jedną przy poczwórnym. Odczyty strat dzielą co najmniej trzy rzeczywiste sekundy. Bufor aktualizuje się od razu; porażka nie czeka na zakończenie grupowania."
+          "pl": "Straty żołnierzy, pojazdów i budynków w jednym sektorze grupują się przez cztery sekundy gry: osiem rzeczywistych sekund przy połowie tempa, cztery przy normalnym, dwie przy podwójnym i jedną przy poczwórnym. Odczyty strat dzielą co najmniej trzy rzeczywiste sekundy. Historia aktualizuje się od razu; porażka nie czeka na zakończenie grupowania."
         },
         {
           "pl": "Po walce usłyszysz „obronione”, jeśli przed starciem w sektorze były własne lub sojusznicze jednostki albo budynki, a nie było wykrytych przeciwników. Zajęcie sektora należącego do wroga daje meldunek „zdobyte”. Oba meldunki wymagają 15 sekund bez walki dotyczącej tego sektora, także bez ostrzału przez jego granicę. W sektorze nadal muszą być własne lub sojusznicze wojska, musi on być widoczny i nie może zawierać wykrytych wrogów. Liczymy widoczne jednostki i budowle zniszczone lub przejęte przez twoją drużynę, bez uciekinierów i ukrytych pasażerów. Samo wejście na puste pole nie daje meldunku. Utrata widoczności kończy zliczanie tej walki."
@@ -244,13 +247,16 @@
           "pl": "Trzy oddzielne ataki na twoją drużynę w jednym sektorze w ciągu minuty dają meldunek „A2 nękane ciągłymi atakami”, z właściwą nazwą pola, w kanałach Walka i Alerty. Nowy atak wymaga przerwy dłuższej niż osiem sekund; ciągły ostrzał i zmiana broni nie naliczają kolejnego ataku. Przy dalszych nawrotach przypomnienie pada najwyżej raz na 30 sekund. Zastępuje powtarzane meldunki „obronione”, dopóki trzy ataki mieszczą się w ostatniej minucie. Zwykłe ostrzeżenia o atakach nadal działają."
         },
         {
-          "pl": "Podczas trwającej walki najwyżej raz na minutę usłyszysz typy i liczby przeciwników zneutralizowanych od poprzedniego meldunku, także budynków, np. „Trwają walki na E5. Pokonano: 11 łuczników, 1 mag”. Bez nowych wyników gra milczy. Dotyczy to również rzadszych nawrotów walki, które nie wywołują ostrzeżenia o nękaniu. Końcowy meldunek „obronione” lub „zdobyte” wymienia typy i liczby przeciwników z całego starcia, także tych już uwzględnionych w meldunkach minutowych."
+          "pl": "Podczas trwającej walki najwyżej raz na minutę usłyszysz typy i liczby przeciwników zneutralizowanych od poprzedniego meldunku, także budynków, np. „Trwają walki na polu E5. Pokonano: 11 łuczników, 1 mag”. Bez nowych wyników gra milczy. Dotyczy to również rzadszych nawrotów walki, które nie wywołują ostrzeżenia o powtarzających się atakach. Końcowy meldunek „obronione” lub „zdobyte” wymienia typy i liczby przeciwników z całego starcia, także tych już uwzględnionych w meldunkach minutowych."
         },
         {
-          "pl": "Automatyczne meldunki czekają na koniec trwającej wypowiedzi, także pierwszy alarm ataku, kapitulacja, przegrana i wynik partii. Świadomy odczyt klawiszem przerywa mowę i usuwa teksty już oczekujące na odczyt. Wpisy pozostają w swoich kanałach, a końcowe podsumowanie jest dostępne do ponownego przeczytania."
+          "pl": "Automatyczne meldunki czekają na koniec trwającej wypowiedzi, także pierwszy alarm ataku, kapitulacja, przegrana i wynik partii. Gdy sam wywołasz odczyt klawiszem, bieżąca mowa zostanie przerwana, a teksty oczekujące na odczyt znikną z kolejki. Wpisy pozostają w swoich kanałach, a końcowe podsumowanie jest dostępne do ponownego przeczytania."
         },
         {
-          "pl": "Zwykły meldunek gospodarczy starszy niż trzy sekundy czasu gry jest pomijany przed przekazaniem do kolejki mowy. Tekst już umieszczony w kolejce może czekać dłużej i zostać odczytany później. Wszystkie wpisy pozostają w buforze. Wykonane czary trafiają do Walki i Wszystko bez automatycznego odczytu. Kilku magów wykonujących razem ten sam czar w jednym sektorze tworzy wspólny wpis."
+          "pl": "Zwykły meldunek gospodarczy starszy niż trzy sekundy czasu gry jest pomijany przed przekazaniem do kolejki mowy. Tekst już umieszczony w kolejce może czekać dłużej i zostać odczytany później. Wszystkie wpisy pozostają w historii. Wykonane czary trafiają do Walki i Wszystko bez automatycznego odczytu. Kilku magów wykonujących razem ten sam czar w jednym sektorze tworzy wspólny wpis."
+        },
+        {
+          "pl": "Gdy twoje wojska zaczynają atak, usłyszysz krótki sygnał trąbki złożony z czterech nut. Dłuższy alarm oznacza, że to ciebie zaatakowano. Jeśli obie rzeczy zdarzą się naraz, usłyszysz tylko alarm."
         }
       ]
     },
@@ -293,22 +299,22 @@
           "pl": "Nowy okręt podwodny po wyjściu ze stoczni sam się zanurza. Pod A lub Shift+A wybierz „Wynurz się” albo „Zanurz się” i naciśnij Enter. Każda zmiana trwa 2 sekundy gry. W tym czasie okręt jest widoczny, może płynąć i walczyć."
         },
         {
-          "pl": "Okręt podwodny zajmuje 3 miejsca w limicie armii pod C. Aby załadować oddział, wynurz okręt przy brzegu, zaznacz jednostki na sąsiednim polu lądowym i na tym polu wybierz pod A „Wejdź na pokład”."
+          "pl": "Okręt podwodny zajmuje 3 miejsca dla jednostek. Stan miejsc sprawdzisz pod C. Aby załadować oddział, wynurz okręt przy brzegu, zaznacz jednostki na sąsiednim polu lądowym i na tym polu wybierz pod A wejście na pokład okrętu."
         },
         {
-          "pl": "Załadunek i desant wymagają pełnego wynurzenia. Okręt ma 12 miejsc, czyli pomieści na przykład 3 katapulty. Pasażerowie nie mogą strzelać. Podczas załadunku nie można się zanurzyć. Po załadunku lub desancie sam wydaj rozkaz zanurzenia."
+          "pl": "Załadunek i desant wymagają pełnego wynurzenia. Okręt ma 12 miejsc, czyli pomieści na przykład 3 katapulty. Pasażerowie nie mogą strzelać. Podczas załadunku nie można się zanurzyć. Po załadunku lub desancie sam wydaj rozkaz zanurzenia. „Wynurz się” zatwierdzone Enterem działa od razu, także w trakcie rejsu, i nie przerywa trasy. Z Shift+Enter dodasz do kolejki całą operację: płyń, wynurz się, wysadź, zanurz się. „Zatrzymaj” anuluje bieżący rozkaz i całą kolejkę."
         },
         {
-          "pl": "Jeśli w pełni wynurzony okręt zatonie do 1 m od punktu załadunku przy brzegu, każda przewożona jednostka ma osobno 50% szans na ocalenie. Ocaleni zajmują wolne miejsca na lądzie. W innych warunkach giną wszyscy pasażerowie."
+          "pl": "Jeśli w pełni wynurzony okręt zatonie do 1 m od punktu załadunku przy brzegu, każda przewożona jednostka ma osobno 50% szans na ocalenie. Ocaleni zajmują wolne miejsca na lądzie. W innych warunkach giną wszyscy pasażerowie. Usłyszysz, ile jednostek dotarło na brzeg i gdzie są."
         },
         {
-          "pl": "Jeden rozkaz przełącza kolejno obsadę domyślną, tylko łuczników, mieszaną, tylko magiczną i znów domyślną. Mieszana dobiera łucznika oraz użytkownika magii; brakujący rodzaj zastępuje dostępnym. Grupa otrzymuje zapowiedziany tryb, wyznaczony od transportowca z najniższym numerem. Rozkazy przeglądasz A lub Shift+A i potwierdzasz Enterem."
+          "pl": "Jeden rozkaz przełącza kolejno obsadę domyślną, tylko łuczników, mieszaną, tylko magiczną i znów domyślną. Mieszana dobiera łucznika oraz użytkownika magii; brakujący rodzaj zastępuje dostępnym. Grupa otrzymuje zapowiedziany tryb, wyznaczony od transportowca z najniższym numerem. Rozkazy przeglądasz klawiszami A lub Shift+A, a zatwierdzasz Enterem."
         },
         {
-          "pl": "Meteory i Zaraza pojawiają się w rozkazach pojazdu, gdy jest w nim odpowiedni pasażer. Rozkaz rezerwuje jego manę i w razie potrzeby obsadza nim stanowisko. Pojazd zbliża się na zasięg czaru z ostrzałem pasażerów, bez pogoni za wrogiem. Odwrót obronny zachowuje zadanie do czasu zmniejszenia znanego zagrożenia. Czar nie zmienia trybu obsady. Zwykłe ataki magiczne nie zużywają many; ożywianie zmarłych wymaga wyładunku."
+          "pl": "Deszcz meteorów i Zaraza pojawiają się w rozkazach pojazdu, gdy jest w nim odpowiedni pasażer. Rozkaz rezerwuje jego manę i w razie potrzeby obsadza nim stanowisko. Pojazd podchodzi na odległość czaru. Pasażerowie mogą w tym czasie strzelać, ale pojazd nie goni wroga. Jeśli musi się wycofać, spróbuje ponownie, gdy zagrożenie zmaleje. Czar nie zmienia trybu obsady. Zwykłe ataki magiczne nie zużywają many; ożywianie zmarłych wymaga wyładunku."
         },
         {
-          "pl": "Aktywny czar z pojazdu udaje się w 80% prób. Niepowodzenie zużywa manę. Osobny test rozstrzyga celność: niecelny udany czar działa 6–12 metrów od wskazanego punktu. Pasażerowie w powietrzu mają połowę celności z ziemi. Zmasowany ostrzał może obniżyć celność względnie o kolejne 30%, także dla własnej broni pojazdu. Szczegóły zaznaczenia podają Ryzyko niecelności; na konkretny strzał wpływa też teren."
+          "pl": "Aktywny czar z pojazdu udaje się w 80% prób. Niepowodzenie zużywa manę. Osobny test rozstrzyga celność: niecelny udany czar działa 6–12 metrów od wskazanego punktu. Pasażerowie w powietrzu trafiają o połowę rzadziej niż na ziemi. Pod silnym ostrzałem celność spada jeszcze nawet o 30% bieżącej wartości, także dla własnej broni pojazdu. Szczegóły zaznaczenia podają Ryzyko niecelności; na konkretny strzał wpływa też teren."
         },
         {
           "pl": "Aby ręcznie wybrać strzelca, zaznacz transportowiec, znajdź „Obsada stanowisk” klawiszami A lub Shift+A i naciśnij Enter. Wybierz stanowisko 1 albo 2, a następnie pasażera. Przy zaznaczeniu kilku transportowców najpierw wybierasz jeden z nich. Escape anuluje wybór. Przełącznik trybu obsady i czary pozostają osobnymi rozkazami."
@@ -363,19 +369,22 @@
           "pl": "Po odkryciu obu pól brzeg pozostaje dostępny także wtedy, gdy już ich nie widzisz. Zaznacz oddział lub statek, przejdź do jednego z tych pól, wybierz brzeg Tabem lub Shift+Tabem i naciśnij Backspace."
         },
         {
-          "pl": "Wybierz transportowiec, znajdź rozkaz za pomocą A lub Shift+A i naciśnij Enter. „Desant w miejscu pojazdu” rozpoczyna wyładunek w bieżącym sektorze lub przy najbliższym dostępnym brzegu. „Desant po dotarciu A7” dostarcza wojska do wskazanego sektora. Łódź i wynurzony okręt podwodny muszą podpłynąć na odległość najwyżej metra od punktu załadunku przy brzegu."
+          "pl": "Wybierz transportowiec, znajdź rozkaz za pomocą A lub Shift+A i naciśnij Enter. „Desant w miejscu pojazdu” rozpoczyna wyładunek w bieżącym sektorze lub przy najbliższym dostępnym brzegu. „Desant po dotarciu do A7” dostarcza wojska do wskazanego sektora. Łódź i wynurzony okręt podwodny muszą podpłynąć na odległość najwyżej metra od punktu załadunku przy brzegu."
         },
         {
           "pl": "Pierwsza grupa wysiada po sekundzie gry od dotarcia na miejsce, a kolejne co sekundę. Dotyczy to także transportowca powietrznego. Z jednego pojazdu naraz wysiadają jednostki zajmujące łącznie do 4 miejsc, na przykład czterej piechurzy albo jedna katapulta. Piechota wychodzi pierwsza. Łucznicy na stanowiskach strzeleckich schodzą na końcu i mogą osłaniać desant."
         },
         {
-          "pl": "„Dostarcz i wróć A7” wykonuje jedną dostawę i odsyła pojazd do miejsca, w którym zaczął wykonywać ten rozkaz. Gdy nie wszyscy mieszczą się na lądzie, pozostali wracają na pokładzie; usłyszysz „Brak miejsca na desant A7”. Pojazd nie zabiera sam kolejnego oddziału. Nowy rozkaz zastępuje dostawę lub powrót. Zwykła walka nie zatrzymuje dojazdu na całą potyczkę, lecz pożar i panika mogą utrudnić ruch."
+          "pl": "„Dostarcz do A7 i wróć” wykonuje jedną dostawę i odsyła pojazd do miejsca, w którym zaczął wykonywać ten rozkaz. Gdy nie wszyscy mieszczą się na lądzie, pozostali wracają na pokładzie; usłyszysz „Brak miejsca na desant na polu A7”. Pojazd nie zabiera sam kolejnego oddziału. Nowy rozkaz zastępuje dostawę lub powrót. Zwykła walka nie zatrzymuje dojazdu na całą potyczkę, lecz pożar i panika mogą utrudnić ruch."
         },
         {
-          "pl": "„Dowóz surowców: złoto z pola A7”, albo drewno lub kamień, wymaga robotników na pokładzie. Pojazd wysadza załogę przy złożu i czeka tam, narażony na atak, aż każdy robotnik wykopie jeden ładunek i wróci z nim na pokład. Potem zawozi załogę do najbliższego magazynu, gdzie robotnicy jak zwykle oddają urobek i znów wsiadają, a cykl powtarza się do wyczerpania złoża. Przy złożu nie trzeba stawiać ratusza, a przywieziony urobek nie dostaje premii magazynu. Żołnierze na wolnych miejscach wysiadają razem z robotnikami, pilnują ich i wsiadają na końcu. Łódź wysadza załogę na brzegu najbliższym złożu i magazynowi. Nowy rozkaz dla pojazdu kończy dowóz."
+          "pl": "„Dowóz surowców: złoto z pola A7”, albo drewno lub kamień, wymaga robotników na pokładzie. Pojazd wysadza załogę przy złożu i czeka tam, narażony na atak, aż każdy robotnik wykopie jeden ładunek i wróci z nim na pokład. Potem zawozi załogę do najbliższego magazynu, gdzie robotnicy jak zwykle oddają ładunek i znów wsiadają, a cykl powtarza się do wyczerpania złoża. Przy złożu nie trzeba stawiać ratusza, a za przywieziony ładunek nie ma premii magazynu. Żołnierze na wolnych miejscach wysiadają razem z robotnikami, pilnują ich i wsiadają na końcu. Łódź wysadza załogę na brzegu najbliższym złożu i magazynowi. Nowy rozkaz dla pojazdu kończy dowóz."
         },
         {
-          "pl": "Pasażerowie muszą podejść do miejsca załadunku, zanim wejdą do środka. Transport czeka, a podchodzący żołnierze nadal są na mapie i mogą zostać zaatakowani. Przy brzegu podchodzą od strony lądu, a łódź podpływa od strony wody. Inny rozkaz dla transportu anuluje oczekujące odbiory. Podczas zwykłego przejazdu zleconego Backspace transport zmierza do celu bez pogoni i zatrzymywania się na walkę. Uprawnieni pasażerowie wyposażonego transportu mogą nadal strzelać."
+          "pl": "Pasażerowie muszą podejść do miejsca załadunku, zanim wejdą do środka. Transport czeka, a podchodzący żołnierze nadal są na mapie i mogą zostać zaatakowani. Przy brzegu podchodzą od strony lądu, a łódź podpływa od strony wody. Inny rozkaz dla transportu anuluje oczekujące odbiory. Podczas zwykłego przejazdu zleconego klawiszem Backspace transport zmierza do celu bez pogoni i zatrzymywania się na walkę. Uprawnieni pasażerowie wyposażonego transportu mogą nadal strzelać."
+        },
+        {
+          "pl": "Gdy zamknie się droga do celu marszu, patrolu, miejsca pracy, naprawy lub budowy, rozkaz się kończy, rusza następny z kolejki, a ty słyszysz komunikat. Zlecona przez ciebie naprawa czeka, kiedy zabraknie surowców, i trwa dalej, gdy je zdobędziesz. Pojazd w trakcie przebudowy albo w drodze do rzucenia czaru nie przyjmuje pasażerów."
         }
       ]
     },
@@ -386,7 +395,7 @@
       },
       "paragraphs": [
         {
-          "pl": "Przywołanie kosztuje 150 many i przenosi istniejące wojska. Wagą jednostki jest liczba miejsc pod C, nie mniej niż jeden punkt. Przy odległości jednego, dwóch, trzech, czterech oraz co najmniej pięciu sektorów limit wynosi odpowiednio 36, 24, 18, 14 i 12 punktów. Odległość mierzymy w linii prostej między środkami sektorów, zaokrąglając w górę; przeszkody jej nie wydłużają. Pierwszeństwo mają jednostki najbliższe wskazanemu punktowi, przy remisie decyduje numer. Załadowane pojazdy są pomijane, chyba że wskażesz konkretny pojazd: ten sam rozkaz kosztuje wtedy 200 many i przenosi pojazd z całym ładunkiem, bez innych wojsk i limitu wagi. Przed rzuceniem trzeba mieć pełną wymaganą ilość many."
+          "pl": "Przywołanie kosztuje 150 many i przenosi istniejące wojska. Każda jednostka liczy się za tyle punktów, ile zajmuje miejsc pod C, ale co najmniej za jeden. Przy odległości jednego, dwóch, trzech, czterech oraz co najmniej pięciu sektorów limit wynosi odpowiednio 36, 24, 18, 14 i 12 punktów. Odległość mierzymy w linii prostej między środkami sektorów, zaokrąglając w górę; przeszkody jej nie wydłużają. Pierwszeństwo mają jednostki najbliższe wskazanemu punktowi, przy remisie decyduje numer. Załadowane pojazdy są pomijane, chyba że wskażesz konkretny pojazd: ten sam rozkaz kosztuje wtedy 200 many i przenosi pojazd z całym ładunkiem, bez innych wojsk i limitu wagi. Przed rzuceniem trzeba mieć pełną wymaganą ilość many."
         },
         {
           "pl": "Ochronę przed magią badasz w świątyni za 50 złota przez 120 sekund; wymagana jest wieża magów. Kapłani otrzymują wtedy czar kosztujący 100 many. Obejmuje własne i sojusznicze jednostki w promieniu sześciu metrów od celu i przez 20 sekund zmniejsza wszystkie obrażenia magiczne o 50%. Osłona pozostaje na jednostkach, gdy odejdą. Działa na zwykłe ataki magiczne, magiczną część mrocznych strzał i czary zadające obrażenia. Nie zmienia ataków fizycznych ani ognia ze strzał zapalających."
@@ -418,7 +427,7 @@
           "pl": "Zaznacz wojska, wybierz pod A lub Shift+A „Szukaj przeciwnika” i zatwierdź Enterem. Robotnicy mają ten rozkaz tylko w postawie ofensywnej. Grupa idzie wspólną trasą w tempie najwolniejszego: walczący wręcz z przodu, strzelcy za nimi, kapłani, robotnicy i machiny na tyłach. Korzysta wyłącznie z rozpoznanych dróg oraz widzianych lub zapamiętanych przeciwników. Melduje kontakty; o walce lub odwrocie decydują zdrowie, skuteczność broni i ocena sił."
         },
         {
-          "pl": "Po zwycięstwie ocalali zbierają się przez osiem sekund czasu gry, po czym ruszają dalej. Przy przewadze wroga wycofują się po swoich śladach, osłaniani z tyłu przez wojowników walczących wręcz. Po zebraniu mogą obrać inną bezpieczną drogę bez pauzy należnej po zwycięstwie. Nie powtarzają niezmienionego przegranego ataku. Gdy brak bezpiecznej drogi, poszukiwanie zatrzymuje się i jednorazowy meldunek trafia do Walki oraz Alertów; wydaj nowy rozkaz lub popraw sytuację. Przeszukanie całego osiągalnego terenu kończy rozkaz. W „Zachowaniu” znajdziesz przełącznik ponawiania poszukiwań."
+          "pl": "Po zwycięstwie ocalali zbierają się przez osiem sekund czasu gry, po czym ruszają dalej. Przy przewadze wroga wycofują się po swoich śladach, osłaniani z tyłu przez wojowników walczących wręcz. Po zebraniu mogą obrać inną bezpieczną drogę bez przerwy, którą robią po zwycięstwie. Nie powtarzają niezmienionego przegranego ataku. Gdy brak bezpiecznej drogi, poszukiwanie zatrzymuje się i jednorazowy meldunek trafia do Walki oraz Alertów; wydaj nowy rozkaz lub popraw sytuację. Przeszukanie całego osiągalnego terenu kończy rozkaz. W „Zachowaniu” znajdziesz przełącznik ponawiania poszukiwań."
         }
       ]
     },
@@ -443,7 +452,7 @@
       },
       "paragraphs": [
         {
-          "pl": "Po zbadaniu Przejęcia zaznacz kapłana, wskaż widoczny wrogi lub opuszczony obiekt i wydaj rozkaz czaru przez A i Enter. Kapłan podchodzi na odległość 12 metrów i musi utrzymać zasięg przez cały czas czaru. Przejmować można tylko puste pojazdy i budynki; Kręgu runicznego przejąć nie można. Przy rozpoczęciu podtrzymywania czaru znika 150 many, bez zwrotu po przerwaniu."
+          "pl": "Po zbadaniu Przejęcia zaznacz kapłana, wskaż widoczny wrogi lub opuszczony obiekt i wydaj rozkaz czaru przez A i Enter. Kapłan podchodzi na odległość 12 metrów i musi utrzymać zasięg przez cały czas czaru. Przejmować można tylko puste pojazdy i budynki; Kręgu runicznego przejąć nie można. Rozpoczęcie czaru kosztuje 150 many. Przerwany czar nie zwraca many."
         },
         {
           "pl": "Przejęcie jednostki trwa sześć sekund czasu gry i dodatkowe dwie za każde miejsce utrzymania poza pierwszym; jednostki bez utrzymania liczą się jak jedno miejsce. Budynek aktywnego przeciwnika wymaga 20 sekund, opuszczony dziesięciu. Same obrażenia nie przerywają czaru. Przerywa go śmierć kapłana, nowy rozkaz, utrata celu lub wymaganego zasięgu."
@@ -452,7 +461,7 @@
           "pl": "Magowie, nekromanci, kapłani, mroczni łucznicy, jeźdźcy, smoki, załogi machin i pojazdów oraz każdy aktywny budynek zgłaszają właścicielowi każdą nową próbę przejęcia w Walce i Alertach. Zachowują swój rozkaz. Zwykli piechurzy, łucznicy i robotnicy nie rozpoznają próby. Udane przejęcie jest zgłaszane poprzedniemu właścicielowi jako strata, ale nie jest śmiercią ani zabiciem przeciwnika."
         },
         {
-          "pl": "Przejęta jednostka automatycznie wycofuje się do kapłana. Przez dwie sekundy czasu gry dawna drużyna nie wybiera jej samoczynnie jako celu. Własny atak kończy ten okres; ręczny rozkaz ataku przeciwnika działa od razu. Obrażenia obszarowe nadal działają. Przy tempie ×2 i ×4 okres trwa odpowiednio sekundę i pół sekundy rzeczywistej, więc nie gwarantuje wydostania się ze zwartej armii."
+          "pl": "Przejęta jednostka automatycznie wycofuje się do kapłana. Przez dwie sekundy czasu gry dawna drużyna nie wybiera jej samoczynnie jako celu. Własny atak kończy ten okres; ręczny rozkaz ataku przeciwnika działa od razu. Obrażenia obszarowe nadal działają. Przy tempie ×2 i ×4 okres trwa odpowiednio sekundę i pół sekundy rzeczywistej, więc nie gwarantuje ucieczki z tłumu wrogów."
         }
       ]
     },
@@ -535,10 +544,10 @@
           "pl": "Ctrl+Shift+S / Ctrl+Alt+S: Wybierz wszystkich robotników i całe wojsko."
         },
         {
-          "pl": "R T Y U I O P: Wybierz jednego żołnierza danego rodzaju; z Shiftem przeglądaj wstecz."
+          "pl": "R T Y U I O P: Wybierz jedną jednostkę. Kolejne klawisze to piechota, łucznicy, jeźdźcy, katapulty, smoki, jednostki magiczne i pojazdy; z Shiftem przeglądaj wstecz."
         },
         {
-          "pl": "F G H J K L ;: Wybierz wszystkie jednostki danego rodzaju w sektorze."
+          "pl": "F G H J K L ;: Wybierz wszystkie jednostki danego rodzaju w sektorze, w tej samej kolejności: H to jeźdźcy, a J katapulty."
         },
         {
           "pl": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Wybierz jednostki tego rodzaju na całej mapie."
@@ -622,10 +631,10 @@
           "pl": "X: Zapas drewna, a na mapach z kamieniem także zapas kamienia."
         },
         {
-          "pl": "C: Miejsca w mieszkaniach."
+          "pl": "C: Zajęte i dostępne miejsca dla jednostek."
         },
         {
-          "pl": "M: Rusz tutaj."
+          "pl": "M: Idź tutaj."
         },
         {
           "pl": "Shift+M: Dodaj ten sektor do trasy."
@@ -728,6 +737,7 @@
     "map": "settings",
     "team_size": "settings",
     "speed": "settings",
-    "spectator_view": "settings"
+    "spectator_view": "settings",
+    "time_pressure": "settings"
   }
 }

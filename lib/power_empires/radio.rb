@@ -9,7 +9,7 @@ module GameRoomPowerEmpires
   # Wire sequences are per destination: another player's private reply
   # must not look like a sequence gap to somebody who never received it.
   class Radio
-    DIALECT = 'pg-power-empires-private-17'
+    DIALECT = 'pg-power-empires-private-18'
     MAX_PENDING = 32
     # A crowded sector or eight active factories can exceed the single-event
     # budget. Small replies still use one message; orders are never split or

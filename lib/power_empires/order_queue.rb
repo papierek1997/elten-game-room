@@ -6,7 +6,7 @@ module GameRoomPowerEmpires
   # and are reconstructed in exactly the same order by a new referee.
   module OrderQueue
     QUEUE_LIMIT=8
-    MOBILE=%i[move advance position patrol work gather tend repair repair_all build resume_build cast embark load load_all unload unload_here deliver hold block focus_fire siege fold_wings spread_wings].freeze
+    MOBILE=%i[move advance position patrol work gather tend repair repair_all build resume_build cast embark load load_all unload unload_here deliver hold block focus_fire siege fold_wings spread_wings surface submerge].freeze
     BUILDING=%i[train train_once research upgrade rally load load_all unload].freeze
     MODIFIABLE=(MOBILE+BUILDING).freeze
     def self.foundation?(kind,arg)
@@ -18,6 +18,7 @@ module GameRoomPowerEmpires
       return :invalid unless request.is_a?(Array) && request.size==3
       action,target,flags=request
       return :invalid unless MODIFIABLE.include?(action) && [1,2,3].include?(flags)
+      return :invalid if @legacy_order_rules && %i[surface submerge].include?(action)
       return :selection unless ids.is_a?(Array) && ids.size.between?(1,256) && ids.uniq.size==ids.size
       units=ids.map { |id| @owned[seat][id] }
       return :selection unless units.all? { |u| u && !u.unfinished && !u.aboard }
@@ -57,7 +58,7 @@ module GameRoomPowerEmpires
       else @imperative_orders.delete(u.id) end
     end
     def busy_for_queue?(u)
-      u.order || @upgrades.key?(u.id) || @labs[u.seat].key?(u.id) || @economies[u.seat].status(u.id)&.[](:training)
+      u.order || !@legacy_order_rules && @depth_changes.key?(u.id) || @upgrades.key?(u.id) || @labs[u.seat].key?(u.id) || @economies[u.seat].status(u.id)&.[](:training)
     end
     def advance_order_queues
       # An Enter order issued by a passenger can enqueue work for its
@@ -89,7 +90,7 @@ module GameRoomPowerEmpires
             :site
           end
         else
-          result=apply_order(u.seat,kind,[id],target)
+          result=depth_reached?(u,kind) ? :ok : apply_order(u.seat,kind,[id],target)
           if foundation
             foundation[:attempted]=true
             foundation[:id]=u.order[1] if result==:ok

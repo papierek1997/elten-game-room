@@ -4,7 +4,7 @@ module GameRoomPowerEmpires
   # Priority before submission to ELTEN's native FIFO. All automatic speech
   # is noninterrupting; no speech-completion state or duration is guessed.
   module SpeechPriority
-    OUTCOMES=%i[surrender eliminated defeat result].freeze
+    OUTCOMES=%i[surrender eliminated defeat stalemate result].freeze
     FIRST_ATTACK_QUIET=240 # Sixty simulation seconds, independent of speed.
 
     def self.category(row)

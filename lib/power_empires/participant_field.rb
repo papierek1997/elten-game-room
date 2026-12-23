@@ -3,11 +3,13 @@ module GameRoomPowerEmpires
   module ParticipantField
     using GameRoomLocalization::Translations
     OBSERVER_MAP_KEYS=%i[inspect next_object previous_object examine escape_map zoom battle_clock battle_menu
-      hush_history louder quieter older_alert newer_alert previous_channel next_channel objective clear resign end_battle].freeze
+      hush_history louder quieter older_alert newer_alert previous_channel next_channel objective clear resign end_battle
+      useful_target previous_useful toggle_bell toggle_tick next_scouted prev_scouted next_resources prev_resources
+      next_enemy prev_enemy next_unexplored prev_unexplored].freeze
     OBSERVER_ARMY_KEYS=%i[worker_one worker_prev idle idle_prev all_idle local_idle all_workers all_troops all_mobile
       idle_building any_one any_prev local_one local_prev local_workers local_troops local_all ungroup unit_status health
       follow locate directory one_unit buildings previous_building worker all_buildings forces previous_forces selection
-      command_object local_vehicles global_vehicles].freeze
+      command_object local_vehicles global_vehicles local_idle_catapults all_idle_catapults].freeze
     def eliminated?; @seat.respond_to?(:eliminated?) && @seat.eliminated?; end
     def participant_fates; @seat.respond_to?(:participant_fates) ? @seat.participant_fates : []; end
     def economic_defeat?; @seat.summary&.[](:no_recovery)==true; end

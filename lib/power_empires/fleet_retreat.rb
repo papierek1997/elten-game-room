@@ -16,6 +16,7 @@ module GameRoomPowerEmpires
     def fleet_threat_from(v,ship,sector)
       weapon=active_weapon(v)
       return 0 unless weapon && !v.unfinished && perceived?(ship.seat,v)
+      return 0 if !@legacy_order_rules && abandoned_target_ignored?(v,@teams[ship.seat],false)
       return 0 if World::TROOPS[ship.kind].last==:air && !weapon.air
       x,y=v.plot.divmod(101)
       px,py=(sector==ship.sector ? ship.plot : Terrain::CENTER).divmod(101)

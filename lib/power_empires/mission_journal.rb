@@ -24,7 +24,7 @@ module GameRoomPowerEmpires
       @match=Match.new(world,['commander'])
       @controller=Controller.new(self,world)
       @rows=[]; @bytes=0
-      @format=14
+      @format=15
     end
     def issue(kind,ids,target)
       return :unavailable if @loading
@@ -46,7 +46,7 @@ module GameRoomPowerEmpires
     end
     def load(snapshot)
       d=snapshot
-      raise Invalid unless d.is_a?(Hash) && d.fetch('game','power_empires')=='power_empires' && [5,6,7,8,9,10,11,12,13,14].include?(d['format']) && d.values_at('layout','seed')==[@layout,@seed] &&
+      raise Invalid unless d.is_a?(Hash) && d.fetch('game','power_empires')=='power_empires' && [5,6,7,8,9,10,11,12,13,14,15].include?(d['format']) && d.values_at('layout','seed')==[@layout,@seed] &&
         d['tick'].is_a?(Integer) && d['tick'].between?(0,MAX_TICKS) && d['orders'].is_a?(Array) && d['orders'].size<=MAX_ORDERS
       @bytes=JSON.generate(d).bytesize
       raise Invalid if @bytes>MAX_BYTES
@@ -59,6 +59,7 @@ module GameRoomPowerEmpires
       end
       @cursor=0; @loading=true
       @format=d['format']
+      @world.legacy_order_rules! if @format<15
       @world.legacy_landings! if @format<14
       @world.legacy_coastal_rules! if @format<13
       @world.legacy_submarine_rules! if @format<12

@@ -10,7 +10,11 @@ module GameRoomPowerEmpires
       status={equipment:(@equipment[id] || {}).keys,mode:@deck_modes.fetch(id,:default),
         slots:slots.map { |v| v && [v[0],[v[1]-@tick,0].max] },
         refit:@refits[id]&.values_at(:tech,:remaining,:active),risk:((1-platform_accuracy(u))*100).round}
-      status[:depth]=u.depth_state || :submerged if u.kind==:submarine && !@legacy_submarines
+      if u.kind==:submarine && !@legacy_submarines
+        status[:depth]=u.depth_state || :submerged
+        queued=@order_queues[id]&.reverse_each&.find { |row| %i[surface submerge].include?(row[0]) }
+        status[:next_depth]=queued[0] if queued
+      end
       status
     end
 

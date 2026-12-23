@@ -34,7 +34,8 @@ module GameRoomPowerEmpires
     private
 
     def accessible_deck?(ship)
-      ship.kind!=:submarine || ship.depth_state==:surfaced
+      # Older journals recorded their refusal under the rules without a deck.
+      @legacy_submarines || ship.kind!=:submarine || ship.depth_state==:surfaced
     end
 
     def submarine_order(ships,action,target)
@@ -49,6 +50,12 @@ module GameRoomPowerEmpires
       return :unavailable unless ships.all? { |u| dive ? u.depth_state==:surfaced : u.depth_state.nil? }
       ships.each { |u| start_depth_change(u,dive ? :diving : :surfacing) }
       :ok
+    end
+
+    # A queued order that finds the vessel at the wanted depth is complete.
+    def depth_reached?(ship,action)
+      return false unless ship.kind==:submarine
+      action==:surface && ship.depth_state==:surfaced || action==:submerge && ship.depth_state.nil?
     end
 
     def start_depth_change(ship,state)
@@ -74,14 +81,19 @@ module GameRoomPowerEmpires
       return unless shore
       dx,dy=unit_crossing(shore,ship.sector)
       cargo=@passengers.fetch(ship.id)
+      aboard=cargo.size
       spots=free_landings(shore,:land,origin:Terrain.point(dx*48,dy*48),maximum:cargo.size)
       # One draw per passenger, regardless of occupied places. The dedicated
       # random stream leaves combat rolls unchanged and replays identically.
       cargo.delete_if do |id,_|
         next false unless @rescue_random.rand(2).zero? && !spots.empty?
-        land_passenger(ship,@entities.fetch(id),shore,spots.shift)
+        rider=@entities.fetch(id)
+        land_passenger(ship,rider,shore,spots.shift)
+        # The deserted vessel carried the deadline for everybody aboard.
+        @desertions[id] ||= @tick+1200 if !@legacy_order_rules && abandoned?(rider)
         true
       end
+      notice(ship.seat,:rescued,shore,[aboard-cargo.size,aboard])
     end
   end
 end

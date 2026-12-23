@@ -29,6 +29,8 @@ module GameRoomPowerEmpires
     def record_incoming(u,v,weapon)
       return if weapon.max<@two_metres || !World::TROOPS.key?(v.kind) ||
         !%i[water air].include?(v.medium)
+      # Suppressed fire is a rule for vehicles; a dragon is a living unit.
+      return if v.kind==:dragon && !@legacy_order_rules
       # Twelve fixed tick buckets, bounded even under thousands of arrows.
       buckets=(@incoming_fire[v.id]||=Array.new(12))
       index=@tick%12

@@ -8,9 +8,12 @@ pe=GameRoomPowerEmpires
 
 # Air transport: a crew of two workers and a guard shuttles gold from a field
 # without a town hall. Out, dig, home and drop repeat; the guard rides along.
+# These deposits have been seen; order_rules_test covers hidden ones.
 make=->(types,deposits) do
-  pe::World.new(map:pe::Terrain.new(types.size,1,types:types,passages:(0...types.size-1).map { |i| [i,i+1] }),
+  world=pe::World.new(map:pe::Terrain.new(types.size,1,types:types,passages:(0...types.size-1).map { |i| [i,i+1] }),
     starts:[0,types.size-1],deposits:deposits,workers:1,seed:4,objective:->(*) {nil})
+  deposits.each_key { |s| world.instance_variable_get(:@charted_deposits)[0][s]=true }
+  world
 end
 w=make.([:plain]*6,{3=>[120,0]})
 seat=pe::Seat.new(w,0)

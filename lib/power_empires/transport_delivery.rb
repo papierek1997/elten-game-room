@@ -31,7 +31,7 @@ module GameRoomPowerEmpires
       return :transport unless @passengers[ship.id]&.any?
       target=ship.sector
       if World::TROOPS.fetch(ship.kind).last==:water
-        target=map.adjacent(ship.sector).select { |s| shore_between?(ship.sector,s) }.
+        target=map.adjacent(ship.sector).select { |s| landing_between?(ship,ship.sector,s) }.
           min_by { |s| [boarding_shore_distance(ship,s),s] }
       end
       return :shore unless target && loading_ground?(ship,target)
@@ -63,7 +63,7 @@ module GameRoomPowerEmpires
       return unless map.sector?(target) && map.occupiable?(target,:land)
       medium=World::TROOPS.fetch(ship.kind).last
       if medium==:water
-        candidates=map.adjacent(target).select { |s| shore_between?(s,target) }
+        candidates=map.adjacent(target).select { |s| landing_between?(ship,s,target) }
         shore=candidates.filter_map do |s|
           distance=map.routes_to(s,:water,@teams[ship.seat])&.last&.[](ship.sector)
           [distance,s] if distance
@@ -75,6 +75,15 @@ module GameRoomPowerEmpires
       elsif map.next_step(ship.sector,target,medium,@teams[ship.seat])
         [target,Terrain::CENTER]
       end
+    end
+
+    # A bridge square carries land and water at once, so it has no shore of
+    # its own. Boats load there from low ground and must be able to land there.
+    def landing_between?(ship,water,land)
+      return true if shore_between?(water,land)
+      return false if @legacy_order_rules || ship.kind==:submarine
+      map.occupiable?(water,:water) && map.occupiable?(land,:land) && map.height_at(land).zero? &&
+        (map.occupiable?(water,:land) || map.occupiable?(land,:water))
     end
 
     def boarding_shore_distance(ship,s)
@@ -104,7 +113,15 @@ module GameRoomPowerEmpires
       set_order(ship,[:return_delivery,*origin])
     end
 
+    # Every wave needs a full second at the landing point. A carrier pushed
+    # away from it starts that second again after its return.
     def approach_unloading(ship,target)
+      arrived=reach_unloading(ship,target)
+      ship.work=0 unless arrived || @legacy_order_rules
+      arrived
+    end
+
+    def reach_unloading(ship,target)
       destination=unloading_destination(ship,target)
       unless destination
         notice(ship.seat,:queue_failed,ship.sector,ship.kind)

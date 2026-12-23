@@ -61,7 +61,7 @@
           "cs": "E vybere dělníka, Alt+E vyhledá nečinného. Je-li v sektoru vhodný sklad, nečinní dělníci sami těží. Chceš-li určit ložisko, vyber ho Tabulátorem a stiskni Backspace. Dělník může náklad odevzdat ve skladu spojence, suroviny ale získáš ty. Dělníci také opravují poškozené budovy a stroje."
         },
         {
-          "cs": "Pokud zadáš těžbu bez výběru konkrétního ložiska, dělník v cílovém sektoru vybere ložisko s nejkratší dostupnou cestou do vhodného skladu. Zohlední polohu objektů uvnitř sektoru i průchodné cesty. Při stejné vzdálenosti rozhodne číslo objektu. Po vyčerpání ložiska vybere další stejným způsobem. Výslovně určené ložisko má před automatickým výběrem přednost."
+          "cs": "Pokud zadáš těžbu bez výběru konkrétního ložiska, dělník v cílovém sektoru vybere ložisko s nejkratší dostupnou cestou do vhodného skladu. Zohlední polohu objektů uvnitř sektoru i průchodné cesty. Při stejné vzdálenosti rozhodne číslo objektu. Po vyčerpání ložiska vybere další stejným způsobem. Výslovně určené ložisko má přednost, dokud se nevyčerpá. Potom dělník pokračuje u nejbližšího ložiska stejné suroviny v daném sektoru."
         },
         {
           "cs": "Vyber jednoho nebo více dělníků, přejdi do cílového sektoru a zvol budovu. Dělníci staví společně na jednom místě. Loděnice potřebuje břeh, zemní val nebo brána průchod. Při zrušení stavby dostaneš zpět vynaložené suroviny. Farma poskytuje osm jednotek zásobování, radnice jednu. Radnice také léčí živé jednotky v okolí."
@@ -204,6 +204,9 @@
         },
         {
           "cs": "V editoru stiskni M a vyber kontrolu mapy. Hra upozorní na chybějící pozemní cestu k jinému startu, nalezišti nebo sektoru převzetí i na rozdílné vzdálenosti hráčů od tohoto sektoru. Enter tě přesune do sektoru. Mapu můžeš dál testovat. Počítač umí vyhledat a udržet sektor převzetí. Doba držení se počítá i vojskům přítomným od začátku. První vstup vyžaduje přesun do sektoru."
+        },
+        {
+          "cs": "Časový tlak je volitelné nastavení stolu, ve výchozím stavu vypnuté. Ukončí patovou bitvu remízou, když po zvolený počet skutečných minut nenastane žádný boj, ztráta, dodávka surovin, nová jednotka, budova ani výzkum. Každá z těchto událostí spustí odpočet znovu, takže bitva nikdy neskončí uprostřed boje. Minutu před remízou zazní upozornění."
         }
       ]
     },
@@ -251,6 +254,9 @@
         },
         {
           "cs": "Běžné hospodářské hlášení starší než tři sekundy herního času se před zařazením do hlasové fronty přeskočí. Text již zařazený do fronty může čekat déle a být přečten později. Všechny záznamy zůstávají v historii. Provedená kouzla se zapisují do kanálů Boj a Vše bez automatického hlasového oznámení. Několik kouzelníků sesílajících současně stejné kouzlo v jednom sektoru vytvoří společný záznam."
+        },
+        {
+          "cs": "Když tvoje vojsko zahájí útok, uslyšíš krátký signál trubky ze čtyř tónů. Delší poplach znamená, že někdo zaútočil na tebe. Pokud se obojí stane najednou, zazní jen poplach."
         }
       ]
     },
@@ -296,16 +302,16 @@
           "cs": "Ponorka zabírá 3 místa v limitu armády, který zjistíš klávesou C. Nech ponorku vynořit u břehu. Vyber jednotky v sousedním sektoru na souši a tam klávesou A zvol Naloď se."
         },
         {
-          "cs": "Před nástupem i výstupem se musí ponorka úplně vynořit. Má 12 míst, takže uveze třeba 3 katapulty. Pasažéři nemohou střílet. Během nástupu se nelze ponořit. Po nástupu nebo výstupu musíš vydat příkaz k ponoření."
+          "cs": "Před nástupem i výstupem se musí ponorka úplně vynořit. Má 12 míst, takže uveze třeba 3 katapulty. Pasažéři nemohou střílet. Během nástupu se nelze ponořit. Po nástupu nebo výstupu musíš vydat příkaz k ponoření. Rozkaz Vynořit potvrzený Enterem platí hned, i během plavby, a trasu nezruší. Pomocí Shift+Enter zařadíš do fronty celou akci: plout, vynořit, vysadit a ponořit. Zastavit zruší aktuální rozkaz i celou frontu."
         },
         {
-          "cs": "Potopí-li se zcela vynořená ponorka do 1 m od místa nástupu u břehu, má každá přepravovaná jednotka nezávisle 50% šanci na záchranu. Zachráněné jednotky potřebují volné místo na souši. V ostatních případech všichni pasažéři zahynou."
+          "cs": "Potopí-li se zcela vynořená ponorka do 1 m od místa nástupu u břehu, má každá přepravovaná jednotka nezávisle 50% šanci na záchranu. Zachráněné jednotky potřebují volné místo na souši. V ostatních případech všichni pasažéři zahynou. Hlášení oznámí, kolik jednotek se dostalo na břeh a kde jsou."
         },
         {
           "cs": "Jeden příkaz střídá výchozí posádku, pouze lučištníky, smíšenou, pouze magii a opět výchozí. Smíšená hledá jednoho lučištníka a jednoho kouzelníka; chybějící druh nahradí dostupným. Celá skupina dostane oznámený režim podle transportéru s nejnižším číslem. Použij A nebo Shift+A a potvrď Enterem."
         },
         {
-          "cs": "Meteory a Smrtící mlha jsou mezi příkazy transportéru, pokud je na palubě vhodný cestující. Příkaz rezervuje jeho manu a případně ho přesadí. Vozidlo se přiblíží na dosah kouzla, cestující střílejí, ale nepřátele nepronásleduje. Obranný ústup zachová úkol do poklesu známého nebezpečí. Kouzlo nemění režim posádky. Běžné magické útoky manu nestojí; oživování mrtvých vyžaduje vystoupení."
+          "cs": "Déšť meteorů a Nákaza jsou mezi příkazy transportéru, pokud je na palubě vhodný cestující. Příkaz rezervuje jeho manu a případně ho přesadí. Vozidlo se přiblíží na dosah kouzla, cestující střílejí, ale nepřátele nepronásleduje. Obranný ústup zachová úkol do poklesu známého nebezpečí. Kouzlo nemění režim posádky. Běžné magické útoky manu nestojí; oživování mrtvých vyžaduje vystoupení."
         },
         {
           "cs": "Aktivní kouzlo z vozidla uspěje v 80 % pokusů; neúspěch spotřebuje manu. Samostatný test určuje přesnost. Nepřesné úspěšné kouzlo dopadne o 6–12 metrů vedle. Cestující ve vzduchu mají polovinu přesnosti ze země. Silná palba ji může relativně snížit o dalších 30 %, včetně vlastní zbraně vozidla. Podrobnosti výběru hlásí riziko minutí; konkrétní střelu ovlivňuje i terén."
@@ -376,6 +382,9 @@
         },
         {
           "cs": "Cestující musí dojít k místu nástupu, než se dostanou dovnitř. Transport čeká a přicházející vojáci zůstávají na mapě, kde je nepřítel může napadnout. U břehu přicházejí ze souše, zatímco loď připlouvá z vody. Jiný rozkaz transportu zruší čekající nástupy. Při běžném přesunu zadaném Backspace transport pokračuje k cíli bez pronásledování a zastavování kvůli boji; oprávnění cestující vybaveného transportu mohou dál střílet."
+        },
+        {
+          "cs": "Když se uzavře cesta k cíli pochodu, hlídky, práce, opravy nebo stavby, rozkaz skončí, začne další z fronty a uslyšíš hlášení. Oprava, kterou jsi sám zadal, při nedostatku surovin počká a pokračuje, jakmile je získáš. Vozidlo, které se přestavuje nebo jede seslat kouzlo, nepřijímá pasažéry."
         }
       ]
     },
@@ -535,10 +544,10 @@
           "cs": "Ctrl+Shift+S / Ctrl+Alt+S: Vybrat všechny dělníky i vojsko."
         },
         {
-          "cs": "R T Y U I O P: Vyber jednoho vojáka podle druhu; se Shiftem přejdi zpět."
+          "cs": "R T Y U I O P: Vyber jednu jednotku; klávesy postupně patří pěchotě, lučištníkům, jezdcům, katapultům, drakům, kouzelníkům a vozidlům. Se Shiftem přejdi zpět."
         },
         {
-          "cs": "F G H J K L ;: Vyber všechny jednotky daného druhu v sektoru."
+          "cs": "F G H J K L ;: Vyber všechny jednotky daného druhu v sektoru, ve stejném pořadí: H jsou jezdci a J katapulty."
         },
         {
           "cs": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Vybrat jednotky tohoto druhu na celé mapě."
@@ -728,6 +737,7 @@
     "map": "settings",
     "team_size": "settings",
     "speed": "settings",
-    "spectator_view": "settings"
+    "spectator_view": "settings",
+    "time_pressure": "settings"
   }
 }

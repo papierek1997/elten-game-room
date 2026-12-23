@@ -220,6 +220,7 @@ module GameRoomPowerEmpires
     def observer_query(sender,type,arg)
       public={'tick'=>world.tick,'result'=>world.outcome}
       return public unless @spectators
+      public['fates']=world.participant_fates
       if type=='hello'
         return public.merge('watch'=>true,'size'=>[world.map.width,world.map.height],
           'rules'=>world.tree.layer,'original'=>world.original_board?,'metres'=>world.map.sector_width,'seats'=>world.seats)

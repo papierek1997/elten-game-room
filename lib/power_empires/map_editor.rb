@@ -65,16 +65,14 @@ module GameRoomPowerEmpires
             next unless n
             project=storage { @library.open(names[n]) }
           else
-            project=index==2 ? copy_project : new_project
+            project=index==2 ? copy_project(names) : new_project(names)
             next unless project
-            if names.any? { |s| s.casecmp?(project.data['name']) }
-              message(_('A project with that name already exists.'))
-              next
-            end
           end
           edit(project,new_file:index!=1)
         rescue MapProject::Invalid,KeyError,JSON::ParserError
           message(_('This map project is invalid.'))
+        rescue Storage::Unreadable
+          message(_('Map projects could not be read. The file has not been replaced.'))
         rescue IOError,SystemCallError
           message(_('Cannot read map projects.'))
         end
@@ -155,7 +153,14 @@ module GameRoomPowerEmpires
       result
     end
 
-    def new_project
+    # The form stays filled in, so only the name has to be corrected.
+    def name_taken?(name,names)
+      return false unless names.any? { |s| s.casecmp?(name) }
+      message(_('A project with that name already exists.'))
+      true
+    end
+
+    def new_project(names=[])
       mode=choose(_('New map'),[_('Skirmish'),_('Mission: reach a sector')])
       return unless mode
       types=Terrain::TYPES
@@ -194,18 +199,27 @@ module GameRoomPowerEmpires
           fields.each_with_index { |f,i| f[1]=values[i] }
           next
         end
+        if name_taken?(name,names)
+          fields.each_with_index { |f,i| f[1]=values[i] }
+          next
+        end
         return MapProject.build(name:name,author:author,width:w,height:h,metres:m,limit:limit,
           terrain:types[t].to_s,plots:plots,paths:paths,stone:stone,mission:mode==1,minimum:low||1,players:high||1)
       end
     end
 
-    def copy_project
+    def copy_project(names=[])
       maps=MapCatalog.choices(8)
       index=choose(_('Copy one layout and up to eight starting sides without scripts'),maps.map(&:last))
       return unless index
       id=maps[index].first
-      values=ask([[_('Map name'),MapCatalog.title(id)]],_('Create map'))
-      MapProject.template(id,name:values.first,author:@account) if values
+      name=MapCatalog.title(id)
+      loop do
+        values=ask([[_('Map name'),name]],_('Create map'))
+        return unless values
+        name=values.first
+        return MapProject.template(id,name:name,author:@account) unless name_taken?(name,names)
+      end
     end
 
     def save

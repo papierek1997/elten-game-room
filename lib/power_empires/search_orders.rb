@@ -11,6 +11,10 @@ module GameRoomPowerEmpires
       return :selection unless units.all? { |u| World::TROOPS.key?(u.kind) && !u.aboard }
       media=units.map(&:medium).uniq
       return :route if media.include?(:water) && media.include?(:land)
+      if !@legacy_order_rules
+        meeting=units.min_by(&:id).sector
+        return :route unless units.all? { |u| map.next_step(u.sector,meeting,u.medium,@teams[seat]) }
+      end
       units.each { |u| set_order(u,nil) }
       @searches||={}; @search_members||={}; @search_identity=(@search_identity || 0)+1
       leader=units.min_by(&:id)
@@ -121,12 +125,21 @@ module GameRoomPowerEmpires
         op[:peak]=nil; op[:notices].clear
       end
       return if op[:phase]==:rest && @tick<op[:until]
+      return if release_cut_off(op,units)
       return unless search_assembled?(op,units)
       op[:at]=op[:goal]
       op[:trail]<<op[:at] unless op[:trail].last==op[:at]
       op[:trail].shift if op[:trail].size>map.width*map.height
       op[:visited][op[:at]]=true
       choose_search_destination(op,units,own,search_power(own,[]))
+    end
+
+    # Nobody waits for a member whose way to the group has closed.
+    def release_cut_off(op,units)
+      return if @legacy_order_rules
+      lost=units.reject { |u| map.next_step(u.sector,op[:goal],u.medium,@teams[u.seat]) }
+      lost.each { |u| close_order(u) }
+      lost.any?
     end
 
     def retreat_search(op,units)

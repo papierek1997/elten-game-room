@@ -101,7 +101,10 @@ module GameRoomPowerEmpires
         v=@sites[sector][id]
         return set_order(u,nil) unless v && v.kind==kind && !allied?(u.seat,v.seat) && perceived?(u.seat,v)
       end
-      return if ready
+      if ready
+        return if @legacy_order_rules || u.sector==dest && u.plot==point
+        u.order[6]=nil # pushed off its firing point, for example by fire
+      end
       if u.sector!=dest
         unless move(u,dest)
           set_order(u,nil)

@@ -3,11 +3,17 @@ module GameRoomPowerEmpires
   module FleetProjection
     EQUIPMENT=FleetRules::TECHNOLOGIES.keys.freeze
     DEPTHS=%i[submerged surfacing surfaced diving].freeze
+    NEXT_DEPTHS=[nil,:surface,:submerge].freeze
+    # Whether transport orders make sense once the queued orders are done.
+    def self.deck_open?(status)
+      return false unless status && status[:depth]
+      status[:next_depth] ? status[:next_depth]==:surface : %i[surfacing surfaced].include?(status[:depth])
+    end
     module_function
     def encode(id,status)
       bits=status[:equipment].sum { |k| 1<<EQUIPMENT.index(k) }
       row=[id,bits,FleetRules::MODES.index(status[:mode]),status[:slots],status[:refit],status[:risk]]
-      row<<DEPTHS.index(status[:depth]) if status[:depth]
+      row<<DEPTHS.index(status[:depth])+4*NEXT_DEPTHS.index(status[:next_depth]) if status[:depth]
       row
     end
   end
@@ -37,7 +43,10 @@ module GameRoomPowerEmpires
         @fleet[id]={equipment:FleetProjection::EQUIPMENT.each_with_index.filter_map { |k,i| k if (bits&(1<<i))!=0 },
           mode:FleetRules::MODES[mode],slots:Array(slots).first(2),
           refit:refit.is_a?(Array) ? [enum(refit[0]),refit[1],refit[2]] : nil,risk:risk}
-        @fleet[id][:depth]=FleetProjection::DEPTHS[depth] if depth.is_a?(Integer) && depth.between?(0,3)
+        next unless depth.is_a?(Integer) && depth.between?(0,11)
+        @fleet[id][:depth]=FleetProjection::DEPTHS[depth%4]
+        following=FleetProjection::NEXT_DEPTHS[depth/4]
+        @fleet[id][:next_depth]=following if following
       end
     end
   end

@@ -121,7 +121,8 @@ module GameRoomPowerEmpires
       return _('Nothing selected.') if rows.empty?
       maximum=rows.sum { |r| display_maximum_health(r) }.ceil
       words=[_('Health: %{current} of %{maximum}.') % {current:rows.sum { |r| r[3] },maximum:maximum}]
-      words<<submarine_description(rows.first) if rows.one? && rows.first[1]==:submarine
+      depth=submarine_description(rows.first) if rows.one? && rows.first[1]==:submarine
+      words<<"#{depth}." if depth
       if rows.one? && rows.first[1]==:dragon
         id=rows.first[0]
         stage=@view.dragon_stage(id)

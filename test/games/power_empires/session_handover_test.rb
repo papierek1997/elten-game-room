@@ -12,7 +12,7 @@ source.hold_for('Bob')
 transfer=source.transfer(recipient:'Bob',confirmed_owner:'Bob')
 bytes=(0...transfer.parts).map { |i| Base64.strict_decode64(transfer.part(i)['body']) }.join
 head,rows=JSON.parse(bytes)
-assert_equal(27,head[0])
+assert_equal(28,head[0])
 assert_equal(20,head[4])
 assert_equal(1,rows.length,'Bot movement filled the human command journal')
 assert_equal(0,rows.first[1])
@@ -28,11 +28,15 @@ assert_raises(k::Invalid) { recover.call([head.take(4)+[80],rows]) }
 # Version 23 was written by unreleased builds with other shuttle, surrender
 # and planner rules. It is refused at once, not after a long replay.
 assert_raises(k::Invalid) { recover.call([[23,*head.drop(1)],rows]) }
-assert_raises(k::Invalid) { recover.call([[28,*head.drop(1)],rows]) }
+assert_raises(k::Invalid) { recover.call([[29,*head.drop(1)],rows]) }
 copy=recover.call([head,rows])
 until copy.restore_step(budget:16);end
 3.times { |seat| assert_equal(source.world.roster(seat),copy.world.roster(seat)) }
 # Crossroads has no water. Its original bot decisions are valid for both versions.
+# The same holds for the order rules of version 28 and strategy 15.
+latest=recover.call([[27,*head.drop(1)],rows])
+until latest.restore_step(budget:16);end
+assert(latest.world.legacy_order_rules? && !copy.world.legacy_order_rules?)
 prior=recover.call([[26,*head.drop(1)],rows])
 until prior.restore_step(budget:16);end
 assert(prior.world.instance_variable_get(:@legacy_landings))
@@ -52,6 +56,9 @@ assert_raises(k::Invalid) { until tampered.restore_step(budget:16);end }
 [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22].each do |version|
   legacy=k.new(**config,owner:'Alice')
   legacy.instance_variable_set(:@journal_version,version)
+  legacy.world.legacy_order_rules!
+  legacy.world.legacy_landings!
+  legacy.world.legacy_coastal_rules!
   legacy.world.legacy_submarine_rules!
   legacy.world.legacy_surrender_rules!
   legacy.world.legacy_air_sight! if version<21

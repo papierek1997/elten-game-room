@@ -9,7 +9,7 @@ expected={
   'en'=>['1 archer','3 archers','5 archers','Disembark at the vehicle','Deliver and return B2','B2 secured. Total neutralized: 2 archers, 1 mage.'],
   'pl'=>['1 łucznik','3 łuczników','5 łuczników','Desant w miejscu pojazdu','Dostarcz do B2 i wróć','B2 zdobyte. Łącznie zneutralizowano: 2 łuczników, 1 mag.'],
   'cs'=>['1 lučištník','3 lučištníci','5 lučištníků','Vysadit u vozidla','Dopravit a vrátit se B2','B2 dobyto. Celkem zneškodněno: 2 lučištníci, 1 mág.'],
-  'es'=>['1 arquero','3 arqueros','5 arqueros','Desembarcar donde está el vehículo','Transportar y regresar de B2','B2 conquistado. Total de objetivos neutralizados: 2 arqueros, 1 mago.'],
+  'es'=>['1 arquero','3 arqueros','5 arqueros','Desembarcar donde está el vehículo','Llevar a B2 y regresar','B2 conquistado. Total de objetivos neutralizados: 2 arqueros, 1 mago.'],
   'ru'=>['1 лучник','3 лучника','5 лучников','Высадить у транспорта','Доставить в B2 и вернуться','B2 захвачен. Всего нейтрализовано: 2 лучника, 1 маг.']}
 crew_labels={'en'=>'Firing-position crew','pl'=>'Obsada stanowisk','cs'=>'Obsazení střeleckých pozic',
   'es'=>'Ocupantes de los puestos de tiro','ru'=>'Расстановка стрелков'}

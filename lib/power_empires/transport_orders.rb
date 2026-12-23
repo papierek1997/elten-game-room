@@ -27,8 +27,10 @@ module GameRoomPowerEmpires
     def carry_order(ship,action,target)
       return :transport unless capacity_of(ship)
       return :surface_first unless accessible_deck?(ship)
+      return :vehicle_busy if action!=:unload && vehicle_busy?(ship)
       rider=@owned[ship.seat][target] if action==:load
       if action==:load
+        return :upgrading if !@legacy_order_rules && rider && @upgrades.key?(rider.id)
         return :passengers unless rider && !rider.aboard && World::TROOPS[rider.kind]&.last==:land && MagicRules.accepts?(ship.kind,rider.kind) && MagicRules.passenger_volume(ship.kind,rider.kind)<=room_in(ship)
       elsif action==:unload
         return :transport unless @passengers[ship.id]&.any?
@@ -60,6 +62,7 @@ module GameRoomPowerEmpires
         # Unloading on the spot sets no order of its own.
         end_shuttle(ship) if ship.order&.first==:shuttle
         finish_transport(ship,action,s,rider)
+        return :no_passengers if !@legacy_order_rules && action==:load_all && !@boarding&.key?(ship.id)
       end
       :ok
     end

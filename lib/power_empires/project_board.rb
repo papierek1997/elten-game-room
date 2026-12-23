@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 require_relative 'map_project'
+require_relative 'storage'
 
 module GameRoomPowerEmpires
   # The editor and the shipped maps share geometry, numbering, plots and
@@ -98,17 +99,27 @@ module GameRoomPowerEmpires
       result.uniq
     end
 
+    def mission_warnings(world)
+      start,goal=players.first['start'],@data['goal']
+      return [[:goal_reached,goal,1,nil]] if cells[goal]['army'].any? { |row| row[0]==1 } || goal==start && players.first['base']
+      return [] if world.map.routes_to(start,:land,world.team_for(0))&.last&.[](goal)
+      [[:closed_goal,goal,1,nil]]
+    end
+    private :mission_warnings
+
     # Advisory only. Use the same initial passage and garrison state as the
     # playtest. A deliberate island, siege or resource race remains playable.
     def route_warnings(count=players.size)
-      return [] if mission? || !issues(count).empty?
+      return [] unless issues(count).empty?
       world=build_world(count:count)
+      return mission_warnings(world) if mission?
       starts=players.first(count).map { |player| player['start'] }
       resources=Array.new(@data['stone'] ? 3 : 2) { [] }
       cells.each_with_index do |cell,s|
         cell['nodes'].each { |type,_| resources[type] << s }
       end
-      findings=[]
+      # Mobile units alone are not a settlement: that side loses at once.
+      findings=(0...count).select { |i| world.settlement_lost?(i) }.map { |i| [:no_settlement,starts[i],i+1,nil] }
       routes=starts.each_with_index.map do |start,i|
         distances=world.map.routes_to(start,:land,world.team_for(i))&.last || []
         if starts.none? { |s| s!=start && distances[s] }
@@ -152,12 +163,12 @@ module GameRoomPowerEmpires
       @program,@account=program,account.downcase
     end
     def projects
-      rows(@program.read_json(FILE,default:{}))
+      rows(Storage.read(@program,FILE))
     end
     def save(project)
       project.validate!
       data=JSON.parse(JSON.generate(project.data))
-      doc=@program.update_json(FILE,default:{}) do |root|
+      doc=Storage.update(@program,FILE) do |root|
         list=rows(root)
         list[data['name']]=data
         root[@account]=list

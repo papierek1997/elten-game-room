@@ -5,8 +5,9 @@ module GameRoomPowerEmpires
   # only goal left: stop feeding scouts and patrols into it, save up, muster
   # at home and strike with one large force. Damage to a neutral camp lasts,
   # so every wave is planned against what the previous one left standing.
-  # None of this applies while a rival lives: detours around the camp made
-  # contests between players on JS11 three times longer.
+  # Since strategy 15 marches also walk around such a camp while a rival
+  # lives, wherever another way is known. A contest may take longer; feeding
+  # both armies to the neutrals decided nothing at all.
   module CommanderStronghold
     # Catapults outrange every ground defender. On JS11 sixteen of them
     # arriving together destroy all eighty ground troops of the camp.
@@ -26,7 +27,7 @@ module GameRoomPowerEmpires
     def mark_camp_zone(turn)
       @camp_zone=nil
       @detours={}
-      return unless @neutral_goal
+      return unless @neutral_goal || @strategy>=15
       force=nil
       @enemy.each do |s,e|
         next unless e[6]==false
@@ -55,13 +56,14 @@ module GameRoomPowerEmpires
     end
 
     # The square to order a group to, so that the engine's shortest route
-    # stays out of the zone. nil when no safe way is known. A rival inside
-    # the zone is still a legitimate goal.
+    # stays out of the zone. Without a safe way the march takes the usual road
+    # while a rival lives; later nil keeps it at home. A rival inside the zone
+    # is still a legitimate goal.
     def safe_leg(medium,from,goal)
       return goal if !@camp_zone || from==goal || @enemy.dig(goal,6)
       return goal if @chart.route_sectors(medium,from,goal).none? { |s| s!=from && @camp_zone.key?(s) }
       path=(@detours[[medium,from,goal]]||=[safe_path(medium,from,goal)]).first
-      return unless path
+      return (goal unless @neutral_goal) unless path
       path.reverse_each.find { |s| @chart.route_sectors(medium,from,s).none? { |v| v!=from && @camp_zone.key?(v) } }
     end
 

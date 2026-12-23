@@ -5,7 +5,7 @@ is `power_empires`; the model lives in `lib/power_empires/` and the Game Room
 entry point in `games/power_empires.rb`. This document is the current
 technical reference for its rules, controls, computer commanders, network
 contracts, map editor, audio and verification. The player-facing controls
-are in the game's rulebook (`tools/data/rulebooks/power_empires.json`); the
+are in the game's rulebook (`tools/data/rulebooks/<LANG>/power_empires.json`); the
 feature-by-feature comparison with SoundRTS and its acceptance evidence are in
 [Power Empires: what a player can actually do](POWER_EMPIRES_PARITY.md).
 Original maps and audio retain their [source credits](../THIRD_PARTY_NOTICES.md).
@@ -54,7 +54,8 @@ in competitive games.
 In a standard skirmish a player loses when their last qualifying building is
 destroyed; mobile units alone are not a settlement, but the last armed tower
 counts as a surviving settlement. The last surviving side wins together.
-Simultaneous elimination is a draw. Maps with explicit defeat triggers retain
+Simultaneous elimination is a draw, also on maps with their own defeat
+triggers. Maps with explicit defeat triggers retain
 them. Campaign objectives are separate, and an empty campaign roster is not
 assumed to be a loss.
 
@@ -66,6 +67,17 @@ two changes appear in Alerts and All; the final cause also appears in the
 defeat window or the match result. Simultaneous losses are evaluated together.
 Economic defeat is recorded separately from capitulation. Speech never
 controls simulation time.
+
+### Time pressure
+
+The optional `time_pressure` table setting (off, or 5 to 60 minutes) ends a
+stalled skirmish in a draw. `TimePressure` counts real minutes at the table's
+speed as simulation steps, so a successor reaches the same decision; the
+chosen period is part of the handover header. Any exchange of fire, including
+misses, any change of the score sheet (recruits, buildings, kills, losses and
+deliveries) and any completed research starts the period again. A battle can
+therefore not end during a fight. Every participant hears one warning a minute
+before the draw. Players and computers are treated alike.
 
 ### Opening truce
 
@@ -91,7 +103,8 @@ passages and wraparound exits, with local legs through passage centres; lane
 offsets and movement speed do not affect the ranking. Equal distances use the
 deposit's stable packed point ID, not its changing array index. Delivery
 chooses a depot by the same distance, then by entity ID. Explicit resource
-points remain binding and an extraction already underway finishes before
+points remain binding until they run out, when the worker goes on with the
+nearest point of the same material in the sector, and an extraction already underway finishes before
 reconsideration. Without any depot, gathering collects and waits. Cached route
 geometry and deposit choices are shared within a simulation step; an exhausted
 cached node is reconsidered immediately for subsequent workers. These choices
@@ -152,7 +165,8 @@ reason.
 Automatic repairs rescue buildings below 30% health up to at least 50%,
 sharing workers across emergencies, then finish ordinary repairs. A new
 uncovered critical building can interrupt a rescue already above 30%.
-Explicit single-target repair remains binding. Local automation and Work here
+Explicit single-target repair remains binding and waits when materials run
+out. Local automation and Work here
 stay local; Repair all keeps its own reachable-building scope. Per-worker
 reviews are spaced by four simulation ticks, with shared site candidates and
 stable assignments between reviews. Death, conversion, retasking and boarding
@@ -226,7 +240,7 @@ without refunds. Damage does not interrupt the channel; death, a new order,
 lost target or ownership, or range does. Recognizing targets report every new
 attempt, including same-tick retries, in Combat and Alerts. A successful
 capture produces a normal loss notice without death effects or a kill score.
-The captured troop withdraws to the priest; its former team ignores it for
+The captured troop withdraws to the priest if it can reach that sector; its former team ignores it for
 automatic targeting for 2 game seconds. Explicit attacks and area damage
 remain possible, and its own attack ends this grace period.
 
@@ -330,6 +344,16 @@ time to deploy and 4 to pack. Losing sight of the target suspends fire. Only a
 shot under an explicit Siege order generates the defender's siege alert, which
 names the building, the target sector and the firing sector.
 
+### Closed roads and busy vehicles
+
+Since journal 28 and mission format 15 (`OrderRules`) every march, patrol,
+gathering, repair, construction and standing job ends when its road closes.
+The owner hears one notice and the queue goes on. A vehicle being refitted or
+preparing a deck spell refuses passengers, and a unit being upgraded does not
+board. A caster walking to a fixed point keeps walking when the target sector
+leaves sight. Changing crew positions, a rally point or research does not clear
+queued orders. Earlier journals keep the rules they were recorded with.
+
 ### Search for the enemy
 
 Search for the enemy is one authenticated group order for up to 256 troops. It
@@ -339,7 +363,8 @@ strength estimate. Losing groups withdraw along their trail; melee covers the
 rear. Victory requires regrouping and an 8-game-second pause; retreat adds no
 pause. An unchanged losing engagement is excluded until strength or observed
 resistance improves. No safe route produces one Combat and Alerts notice and a
-waiting group. Exhausting reachable terrain ends the command; Behavior can
+waiting group. A group that cannot meet is refused, and a member whose way to
+the group closes, or a vehicle that starts taking passengers, leaves it. Exhausting reachable terrain ends the command; Behavior can
 enable another circuit. Rank projections are shared per group and tick.
 
 ### Transports, boarding and delivery
@@ -368,7 +393,10 @@ troops can board a boat or surfaced submarine in the adjoining water sector.
 A catapult uses four places. A shipyard launches a submarine already diving.
 Preplaced submarines start submerged. The Surface and Dive orders each take
 eight ticks (two game seconds). During a transition the vessel remains visible
-and can sail and fire. Only a fully surfaced submarine can board or unload.
+and can sail and fire. An immediate order changes depth without stopping the
+vessel or clearing its queue. With Shift both orders can be queued, for
+example sail, surface, unload and dive; the queue waits for the change to
+finish. Stop cancels the current order and the whole queue. Only a fully surfaced submarine can board or unload.
 It stays surfaced until ordered to dive. Boarding, unloading, delivery to the
 destination and shuttle service lock diving. The existing transport orders
 use the same shore point for a submarine, including an unload on the spot.
@@ -376,6 +404,7 @@ use the same shore point for a submarine, including an unload on the spot.
 Only a fully surfaced submarine sunk within one metre of a valid boarding
 point offers rescue. Each passenger gets an independent 50% chance to reach
 a free landing spot. The world uses a separate seeded stream for these rolls.
+The owner hears how many passengers reached the shore.
 Handover versions through 24 and mission formats through 11 retain submarines
 without transport or depth controls. Handover versions through 25 and mission
 formats through 12 keep the one-place cost and old coast visibility and combat.
@@ -407,18 +436,20 @@ again). No town hall is needed at the deposit; shuttled loads carry a
 `:shuttle` mark and earn no storage bonus. The cycle ends when the deposit
 runs out, when no worker remains in the crew, or on any new vehicle order;
 a crew member given another order, including stop, leaves the crew. A refused
-order leaves the cycle running. A crew walks back to the shore when the store
+order leaves the cycle running. The order accepts any deposit the team has
+charted; the answer never depends on what lies in an unseen sector. A crew walks back to the shore when the store
 lies inland. If the store falls, the load goes to another one; with none left
 the player hears one notice and the cycle ends with the load kept. Every leg, boarding,
 riding and the passenger count are part of the spoken unit line.
-Computer players (strategy 13) start one air-transport shuttle with up to
+Computer players (since strategy 13) start one air-transport shuttle with up to
 four workers once their home island has no gold to mine and they know gold
 elsewhere (`CommanderShuttle`); its vehicle and crew are reserved from
 airlift, scouting and detection.
 
 Visible low coastlines are selectable boundary landmarks on land and water.
 Their default action chooses the correct side for each selected unit's medium.
-A ship in a navigable bridge sector can stay there. Its physical attacks can
+Boats load and land at a navigable bridge although it has no shore of its own;
+submarines need a real shore. A ship in a navigable bridge sector can stay there. Its physical attacks can
 only reach ships and only ships can hit it with physical attacks, even from
 adjacent sectors. Passenger attacks use the carrier's position. Splash stays on
 the struck level. Spells and mage or necromancer attacks cross the deck. Dark
@@ -476,7 +507,7 @@ followed by a position and passenger chooser (transport first for a group),
 with exact-recipient revalidation after dialogs. Crew mode and deck spells
 stay in the primary order list.
 
-Meteors and Deadly fog appear as vehicle orders. A capable passenger with
+Meteor shower and Blight appear as vehicle orders. A capable passenger with
 enough unreserved mana is chosen, favouring an already seated caster. The
 spell reserves mana, changes a position if necessary, approaches range without
 chasing enemies, then spends mana on the attempt. Cancellation before the
@@ -492,7 +523,8 @@ twelve 250 ms buckets. Arrows weigh 1 and ordinary mage or necromancer attacks
 weigh 4; the provisional weight for other ranged weapons is 4. Up to 24
 weighted attempts in three seconds cause no penalty, and 72 cause the maximum
 relative 30% penalty, corresponding to 12 and 36 ordinary archers firing every
-1.5 seconds. The penalty applies to the vehicle's weapon and its active
+1.5 seconds. Dragons are living units, not vehicles, and are exempt since
+journal 28. The penalty applies to the vehicle's weapon and its active
 passengers; terrain and height still apply. The selected vehicle reports
 “Risk of missing” for this platform factor; it is not a guarantee about a
 particular target.
@@ -692,8 +724,8 @@ Event history has four channels in order: All, Economy, Combat, Alerts.
 Ctrl+- and Ctrl+= (main keyboard minus and equal) browse entries; adding Shift
 cycles channels without moving the map cursor or changing the selection. Each
 channel remembers its reading position and browsing stops at either boundary
-without repeating the current entry. Browsing an event points the map cursor
-to its sector, except for capitulation. Changing the channel does not filter
+without repeating the current entry. Browsing keeps the map cursor, the selection
+and a chosen order. Changing the channel does not filter
 automatic warnings. The battle menu exposes the same channels and actions.
 
 Economy includes construction, completed recruits, research and failed queued
@@ -841,7 +873,7 @@ Commanders use only their own seat's observed data: they never read hidden
 enemy positions, and unit prices, health, weapons and resource income are not
 increased for the computer. Difficulty sets the planning interval (easy 24,
 normal 16, hard 10 simulation ticks; `Commander::INTERVAL`) and the decisions
-below. New skirmishes use planner strategy 13; replayed journals select their
+below. New skirmishes use planner strategy 15; replayed journals select their
 recorded strategy (see [Identifiers and formats](#identifiers-and-formats)).
 Scripted campaigns keep their authored planner. These are deterministic
 heuristics; fixed seeds test reproducibility, not a win-rate gain.
@@ -868,7 +900,7 @@ campaign opponents are not limited. Unlimited passes peaked at 13-14 accepted
 orders on every level in bot-against-bot matches on crossroads, highlands and
 kel6.
 
-Finishing a match (planner strategy 13):
+Finishing a match (since planner strategy 13):
 
 - A neutral guard more than twice as strong as the force is not an
   expedition goal (`pursuable?`); the army hunts the living opponent instead.
@@ -885,7 +917,7 @@ Finishing a match (planner strategy 13):
   the whole army can beat, otherwise on home ground (`landing_goal`). It is
   not sent hunting hidden attackers while troops wait for transport.
 
-Neutral stronghold (`CommanderStronghold`, planner strategy 13): once all
+Neutral stronghold (`CommanderStronghold`, since planner strategy 13): once all
 rivals are out on a map that still demands a neutral army, the commander
 stops scouting and keeps armies and workers out of the camp's reach
 (`safe_leg`), collects gold, and trains a dedicated force. Catapults clear the
@@ -896,10 +928,28 @@ one point loses to the dragons' area fire.
 Town halls stay out of reach of the camp and scouts keep looking for gold. SG2 is outside this plan: its
 camps destroy both computers within two minutes.
 
-Computer players exhaust their home island and do not yet ferry workers to
-other islands for gold. The island layouts jl6 and jl7 therefore carry 25%
-more gold than the original (`OriginalBoard::GOLD_PERCENT`), which lets every
-measured bot-against-bot match on them resolve.
+Computer players carry gold from other islands one shuttle at a time, by air
+or, since strategy 15, by boat (`start_boat_shuttle`): the crew walks to the
+shore while the boat sails there. With gold known only across the water they
+build a shipyard, which comes earlier than an air transport. The island layouts jl6 and jl7 therefore carry 25% more gold than the
+original (`OriginalBoard::GOLD_PERCENT`). Most measured bot-against-bot
+matches on them resolve; on jl7 an easy match can still stall when both sides
+run out of gold without a boat.
+
+Strategy 14 leaves a carrier alone until its last landing wave is ashore.
+Strategy 15 boards an aircraft only when a beatable enemy is known. Otherwise
+the empty aircraft explores and then waits at home. Sieges wait for the same
+deadline as other advanced offensives, and a scout with no way home gives up
+its place for 60 game seconds.
+
+Strategy 15 also walks around a neutral camp of at least twenty soldiers while
+a rival lives, wherever a detour is known (`mark_camp_zone`, `safe_leg`).
+Matches may take longer; winning matters, not the clock. When a commander has
+no gold left to earn and no enemy is near home, it releases its garrisons and
+accepts an even fight. Measured on normal JS11, 8 of 16 seeds end within
+30,000 ticks, against 4 before; on hard QC3 five of six end
+instead of two. About one normal QC3 match in six still stalls when both sides
+run out of gold and soldiers. The time pressure option ends such a battle.
 
 ### Economy and workers
 
@@ -1078,21 +1128,23 @@ Remote continuation pages keep fresh boundary observations.
 
 ### Identifiers and formats
 
-All participants and spectators need the same revision.
+All participants and spectators need the same revision. Raise the simulation
+dialect whenever the content of its messages changes, so that different builds
+do not join the same battle.
 
 | Contract | Current value | Source |
 | --- | --- | --- |
-| Private simulation dialect | `pg-power-empires-private-17` | `Radio::DIALECT`, `lib/power_empires/radio.rb` |
+| Private simulation dialect | `pg-power-empires-private-18` | `Radio::DIALECT`, `lib/power_empires/radio.rb` |
 | Referee handoff events | `pg-power-empires-handoff-5` | `lib/power_empires/table_handoff.rb` |
-| Handover journal version written | 25 | `HostedMatch`, `lib/power_empires/hosted_match.rb` |
-| Handover journal versions restored | 4–22, 24–25 | `HostedMatch#prepare_restore` |
-| Mission save format written | 12 | `MissionJournal`, `lib/power_empires/mission_journal.rb` |
-| Mission save formats loaded | 5–12 | `MissionJournal#load` |
+| Handover journal version written | 28 | `HostedMatch`, `lib/power_empires/hosted_match.rb` |
+| Handover journal versions restored | 4–22, 24–28 | `HostedMatch#prepare_restore` |
+| Mission save format written | 15 | `MissionJournal`, `lib/power_empires/mission_journal.rb` |
+| Mission save formats loaded | 5–15 | `MissionJournal#load` |
 
 From version 5 a handover journal stores human orders and a SHA-256 digest of
 computer orders; from version 17 its header also carries the opening-truce
-tick. Restore selects the planner strategy from the journal version. Versions 24 and 25 use
-strategy 13, 22 strategy 12, 21 strategy 11, 19–20 strategy 10, 18 strategy 9,
+tick. Restore selects the planner strategy from the journal version. Version 28 uses
+strategy 15, 27 strategy 14, 24–26 strategy 13, 22 strategy 12, 21 strategy 11, 19–20 strategy 10, 18 strategy 9,
 15–17 strategy 8, 10–14 strategies 3–7, 6–9 strategy 2 and 4–5 strategy 1.
 Earlier versions also switch off later rule sets through the `legacy_*` world
 methods called in `prepare_restore`; mission formats do the same in
@@ -1111,7 +1163,8 @@ Shift+Tab review objects. Space marks opposite corners, then clears the area.
 Enter shows the current value of each setting; when editing an area, settings
 that vary across the selection say so. M opens project actions and help. Each
 change saves under the current account in `power-empires-map-projects.json`;
-Ctrl+S retries saving. Ctrl+Z and Ctrl+Y move through up to 24 edits while the
+Ctrl+S retries saving. A file that cannot be read is reported and never
+replaced (`Storage`); the same holds for campaign progress and saved missions. Ctrl+Z and Ctrl+Y move through up to 24 edits while the
 project remains open. Escape on the grid asks before exiting, with No
 selected by default.
 
@@ -1147,7 +1200,9 @@ editable and block playtesting until corrected. The editor normalizes project
 crossings on load; shipped scenarios keep their original passage masks.
 Passage controls can place walls or gates on specific edges. Cave sectors
 permit land movement only. Check map offers optional land-route warnings for
-resources, starts and claim points; they never prevent a test.
+resources, starts, claim points and a mission's destination, and warns about a
+side without a settlement building and a destination that is already occupied;
+they never prevent a test.
 
 ### Garrisons
 
@@ -1227,7 +1282,8 @@ budget, using the listener carried by the private sector query, so local
 movement cues survive unrelated remote mining traffic. Local movement gets one
 opportunity in the sound budget after critical effects; ordinary mining and
 combat noise cannot evict the only movement cue. Footsteps cannot displace a
-settlement alarm when many sectors are active. Sound 1093 is kept as supplied,
+settlement alarm when many sectors are active. Healing (1097) is heard once for every
+further tenth of a unit's health. Sounds 1068 and 1093 are kept as supplied,
 without an invented gameplay trigger.
 
 Building ambience is scheduled by the bounded building-ambience mechanism and

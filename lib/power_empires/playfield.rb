@@ -340,7 +340,7 @@ module GameRoomPowerEmpires
       @pending_menu=nil
       @pending_object=nil
       @seat.cancel_landmark if @seat.respond_to?(:cancel_landmark)
-      if %i[clear locate zoom older_alert newer_alert].include?(key)
+      if %i[clear locate zoom].include?(key)
         @target=@view.object=@chosen_order=nil
         stop_follow
       end
@@ -674,7 +674,6 @@ module GameRoomPowerEmpires
         unless @chosen_order
           return keyboard_command(:command_object) if flags.zero? && @target && @target[1].first==:own
           return @say.call(_('Select workers, troops or a building first.')) if @view.selection.empty?
-          return if flags.zero?
           return @say.call(_('Choose an order with A first.'))
         end
         if @chosen_order.first==:building_menu
@@ -899,7 +898,7 @@ module GameRoomPowerEmpires
     def shuttle_activity(task)
       place=@grid.coordinate_label(task[1]%@seat.width,task[1]/@seat.width)
       case task[3].to_s
-      when 'out' then _('Resource shuttle: flying the crew to %{place}') % {place:place}
+      when 'out' then _('Resource shuttle: taking the crew to %{place}') % {place:place}
       when 'dig' then _('Resource shuttle: waiting for loads at %{place}') % {place:place}
       when 'home' then _('Resource shuttle: carrying loads to the store')
       else _('Resource shuttle: waiting for the crew at the store')
@@ -996,6 +995,11 @@ module GameRoomPowerEmpires
       return combat_alert_text(what,kind,place) if %i[offensive siege_alert attack under_attack].include?(what)
       case what
       when :army_claimed then _('%{place}. Neutral army %{number} joined you.') % {place:place,number:kind}
+      when :stalemate_warning then _('Nothing has happened for a long time. Without fighting or progress, the battle ends in a draw in one minute.')
+      when :stalemate then n_('Draw: no fighting or progress for %{count} minute.','Draw: no fighting or progress for %{count} minutes.',kind) % {count:kind}
+      when :route_closed then _('%{unit} at %{place}: the way is closed, the order has ended.') % {unit:label(kind),place:place}
+      when :rescued
+        _('Submarine sunk. Reached the shore at %{place}: %{saved} of %{total}.') % {place:place,saved:kind[0],total:kind[1]}
       when :conversion_attempt,:conversion_started
         type,number=kind
         text=what==:conversion_attempt ? _('Conversion attempt: %{unit} %{number}, %{place}.') : _('Converting: %{unit} %{number}, %{place}.')
@@ -1431,7 +1435,8 @@ module GameRoomPowerEmpires
       when :cannot_take_off then _('The dragon cannot take off here.')
       when :surface_first then _('Surface the submarine first.')
       when :submarine_busy then _('The submarine cannot change depth right now.')
-      when :route,:shore then _('There is no route to that sector.')
+      when :route then _('There is no route to that sector.')
+      when :shore then _('There is no reachable shore for landing.')
       when :route_full then _('The route already has eight waypoints.')
       when :queue_full then _('The order queue is full.')
       when :no_target then _('There is no suitable target here.')
@@ -1446,6 +1451,9 @@ module GameRoomPowerEmpires
       when :upgrading then _('The selected unit is being upgraded.')
       when :passengers then _('There is no room for more passengers.')
       when :workers then _('A worker is needed in this sector.')
+      when :vehicle_busy then _('The vehicle is busy with refitting or a spell.')
+      when :no_passengers then _('Nobody here can board.')
+      when :no_crew then _('Take a worker aboard first.')
       when :busy then _('Your previous orders are still being sent.')
       when :paused then _('The battle is paused.')
       else _('That order is no longer available.')

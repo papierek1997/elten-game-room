@@ -40,8 +40,10 @@ module GameRoomPowerEmpires
         u=@entities.fetch(id)
         previous_hp=u.hp<maximum_health(u) ? u.hp : nil
         release_number(u)
-        visibility(u.seat,u.sector,-1,u.kind)
-        unit_detector(u,-1)
+        # A passenger left the map and holds no sight of the boarding sector.
+        sighted=@legacy_order_rules || !u.aboard
+        visibility(u.seat,u.sector,-1,u.kind) if sighted
+        unit_detector(u,-1) if sighted
         if World::BUILDINGS.key?(u.kind)
           bank=@economies[u.seat]
           rally=bank.status(id)&.fetch(:rally)
@@ -55,8 +57,8 @@ module GameRoomPowerEmpires
           @regeneration[kind].to_f.positive? ? @regenerating[u.id]=u : @regenerating.delete(u.id)
         end
         assign_number(u)
-        visibility(u.seat,u.sector,1,u.kind)
-        unit_detector(u,1)
+        visibility(u.seat,u.sector,1,u.kind) if sighted
+        unit_detector(u,1) if sighted
         @roster_versions[u.seat]+=1
         notice(u.seat,:built,u.sector,kind,u.plot)
         true

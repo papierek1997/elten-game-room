@@ -196,8 +196,10 @@ module GameRoomPowerEmpires
 
     def edit_deposits
       nodes=cell['nodes']
-      unless @project.supports_plots?(at)
-        change { @project.remove_deposits(at) } if choose(_('Remove all deposits?'),[_('No'),_('Yes')])==1
+      # A selection may lie away from the cursor and mix kinds of terrain.
+      usable=area.select { |s| @project.supports_plots?(s) }
+      if usable.empty?
+        change { area.each { |s| @project.remove_deposits(s) } } if choose(_('Remove all deposits?'),[_('No'),_('Yes')])==1
         return
       end
       rows=[_('Add deposit')]
@@ -214,7 +216,7 @@ module GameRoomPowerEmpires
       return unless v
       change do
         if i.zero?
-          area.each { |s| @project.add_deposit(s,v) } if v.last>0
+          usable.each { |s| @project.add_deposit(s,v) } if v.last>0
         elsif v.last.zero?
           @project.remove_deposits(at,i-1,1)
         else
@@ -320,6 +322,9 @@ module GameRoomPowerEmpires
         detail=case kind
         when :isolated then _('No open land route to another starting sector.')
         when :resource then _('No open land route to a deposit of this resource.')+' '+resources.fetch(value)
+        when :no_settlement then _('No building that keeps this player in the game. The player loses as soon as the battle starts.')
+        when :goal_reached then _('The destination is already occupied. The mission is won as soon as it starts.')
+        when :closed_goal then _('No land route from the start to the destination.')
         when :closed_claim then _('No player has an open land route to this claim sector.')
         when :unequal
           distances=value.each_with_index.map { |steps,i| "#{owner_label(i+1)} #{steps || _('No route')}" }

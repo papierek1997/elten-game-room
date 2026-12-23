@@ -14,6 +14,8 @@ require_relative 'dragon_growth'
 require_relative 'dragon_sight'
 require_relative 'air_sight'
 require_relative 'submarines'
+require_relative 'order_rules'
+require_relative 'time_pressure'
 require_relative 'combat'
 require_relative 'siege'
 require_relative 'movement'
@@ -60,6 +62,8 @@ module GameRoomPowerEmpires
     include DragonSight
     include AirSight
     include Submarines
+    include OrderRules
+    include TimePressure
     include Siege
     include Movement
     include Boarding
@@ -582,11 +586,15 @@ module GameRoomPowerEmpires
       events
     end
 
+    # These were recorded for a seat which owned the target or saw the event.
+    OWN_CUES=%i[own_loss attack_alert collapse dragon_death].freeze
+    private_constant :OWN_CUES
+
     # Audio is ephemeral, subject to the same fog as sector contents, and
     # NEVER a server history entry. A covered game does not replay old hits.
     def take_activity(seat)
       return [] unless valid_seat?(seat)
-      @sound_frames[seat].drain(@tick) { |where,cue| cue==:own_loss || visible?(seat,where) }
+      @sound_frames[seat].drain(@tick) { |where,cue| OWN_CUES.include?(cue) || visible?(seat,where) }
     end
 
     # Presentation interest only: never changes visibility or simulation RNG.
@@ -652,7 +660,8 @@ module GameRoomPowerEmpires
       result=release_retasked_crew(action,units) { apply_order(seat,action,ids,target) }
       remember_confirmed_order(seat,action,target,ids) if result==:ok
       if result==:ok && action!=:waypoint
-        ids.each { |id| clear_order_queue(id); @imperative_orders.delete(id) } unless %i[train_once auto_gather auto_repair repeat_search mode_defensive mode_offensive surface submerge].include?(action)
+        ids.each { |id| clear_order_queue(id); @imperative_orders.delete(id) } unless %i[train_once auto_gather auto_repair repeat_search mode_defensive mode_offensive surface submerge].include?(action) ||
+          !@legacy_order_rules && %i[rally deck_mode deck_assign pause_research resume_research].include?(action)
       end
       result
     end
@@ -812,6 +821,7 @@ module GameRoomPowerEmpires
       elsif living.length < 2
         @outcome = living.empty? ? :draw : living.first
       end
+      check_time_pressure
       update_eliminations
     end
 
@@ -1036,7 +1046,7 @@ module GameRoomPowerEmpires
       # An explicit standing order. It never commandeers a worker who was
       # told to do something else. Finish carrying a load before retasking.
       unless unit.cargo
-        return move(unit,target) unless unit.sector==target
+        return travel(unit,target) unless unit.sector==target
         @local_jobs||={}
         jobs=@local_jobs[[unit.seat,target]] ||= begin
           here=@sites[target].each_value.select { |v| allied?(unit.seat,v.seat) }
@@ -1086,7 +1096,7 @@ module GameRoomPowerEmpires
           return report_missing_store(unit,target,material_id)
         end
         @missing_stores.delete([unit.seat,target,material_id]) if @missing_stores && !@missing_stores.empty?
-        return move(unit, base.sector) unless unit.sector == base.sector
+        return travel(unit, base.sector) unless unit.sector == base.sector
         return unless walk_to(unit,base.plot,metres(1))
         kind, amount = unit.cargo
         bonus=@depots[unit.seat].each_value.map { |v| @tree.list(v.kind,'storage_bonus')[kind].to_i }.max || 0
@@ -1098,7 +1108,7 @@ module GameRoomPowerEmpires
         unit.cargo = nil
         unit.ready = @tick + 4
       elsif unit.sector != target
-        move(unit, target)
+        travel(unit, target)
       else
         stock = @stock[target]
         i = material || (stock && stock.index(&:positive?))
@@ -1110,6 +1120,11 @@ module GameRoomPowerEmpires
         point=doing[3]
         if @resource_nodes
           node=resource_node_for(unit,target,i,point)
+          if !node && point && !@legacy_order_rules
+            # The chosen tree or mine ran out. Go on with the nearest one.
+            node=resource_node_for(unit,target,i,nil)
+            unit.order=[:gather,target,i] if node && unit.order.equal?(doing)
+          end
           return set_order(unit,nil) unless node
         end
         return if node && !walk_to(unit,node[2],metres(0.7))
@@ -1150,7 +1165,7 @@ module GameRoomPowerEmpires
         unit.order = nil
         return
       end
-      return move(unit, site.sector) unless unit.sector == site.sector
+      return travel(unit, site.sector) unless unit.sector == site.sector
       return unless walk_to(unit,site.plot,metres(1))
       return if site.kind==:rune_circle && !rune_builder_present?(site.seat,site.sector)
       maximum=maximum_health(site)
@@ -1200,7 +1215,9 @@ module GameRoomPowerEmpires
         unit.order = nil
         return
       end
-      return move(unit,site.sector) unless site.sector == unit.sector
+      unless site.sector == unit.sector
+        return @automatic_repairs.key?(unit.id) ? move(unit,site.sector) : travel(unit,site.sector)
+      end
       return unless walk_to(unit,site.plot,metres(1))
       cost,gain=maintenance(site.kind)
       # The reference charges and repairs in 300 ms work increments. Keep
@@ -1210,7 +1227,9 @@ module GameRoomPowerEmpires
         if @economies[unit.seat].spend_parts(cost)
           site.hp=[(site.hp+gain).round(6),maximum_health(site)].min
         else
-          finish_nearby_repair(unit) unless unit.order&.first==:repair_all
+          # A repair ordered by the player waits for materials.
+          finish_nearby_repair(unit) unless unit.order&.first==:repair_all ||
+            !@legacy_order_rules && !@automatic_repairs.key?(unit.id)
         end
       end
     end
@@ -1378,6 +1397,10 @@ module GameRoomPowerEmpires
           observation_effect(nil,pair) if cue==:attack_alert
         elsif [:researched,:trained,:under_attack].include?(what)
           record_sound(seat,[where,cue,point])
+        elsif what==:lost
+          # The loss may have taken the owner's only sight of this sector.
+          record_sound(seat,[where,cue,point]) if seat<@public_seats
+          activity(where,cue,point)
         else
           activity(where,cue,point)
         end
@@ -1680,7 +1703,7 @@ module GameRoomPowerEmpires
       when :tend
         tend_sector(unit, target, doing)
       when :block
-        return move(unit,target) unless unit.sector==target
+        return travel(unit,target) unless unit.sector==target
         unless @guarding[unit.id]
           dx,dy=unit_crossing(target,material)
           return unless walk_to(unit,Terrain.point(dx*49,dy*49))
@@ -1704,7 +1727,7 @@ module GameRoomPowerEmpires
         end
         set_order(unit,nil) unless @targets_here[key]
       when :position
-        return move(unit,target) unless unit.sector==target
+        return travel(unit,target) unless unit.sector==target
         set_order(unit,nil) if walk_to(unit,material)
       when :patrol
         return if unit.engaged_until && unit.engaged_until >= @tick
@@ -1713,7 +1736,7 @@ module GameRoomPowerEmpires
           target,material=material,target
           unit.order=[:patrol,target,material]
         end
-        unit.order=nil unless move(unit,target)
+        unit.order=nil unless travel(unit,target)
       when :move,:advance
         return if task == :advance && unit.engaged_until && unit.engaged_until >= @tick
         # Do not consume a waypoint until the position survives the previous
@@ -1725,8 +1748,7 @@ module GameRoomPowerEmpires
           unit.waypoints=nil if unit.waypoints.empty?
           unit.order=[task,target]
         end
-        arrived=move(unit,target)
-        set_order(unit,nil) unless arrived
+        set_order(unit,nil) unless travel(unit,target)
       when :gather
         gather_resources(unit, target, material, doing)
       when :build
@@ -1767,6 +1789,8 @@ module GameRoomPowerEmpires
 
     def kill(u,cancelled:false,killer:nil,passenger_loss:false,silent:false)
       return unless @entities.key?(u.id)
+      # A passenger keeps its boarding position; report the vehicle's place.
+      where=@entities[u.aboard] || u
       claim_casualty(u) if @claim_watch && !cancelled
       stop_assembly(u.id)
       @mounted.delete(u.id)
@@ -1793,7 +1817,7 @@ module GameRoomPowerEmpires
       @remaining_path.delete(u.id)
       release_number(u)
       if !cancelled && TROOPS.key?(u.kind) && u.kind!=:dragon
-        owned_effect(u.seat,u.sector,u.plot,:own_loss,:other_loss,source:u)
+        owned_effect(u.seat,where.sector,where.plot,:own_loss,:other_loss,source:u)
       end
       unless cancelled || u.unfinished
         @scores[u.seat][BUILDINGS.key?(u.kind) ? 4 : 3]+=1
@@ -1835,7 +1859,7 @@ module GameRoomPowerEmpires
       else
         @economies[u.seat].release_unit(u.places)
       end
-      notice(u.seat, :lost, u.sector, u.kind,u.plot) unless cancelled || passenger_loss
+      notice(u.seat, :lost, where.sector, u.kind,where.plot) unless cancelled || passenger_loss
     end
   end
 end

@@ -37,6 +37,7 @@ module GameRoomPowerEmpires
 
     def reserve_boarding(ship,rider)
       return false unless accessible_deck?(ship)
+      return false if vehicle_busy?(ship) || !@legacy_order_rules && @upgrades.key?(rider.id)
       return true if @boarding_ship&.[](rider.id)==ship.id
       return false unless MagicRules.accepts?(ship.kind,rider.kind)
       volume=MagicRules.passenger_volume(ship.kind,rider.kind)
@@ -78,6 +79,7 @@ module GameRoomPowerEmpires
       ship=@owned[seat][target]
       return :transport unless ship && capacity_of(ship) && !ship.unfinished && !ship.aboard
       return :surface_first unless accessible_deck?(ship)
+      return :vehicle_busy if vehicle_busy?(ship)
       return :passengers unless list.all? { |u| World::TROOPS[u.kind]&.last==:land }
       return :shore unless list.all? { |u| mobile_transport?(ship) ? loading_ground?(ship,u.sector) : boarding_place(u,ship) }
       accepted=0
@@ -97,6 +99,7 @@ module GameRoomPowerEmpires
       # reservations replaces one pickup-queue item per soldier.
       ship.engaged_until=@tick
       forget_shuttle(ship)
+      detach_search(ship) unless @legacy_order_rules
       ship.order=[:board_wait]
       @order_queues[ship.id]&.reject! { |row| row.first==:pickup }
       @order_queues.delete(ship.id) if @order_queues[ship.id]&.empty?
