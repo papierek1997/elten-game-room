@@ -53,6 +53,10 @@ module GameRoomPowerEmpires
       @roster=[]
       @first_scan=@complete_scan=true
       @sector ||= 0
+      receive_participant_fates(data['fates'])
+    end
+    def receive_participant_fates(rows)
+      @participant_fates=Array(rows).first(GameRoomTableControl::MAX_SEATS).map { |f| %w[surrender eliminated].include?(f) ? f.to_sym : nil }
     end
     def apply_observation(arg,data)
       return unless spectating? && arg[0]==@spectator_perspective && arg[1]==@observation_generation && data.is_a?(Hash) &&
@@ -60,6 +64,7 @@ module GameRoomPowerEmpires
         data.key?('perspective') && data['perspective']==@spectator_perspective &&
         data['tick'].is_a?(Integer) && data['tick']>=@summary[:tick]
       @summary={tick:data['tick'],outcome:data['result']=='draw' ? :draw : data['result']}
+      receive_participant_fates(data['fates'])
       receive_observation_audio(data,@watch_sent) if arg[2]==@sector
       apply_sector_page(arg.drop(2),data)
       @next[:watch]=0.0 if @sector_page>0

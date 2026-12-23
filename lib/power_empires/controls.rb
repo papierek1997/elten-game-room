@@ -627,7 +627,8 @@ module GameRoomPowerEmpires
         @confirmed_orders.concat(@seat.order_confirmation) if result==:ok && @seat.respond_to?(:order_confirmation)
         if result!=:ok
           @confirmed_orders=[[command,argument,chunk]] if result==:resources && @confirmed_orders.empty?
-          return result unless command==:upgrade && @confirmed_orders.any? && i.positive?
+          # Earlier chunks already obey, exactly as for a remote player.
+          return i.positive? ? :partial : result unless command==:upgrade && @confirmed_orders.any? && i.positive?
           break
         end
       end

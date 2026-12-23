@@ -206,7 +206,7 @@ module GameRoomPowerEmpires
       square,flags,tag,*args=descriptor
       return :invalid unless map.sector?(square) && flags.between?(0,3)
       # Shore orders validate both known squares below, even in fog.
-      return :no_target unless tag==0 || tag==1 || tag==6 || visible?(seat,square)
+      return :no_target unless tag==0 || tag==1 || tag==6 && !@legacy_submarines || visible?(seat,square)
       target=DefaultTarget.new(square,flags)
       case tag
       when 0

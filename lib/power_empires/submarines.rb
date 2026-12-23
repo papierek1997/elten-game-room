@@ -34,7 +34,8 @@ module GameRoomPowerEmpires
     private
 
     def accessible_deck?(ship)
-      ship.kind!=:submarine || ship.depth_state==:surfaced
+      # Older journals recorded their refusal under the rules without a deck.
+      @legacy_submarines || ship.kind!=:submarine || ship.depth_state==:surfaced
     end
 
     def submarine_order(ships,action,target)
@@ -74,6 +75,7 @@ module GameRoomPowerEmpires
       return unless shore
       dx,dy=unit_crossing(shore,ship.sector)
       cargo=@passengers.fetch(ship.id)
+      aboard=cargo.size
       spots=free_landings(shore,:land,origin:Terrain.point(dx*48,dy*48),maximum:cargo.size)
       # One draw per passenger, regardless of occupied places. The dedicated
       # random stream leaves combat rolls unchanged and replays identically.
@@ -82,6 +84,7 @@ module GameRoomPowerEmpires
         land_passenger(ship,@entities.fetch(id),shore,spots.shift)
         true
       end
+      notice(ship.seat,:rescued,shore,[aboard-cargo.size,aboard])
     end
   end
 end

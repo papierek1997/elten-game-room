@@ -13,7 +13,7 @@ module GameRoomPowerEmpires
     include RemoteObservation
     include RemotePracticeView
     SYMBOLS=(World::TROOPS.keys+World::BUILDINGS.keys+Development::TECH.keys+Development::MAGIC.keys+
-      Match::KINDS.values+Terrain::TYPES+%i[packing_siege converting conversion_attempt conversion_started conversion_interrupted search_contact search_complete search_blocked aboard board_wait housing wood gold stone prerequisite visible remembered unknown plain lake sea pass
+      Match::KINDS.values+Terrain::TYPES+%i[packing_siege converting conversion_attempt conversion_started conversion_interrupted construction search_contact search_complete search_blocked aboard board_wait housing wood gold stone prerequisite visible remembered unknown plain lake sea pass
       mountain river path bridge portal teleport ford forest marsh depleted built lost under_attack attack offensive sector_secured sector_defended sector_harassed sector_progress spell melee ranged mixed surrender eliminated defeat no_recovery researched queue_failed no_launch_space unload_blocked return_delivery shuttle dig drop draw default archers magic paused_research paused_upgrade fire panic retreat retrofitted spell_failed]).uniq.to_h { |k| [k.to_s,k] }.freeze
     STATUS=%w[ok paused selection invalid route route_full shore no_target cooldown site prerequisite resources housing finished surface_first submarine_busy
       duplicate gap sequence unavailable sector spell mana busy upgrading transport passengers workers deposit research building known store no_repairs queue_full rune_keeper cannot_land cannot_take_off].to_h { |v| [v,v.to_sym] }.freeze
@@ -590,7 +590,7 @@ module GameRoomPowerEmpires
       end
       @allies,@train=Array(data['allies']),Array(data['train']).filter_map { |v| enum(v) }
       @summary=e if !@summary || e[:tick]>=@summary[:tick]
-      @participant_fates=Array(data['fates']).first(GameRoomTableControl::MAX_SEATS).map { |f| %w[surrender eliminated].include?(f) ? f.to_sym : nil }
+      receive_participant_fates(data['fates'])
       @observation_allies=Array(data['observation_allies']).select { |s| s.is_a?(Integer) && s!=@number && @allies.include?(s) }
       if eliminated? && !observation_allies.include?(@observation_target)
         if observation_allies.empty?

@@ -27,7 +27,10 @@ module GameRoomPowerEmpires
       return if choosing_destination? || !map_in_focus?
       row=group_head
       unless row
-        stop_follow if !@seat.respond_to?(:roster_complete?) || @seat.roster_complete?
+        if !@seat.respond_to?(:roster_complete?) || @seat.roster_complete?
+          stop_follow
+          @say_automatically.call(_('Stopped following.'))
+        end
         return
       end
       @following=row[0]

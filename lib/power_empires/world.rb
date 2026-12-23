@@ -582,11 +582,15 @@ module GameRoomPowerEmpires
       events
     end
 
+    # These were recorded for a seat which owned the target or saw the event.
+    OWN_CUES=%i[own_loss attack_alert collapse dragon_death].freeze
+    private_constant :OWN_CUES
+
     # Audio is ephemeral, subject to the same fog as sector contents, and
     # NEVER a server history entry. A covered game does not replay old hits.
     def take_activity(seat)
       return [] unless valid_seat?(seat)
-      @sound_frames[seat].drain(@tick) { |where,cue| cue==:own_loss || visible?(seat,where) }
+      @sound_frames[seat].drain(@tick) { |where,cue| OWN_CUES.include?(cue) || visible?(seat,where) }
     end
 
     # Presentation interest only: never changes visibility or simulation RNG.
@@ -1378,6 +1382,10 @@ module GameRoomPowerEmpires
           observation_effect(nil,pair) if cue==:attack_alert
         elsif [:researched,:trained,:under_attack].include?(what)
           record_sound(seat,[where,cue,point])
+        elsif what==:lost
+          # The loss may have taken the owner's only sight of this sector.
+          record_sound(seat,[where,cue,point]) if seat<@public_seats
+          activity(where,cue,point)
         else
           activity(where,cue,point)
         end
@@ -1767,6 +1775,8 @@ module GameRoomPowerEmpires
 
     def kill(u,cancelled:false,killer:nil,passenger_loss:false,silent:false)
       return unless @entities.key?(u.id)
+      # A passenger keeps its boarding position; report the vehicle's place.
+      where=@entities[u.aboard] || u
       claim_casualty(u) if @claim_watch && !cancelled
       stop_assembly(u.id)
       @mounted.delete(u.id)
@@ -1793,7 +1803,7 @@ module GameRoomPowerEmpires
       @remaining_path.delete(u.id)
       release_number(u)
       if !cancelled && TROOPS.key?(u.kind) && u.kind!=:dragon
-        owned_effect(u.seat,u.sector,u.plot,:own_loss,:other_loss,source:u)
+        owned_effect(u.seat,where.sector,where.plot,:own_loss,:other_loss,source:u)
       end
       unless cancelled || u.unfinished
         @scores[u.seat][BUILDINGS.key?(u.kind) ? 4 : 3]+=1
@@ -1835,7 +1845,7 @@ module GameRoomPowerEmpires
       else
         @economies[u.seat].release_unit(u.places)
       end
-      notice(u.seat, :lost, u.sector, u.kind,u.plot) unless cancelled || passenger_loss
+      notice(u.seat, :lost, where.sector, u.kind,where.plot) unless cancelled || passenger_loss
     end
   end
 end

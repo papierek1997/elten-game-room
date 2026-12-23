@@ -340,7 +340,7 @@ module GameRoomPowerEmpires
       @pending_menu=nil
       @pending_object=nil
       @seat.cancel_landmark if @seat.respond_to?(:cancel_landmark)
-      if %i[clear locate zoom older_alert newer_alert].include?(key)
+      if %i[clear locate zoom].include?(key)
         @target=@view.object=@chosen_order=nil
         stop_follow
       end
@@ -674,7 +674,6 @@ module GameRoomPowerEmpires
         unless @chosen_order
           return keyboard_command(:command_object) if flags.zero? && @target && @target[1].first==:own
           return @say.call(_('Select workers, troops or a building first.')) if @view.selection.empty?
-          return if flags.zero?
           return @say.call(_('Choose an order with A first.'))
         end
         if @chosen_order.first==:building_menu
@@ -996,6 +995,8 @@ module GameRoomPowerEmpires
       return combat_alert_text(what,kind,place) if %i[offensive siege_alert attack under_attack].include?(what)
       case what
       when :army_claimed then _('%{place}. Neutral army %{number} joined you.') % {place:place,number:kind}
+      when :rescued
+        _('Submarine sunk. Reached the shore at %{place}: %{saved} of %{total}.') % {place:place,saved:kind[0],total:kind[1]}
       when :conversion_attempt,:conversion_started
         type,number=kind
         text=what==:conversion_attempt ? _('Conversion attempt: %{unit} %{number}, %{place}.') : _('Converting: %{unit} %{number}, %{place}.')
@@ -1431,7 +1432,8 @@ module GameRoomPowerEmpires
       when :cannot_take_off then _('The dragon cannot take off here.')
       when :surface_first then _('Surface the submarine first.')
       when :submarine_busy then _('The submarine cannot change depth right now.')
-      when :route,:shore then _('There is no route to that sector.')
+      when :route then _('There is no route to that sector.')
+      when :shore then _('There is no reachable shore for landing.')
       when :route_full then _('The route already has eight waypoints.')
       when :queue_full then _('The order queue is full.')
       when :no_target then _('There is no suitable target here.')
