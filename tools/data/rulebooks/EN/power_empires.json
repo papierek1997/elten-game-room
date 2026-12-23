@@ -61,7 +61,7 @@
           "en": "E selects a worker; Alt+E finds an idle one. In a sector with a suitable store, idle workers can gather on their own. To choose a deposit, point to it with Tab and press Backspace. Workers can deliver to an ally’s store without giving away the resources. They can also repair damaged buildings and machines."
         },
         {
-          "en": "When you order gathering without selecting a particular deposit, the worker chooses one in the destination sector with the shortest available route to a suitable store. The choice accounts for positions within the sector and usable passages; equal distances are settled by object number. When that deposit runs out, the worker chooses another in the same way. An explicitly selected deposit remains binding."
+          "en": "When you order gathering without selecting a particular deposit, the worker chooses one in the destination sector with the shortest available route to a suitable store. The choice accounts for positions within the sector and usable passages; equal distances are settled by object number. When that deposit runs out, the worker chooses another in the same way. An explicitly selected deposit remains binding until it runs out; then the worker continues at the nearest deposit of the same resource in that sector."
         },
         {
           "en": "Select one or more workers, go to the destination sector and choose a building. They work on one site together. A shipyard needs a shore; an earthwork or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops."
@@ -251,6 +251,9 @@
         },
         {
           "en": "Ordinary economy announcements are discarded if they are more than three seconds of game time old before entering the speech queue. Once queued, an announcement may wait longer and can still be heard later. All entries remain in the buffer. Successful spells appear in Combat and All without automatic speech; several casters using the same spell in the same sector together produce one entry."
+        },
+        {
+          "en": "When your troops begin an attack, you hear a short trumpet call of four notes. A longer alarm means that you are the one under attack. If both happen at once, you hear only the alarm."
         }
       ]
     },
@@ -293,13 +296,13 @@
           "en": "A newly built submarine dives automatically. Use A or Shift+A to choose Surface or Dive, then press Enter. Each change takes 2 seconds of game time. The submarine remains visible and can move and fight during the change."
         },
         {
-          "en": "A submarine uses 3 housing places in the count under C. To board, surface the submarine by the shore. Select the troops on the adjoining land sector and use A to choose Board there."
+          "en": "A submarine uses 3 housing places in the count under C. To board, surface the submarine by the shore. Select the troops on the adjoining land sector and use A to choose Board: Submarine there."
         },
         {
           "en": "Surface fully before loading or unloading. A submarine has 12 places, enough for 3 catapults. Passengers cannot fire. You cannot dive during boarding. After loading or unloading, give the Dive order yourself."
         },
         {
-          "en": "If a fully surfaced submarine sinks within 1 m of a boarding point on the shore, each passenger has an independent 50% chance of survival. Survivors need free space on land. In all other cases, all passengers die."
+          "en": "If a fully surfaced submarine sinks within 1 m of a boarding point on the shore, each passenger has an independent 50% chance of survival. Survivors need free space on land. In all other cases, all passengers die. A notice tells you how many reached the shore and where."
         },
         {
           "en": "One order cycles Default crew, Archers only, Mixed crew, Magic only, then Default crew. Mixed seeks one archer and one magic user, filling a missing kind with the available one. A group receives the announced mode, based on its lowest-numbered transport. Find these orders with A or Shift+A and confirm with Enter."
@@ -376,6 +379,9 @@
         },
         {
           "en": "Passengers must reach the loading point before boarding. The transport waits, and approaching soldiers remain on the map where enemies can attack them. At a shore they approach from the land side while the boat comes alongside from the water. Issuing another order to the transport cancels the waiting pickups. During ordinary travel ordered with Backspace, an equipped transport continues to its destination without chasing enemies or stopping to fight; eligible passengers may keep firing."
+        },
+        {
+          "en": "If the way to a move, patrol, workplace, repair or construction closes, the order ends, the next queued order begins and you hear a notice. A repair you ordered yourself waits when resources run out and continues once you have them. A vehicle that is being refitted or is on its way to cast a spell does not take passengers."
         }
       ]
     },
@@ -535,10 +541,10 @@
           "en": "Ctrl+Shift+S / Ctrl+Alt+S: Select all workers and troops."
         },
         {
-          "en": "R T Y U I O P: Select one soldier by type; Shift goes back."
+          "en": "R T Y U I O P: Select one unit: infantry, archer, rider, catapult, dragon, spellcaster or vehicle, in this key order; Shift goes back."
         },
         {
-          "en": "F G H J K L ;: Select all local units of the corresponding type."
+          "en": "F G H J K L ;: Select all local units of the corresponding type, in the same order: H selects riders and J selects catapults."
         },
         {
           "en": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Select that unit type across the map."

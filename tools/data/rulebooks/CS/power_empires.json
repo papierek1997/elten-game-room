@@ -61,7 +61,7 @@
           "cs": "E vybere dělníka, Alt+E vyhledá nečinného. Je-li v sektoru vhodný sklad, nečinní dělníci sami těží. Chceš-li určit ložisko, vyber ho Tabulátorem a stiskni Backspace. Dělník může náklad odevzdat ve skladu spojence, suroviny ale získáš ty. Dělníci také opravují poškozené budovy a stroje."
         },
         {
-          "cs": "Pokud zadáš těžbu bez výběru konkrétního ložiska, dělník v cílovém sektoru vybere ložisko s nejkratší dostupnou cestou do vhodného skladu. Zohlední polohu objektů uvnitř sektoru i průchodné cesty. Při stejné vzdálenosti rozhodne číslo objektu. Po vyčerpání ložiska vybere další stejným způsobem. Výslovně určené ložisko má před automatickým výběrem přednost."
+          "cs": "Pokud zadáš těžbu bez výběru konkrétního ložiska, dělník v cílovém sektoru vybere ložisko s nejkratší dostupnou cestou do vhodného skladu. Zohlední polohu objektů uvnitř sektoru i průchodné cesty. Při stejné vzdálenosti rozhodne číslo objektu. Po vyčerpání ložiska vybere další stejným způsobem. Výslovně určené ložisko má přednost, dokud se nevyčerpá. Potom dělník pokračuje u nejbližšího ložiska stejné suroviny v daném sektoru."
         },
         {
           "cs": "Vyber jednoho nebo více dělníků, přejdi do cílového sektoru a zvol budovu. Dělníci staví společně na jednom místě. Loděnice potřebuje břeh, zemní val nebo brána průchod. Při zrušení stavby dostaneš zpět vynaložené suroviny. Farma poskytuje osm jednotek zásobování, radnice jednu. Radnice také léčí živé jednotky v okolí."
@@ -251,6 +251,9 @@
         },
         {
           "cs": "Běžné hospodářské hlášení starší než tři sekundy herního času se před zařazením do hlasové fronty přeskočí. Text již zařazený do fronty může čekat déle a být přečten později. Všechny záznamy zůstávají v historii. Provedená kouzla se zapisují do kanálů Boj a Vše bez automatického hlasového oznámení. Několik kouzelníků sesílajících současně stejné kouzlo v jednom sektoru vytvoří společný záznam."
+        },
+        {
+          "cs": "Když tvoje vojsko zahájí útok, uslyšíš krátký signál trubky ze čtyř tónů. Delší poplach znamená, že někdo zaútočil na tebe. Pokud se obojí stane najednou, zazní jen poplach."
         }
       ]
     },
@@ -299,7 +302,7 @@
           "cs": "Před nástupem i výstupem se musí ponorka úplně vynořit. Má 12 míst, takže uveze třeba 3 katapulty. Pasažéři nemohou střílet. Během nástupu se nelze ponořit. Po nástupu nebo výstupu musíš vydat příkaz k ponoření."
         },
         {
-          "cs": "Potopí-li se zcela vynořená ponorka do 1 m od místa nástupu u břehu, má každá přepravovaná jednotka nezávisle 50% šanci na záchranu. Zachráněné jednotky potřebují volné místo na souši. V ostatních případech všichni pasažéři zahynou."
+          "cs": "Potopí-li se zcela vynořená ponorka do 1 m od místa nástupu u břehu, má každá přepravovaná jednotka nezávisle 50% šanci na záchranu. Zachráněné jednotky potřebují volné místo na souši. V ostatních případech všichni pasažéři zahynou. Hlášení oznámí, kolik jednotek se dostalo na břeh a kde jsou."
         },
         {
           "cs": "Jeden příkaz střídá výchozí posádku, pouze lučištníky, smíšenou, pouze magii a opět výchozí. Smíšená hledá jednoho lučištníka a jednoho kouzelníka; chybějící druh nahradí dostupným. Celá skupina dostane oznámený režim podle transportéru s nejnižším číslem. Použij A nebo Shift+A a potvrď Enterem."
@@ -376,6 +379,9 @@
         },
         {
           "cs": "Cestující musí dojít k místu nástupu, než se dostanou dovnitř. Transport čeká a přicházející vojáci zůstávají na mapě, kde je nepřítel může napadnout. U břehu přicházejí ze souše, zatímco loď připlouvá z vody. Jiný rozkaz transportu zruší čekající nástupy. Při běžném přesunu zadaném Backspace transport pokračuje k cíli bez pronásledování a zastavování kvůli boji; oprávnění cestující vybaveného transportu mohou dál střílet."
+        },
+        {
+          "cs": "Když se uzavře cesta k cíli pochodu, hlídky, práce, opravy nebo stavby, rozkaz skončí, začne další z fronty a uslyšíš hlášení. Oprava, kterou jsi sám zadal, při nedostatku surovin počká a pokračuje, jakmile je získáš. Vozidlo, které se přestavuje nebo jede seslat kouzlo, nepřijímá pasažéry."
         }
       ]
     },
@@ -535,10 +541,10 @@
           "cs": "Ctrl+Shift+S / Ctrl+Alt+S: Vybrat všechny dělníky i vojsko."
         },
         {
-          "cs": "R T Y U I O P: Vyber jednoho vojáka podle druhu; se Shiftem přejdi zpět."
+          "cs": "R T Y U I O P: Vyber jednu jednotku; klávesy postupně patří pěchotě, lučištníkům, jezdcům, katapultům, drakům, kouzelníkům a vozidlům. Se Shiftem přejdi zpět."
         },
         {
-          "cs": "F G H J K L ;: Vyber všechny jednotky daného druhu v sektoru."
+          "cs": "F G H J K L ;: Vyber všechny jednotky daného druhu v sektoru, ve stejném pořadí: H jsou jezdci a J katapulty."
         },
         {
           "cs": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Vybrat jednotky tohoto druhu na celé mapě."
