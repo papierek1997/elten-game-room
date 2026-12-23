@@ -1,14 +1,13 @@
 # encoding: UTF-8
 # frozen_string_literal: true
 require_relative '../vendor/unicode_normalize/normalize'
-require_relative 'storage'
 module GameRoomPowerEmpires
   class PresentationSettings
     PATH='power_empires_presentation.json'.freeze
     attr_reader :group_building_orders
     def initialize(program)
       @program=program
-      data=program.respond_to?(:read_json) ? Storage.read(program,PATH) : {}
+      data=program.respond_to?(:read_json) ? program.read_json(PATH,default:{}) : {}
       @group_building_orders=!data.is_a?(Hash) || data['group_building_orders']!=false
     end
     def save_grouping(value)

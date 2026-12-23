@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 require_relative 'map_project'
+require_relative 'storage'
 
 module GameRoomPowerEmpires
   # The editor and the shipped maps share geometry, numbering, plots and
@@ -152,12 +153,12 @@ module GameRoomPowerEmpires
       @program,@account=program,account.downcase
     end
     def projects
-      rows(@program.read_json(FILE,default:{}))
+      rows(Storage.read(@program,FILE))
     end
     def save(project)
       project.validate!
       data=JSON.parse(JSON.generate(project.data))
-      doc=@program.update_json(FILE,default:{}) do |root|
+      doc=Storage.update(@program,FILE) do |root|
         list=rows(root)
         list[data['name']]=data
         root[@account]=list

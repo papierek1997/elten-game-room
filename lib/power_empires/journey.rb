@@ -23,8 +23,9 @@ module GameRoomPowerEmpires
     def recommended; [@completed,Campaign::STAGES.size-1].min; end
     def completed?(id); id==:outpost ? @extra : id.is_a?(Integer) && id>=0 && id<@completed; end
     def checkpoint(id)
-      slots=Storage.read(@storage,SLOTS)
-      slots.dig(@login,id.to_s) if slots.is_a?(Hash) && slots[@login].is_a?(Hash)
+      slots=Storage.read(@storage,SLOTS).fetch(@login,{})
+      raise IOError,'invalid saved missions' unless slots.is_a?(Hash)
+      slots[id.to_s]
     end
     def save_mission
       return false unless @mission && !@mission.world.outcome
@@ -34,9 +35,9 @@ module GameRoomPowerEmpires
       false
     end
     def set_checkpoint(id,value)
-      Storage.read(@storage,SLOTS)
-      @storage.update_json(SLOTS,default:{}) do |doc|
+      Storage.update(@storage,SLOTS) do |doc|
         slots=doc[@login] ||= {}
+        raise IOError,'invalid saved missions' unless slots.is_a?(Hash)
         value ? slots[id.to_s]=value : slots.delete(id.to_s)
       end
     end
@@ -76,7 +77,7 @@ module GameRoomPowerEmpires
 
     def save
       return true unless @dirty
-      root=@storage.update_json(FILE,default:{}) do |doc|
+      root=Storage.update(@storage,FILE) do |doc|
         old,extra=read_entry(doc)
         doc[@login]={'chapters'=>[old,@completed].max,'outpost'=>extra || @extra}
       end

@@ -12,6 +12,8 @@ module GameRoomPowerEmpires
     RETRY = 0.8
     attr_reader :authority, :digest, :failed, :acknowledged
     def idle_since; @activity; end
+    # The successor's progress in replaying the battle, once it has the journal.
+    def restore_percent; @authority.restore_percent if @receiving && @authority && !@digest; end
 
     def self.key(match, previous, owner)
       Digest::SHA256.hexdigest([match, 'handoff', previous, owner.downcase].join(':'))[0,24]
@@ -44,7 +46,8 @@ module GameRoomPowerEmpires
         unless @digest
           # A large army must not block the UI while the referee catches up.
           # The injected clock keeps this budget deterministic in tests.
-          cutoff=now+0.004
+          # No battle runs here meanwhile, so most of a frame may be used.
+          cutoff=now+0.012
           96.times do
             if @authority.restore_step(budget:1)
               @digest=@receiver.digest
@@ -75,7 +78,9 @@ module GameRoomPowerEmpires
             @authority=@receiver.recover(confirmed_owner:@owner,**@config)
           end
         elsif !@receiving && @transfer && body['received']==@transfer.digest
-          committed(sender,@transfer.digest[0,32])
+          # The peer holds a complete image. Keep ours until its receipt is
+          # public: ownership may still move on before that.
+          @acknowledged=true
         elsif !@receiving && @transfer && (i=body['want']).is_a?(Integer) && i.between?(0,@transfer.parts-1)
           # Only the newest cursor matters. One bounded window per frame.
           if !@furthest || i>@furthest
@@ -101,9 +106,9 @@ module GameRoomPowerEmpires
     def committed(owner,digest)
       # The receiver's public, authenticated receipt is the acknowledgement;
       # a lost final private packet cannot strand a restored battle.
-      if !@acknowledged && @transfer && @transfer.digest[0,32]==digest && @owner.casecmp?(owner)
+      if !@committed && @transfer && @transfer.digest[0,32]==digest && @owner.casecmp?(owner)
         @source.acknowledge(sender:owner,digest:@transfer.digest,confirmed_owner:@owner)
-        @acknowledged=true
+        @acknowledged=@committed=true
       end
     end
 

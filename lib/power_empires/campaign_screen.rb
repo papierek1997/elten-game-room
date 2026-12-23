@@ -20,13 +20,13 @@ module GameRoomPowerEmpires
       @presentation=PresentationSettings.new(program)
       @speed,@account,@game=speed,account,game
       @rules=rules
-      @journey=Journey.new(program,account)
       @choose=choose || ->(title,labels,index) { GameRoomUI.choose_index(title,labels,program:program,index:index) }
       @say=say || ->(line){ speak(line) }
       @say_automatically=say_automatically || ->(line){ speak(line,stop:false,break_sequence:false) }
       @confirm=confirm_action || ->(line){ confirm(line.dup) }
     end
     def show
+      return unless journey
       loop do
         options=@journey.choices
         labels=options.map do |id|
@@ -41,12 +41,9 @@ module GameRoomPowerEmpires
     end
 
     def run(id)
-      snapshot=@journey.checkpoint(id)
-      if snapshot
-        choice=@choose.call(stage_title(id),[_('Resume saved mission'),_('Restart mission')],0)
-        return if choice.nil?
-        snapshot=nil unless choice==0
-      end
+      return unless journey
+      snapshot=chosen_snapshot(id)
+      return if snapshot==:cancelled
       story=start_story(id,snapshot)
       return unless story
       begin
@@ -121,6 +118,24 @@ module GameRoomPowerEmpires
     end
 
     private
+    # A damaged file must neither look like a fresh campaign nor be replaced.
+    def journey
+      @journey ||= Journey.new(@program,@account)
+    rescue IOError
+      @say.call(_('Campaign progress could not be read. The file has not been replaced.'))
+      nil
+    end
+
+    def chosen_snapshot(id)
+      snapshot=@journey.checkpoint(id) or return
+      choice=@choose.call(stage_title(id),[_('Resume saved mission'),_('Restart mission')],0)
+      return :cancelled if choice.nil?
+      snapshot if choice==0
+    rescue IOError
+      @say.call(_('Saved missions could not be read. The file has not been replaced.'))
+      :cancelled
+    end
+
     def start_story(id,snapshot)
       @journey.start(id,snapshot:snapshot)
     rescue MissionJournal::Invalid,ArgumentError,KeyError

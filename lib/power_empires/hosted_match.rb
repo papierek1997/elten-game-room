@@ -117,20 +117,29 @@ module GameRoomPowerEmpires
     rescue JSON::ParserError,JSON::GeneratorError
       [nil,'invalid']
     end
+    # Past the journal limit the battle goes on, but only on this computer.
+    def transferable?; !!@history && @world.tick<=MAX_TICKS; end
+    def restore_percent; @end_tick.to_i.positive? ? [@world.tick*100/@end_tick,100].min : 100; end
+    # A held battle may be offered again when table ownership moves on before
+    # the first successor's receipt entered the durable log.
     def hold_for(successor,confirmed_owner:nil)
-      raise Invalid,'no complete handover available' unless @history && @world.tick<=MAX_TICKS
-      raise Invalid,'wrong successor' unless @mode==:running && successor.is_a?(String) &&
+      raise Invalid,'no complete handover available' unless transferable?
+      raise Invalid,'wrong successor' unless [:running,:holding].include?(@mode) && successor.is_a?(String) &&
         !successor.casecmp?(@owner) && (@seats.key?(successor.downcase) ||
           (confirmed_owner.is_a?(String) && !successor.empty? && successor.casecmp?(confirmed_owner)))
       @successor=successor.downcase.freeze
+      @offered_digest=nil
       @mode=:holding
     end
-    def cancel_hold(confirmed_owner:)
-      # Once the successor could have received its image, a stale ownership
-      # read at the old host must never start two authoritative clocks.
-      raise Invalid,'ownership already transferred' unless @mode==:holding && !@offered_digest && @owner.casecmp?(confirmed_owner)
-      @successor=nil
+    # Ownership came back while the durable log still names this referee. A
+    # successor holding a copy cannot commit it: the log accepts a receipt
+    # only from the confirmed table owner.
+    def reclaim(confirmed_owner:)
+      return self if @mode==:running && @owner.casecmp?(confirmed_owner)
+      raise Invalid,'ownership already transferred' unless @mode==:holding && @owner.casecmp?(confirmed_owner)
+      @successor=@offered_digest=nil
       @mode=:running
+      self
     end
     def transfer(recipient:,confirmed_owner:)
       raise Invalid,'not the confirmed successor' unless @mode==:holding && recipient.is_a?(String) &&

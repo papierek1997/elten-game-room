@@ -75,6 +75,8 @@ module GameRoomPowerEmpires
           edit(project,new_file:index!=1)
         rescue MapProject::Invalid,KeyError,JSON::ParserError
           message(_('This map project is invalid.'))
+        rescue Storage::Unreadable
+          message(_('Map projects could not be read. The file has not been replaced.'))
         rescue IOError,SystemCallError
           message(_('Cannot read map projects.'))
         end

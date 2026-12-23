@@ -16,6 +16,8 @@ module GameRoomPowerEmpires
   # field; refreshing chat, help or the roster must not replace the army.
   class Client
     using GameRoomLocalization::Translations
+    # Seconds between spoken progress while a new host replays the battle.
+    RESTORING_INTERVAL=8
     attr_reader :battle,:recording
     def initialize(program,game,clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) },channel_factory:nil)
       @program,@game,@clock,@channel_factory=program,game,clock,channel_factory
@@ -41,9 +43,11 @@ module GameRoomPowerEmpires
               @result='interrupted'
             end
           end
+          announce_restoring unless bg
         elsif !@frozen
           @battle&.frame(background:bg)
           remember_participant_fates
+          warn_about_full_journal unless bg
         end
         @control.announce_once if !bg && @end_status && @control.is_a?(ResultReadout)
       end
@@ -87,6 +91,10 @@ module GameRoomPowerEmpires
           restored=@handoff.authority if @handoff && @owner.casecmp?(@viewer) && generation==@boot &&
             @handoff.digest && @handoff.digest[0,32]==replay.state[:receipt]
           @last_successor=referee.downcase
+          @held=nil
+        elsif @held && @owner.casecmp?(@viewer)
+          restored=@held.reclaim(confirmed_owner:@owner)
+          @held=nil
         end
         close_handoff
       end
@@ -248,7 +256,10 @@ module GameRoomPowerEmpires
       @channel_factory ? @channel_factory.call(**args) : GameRoomRealtime::EventChannel.new(**args)
     end
     def begin_handoff(replay,previous,generation)
-      source=@battle&.authority if @playing_generation==generation && @viewer.casecmp?(previous)
+      # Until the successor's receipt is public, this is the only confirmed
+      # battle. It survives further changes of the table owner.
+      @held=confirmed_battle(replay,previous,generation)
+      @restoring_said=nil
       @personal_view=@battle.field.navigation if @battle&.field
       close_handoff
       stop_battle
@@ -267,7 +278,31 @@ module GameRoomPowerEmpires
       names=[previous,@owner].freeze
       channel=channel_for(key,@owner,->{names})
       @handoff=TableHandoff.new(channel:channel,key:key,previous:previous,owner:@owner,viewer:@viewer,
-        source:source,config:battle_config(replay),clock:@clock)
+        source:@held,config:battle_config(replay),clock:@clock)
+    end
+    def confirmed_battle(replay,previous,generation)
+      return unless @viewer.casecmp?(previous)
+      if @playing_generation==generation
+        @battle&.authority || @held
+      elsif generation==@boot && @handoff&.digest && @handoff.digest[0,32]==replay.state[:receipt]
+        # Our receipt became public, but the restored battle has not opened.
+        @playing_generation=generation
+        @handoff.authority
+      end
+    end
+    def announce_restoring
+      percent=@handoff.restore_percent
+      return unless percent
+      now=@clock.call
+      @restoring_said ||= now
+      return if now-@restoring_said<RESTORING_INTERVAL
+      @restoring_said=now
+      speak(_('Restoring the battle: %{percent}%.') % {percent:percent},stop:false,break_sequence:false)
+    end
+    def warn_about_full_journal
+      return if @journal_warned || !@battle&.authority || @battle.authority.transferable?
+      @journal_warned=true
+      speak(_('This battle is too long to be handed over. If you leave the table, it will be interrupted.'),stop:false,break_sequence:false)
     end
     def close_handoff
       @handoff&.close

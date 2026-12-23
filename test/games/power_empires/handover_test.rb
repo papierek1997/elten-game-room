@@ -17,7 +17,15 @@ assert_equal(:paused,a.seat(0).order(:stop_training,[1]))
 assert_raises(K::Invalid) {a.transfer(recipient:'Bob',confirmed_owner:'Alice')}
 assert_raises(K::Invalid) {a.transfer(recipient:'Spectator',confirmed_owner:'Bob')}
 tx=a.transfer(recipient:'Bob',confirmed_owner:'Bob')
-assert_raises(K::Invalid) {a.cancel_hold(confirmed_owner:'Alice')}
+# Ownership moved on before Bob's receipt: the same battle is offered again,
+# or resumed by its host. A superseded successor cannot retire it.
+assert_raises(K::Invalid) {a.reclaim(confirmed_owner:'Bob')}
+assert(a.reclaim(confirmed_owner:'Alice').equal?(a) && a.mode==:running)
+a.hold_for('Carol',confirmed_owner:'Carol')
+a.transfer(recipient:'Carol',confirmed_owner:'Carol')
+a.hold_for('Bob',confirmed_owner:'Bob')
+assert_raises(K::Invalid) {a.acknowledge(sender:'Carol',digest:tx.digest,confirmed_owner:'Carol')}
+tx=a.transfer(recipient:'Bob',confirmed_owner:'Bob')
 assert(tx.parts>1)
 bad=K::Receiver.new(old_owner:'Alice',viewer:'Bob')
 assert_raises(K::Invalid) { bad.accept(sender:'Third',confirmed_owner:'Bob',packet:tx.part(0)) }
