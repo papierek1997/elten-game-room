@@ -204,6 +204,9 @@
         },
         {
           "es": "En el editor pulsa M y elige la opción de comprobar el mapa. Recibirás un aviso si no hay ruta terrestre abierta hasta otro punto de partida, un yacimiento o un sector de captura, o si las distancias al sector de captura son desiguales. Pulsa Intro para ir al sector. Puedes probar el mapa de todos modos. Los rivales controlados por el juego pueden buscar y mantener sectores de captura. Las tropas presentes desde el inicio cuentan para mantener un sector. La primera entrada exige que una unidad entre en él."
+        },
+        {
+          "es": "La presión de tiempo es un ajuste opcional de la mesa, desactivado por defecto. Termina en empate una batalla estancada cuando pasan los minutos reales elegidos sin combates, bajas, entregas de recursos, unidades, edificios ni investigaciones nuevas. Cualquiera de estos hechos reinicia la cuenta, así que la batalla nunca acaba en pleno combate. Un minuto antes del empate suena un aviso."
         }
       ]
     },
@@ -299,7 +302,7 @@
           "es": "El submarino ocupa 3 plazas del límite de tu ejército que consultas con C. Haz que salga a la superficie junto a la costa. Selecciona las tropas en el sector terrestre contiguo y, sin cambiar de sector, pulsa A y elige Embarcar en."
         },
         {
-          "es": "Para embarcar o desembarcar, el submarino debe estar completamente en la superficie. Tiene 12 plazas, suficientes para 3 catapultas. Los pasajeros no pueden disparar. Durante el embarque no puedes sumergirte. Después de embarcar o desembarcar, da la orden de inmersión."
+          "es": "Para embarcar o desembarcar, el submarino debe estar completamente en la superficie. Tiene 12 plazas, suficientes para 3 catapultas. Los pasajeros no pueden disparar. Durante el embarque no puedes sumergirte. Después de embarcar o desembarcar, da la orden de inmersión. La orden de salir a la superficie dada con Enter se cumple enseguida, también durante la navegación, y no cancela el trayecto. Con Shift+Enter puedes poner en cola toda la operación: navegar, salir a la superficie, desembarcar y sumergirse. Detener cancela la orden actual y toda la cola."
         },
         {
           "es": "Si el submarino está completamente en la superficie y se hunde a 1 m o menos del punto de embarque en la orilla, cada pasajero tiene un 50% de probabilidad de sobrevivir, independientemente de los demás. Los supervivientes necesitan espacio libre en tierra. En los demás casos mueren todos los pasajeros. Un aviso indica cuántos han llegado a la orilla y dónde están."
@@ -308,7 +311,7 @@
           "es": "Una sola orden recorre tripulación predeterminada, solo arqueros, mixta, solo magia y de nuevo predeterminada. La mixta busca un arquero y un usuario de magia; si falta un tipo, utiliza el disponible. Todo el grupo recibe el modo anunciado, elegido a partir del transporte con el número más bajo. Recorre las órdenes con A o Shift+A y confirma con Intro."
         },
         {
-          "es": "Meteoros y Niebla mortal aparecen entre las órdenes del transporte si lleva un pasajero capaz. La orden reserva su maná y lo coloca en un puesto si hace falta. El vehículo se acerca al alcance mientras disparan sus pasajeros, sin perseguir enemigos. Una retirada defensiva conserva la tarea hasta que disminuya la amenaza conocida. El hechizo no cambia el modo de tripulación. Los ataques mágicos normales no gastan maná; levantar muertos exige desembarcar."
+          "es": "Lluvia de meteoros y Plaga aparecen entre las órdenes del transporte si lleva un pasajero capaz. La orden reserva su maná y lo coloca en un puesto si hace falta. El vehículo se acerca al alcance mientras disparan sus pasajeros, sin perseguir enemigos. Una retirada defensiva conserva la tarea hasta que disminuya la amenaza conocida. El hechizo no cambia el modo de tripulación. Los ataques mágicos normales no gastan maná; levantar muertos exige desembarcar."
         },
         {
           "es": "Un hechizo activo desde un transporte tiene un 80 % de éxito; fallar consume maná. Después se comprueba la precisión. Un hechizo exitoso pero impreciso cae a 6–12 metros del punto elegido. Los pasajeros aéreos tienen la mitad de precisión que en tierra. El fuego intenso puede reducirla otro 30 % relativo, también para el arma del vehículo. Los detalles de selección indican el riesgo de fallo; el terreno también influye en cada disparo."
@@ -734,6 +737,7 @@
     "map": "settings",
     "team_size": "settings",
     "speed": "settings",
-    "spectator_view": "settings"
+    "spectator_view": "settings",
+    "time_pressure": "settings"
   }
 }

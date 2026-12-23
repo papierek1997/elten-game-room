@@ -68,6 +68,17 @@ defeat window or the match result. Simultaneous losses are evaluated together.
 Economic defeat is recorded separately from capitulation. Speech never
 controls simulation time.
 
+### Time pressure
+
+The optional `time_pressure` table setting (off, or 5 to 60 minutes) ends a
+stalled skirmish in a draw. `TimePressure` counts real minutes at the table's
+speed as simulation steps, so a successor reaches the same decision; the
+chosen period is part of the handover header. Any exchange of fire, including
+misses, any change of the score sheet (recruits, buildings, kills, losses and
+deliveries) and any completed research starts the period again. A battle can
+therefore not end during a fight. Every participant hears one warning a minute
+before the draw. Players and computers are treated alike.
+
 ### Opening truce
 
 Each skirmish starts with five seconds of preparation at the selected speed.
@@ -382,7 +393,10 @@ troops can board a boat or surfaced submarine in the adjoining water sector.
 A catapult uses four places. A shipyard launches a submarine already diving.
 Preplaced submarines start submerged. The Surface and Dive orders each take
 eight ticks (two game seconds). During a transition the vessel remains visible
-and can sail and fire. Only a fully surfaced submarine can board or unload.
+and can sail and fire. An immediate order changes depth without stopping the
+vessel or clearing its queue. With Shift both orders can be queued, for
+example sail, surface, unload and dive; the queue waits for the change to
+finish. Stop cancels the current order and the whole queue. Only a fully surfaced submarine can board or unload.
 It stays surfaced until ordered to dive. Boarding, unloading, delivery to the
 destination and shuttle service lock diving. The existing transport orders
 use the same shore point for a submarine, including an unload on the spot.
@@ -493,7 +507,7 @@ followed by a position and passenger chooser (transport first for a group),
 with exact-recipient revalidation after dialogs. Crew mode and deck spells
 stay in the primary order list.
 
-Meteors and Deadly fog appear as vehicle orders. A capable passenger with
+Meteor shower and Blight appear as vehicle orders. A capable passenger with
 enough unreserved mana is chosen, favouring an already seated caster. The
 spell reserves mana, changes a position if necessary, approaches range without
 chasing enemies, then spends mana on the attempt. Cancellation before the
@@ -509,7 +523,8 @@ twelve 250 ms buckets. Arrows weigh 1 and ordinary mage or necromancer attacks
 weigh 4; the provisional weight for other ranged weapons is 4. Up to 24
 weighted attempts in three seconds cause no penalty, and 72 cause the maximum
 relative 30% penalty, corresponding to 12 and 36 ordinary archers firing every
-1.5 seconds. The penalty applies to the vehicle's weapon and its active
+1.5 seconds. Dragons are living units, not vehicles, and are exempt since
+journal 28. The penalty applies to the vehicle's weapon and its active
 passengers; terrain and height still apply. The selected vehicle reports
 “Risk of missing” for this platform factor; it is not a guarantee about a
 particular target.
@@ -913,8 +928,10 @@ one point loses to the dragons' area fire.
 Town halls stay out of reach of the camp and scouts keep looking for gold. SG2 is outside this plan: its
 camps destroy both computers within two minutes.
 
-Computer players carry gold from other islands only by air, one shuttle at a
-time. The island layouts jl6 and jl7 therefore carry 25% more gold than the
+Computer players carry gold from other islands one shuttle at a time, by air
+or, since strategy 15, by boat (`start_boat_shuttle`): the crew walks to the
+shore while the boat sails there. With gold known only across the water they
+build a shipyard, which comes earlier than an air transport. The island layouts jl6 and jl7 therefore carry 25% more gold than the
 original (`OriginalBoard::GOLD_PERCENT`). Most measured bot-against-bot
 matches on them resolve; on jl7 an easy match can still stall when both sides
 run out of gold without a boat.
@@ -925,10 +942,14 @@ the empty aircraft explores and then waits at home. Sieges wait for the same
 deadline as other advanced offensives, and a scout with no way home gives up
 its place for 60 game seconds.
 
-Two stalemates remain. On JS11 marches still pass the neutral camp while a
-rival lives; within 30,000 ticks 4 of 16 measured normal matches ended. On QC3
-about one normal match in six stalls once the gold is gone, with soldiers left
-in fortifications.
+Strategy 15 also walks around a neutral camp of at least twenty soldiers while
+a rival lives, wherever a detour is known (`mark_camp_zone`, `safe_leg`).
+Matches may take longer; winning matters, not the clock. When a commander has
+no gold left to earn and no enemy is near home, it releases its garrisons and
+accepts an even fight. Measured on normal JS11, 8 of 16 seeds end within
+30,000 ticks, against 4 before; on hard QC3 five of six end
+instead of two. About one normal QC3 match in six still stalls when both sides
+run out of gold and soldiers. The time pressure option ends such a battle.
 
 ### Economy and workers
 
@@ -1261,7 +1282,8 @@ budget, using the listener carried by the private sector query, so local
 movement cues survive unrelated remote mining traffic. Local movement gets one
 opportunity in the sound budget after critical effects; ordinary mining and
 combat noise cannot evict the only movement cue. Footsteps cannot displace a
-settlement alarm when many sectors are active. Sound 1093 is kept as supplied,
+settlement alarm when many sectors are active. Healing (1097) is heard once for every
+further tenth of a unit's health. Sounds 1068 and 1093 are kept as supplied,
 without an invented gameplay trigger.
 
 Building ambience is scheduled by the bounded building-ambience mechanism and

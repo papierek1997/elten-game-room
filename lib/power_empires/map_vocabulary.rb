@@ -63,7 +63,7 @@ module GameRoomPowerEmpires
       when :horseshoes then p_('Power Empires map', 'Horseshoes')
       when :restoration then p_('Power Empires map', 'Restoration')
       when :recall then p_('Power Empires map', 'Recall')
-      when :storm then p_('Power Empires map', 'Storm')
+      when :storm then p_('Power Empires map', 'Meteor shower')
       when :blight then p_('Power Empires map', 'Blight')
       when :vision then p_('Power Empires map', 'Reveal this sector')
       when :raise_dead then p_('Power Empires map', 'Raise the dead')

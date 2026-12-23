@@ -15,6 +15,7 @@ require_relative 'dragon_sight'
 require_relative 'air_sight'
 require_relative 'submarines'
 require_relative 'order_rules'
+require_relative 'time_pressure'
 require_relative 'combat'
 require_relative 'siege'
 require_relative 'movement'
@@ -62,6 +63,7 @@ module GameRoomPowerEmpires
     include AirSight
     include Submarines
     include OrderRules
+    include TimePressure
     include Siege
     include Movement
     include Boarding
@@ -819,6 +821,7 @@ module GameRoomPowerEmpires
       elsif living.length < 2
         @outcome = living.empty? ? :draw : living.first
       end
+      check_time_pressure
       update_eliminations
     end
 

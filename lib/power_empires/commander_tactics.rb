@@ -313,6 +313,8 @@ module GameRoomPowerEmpires
       margin={easy:1.0,normal:1.2,hard:1.4}.fetch(@level)
       if op[:state]==:gather
         minimum=units.all? { |u| World::WORKERS.include?(u[1]) } ? kind_power(units.first[1]) : kind_power(:infantry)*2
+        # Reinforcements will never come. An even fight is the best chance.
+        margin,minimum=[margin,1.0].min,0 if @strategy>=15 && turn.exhausted
         if power<[threat*margin,minimum].max
           retreat_to(units,home)
           return

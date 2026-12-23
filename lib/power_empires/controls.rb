@@ -80,9 +80,12 @@ module GameRoomPowerEmpires
       data=@seat.automation_flags(row[0])&.[](4) if @seat.respond_to?(:automation_flags)
       data if data.is_a?(Array)
     end
-    def post_capacity(row)
+    # Soldiers need an open deck now. The vessel's own orders may also wait
+    # in its queue until it has surfaced.
+    def post_capacity(row,planned:false)
       if row[1]==:submarine
-        return unless @seat.respond_to?(:fleet_status) && @seat.fleet_status(row[0])&.[](:depth)==:surfaced
+        status=@seat.fleet_status(row[0]) if @seat.respond_to?(:fleet_status)
+        return unless planned ? FleetProjection.deck_open?(status) : status&.[](:depth)==:surfaced
       end
       if (state=tower_status(row))
         return if TowerAssembly::WORK.key?(row[1])
@@ -480,7 +483,7 @@ module GameRoomPowerEmpires
     private def transport_orders(rows,place,context,obj)
       ids=rows.map(&:first)
       options=[]
-      if rows.one? && (capacity=post_capacity(rows.first))
+      if rows.one? && (capacity=post_capacity(rows.first,planned:true))
         cargo=context[:cargo][ids.first]
         free=capacity-context[:occupied].fetch(ids.first,0)
         reachable=case World::TROOPS[rows.first[1]]&.last

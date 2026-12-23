@@ -409,6 +409,7 @@
     "map": "settings",
     "team_size": "settings",
     "speed": "settings",
-    "spectator_view": "settings"
+    "spectator_view": "settings",
+    "time_pressure": "settings"
   }
 }

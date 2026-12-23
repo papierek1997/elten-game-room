@@ -11,18 +11,18 @@ module GameRoomPowerEmpires
     PENDING_KEEP = 16
     CHANNELS = {
       all:nil,
-      economy:%i[route_closed rescued tower_attached dragon_grown growth_waiting no_store posts_full transport_full built trained researched retrofitted queue_failed no_launch_space unload_blocked],
-      combat:%i[rescued army_claimed spell conversion_attempt conversion_started conversion_interrupted search_contact search_complete search_blocked sector_progress siege_alert attack under_attack offensive sector_secured sector_defended sector_harassed lost losses eliminated surrender defeat fire panic retreat spell_failed],
-      alerts:%i[army_claimed growth_waiting no_store army_only defences_only conversion_attempt search_blocked sector_harassed siege_alert attack under_attack depleted lost losses eliminated surrender defeat fire panic retreat]
+      economy:%i[stalemate_warning route_closed rescued tower_attached dragon_grown growth_waiting no_store posts_full transport_full built trained researched retrofitted queue_failed no_launch_space unload_blocked],
+      combat:%i[stalemate_warning stalemate rescued army_claimed spell conversion_attempt conversion_started conversion_interrupted search_contact search_complete search_blocked sector_progress siege_alert attack under_attack offensive sector_secured sector_defended sector_harassed lost losses eliminated surrender defeat fire panic retreat spell_failed],
+      alerts:%i[stalemate_warning stalemate army_claimed growth_waiting no_store army_only defences_only conversion_attempt search_blocked sector_harassed siege_alert attack under_attack depleted lost losses eliminated surrender defeat fire panic retreat]
     }.freeze
-    PRIORITY = {route_closed:3,army_claimed:5,rescued:5,tower_attached:2,dragon_grown:1,growth_waiting:4,no_store:4,army_only:6,defences_only:6,conversion_attempt:6,siege_alert:6,conversion_started:0,conversion_interrupted:3,search_contact:5,search_complete:2,search_blocked:3,posts_full:3,transport_full:3,spell:0,sector_progress:4,defeat:7,surrender:6,eliminated:6,losses:6,panic:5,fire:4,retreat:4,spell_failed:3,retrofitted:2,attack:5,under_attack:5,offensive:4,sector_secured:4,sector_defended:4,sector_harassed:5,lost:6,depleted:3,queue_failed:3,no_launch_space:3,unload_blocked:3,researched:2,built:1,trained:1}.freeze
+    PRIORITY = {stalemate_warning:6,stalemate:7,route_closed:3,army_claimed:5,rescued:5,tower_attached:2,dragon_grown:1,growth_waiting:4,no_store:4,army_only:6,defences_only:6,conversion_attempt:6,siege_alert:6,conversion_started:0,conversion_interrupted:3,search_contact:5,search_complete:2,search_blocked:3,posts_full:3,transport_full:3,spell:0,sector_progress:4,defeat:7,surrender:6,eliminated:6,losses:6,panic:5,fire:4,retreat:4,spell_failed:3,retrofitted:2,attack:5,under_attack:5,offensive:4,sector_secured:4,sector_defended:4,sector_harassed:5,lost:6,depleted:3,queue_failed:3,no_launch_space:3,unload_blocked:3,researched:2,built:1,trained:1}.freeze
     # :losses is assembled by each listener from individual :lost notices.
     WIRE_KINDS=(PRIORITY.keys-[:losses]).to_h { |kind| [kind.to_s,kind] }.freeze
     URGENT=%i[sector_harassed defeat surrender eliminated lost losses attack under_attack panic fire retreat].freeze
     LOSS_WINDOW=16 # Four simulation seconds, at every game speed.
     SPELL_WINDOW=4
     LOSS_SPEECH_INTERVAL=3.0 # Speech readability uses wall time, not simulation ticks.
-    IMPORTANT=%i[rescued army_claimed conversion_attempt army_only defences_only search_blocked].freeze
+    IMPORTANT=%i[stalemate_warning rescued army_claimed conversion_attempt army_only defences_only search_blocked].freeze
     TTL=32
     ECONOMY_TTL=12
     attr_reader :channel

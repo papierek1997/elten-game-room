@@ -49,7 +49,7 @@ module GameRoomPowerEmpires
     end
 
     attr_reader :world,:mode
-    def initialize(match_id:,layout:,seed:,accounts:,owner:,teams:nil,bots:{},spectators:false,speed:1)
+    def initialize(match_id:,layout:,seed:,accounts:,owner:,teams:nil,bots:{},spectators:false,speed:1,time_pressure:0)
       raise Invalid,'invalid match identifier' unless match_id.is_a?(String) && match_id.bytesize.between?(1,96)
       raise Invalid,'invalid table roster' unless accounts.is_a?(Array) && accounts.size.between?(1,GameRoomTableControl::MAX_SEATS)
       @names=accounts.map { |n| n.dup.freeze }.freeze
@@ -59,8 +59,10 @@ module GameRoomPowerEmpires
       @params=[match_id.dup.freeze,layout.to_s,seed,@names.map(&:downcase),teams&.dup&.freeze,
         bots.sort.map { |s,d| [s,d.to_s] }]
       @params<<true if spectators==true
+      @params<<['time_pressure',time_pressure] unless time_pressure.zero?
       @params.freeze
       @world=World.new(**Scenarios.skirmish(layout,@names.size,seed:seed,speed:speed),teams:teams)
+      @world.enable_time_pressure(time_pressure,speed)
       humans=(0...@names.size).to_a-bots.keys
       @game=Match.new(@world,@names,spectators:spectators,practice:humans.one? && !bots.empty? ? humans.first : nil)
       @seats=@names.map(&:downcase).each_with_index.to_h

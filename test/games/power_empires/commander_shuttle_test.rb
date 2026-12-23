@@ -20,3 +20,14 @@ assert(w.instance_variable_get(:@stock)[4][0]<300,'No gold was mined on the far 
 assert(w.roster(0).none? { |u| %i[hall great_hall].include?(u[1]) && u[2]==4 },'Commander built a hall instead of shuttling')
 assert(w.instance_variable_get(:@scores)[0][5].positive?,'No load reached the store')
 puts 'Commander shuttle: workers mine a gold island without a town hall.'
+
+# A boat does the same work, although its crew first has to reach the shore.
+{14=>false,15=>true}.each do |strategy,hauls|
+  w=pe::World.new(map:pe::Terrain.new(7,1,types:types,passages:[[0,1]]),starts:[0,6],
+    deposits:{1=>[0,200],4=>[300,0]},workers:4,seed:4,objective:->(*) {nil})
+  w.send(:lent_unit,0,:boat,3)
+  bot=pe::Commander.new(pe::Seat.new(w,0),difficulty: :normal,strategy:strategy)
+  2500.times { bot.update; w.step }
+  assert_equal(hauls,w.instance_variable_get(:@scores)[0][5].positive?,"strategy #{strategy}")
+end
+puts 'Commander shuttle: a boat brings gold from another island.'

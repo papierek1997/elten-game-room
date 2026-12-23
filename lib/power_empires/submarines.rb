@@ -52,6 +52,12 @@ module GameRoomPowerEmpires
       :ok
     end
 
+    # A queued order that finds the vessel at the wanted depth is complete.
+    def depth_reached?(ship,action)
+      return false unless ship.kind==:submarine
+      action==:surface && ship.depth_state==:surfaced || action==:submerge && ship.depth_state.nil?
+    end
+
     def start_depth_change(ship,state)
       ship.depth_state=state
       @depth_changes[ship.id]=@tick+DEPTH_TICKS

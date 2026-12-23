@@ -246,7 +246,8 @@ module GameRoomPowerEmpires
       # A neutral camp stays where it is. Once it is the only goal left,
       # remember it even without a building.
       @neutral_goal=@strategy>=13 && @seat.respond_to?(:neutral_stage?) && @seat.neutral_stage?
-      @enemy.delete_if { |_s,e| !e[1] && turn.tick-e[0]>80 && !(@neutral_goal && e[6]==false) }
+      @enemy.delete_if { |_s,e| !e[1] && turn.tick-e[0]>80 &&
+        !(e[6]==false && (@neutral_goal || @strategy>=15 && e[3]>=CommanderStronghold::STRONG_CAMP)) }
       @contact_counts.select! { |s,_| @enemy.key?(s) } if @strategy>=3
       turn.home_threat=@enemy.any? { |s,e| distance(s,turn.home)<=1 && e[3].to_i.positive? }
       @bad_goals.delete_if { |_s, expiry| turn.tick >= expiry }
@@ -380,7 +381,7 @@ module GameRoomPowerEmpires
         :forge
       elsif !turn.orcs && turn.island.keys.any? { |s| !Array(@chart.blocked_exits[s]).empty? } && !turn.kinds.key?(:workshop)
         :workshop
-      elsif turn.sea_plan && turn.units.none? { |u| u[1]==:shipyard }
+      elsif (turn.sea_plan || harbour_for_gold?(turn)) && turn.units.none? { |u| u[1]==:shipyard }
         :shipyard
       elsif turn.isolated && !turn.spell_route && !turn.kinds.key?(:lair)
         if !turn.kinds.key?(:forge) then :forge

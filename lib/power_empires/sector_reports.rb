@@ -55,6 +55,7 @@ module GameRoomPowerEmpires
     # owners, and a hundred arrows must not count as separate raids.
     def record_sector_exchange(attacker,origin,defender,target,incoming:true)
       return if allied?(attacker,defender)
+      note_battle
       @public_seats.times do |seat|
         next unless allied?(seat,attacker) || allied?(seat,defender)
         next if @withdrawn[seat] || @eliminated[seat]

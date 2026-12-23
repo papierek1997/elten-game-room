@@ -33,12 +33,36 @@
           "pl": "Alarm wskazuje sektor: „Ostrzał” oznacza atak z broni dystansowej, „Walka” — walkę wręcz, a „Atak” — oba rodzaje jednocześnie. Alarmy z różnych sektorów są odczytywane w odstępach, przy chwilowo przyciszonych dźwiękach gry."
         },
         {
-          "en": "A computer can capitulate when it has no troops left and cannot rebuild its army. When a capitulation ends the battle, the final screen names the player who capitulated as the reason for victory.",
-          "pl": "Komputer może skapitulować, gdy nie ma już jednostek i nie może odbudować armii. Jeśli kapitulacja kończy bitwę, ekran końcowy wskazuje ją jako powód zwycięstwa i podaje nazwę gracza, który skapitulował."
+          "en": "A computer can capitulate when it has no troops left and cannot rebuild its army. When a capitulation ends the battle, the final screen names the player who capitulated as the reason for victory. On maps that also require defeating a neutral army, such as JS11, neither a capitulation nor an elimination ends the battle until that army is gone.",
+          "pl": "Komputer może skapitulować, gdy nie ma już jednostek i nie może odbudować armii. Jeśli kapitulacja kończy bitwę, ekran końcowy wskazuje ją jako powód zwycięstwa i podaje nazwę gracza, który skapitulował. Na mapach, które każą pokonać także armię neutralną, np. JS11, ani kapitulacja, ani eliminacja rywala nie kończy bitwy, dopóki ta armia istnieje."
         },
         {
           "en": "When your army is eliminated, you hear a defeat announcement, also saved in All, Combat and Alerts. Other commanders keep fighting. In an elimination skirmish, once your entire team is out, you can explore the remaining battle without controlling its armies. While an ally is still playing, you retain only your team's view. The final result appears when the whole battle ends.",
           "pl": "Gdy twoja armia odpada, usłyszysz komunikat o porażce, dostępny również w kanałach Wszystko, Walka i Alerty. Pozostali dowódcy walczą dalej. W potyczce na wyniszczenie po odpadnięciu całej twojej drużyny możesz przeglądać pozostałą część bitwy, bez sterowania jej wojskami. Dopóki walczy sojusznik, zachowujesz tylko widok swojej drużyny. Wynik końcowy pojawia się po zakończeniu całej bitwy."
+        },
+        {
+          "en": "A saved mission can be resumed only with a compatible version of the game rules. An incompatible save is refused; your completed campaign stages remain unlocked. Players at the same skirmish table must use compatible game versions.",
+          "pl": "Zapisaną misję można wznowić tylko w zgodnej wersji zasad gry. Niezgodny zapis nie zostanie wczytany; ukończone etapy kampanii pozostają odblokowane. Gracze przy jednym stole potyczki muszą korzystać ze zgodnych wersji gry."
+        },
+        {
+          "en": "After elimination, a persistent defeat screen lets you choose Watch the battle or Return to the table. The other armies keep playing while this screen is open. When you watch, army and building shortcuts inspect a surviving ally without issuing orders. Alt+F11 chooses the ally. Without a surviving ally, you can explore the terrain of the whole map, but you do not see or hear other armies. Capitulations and eliminations also remain in the table history.",
+          "pl": "Po eliminacji pojawia się trwałe okno przegranej. Wybierz „Obserwuj dalej” albo „Wróć do stołu”; pozostałe armie nadal walczą podczas czytania. Przy obserwowaniu skróty wojsk i budynków pokazują armię sojusznika pozostającego w grze, bez wydawania rozkazów. Alt+F11 pozwala wybrać sojusznika. Gdy nie ma już takiego sojusznika, możesz przeglądać teren całej mapy, ale nie widzisz ani nie słyszysz innych armii. Kapitulacje i eliminacje zostają także w historii stołu."
+        },
+        {
+          "en": "When you browse objects with Tab, damaged buildings report their health in ten-percent bands: 50% means at least half remains, while below 10% warns that the building is nearly destroyed. Full health does not lengthen the description.",
+          "pl": "Przeglądając obiekty Tabem, usłyszysz zdrowie uszkodzonych budynków co dziesięć procent. „50%” oznacza, że pozostała co najmniej połowa zdrowia, a „poniżej 10%” ostrzega przed bliskim zniszczeniem. Pełne zdrowie nie wydłuża opisu."
+        },
+        {
+          "en": "In skirmishes, advanced computer offensives begin no earlier than 8 game minutes on easy, 6 on normal and 4 on hard. This covers air landings and expeditions using catapults, offensive spellcasters, dragons, gunships or warships. These forces can defend settlements from the beginning. Ordinary ground expeditions retain their earlier opening times, and the computer may prepare technology before launching an advanced attack. Faster game speeds shorten these waiting periods in real time.",
+          "pl": "W potyczkach zaawansowane ataki komputera zaczynają się najwcześniej po 8 minutach czasu gry na poziomie łatwym, 6 na normalnym i 4 na trudnym. Dotyczy to desantów powietrznych oraz wypraw z katapultami, magami bojowymi, nekromantami, smokami, kanonierkami lub okrętami wojennymi. Te jednostki mogą od początku bronić osad. Zwykłe wyprawy lądowe zachowują wcześniejsze terminy, a komputer może przygotowywać technologię przed rozpoczęciem zaawansowanego ataku. Szybsze tempo gry skraca te okresy w czasie rzeczywistym."
+        },
+        {
+          "en": "The map remembers its fixed geography. If a sector has no land passage in a direction, ordinary arrow navigation still stops there after the sector leaves your sight. Walls, earthworks and gates can change: an old report of one does not become a permanent navigation barrier. Troops always use the current obstacles when moving. At the edge of the map, the cursor crosses to the other side only through an actual known wrapping passage. B lists the known land exits; the absence of a passage does not necessarily mean a wall is present.",
+          "pl": "Gra zapamiętuje stałą geografię mapy. Jeśli z sektora nie ma przejścia lądowego w danym kierunku, zwykła strzałka nadal zatrzymuje się w tym miejscu, także poza widocznością. Mury, wały i bramy mogą się zmieniać: ich dawny widok nie tworzy trwałej blokady przeglądania mapy. Wojska podczas ruchu uwzględniają aktualne przeszkody. Na krawędzi kursor przechodzi na drugą stronę wyłącznie przez rzeczywiste, znane przejście zawijające mapę. Pod B usłyszysz znane wyjścia lądowe; brak przejścia nie musi oznaczać obecności muru."
+        },
+        {
+          "en": "Tab includes blocked passages in the object list. For each visible unit or building, you hear which part of the sector it occupies. When either end of a passage is visible, arrow navigation uses the observed blockage from both sides. A blockage remembered outside current sight may already have changed.",
+          "pl": "Pod Tabem znajdziesz także zablokowane przejścia. Przy każdej widocznej jednostce i budowli usłyszysz, w której części sektora się znajduje. Gdy widzisz którykolwiek koniec przejścia, strzałki uwzględniają zaobserwowaną blokadę z obu stron. Blokada zapamiętana poza bieżącą widocznością mogła już się zmienić."
         }
       ]
     },
@@ -54,8 +78,44 @@
           "pl": "E wybiera robotnika, a Alt+E znajduje bezczynnego. Jeśli w sektorze jest odpowiedni magazyn, wolni robotnicy sami zbierają surowce. Aby wybrać konkretne złoże, wskaż je Tabulatorem i naciśnij Backspace. Robotnik może odnieść ładunek do magazynu sojusznika, ale surowce nadal trafiają do ciebie. Może też naprawiać uszkodzone budynki i maszyny."
         },
         {
-          "en": "Select one or more workers and choose a building and a free plot. They work on one site together. A shipyard needs a shore; a wall or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops.",
-          "pl": "Wybierz jednego lub kilku robotników, a następnie budynek i wolne miejsce pod budowę. Robotnicy pracują razem na jednym placu. Stocznia wymaga brzegu, a mur lub brama – przejścia. Gdy anulujesz budowę, odzyskasz wydane surowce. Farma zapewnia osiem miejsc dla jednostek, a ratusz jedno. Ratusz leczy też pobliskie żywe jednostki."
+          "en": "When you order gathering without selecting a particular deposit, the worker chooses one in the destination sector with the shortest available route to a suitable store. The choice accounts for positions within the sector and usable passages; equal distances are settled by object number. When that deposit runs out, the worker chooses another in the same way. An explicitly selected deposit remains binding until it runs out; then the worker continues at the nearest deposit of the same resource in that sector.",
+          "pl": "Gdy zlecisz zbieranie surowca bez wskazania konkretnego złoża, robotnik wybierze w docelowym sektorze to, z którego ma najkrótszą dostępną drogę do odpowiedniego magazynu. Uwzględnia położenie obiektów w sektorze i dostępne przejścia. Przy równych odległościach rozstrzyga numer obiektu. Po wyczerpaniu złoża wybierze kolejne na tej samej zasadzie. Wskazane ręcznie złoże pozostaje wiążące, dopóki się nie wyczerpie. Potem robotnik przejdzie do najbliższego złoża tego samego surowca w tym sektorze."
+        },
+        {
+          "en": "Select one or more workers, go to the destination sector and choose a building. They work on one site together. A shipyard needs a shore; an earthwork or gate needs a passage. Cancelling construction returns what you paid. A farm supports eight units of food; a town hall supplies one and heals nearby living troops.",
+          "pl": "Wybierz jednego lub kilku robotników, przejdź do docelowego sektora i wybierz budynek. Robotnicy pracują razem na jednym placu. Stocznia wymaga brzegu, a wał ziemny lub brama – przejścia. Gdy anulujesz budowę, odzyskasz wydane surowce. Farma daje osiem miejsc dla jednostek, a ratusz jedno. Ratusz leczy też pobliskie żywe jednostki."
+        },
+        {
+          "en": "A building order reserves gold and wood. If the worker is travelling, the foundation appears only after they enter the destination sector. Without a specific meadow selected, they choose the nearest free one. For a group, the first worker to arrive chooses the site and the others help with that same building. You can select a meadow with Tab before issuing the order. The selection applies to that project only. For the next building, including a repeat with Alt+R, workers choose a free meadow automatically unless you select another one. Before the foundation appears, cancelling every assigned worker’s task, losing all those workers or running out of space returns the reservation. An order waiting in a queue reserves its materials only when a worker starts carrying it out.",
+          "pl": "Rozkaz budowy rezerwuje złoto i drewno. Jeśli robotnik jest w drodze, fundamenty powstaną dopiero po jego wejściu do docelowego sektora. Bez wskazania konkretnej łąki wybierze najbliższą wolną. Przy rozkazie dla grupy miejsce wybiera pierwszy przybyły robotnik, a pozostali pomagają przy tej samej budowie. Łąkę możesz wskazać Tabem przed wydaniem rozkazu. Wybór obowiązuje tylko dla tej budowy. Przy kolejnej, także po Alt+R, robotnicy znów wybiorą miejsce automatycznie, chyba że wskażesz inną łąkę. Jeśli przed powstaniem fundamentów przerwiesz zadanie wszystkim przydzielonym robotnikom, stracisz ich lub zabraknie miejsca, rezerwacja wróci. Rozkaz oczekujący w kolejce rezerwuje materiały dopiero wtedy, gdy robotnik zaczyna go wykonywać."
+        },
+        {
+          "en": "Automatic repair, Work here and Repair all give priority to buildings below 30% health. Workers divide between endangered buildings and try to restore them to at least 50%. A new emergency can interrupt a rescue that has already passed 30%. Once the danger has passed, workers finish their current repairs. New targets are chosen by remaining health percentage, then distance when health is equal. Local automation stays within its sector; an explicit order to repair one object remains binding. If a nearby automatic repair interrupts gathering, the worker returns to the previous deposit when the repair ends, provided that work is still possible. Turning off automatic repair also releases the worker to that task. A new manual order replaces the remembered task.",
+          "pl": "Samodzielne naprawy, „Pracuj tutaj” oraz naprawa wszystkich budynków dają pierwszeństwo budowlom poniżej 30% zdrowia. Robotnicy rozdzielają się między zagrożone budynki i starają się podnieść ich zdrowie do co najmniej 50%. Nowa pilna naprawa może przerwać ratowanie budynku, który przekroczył już 30%. Gdy zagrożenie minie, kończą rozpoczęte naprawy. Przy wyborze kolejnego obiektu liczy się procent zdrowia, a przy takim samym stanie odległość. Samodzielna praca pozostaje w danym sektorze; rozkaz naprawy konkretnego obiektu nie ustępuje tej automatyce. Jeżeli samodzielna naprawa przerwie zbieranie surowców, po jej zakończeniu robotnik wraca do poprzedniego złoża, o ile nadal może przy nim pracować. Wyłączenie samodzielnych napraw również pozwala wrócić do tej pracy. Nowy ręczny rozkaz zastępuje zapamiętane zadanie."
+        },
+        {
+          "en": "With workers selected, use A or Shift+A to find Building and press Enter. The list starts each entry with the building name and supports typing its first letters. Enter gives the order; Escape returns to the map and reads your selection. Buildings are grouped by default. In the battle menu, F10 → Group building orders lets you restore the individual building orders under A/Shift+A. This preference is saved for you and also applies in the campaign.",
+          "pl": "Zaznacz robotników, znajdź „Budowanie” klawiszami A lub Shift+A i naciśnij Enter. Na liście możesz wyszukiwać budowle po pierwszych literach nazwy, np. R wybiera ratusz, a W wał ziemny. Enter wydaje rozkaz, a Escape wraca do mapy i odczytuje zaznaczenie. Grupowanie jest domyślnie włączone. Aby przywrócić pojedyncze rozkazy budowy pod A/Shift+A, otwórz menu bitwy klawiszem F10 i wyłącz „Grupuj rozkazy budowania”. Gra zapamiętuje twój wybór także dla kampanii."
+        },
+        {
+          "en": "The first Building list contains plans unlocked at the inspected location, even when you lack resources. Tab switches to the complete catalog, including locked plans and their requirements. Both lists follow the development of your settlement and support searching by the first letters of a name.",
+          "pl": "Pierwsza lista Budowania zawiera budowle odblokowane i możliwe do postawienia w oglądanym miejscu, także gdy brakuje surowców. Tab przełącza na pełny katalog z wymaganiami zablokowanych budowli. Obie listy są ułożone według rozwoju osady i pozwalają wyszukiwać nazwy po pierwszych literach."
+        },
+        {
+          "en": "After Building, A/Shift+A offers gathering, help with construction, repairs and Work here, followed by movement, route points, stopping and boarding or garrison duty. Behavior opens the automatic gathering, automatic repair and stance settings. Workers offer attack-move, patrol, focus fire, block passage and hold position only in Offensive stance.",
+          "pl": "Po Budowaniu pod A/Shift+A znajdziesz zbieranie surowców, pomoc przy budowie, naprawy i „Pracuj tutaj”, a następnie ruch, punkty trasy, zatrzymanie oraz wejście do transportu lub objęcie warty. „Zachowanie” otwiera ustawienia samodzielnego zbierania, naprawiania i postawy. Robotnik oferuje ruch z atakowaniem, patrol, skupienie ataku, blokowanie przejścia i utrzymanie pozycji tylko w Postawie ofensywnej."
+        },
+        {
+          "en": "W and Shift+W browse your buildings. Earthworks, walls, gates and defensive towers share one Fortifications entry, which reports total occupied and available posts. Enter opens the group; each building keeps its own occupancy and location. Escape returns to the group summary. The mage tower remains a separate production building.",
+          "pl": "Pod W i Shift+W przeglądasz własne budynki. Wały, mury, bramy i wieże obronne mają wspólną pozycję „Umocnienia”, która podaje łączną zajętość posterunków. Enter otwiera grupę; każda budowla zachowuje opis swojej obsady i położenia. Escape wraca do podsumowania grupy. Wieża magów pozostaje osobnym budynkiem rekrutacyjnym."
+        },
+        {
+          "en": "On Fortifications, A and Shift+A cycle orders for the viewed sector. Tab switches to manning or dismissing all posts across the map. Each building uses troops in its own sector. Enter without an order opens the list of structures. There Tab shows watchtowers awaiting an upgrade. Check the full cost and any shortfall before a group upgrade.",
+          "pl": "W Umocnieniach A i Shift+A wybierają rozkazy dla oglądanego sektora. Tab przełącza na obsadzanie lub zwalnianie wszystkich posterunków na mapie. Każdy budynek korzysta z wojska we własnym sektorze. Enter bez wybranego rozkazu otwiera listę budowli, a w niej Tab pokazuje wieże obserwacyjne do ulepszenia. Przed ulepszeniem grupy sprawdzisz pełny koszt i niedobór surowców."
+        },
+        {
+          "en": "Select a keep or castle with W. Use A to choose an empty guard or cannon tower in its sector and press Enter. A keep takes two towers and a castle four. Each attachment costs 2 gold and 2 timber. Once an idle worker reaches the tower it takes 30 seconds for a guard tower or 40 for a cannon tower. Two workers halve this time. Work waits if no worker is free. The tower stops shooting during the work and the stronghold can still recruit. Cancelling forfeits the cost. The attached tower leaves the map and fires from the stronghold. It adds its health, retaining damage, and four posts. Select the stronghold separately with W.",
+          "pl": "Wybierz warownię lub zamek pod W. Pod A wybierz pustą wieżę strażniczą albo armatnią z tego samego sektora i zatwierdź Enterem. Warownia pomieści dwie wieże, zamek cztery. Dołączanie kosztuje 2 złota i 2 drewna. Jeden wolny robotnik potrzebuje od dojścia do wieży 30 sekund na strażniczą lub 40 na armatnią. Dwóch pracuje dwa razy szybciej. Bez robotników praca czeka. W tym czasie wieża milczy, a siedziba może rekrutować. Przerwanie rozkazem kończy pracę bez zwrotu kosztu. Dołączona wieża znika z mapy, zachowuje uszkodzenia i strzela z siedziby. Dodaje jej swoje zdrowie i cztery posterunki. Siedzibę nadal wybierasz osobno pod W."
         }
       ]
     },
@@ -87,8 +147,32 @@
           "pl": "Wybierz transportowiec, żeby zabrać jednego pasażera lub cały oddział z sektora. Statek zabiera i wysadza pasażerów tylko na sąsiednim, niskim brzegu. Transportowiec powietrzny może przylecieć po oddział, a do wieży wejdą tylko jednostki z jej sektora."
         },
         {
-          "en": "Available recruitment and research orders include their costs. Browsing a building with Tab reads its current training or research without changing the units you control. A group announcement gives the unit types and, for a mixed group, the count of each type.",
-          "pl": "Dostępne rozkazy rekrutacji i badań zawierają cenę. Przechodząc Tabulatorem po budynkach, usłyszysz bieżącą rekrutację lub badanie bez zmiany jednostek, którymi sterujesz. Opis grupy podaje rodzaje jednostek, a w grupie mieszanej także liczebność każdego rodzaju."
+          "en": "Recruitment, research and upgrade orders state their costs. Browsing a building with Tab does not change your selection. Recruitment counts include the unit currently training; a mixed queue also names the current recruit. A building says whether its upgrade is running or paused. Press V to read the upgrade percentage alongside health.",
+          "pl": "Rozkazy rekrutacji, badań i ulepszania podają koszt. Przeglądanie budynku Tabulatorem nie zmienia jednostek, którymi sterujesz. Odczyt rekrutacji zlicza wszystkie zamówione jednostki, łącznie z obecnie szkoloną. Gdy kolejka zawiera różne typy, na końcu usłyszysz, który jest rekrutowany teraz. Budynek informuje też, czy ulepszanie trwa, czy jest wstrzymane. Procent ukończenia ulepszenia sprawdzisz pod V, razem ze zdrowiem."
+        },
+        {
+          "en": "For an unavailable construction, recruitment, research or upgrade, the order description gives the required buildings and research before its resource cost.",
+          "pl": "Przy zablokowanej budowie, rekrutacji, badaniu lub ulepszeniu opis rozkazu podaje najpierw wymagane budowle i badania, a potem koszt w surowcach."
+        },
+        {
+          "en": "Press W to browse buildings and hear all ordered research in execution order. V reads the selection's health and combined current and maximum mana, including passengers of selected transports. It ends with the number of passengers. This total does not mean every caster can afford a spell. For one upgrading building, V rounds progress down to steps of 10%. Spell orders give the mana cost of one casting. A caster travelling to spell range reports the spell and destination in its activity description.",
+          "pl": "Pod W przeglądasz budynki i słyszysz wszystkie zamówione badania w kolejności wykonania. V podaje zdrowie zaznaczenia oraz łączną aktualną i maksymalną manę, także pasażerów zaznaczonych transportów. Na końcu usłyszysz liczbę pasażerów. Suma many nie oznacza, że każdy mag ma dość na czar. Przy pojedynczym ulepszanym budynku V zaokrągla postęp w dół do kroków co 10%. Rozkaz czaru podaje koszt many jednego rzucenia. Mag idący w zasięg czaru informuje w opisie czynności o czarze i docelowym polu."
+        },
+        {
+          "en": "V also reads the name and progress of the selected building’s current research, rounded down to steps of 10%. Paused research keeps its percentage, including while the building trains a unit.",
+          "pl": "V podaje również nazwę i postęp bieżącego badania w wybranym budynku, zaokrąglony w dół co 10%. Wstrzymane badanie zachowuje swój procent także podczas rekrutacji."
+        },
+        {
+          "en": "Select a dragon and use A or Shift+A to choose Fold wings or Spread wings. Each change takes 3 seconds of game time. The dragon stands still and cannot attack during the change. On foot it follows land passages, can enter caves and is vulnerable to infantry. It needs land to touch down and permission to fly in the current sector to take off.",
+          "pl": "Wybierz smoka i pod A lub Shift+A odszukaj „Złóż skrzydła” albo „Rozłóż skrzydła”. Każda zmiana trwa 3 sekundy gry. W tym czasie smok stoi i nie atakuje. Na ziemi korzysta z przejść lądowych, może wejść do jaskini i jest podatny na ataki piechoty. Do lądowania potrzebuje lądu. Wystartuje tylko tam, gdzie wolno latać."
+        },
+        {
+          "en": "A young dragon occupies 3 population slots. At 6 minutes of game time it becomes an adult, at 15 a great dragon and at 60 a legendary dragon. A great dragon needs a fourth slot. Growth waits until that slot is free. The legendary dragon still uses 4 slots. Summoned dragons stay young. V reports age. Selection and V list the group from legendary to young. Growth appears in Economy and a lack of room also appears in Alerts. As the dragon grows it gains health, armor, range, flight speed and a faster attack. On foot it keeps its armor and health, moves at 1 m/s and deals half damage every 4 seconds at up to 4 m.",
+          "pl": "Młody smok zajmuje 3 miejsca. Po 6 minutach gry staje się dorosły, po 15 wielki, a po 60 legendarny. Wielki smok potrzebuje czwartego miejsca. Jeśli go brakuje, smok czeka i dorasta po zwolnieniu miejsca. Legendarny nadal zajmuje 4 miejsca. Smoki przyzwane przez magów pozostają młode. V podaje wiek. Przy zaznaczaniu grupy i pod V usłyszysz liczebność od legendarnych do młodych. Dorastanie sprawdzisz w Gospodarce. Brak miejsca trafia też do Alertów. Z wiekiem smok zyskuje zdrowie, pancerz i zasięg, szybciej lata i częściej atakuje. Na ziemi zachowuje zdrowie i pancerz, chodzi z prędkością 1 m/s i zadaje połowę obrażeń co 4 sekundy na odległość do 4 m."
+        },
+        {
+          "en": "In flight, every dragon sees its own sector and up to eight neighbors. Great dragons also see individual objects up to 18 m away and legendary dragons up to 24 m. They detect dark archers and submarines within 7 m and 18 m respectively. Each distance is measured from the dragon to the target. Only legendary dragons use telepathy to see inside caves from the air. Other flying units can only locate the cave. Air transports and gunships detect dark archers within 7 m, even across a sector boundary. Air transports also detect submarines in their own sector and the four sectors directly north, east, south and west. On foot all dragons have normal land sight without detection.",
+          "pl": "W locie każdy smok widzi swój sektor i do ośmiu sąsiednich. Wielki smok widzi dodatkowo obiekty w promieniu 18 m, a legendarny 24 m. Mrocznych łuczników i okręty podwodne wielki smok wykrywa do 7 m, a legendarny do 18 m. Odległość mierzy się od smoka do każdego celu osobno. Z powietrza tylko legendarny smok widzi wnętrza jaskiń dzięki telepatii. Pozostałe jednostki latające poznają tylko położenie jaskini. Transportowiec powietrzny i kanonierka powietrzna wykrywają mrocznych łuczników w promieniu 7 m, także za granicą sektora. Transportowiec wykrywa też okręty podwodne w swoim sektorze i na czterech sąsiednich polach na północ, wschód, południe i zachód. Po złożeniu skrzydeł każdy smok widzi jak zwykła jednostka lądowa i traci zdolność wykrywania."
         }
       ]
     },
@@ -108,12 +192,36 @@
           "pl": "Ctrl+O dodaje komputer i pozwala wybrać jego poziom trudności. Przed bitwą gospodarz może zaznaczyć komputer na liście użytkowników i zmienić jego poziom skrótem Ctrl+Shift+D. Każdy komputer ma własne ustawienie. Przy normalnym tempie łatwy bot wyruszy na pierwszą wyprawę najwcześniej po czterech minutach, normalny po dwóch minutach, a trudny po 45 sekundach. Każdy może od początku bronić swojej osady."
         },
         {
-          "en": "From the battle map, F7 takes you to the table chat. Press Alt+M to return to the map.",
-          "pl": "Na mapie bitwy F7 przenosi do czatu stołu. Aby wrócić na mapę, naciśnij Alt+M."
+          "en": "The Users list shows each computer’s difficulty. Difficulty changes its decisions, not its prices, production times, unit strength or resource income. Computers use their own reconnaissance and remembered contacts. An easy opponent sends no dedicated scouts; normal reconnaissance starts after 60 game seconds and hard reconnaissance after 30. Scouts avoid fighting. The first-expedition delays above still apply.",
+          "pl": "Na liście użytkowników podany jest poziom trudności każdego komputera. Poziom zmienia decyzje, a nie ceny, czas produkcji, siłę jednostek ani dochody. Komputer korzysta z własnego rozpoznania i zapamiętanych kontaktów. Łatwy nie wysyła osobnego zwiadu; normalny zaczyna go najwcześniej po 60 sekundach czasu gry, a trudny po 30. Zwiadowcy unikają walki. Podane wyżej czasy pierwszych wypraw bojowych nadal obowiązują."
         },
         {
-          "en": "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with Alt+M and press Ctrl+Shift+S. In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission.",
-          "pl": "W potyczce drużynowej gospodarz może ustawić nierówne siły, np. dwóch na jednego. Po bitwie sprawdzisz straty i produkcję każdej armii. Żeby zapisać powtórkę, przejdź do stołu klawiszem Alt+M i naciśnij Ctrl+Shift+S. W kampanii jednoosobowej możesz też zachować misję, żeby później ją dokończyć. F9 przypomina cel; zwycięstwo odblokowuje kolejną misję."
+          "en": "Worker recruitment follows reachable jobs, shortages and available housing. Normal and hard opponents can expand their economy; easy opponents develop a smaller base and research later. Attack groups assess known resistance, gather before setting out and can withdraw from a losing fight. A withdrawn force waits for reinforcements or better reconnaissance instead of repeating the same attack. Hard opponents can use two approaches when known roads permit it. This does not guarantee that every map position can be won.",
+          "pl": "Rekrutacja robotników zależy od osiągalnej pracy, brakujących surowców i miejsc utrzymania. Normalny i trudny komputer mogą rozwijać kolejne zaplecze gospodarcze; łatwy skupia się na mniejszej bazie i później prowadzi badania. Oddziały oceniają rozpoznaną obronę, zbierają się przed wyprawą i mogą wycofać się z przegrywanej walki. Po odwrocie czekają na posiłki lub korzystniejsze rozpoznanie, zamiast powtarzać ten sam atak. Trudny może wykorzystać dwa podejścia, jeśli pozwalają na to znane drogi. Nie oznacza to, że każdą sytuację na mapie da się wygrać."
+        },
+        {
+          "en": "Computers can build and improve defensive towers, gates and earthworks when they have spare resources and have detected a nearby threat. They upgrade an earthwork to a stone wall only if a known alternative route remains. Easy and normal computers do not assign ordinary garrisons. Hard computers try to fill all their fortifications and replace losses, using available troops and paying for recruits normally. Runic circles have a separate rule: their keeper is needed to activate protection on every difficulty.",
+          "pl": "Komputery mogą budować i ulepszać wieże obronne, bramy oraz wały, gdy mają zapas surowców i rozpoznały pobliskie zagrożenie. Wał ulepszają do kamiennego muru tylko wtedy, gdy pozostaje znana droga obejścia. Łatwy i normalny nie przydzielają zwykłego garnizonu. Trudny dąży do obsadzenia wszystkich swoich umocnień i uzupełniania strat, korzystając z dostępnego wojska oraz normalnie opłacanej rekrutacji. Kręgi runiczne mają osobną zasadę: na każdym poziomie potrzebują obsady do uruchomienia ochrony."
+        },
+        {
+          "en": "From the battle map, F7 takes you to the table chat. Press Alt+M to return to the map. On the map, Ctrl+J selects all your catapults. In the table chat it returns to accepting invitations; you can also accept an invitation from the context menu.",
+          "pl": "Na mapie bitwy F7 przenosi do czatu stołu. Aby wrócić na mapę, naciśnij Alt+M. Na mapie Ctrl+J wybiera wszystkie twoje katapulty. W czacie stołu ponownie służy do przyjmowania zaproszeń; zaproszenie można też przyjąć z menu kontekstowego."
+        },
+        {
+          "en": "In a team skirmish the host can set unequal sides, for example two against one. After the battle, review each army’s losses and production. To save a replay, switch to the table with Alt+M and press Ctrl+Shift+S.",
+          "pl": "W potyczce drużynowej gospodarz może ustawić nierówne siły, np. dwóch na jednego. Po bitwie sprawdzisz straty i produkcję każdej armii. Żeby zapisać powtórkę, przejdź do stołu klawiszem Alt+M i naciśnij Ctrl+Shift+S."
+        },
+        {
+          "en": "Before starting a new mission, read its objective and guidance in the briefing. The mission waits while you read. Choose Start mission with Enter to begin, or press Escape to return to mission selection.",
+          "pl": "Przed rozpoczęciem nowej misji przeczytaj odprawę z celem i wskazówkami. Podczas czytania misja czeka. Wybierz Enterem „Rozpocznij misję”, aby zacząć, albo naciśnij Escape, aby wrócić do wyboru misji."
+        },
+        {
+          "en": "In a solo campaign you can also save a mission to resume it later. F9 repeats the objective; victory unlocks the next mission. At the end of a mission, the result and statistics remain in a read-only text field. Use Tab to reach the close and replay-save buttons, and Shift+Tab to return to the result. Saving a replay keeps the summary open; Escape closes it.",
+          "pl": "W kampanii jednoosobowej możesz też zachować misję, żeby później ją dokończyć. F9 przypomina cel; zwycięstwo odblokowuje kolejną misję. Po zakończeniu misji wynik i statystyki pozostają w polu tekstowym do odczytu. Tabem przejdziesz do przycisków zamknięcia i zapisu powtórki, a Shift+Tabem wrócisz do wyniku. Zapis powtórki pozostawia podsumowanie otwarte; Escape je zamyka."
+        },
+        {
+          "en": "The mission summary shows every statistic, including zero values. Converted units and buildings, and resurrected units, are counted separately from training and enemy kills. Acquired and resurrected units are listed by type. Resurrected units include both troops restored by priests and zombies or skeletons created by necromancers.",
+          "pl": "Podsumowanie misji pokazuje wszystkie statystyki, także zerowe. Przejęte jednostki i budynki oraz wskrzeszone jednostki są liczone osobno od szkolenia i pokonanych przeciwników. Przy przejętych i wskrzeszonych jednostkach podane są ich typy. Wskrzeszone jednostki obejmują zarówno wojska przywrócone przez kapłanów, jak i żywe trupy oraz szkielety stworzone przez nekromantów."
         },
         {
           "en": "The Spectator view setting decides what newcomers can see during a skirmish. Without viewing is the default: they can chat and wait for the next battle. With viewing opens the full map without giving them an army. As an observer, press Alt+F11 to choose Full map or a player’s name; that player’s perspective follows their visibility limits. The table widget shows With viewing or Without viewing before you join.",
@@ -124,8 +232,44 @@
           "pl": "Gdy jesteś jedynym ludzkim graczem, a pozostałymi armiami sterują komputery, Alt+F11 pozwala przełączać mapę między „Widok gracza” a „Cała mapa” także podczas dowodzenia własną armią. Ten podgląd treningowy nie zmienia wiedzy komputerów ani zwykłych wymagań rozkazów. W partii z drugim ludzkim graczem, również sojusznikiem, aktywni gracze nie mają tej opcji, niezależnie od ustawienia podglądu dla obserwatorów."
         },
         {
+          "en": "Computer scouts leave at least two workers for the economy. Workers avoid known hostile positions on the way to a deposit or depot, and armies approach a remembered blocked passage before attacking its visible obstacle.",
+          "pl": "Zwiad komputera pozostawia gospodarce co najmniej dwóch robotników. Robotnicy omijają znane stanowiska wroga w drodze do złoża i magazynu, a armia podchodzi do zapamiętanego zablokowanego przejścia, zanim zaatakuje widoczną przeszkodę."
+        },
+        {
+          "en": "Active computer opponents can prepare air transports as detectors after observing invisible enemies or taking damage without seeing an attacker. They pay ordinary costs and move detectors to cover threatened areas. Easy opponents begin this response no earlier than four game minutes. Dark archers remain invisible while firing; the map’s original neutral armies receive no extra detectors.",
+          "pl": "Aktywny komputer może przygotować transportowce powietrzne jako detektory, gdy rozpozna niewidzialnego przeciwnika albo otrzymuje obrażenia bez widocznego napastnika. Płaci zwykłe koszty i kieruje detektory ku zagrożonej okolicy. Łatwy zaczyna taką odpowiedź najwcześniej po czterech minutach czasu gry. Mroczni łucznicy pozostają niewidzialni podczas strzelania; początkowe neutralne armie mapy nie dostają dodatkowych detektorów."
+        },
+        {
+          "en": "In Map design, create a local project or copy one skirmish layout. Move with the arrows, edit with Enter and read the sector with B. Tab and Shift+Tab review objects. Press Space at two opposite corners to select an area and again to clear it. Changes save automatically. Ctrl+Z undoes, Ctrl+Y redoes and Ctrl+S saves again.",
+          "pl": "W trybie Projektowanie mapy utwórz nową planszę lub skopiuj jeden wariant potyczki. Projekt jest lokalny. Strzałki przesuwają kursor, Enter otwiera edycję, B odczytuje sektor, a Tab i Shift+Tab przeglądają obiekty. Spacją zaznacz dwa przeciwległe rogi obszaru. Kolejna spacja usuwa zaznaczenie. Zmiany zapisują się automatycznie. Ctrl+Z cofa, Ctrl+Y ponawia, a Ctrl+S zapisuje ponownie."
+        },
+        {
+          "en": "Tab and Shift+Tab read each meadow number and direction. V gives its position in metres from the sector centre, first east or west, then north or south. Enter opens a menu with current values. The grave key toggles exploration. Nothing is selected initially. Use Space to select ground, water or flying units. Tab opens the full list and Space adds or removes individual unit types. Press Tab again for Deselect all. Enter on either list starts exploration. The arrows let you move where the whole group can go. Caves have land entrances only. M opens the project menu. Set starting sectors and, for a mission, a destination. T tests a copy. Escape returns to editing. Delete removes the selected meadow or the whole selected group of units or buildings. Other meadows and deposits stay in place. Ctrl+Z restores it. Press Escape and choose Yes to leave the editor.",
+          "pl": "Tab i Shift+Tab odczytują numer i kierunek łąki. V podaje jej położenie w metrach względem środka sektora, najpierw na wschód lub zachód, potem na północ lub południe. Enter otwiera menu z bieżącymi wartościami. Klawisz na lewo od jedynki przełącza eksplorację. Na początku nic nie jest zaznaczone. Spacją zaznacz grupę jednostek pieszych, pływających lub latających. Tab przenosi do listy jednostek, gdzie Spacją dodajesz lub usuwasz poszczególne typy. Kolejny Tab prowadzi do przycisku „Odznacz wszystkie”. Enter na liście rozpoczyna eksplorację. Strzałkami przejdziesz tylko tam, gdzie dotrze cała grupa. Do jaskini prowadzą przejścia lądowe. M otwiera menu projektu. Wyznacz stanowiska startowe, a w misji także cel. T uruchamia test kopii. Escape wraca do edycji. Delete usuwa wybraną łąkę, jednostkę lub budynek. Jeśli pod jedną pozycją jest ich kilka, usuwasz całą grupę. Inne łąki i złoża zostają na swoich miejscach. Ctrl+Z cofa usunięcie. Przy wychodzeniu z edytora klawiszem Escape potwierdź wyjście, wybierając Tak."
+        },
+        {
+          "en": "Tab lists shores on both sides where low ground meets a river, lake, sea or ocean. Open water has no construction, meadows or deposits. Bridges allow land units and ships, fords only land units. Both crossings allow defensive towers, earthworks, walls and gates. Changing terrain to water or a crossing clears meadows. Ctrl+Z undoes the change. Ships can stay under a bridge. Shots and splash damage cannot pass through the deck. Other ships, spells and magical attacks by mages and necromancers can still reach them. When adding units, choose the type first, then count, health and owner. If a land sector has shores but no land passages, its description includes the shore directions.",
+          "pl": "Tab wskazuje brzegi z obu stron granicy niskiego lądu z rzeką, jeziorem, morzem lub oceanem. Na wodzie nie ma zabudowy, łąk ani złóż. Most przepuszcza wojska lądowe i flotę, a bród tylko wojska lądowe. Na obu przeprawach możesz stawiać wieże obronne, wały, mury i bramy. Zmiana terenu na wodę lub przeprawę usuwa łąki. Ctrl+Z cofa zmianę. Statek może stać pod mostem. Zwykły ostrzał i rozprysk nie przenikają pomostu. Nadal mogą go dosięgnąć inne statki, czary oraz magiczne ataki magów i nekromantów. Gdy dodajesz jednostki, wybierz kolejno typ, liczbę, zdrowie i właściciela. Na polu lądowym bez przejść usłyszysz także kierunki brzegów, jeśli są dostępne."
+        },
+        {
+          "en": "In the editor Tab reads occupied and total posts and the garrison by type. Press Enter on a building. Move from sector uses units of the same owner. Add to garrison creates defenders. Release troops or transfer the building and its garrison to a new owner. Deleting a building leaves its guards in the sector. Archers in either gate shoot from tower height.",
+          "pl": "W edytorze map Tab odczytuje zajęte i dostępne posterunki budynku oraz rodzaje i liczby obrońców. Na wybranym budynku naciśnij Enter. „Przenieś z sektora” wykorzystuje jednostki tego samego właściciela, a „Dodaj do garnizonu” tworzy nowych obrońców. Możesz ich wyprowadzić lub zmienić właściciela razem z obsadą. Usunięcie budynku pozostawia obsadę na polu. Łucznicy na obu rodzajach bram strzelają z wysokości wieży."
+        },
+        {
+          "en": "In a skirmish project give groups and buildings the same neutral army number across sectors. Press Enter at the capture point, choose Claim neutral armies, the army and a condition. First entry, including a flyover or landing, can award the surviving army to a player or bot, for example a fleet upon entering a port. A strength requirement compares local defenders, including armed towers and garrisons, accounting for height. Holding a sector requires continuous presence. Another player's arrival or your last unit leaving resets the clock. Neutral armies do not interrupt it.",
+          "pl": "W projekcie potyczki przypisz oddziałom i budynkom ten sam numer neutralnej armii, także na różnych polach. Na polu przejęcia naciśnij Enter i wybierz „Przejmowanie neutralnych armii”, armię i warunek. Pierwsze wejście, przelot lub desant może dać graczowi lub komputerowi całą pozostałą armię, np. flotę po wejściu do portu. Możesz też wymagać przewagi nad obrońcami pola z uwzględnieniem wysokości, uzbrojonych wież i obsady. Przy utrzymaniu sektora wejście innego gracza lub wyjście ostatniej własnej jednostki zeruje czas. Neutralni nie przeszkadzają w odliczaniu."
+        },
+        {
+          "en": "Require the defeat or conversion of troops, destruction of buildings or destruction of one specific building of that army. Converting a building does not destroy it. Set an exact count or a percentage of the initial total across the map including garrisons, rounded up. Progress is shared. Once eligible, the earliest entrant still present wins, or the next entrant if the point is empty. Choosing another sector moves the point. Off removes the rule. During a test F9 lists points, conditions and progress.",
+          "pl": "Możesz wymagać pokonania lub przejęcia części wojsk, zniszczenia części budynków albo konkretnej budowli tej armii. Przejęcie budynku nie oznacza zniszczenia. Podaj liczbę sztuk lub procent początkowej liczby na całej mapie, z garnizonami. Wynik zaokrąglamy w górę. Postępy są wspólne. Po spełnieniu warunku wygrywa najwcześniej przybyły z graczy nadal obecnych na polu. Jeśli nikogo nie ma, wygrywa pierwszy przybyły. Zmiana pola przenosi warunek, a „Wyłączone” usuwa go. W teście F9 podaje pola, warunki i postęp."
+        },
+        {
           "en": "In the map editor press M and choose Check map. A warning tells you if a start, resource or claim point has no open land route, or if players have different distances to a claim point. Press Enter to visit the sector. You can still test the map. Bots can seek public claim points and stay to hold them. Units already present at the start count towards holding a sector. First entry requires a unit to move into the sector.",
           "pl": "W edytorze naciśnij M i wybierz Sprawdź mapę. Usłyszysz ostrzeżenie, gdy brakuje otwartej drogi lądowej do innego startu, złoża lub pola przejęcia albo gdy gracze mają do tego pola różną liczbę przejść. Enter przeniesie cię do wskazanego sektora. Nadal możesz testować mapę. Komputery potrafią szukać pól przejęcia i utrzymywać je. Czas utrzymania sektora liczy się również dla wojsk obecnych od początku. Pierwsze wejście wymaga wkroczenia na pole."
+        },
+        {
+          "en": "Time pressure is an optional table setting, off by default. It ends a stalled battle in a draw after the chosen number of real minutes without any fighting, losses, deliveries, new units, buildings or research. Any of these starts the period again, so a battle never ends during a fight. You hear a warning one minute before the draw.",
+          "pl": "Presja czasowa to dodatkowe ustawienie stołu, domyślnie wyłączone. Kończy zastój remisem, gdy przez wybraną liczbę prawdziwych minut nie ma walk, strat, dostaw surowców, nowych jednostek, budynków ani badań. Każde z tych zdarzeń zaczyna odliczanie od nowa, więc bitwa nigdy nie skończy się w trakcie walki. Minutę przed remisem usłyszysz ostrzeżenie."
         }
       ]
     },
@@ -149,16 +293,167 @@
           "pl": "- Gospodarka: ukończone budynki, rekrutacja i badania oraz niewykonane rozkazy z kolejki i brak miejsca na nową jednostkę."
         },
         {
-          "en": "- Combat: attacks on your forces, lost buildings and capitulations.",
-          "pl": "- Walka: ataki na twoje siły, utracone budynki i kapitulacje."
+          "en": "- Combat: attacks on your forces, your own attacks, losses, secured sectors, defeated opponents and capitulations.",
+          "pl": "- Walka: ataki na twoje wojska, działania twoich wojsk, straty, zdobyte sektory oraz pokonanie lub kapitulacja przeciwnika."
         },
         {
-          "en": "- Alerts: exhausted deposits, lost buildings and capitulations.",
-          "pl": "- Alerty: wyczerpane złoża, utracone budynki i kapitulacje."
+          "en": "- Alerts: attacks on your forces, losses, exhausted deposits, fire, retreat, defeated opponents and capitulations. Blocked production stays in Economy.",
+          "pl": "- Alerty: ataki na twoje wojska, straty, wyczerpanie złóż, pożar i odwrót oraz pokonanie lub kapitulacja przeciwnika. Zablokowana produkcja pozostaje w Gospodarce."
         },
         {
           "en": "Ctrl+- reads the previous event and Ctrl+= the next, without moving the map cursor. Each channel remembers your position. Reaching either end does not repeat an entry. Important warnings still speak while you browse another channel. F5 and F6 retain Elten's volume controls.",
           "pl": "Ctrl+- czyta poprzedni wpis, a Ctrl+= następny, bez przesuwania widoku mapy. Każdy kanał pamięta miejsce czytania. Na końcu ani początku listy wpis się nie powtarza. Ważne ostrzeżenia nadal są ogłaszane podczas przeglądania innego kanału. F5 i F6 zachowują regulację głośności Eltena."
+        },
+        {
+          "en": "Losses in one sector are grouped into short reports, such as three archers and one mage lost at B1. Losing a transport names the vehicle without listing its passengers. Continuous fire is one incident even when shots miss.",
+          "pl": "Straty z tego samego sektora są łączone w krótkie meldunki, np. „Straty na polu B1: 3 łuczników, 1 mag”. Utrata transportu wymienia pojazd, bez listy pasażerów. Ciągły ostrzał jest jednym zdarzeniem także wtedy, gdy strzały chybiają."
+        },
+        {
+          "en": "Soldiers, vehicles and buildings lost in the same sector are grouped over four seconds of game time: eight real seconds at half speed, four at normal speed, two at double speed and one at quadruple speed. Loss announcements are at least three real seconds apart. The history updates immediately; defeat does not wait for the grouping window.",
+          "pl": "Straty żołnierzy, pojazdów i budynków w jednym sektorze grupują się przez cztery sekundy gry: osiem rzeczywistych sekund przy połowie tempa, cztery przy normalnym, dwie przy podwójnym i jedną przy poczwórnym. Odczyty strat dzielą co najmniej trzy rzeczywiste sekundy. Historia aktualizuje się od razu; porażka nie czeka na zakończenie grupowania."
+        },
+        {
+          "en": "After fighting, a sector is reported as defended if your team held it without detected enemies before the battle, or secured if your team took it from the enemy. Either report waits for 15 seconds without combat involving that sector, including fire across its boundary. Your team must still have troops there, the sector must be visible and no opponents may be detected there. The report counts visible units and buildings destroyed or captured by your team, excluding escaped opponents and hidden passengers. Entering an empty sector does not produce a report. Losing sight of the sector ends that battle’s count.",
+          "pl": "Po walce usłyszysz „obronione”, jeśli przed starciem w sektorze były własne lub sojusznicze jednostki albo budynki, a nie było wykrytych przeciwników. Zajęcie sektora należącego do wroga daje meldunek „zdobyte”. Oba meldunki wymagają 15 sekund bez walki dotyczącej tego sektora, także bez ostrzału przez jego granicę. W sektorze nadal muszą być własne lub sojusznicze wojska, musi on być widoczny i nie może zawierać wykrytych wrogów. Liczymy widoczne jednostki i budowle zniszczone lub przejęte przez twoją drużynę, bez uciekinierów i ukrytych pasażerów. Samo wejście na puste pole nie daje meldunku. Utrata widoczności kończy zliczanie tej walki."
+        },
+        {
+          "en": "Three separate attacks on your team in one sector within a minute produce a repeated-attack warning in Combat and Alerts. A gap of more than eight seconds separates attacks; continuous fire and a change of weapon do not count as another attack. Further repeated attacks can produce a reminder at most once every 30 seconds. This warning replaces repeated defended reports while three attacks still fall within the last minute. Ordinary attack warnings remain active.",
+          "pl": "Trzy oddzielne ataki na twoją drużynę w jednym sektorze w ciągu minuty dają meldunek „A2 nękane ciągłymi atakami”, z właściwą nazwą pola, w kanałach Walka i Alerty. Nowy atak wymaga przerwy dłuższej niż osiem sekund; ciągły ostrzał i zmiana broni nie naliczają kolejnego ataku. Przy dalszych nawrotach przypomnienie pada najwyżej raz na 30 sekund. Zastępuje powtarzane meldunki „obronione”, dopóki trzy ataki mieszczą się w ostatniej minucie. Zwykłe ostrzeżenia o atakach nadal działają."
+        },
+        {
+          "en": "During ongoing fighting, at most once a minute you hear the types and counts of enemies your team has neutralized since the previous report, including buildings. No new results means no announcement. This also covers repeated attacks that are too far apart to trigger a repeated-attack warning. The final defended or secured report lists types and counts for the whole engagement, including results already announced during it.",
+          "pl": "Podczas trwającej walki najwyżej raz na minutę usłyszysz typy i liczby przeciwników zneutralizowanych od poprzedniego meldunku, także budynków, np. „Trwają walki na polu E5. Pokonano: 11 łuczników, 1 mag”. Bez nowych wyników gra milczy. Dotyczy to również rzadszych nawrotów walki, które nie wywołują ostrzeżenia o powtarzających się atakach. Końcowy meldunek „obronione” lub „zdobyte” wymienia typy i liczby przeciwników z całego starcia, także tych już uwzględnionych w meldunkach minutowych."
+        },
+        {
+          "en": "Automatic announcements wait for the current speech to finish, including the first attack warning, capitulation, defeat and the final result. A deliberate keyboard read interrupts the speech and clears texts already queued for reading. Event entries remain in their channels; the final summary remains available to read again.",
+          "pl": "Automatyczne meldunki czekają na koniec trwającej wypowiedzi, także pierwszy alarm ataku, kapitulacja, przegrana i wynik partii. Gdy sam wywołasz odczyt klawiszem, bieżąca mowa zostanie przerwana, a teksty oczekujące na odczyt znikną z kolejki. Wpisy pozostają w swoich kanałach, a końcowe podsumowanie jest dostępne do ponownego przeczytania."
+        },
+        {
+          "en": "Ordinary economy announcements are discarded if they are more than three seconds of game time old before entering the speech queue. Once queued, an announcement may wait longer and can still be heard later. All entries remain in the buffer. Successful spells appear in Combat and All without automatic speech; several casters using the same spell in the same sector together produce one entry.",
+          "pl": "Zwykły meldunek gospodarczy starszy niż trzy sekundy czasu gry jest pomijany przed przekazaniem do kolejki mowy. Tekst już umieszczony w kolejce może czekać dłużej i zostać odczytany później. Wszystkie wpisy pozostają w historii. Wykonane czary trafiają do Walki i Wszystko bez automatycznego odczytu. Kilku magów wykonujących razem ten sam czar w jednym sektorze tworzy wspólny wpis."
+        },
+        {
+          "en": "When your troops begin an attack, you hear a short trumpet call of four notes. A longer alarm means that you are the one under attack. If both happen at once, you hear only the alarm.",
+          "pl": "Gdy twoje wojska zaczynają atak, usłyszysz krótki sygnał trąbki złożony z czterech nut. Dłuższy alarm oznacza, że to ciebie zaatakowano. Jeśli obie rzeczy zdarzą się naraz, usłyszysz tylko alarm."
+        }
+      ]
+    },
+    {
+      "id": "fleet_research",
+      "title": {
+        "en": "Research and retrofitting",
+        "pl": "Badania i doposażanie"
+      },
+      "paragraphs": [
+        {
+          "en": "Select a building and use A or Shift+A, then Enter, to pause or resume research or a building upgrade. Pausing keeps the paid resources and progress and allows recruitment at the current building level. Resume is manual: the active recruit finishes first, then the paused project resumes before later recruits. Paid waiting recruits remain queued and continue afterwards. Unfinished work grants no new technology or building level.",
+          "pl": "Wybierz budynek i użyj A lub Shift+A, a następnie Enter, aby wstrzymać albo wznowić badanie lub przebudowę. Pauza zachowuje opłacone materiały i postęp, pozwalając rekrutować na dotychczasowym poziomie budynku. Wznowienie wymaga rozkazu: rozpoczęta rekrutacja kończy się najpierw, a potem wraca wstrzymana praca. Opłaceni rekruci czekający w kolejce pozostają w niej i ruszają po zakończeniu prac. Niedokończona praca nie daje nowej technologii ani poziomu budowli."
+        },
+        {
+          "en": "Research ship equipment at a shipyard and aircraft equipment at a workshop. Newly produced eligible units receive completed equipment research at their normal price. Older vehicles must be retrofitted separately: a group order sends eligible vehicles to your own facility, preserving their names and numbers.",
+          "pl": "Wyposażenie statków bada się w stoczni, a transportowców powietrznych w warsztacie. Nowo wyprodukowane uprawnione jednostki otrzymują zbadane wyposażenie w zwykłej cenie. Starsze wymagają osobnego doposażenia. Rozkaz grupowy wysyła potrzebujące go pojazdy do własnego zakładu. Zachowują nazwę i numer."
+        },
+        {
+          "en": "A shipyard has two workplaces. Production or research uses one, leaving one for retrofitting; otherwise two vehicles can be retrofitted together. During work the vehicle and its passengers cannot move or attack. Cancelling restores movement and refunds the uncompleted part of paid work. Reinforced water hulls stop ordinary and reinforced arrows; air transports remain vulnerable. Fire protection halves fire damage and halves the time needed to die down.",
+          "pl": "Stocznia ma dwa miejsca pracy. Produkcja lub badanie zajmuje jedno, pozostawiając drugie do doposażania; bez tych prac można doposażać dwa statki równocześnie. Podczas przeróbki pojazd i pasażerowie nie poruszają się ani nie walczą. Anulowanie przywraca ruch i zwraca koszt niewykonanej części opłaconych prac. Wzmocnione kadłuby wodne zatrzymują zwykłe i wzmocnione strzały; transportowce powietrzne nadal można nimi uszkodzić. Ochrona przeciwpożarowa zmniejsza o połowę obrażenia ognia i czas przygasania."
+        }
+      ]
+    },
+    {
+      "id": "fleet_crew",
+      "title": {
+        "en": "Passengers and spells",
+        "pl": "Pasażerowie i czary"
+      },
+      "paragraphs": [
+        {
+          "en": "Boats and air transports retain eight transport places. Passengers cannot fight without firing-position equipment. This provides two positions for archers, mages or necromancers. Infantry and siege engines fight after unloading. Positions fill automatically, but you can choose their occupants; replacing one takes three seconds and leaves the other working.",
+          "pl": "Łódź i transportowiec powietrzny zachowują osiem miejsc transportowych. Pasażerowie nie walczą bez wyposażenia w stanowiska strzeleckie. Wyposażenie daje dwa stanowiska dla łuczników, magów lub nekromantów. Piechota i machiny walczą po wyładunku. Obsada jest automatyczna, ale możesz wskazać strzelców. Zmiana jednego trwa trzy sekundy; drugie stanowisko nadal działa."
+        },
+        {
+          "en": "Workers, infantry and archers each occupy one place; riders, mages, priests and necromancers occupy two; a catapult occupies four. Gunships, destroyers and battleships have their own weapons but carry no troops. Destroying a transport boat or air transport kills the passengers still aboard.",
+          "pl": "Jedno miejsce zajmują m.in. robotnik, piechur i łucznik. Jeździec, mag, kapłan i nekromanta zajmują po dwa, a katapulta cztery. Kanonierka, niszczyciel i pancernik mają własną broń, ale nie przewożą żołnierzy. Zniszczenie łodzi lub transportowca powietrznego zabija pozostających w nim pasażerów."
+        },
+        {
+          "en": "A destroyer detects submarines throughout its own sector and shares those contacts with your allies. A submarine in the next sector can remain hidden even within range of the destroyer's guns.",
+          "pl": "Niszczyciel wykrywa okręty podwodne w całym swoim sektorze. Widzą je też twoi sojusznicy. Okręt podwodny w sąsiednim sektorze może pozostać ukryty nawet w zasięgu dział niszczyciela."
+        },
+        {
+          "en": "A destroyer can see high ground on the next shore. An idle destroyer moves to the edge of its own sector if it can fire at an enemy from there. You can also choose a target with Concentrate fire on. Its guns have a range of 6 m.",
+          "pl": "Niszczyciel widzi też wyższy brzeg na sąsiednim polu. Gdy nie ma rozkazu, sam podpływa do brzegu w swoim sektorze, jeśli stamtąd dosięgnie wroga. Możesz też wskazać cel rozkazem „Skup atak na”. Działa mają zasięg 6 m."
+        },
+        {
+          "en": "A newly built submarine dives automatically. Use A or Shift+A to choose Surface or Dive, then press Enter. Each change takes 2 seconds of game time. The submarine remains visible and can move and fight during the change.",
+          "pl": "Nowy okręt podwodny po wyjściu ze stoczni sam się zanurza. Pod A lub Shift+A wybierz „Wynurz się” albo „Zanurz się” i naciśnij Enter. Każda zmiana trwa 2 sekundy gry. W tym czasie okręt jest widoczny, może płynąć i walczyć."
+        },
+        {
+          "en": "A submarine uses 3 housing places in the count under C. To board, surface the submarine by the shore. Select the troops on the adjoining land sector and use A to choose Board: Submarine there.",
+          "pl": "Okręt podwodny zajmuje 3 miejsca dla jednostek. Stan miejsc sprawdzisz pod C. Aby załadować oddział, wynurz okręt przy brzegu, zaznacz jednostki na sąsiednim polu lądowym i na tym polu wybierz pod A wejście na pokład okrętu."
+        },
+        {
+          "en": "Surface fully before loading or unloading. A submarine has 12 places, enough for 3 catapults. Passengers cannot fire. You cannot dive during boarding. After loading or unloading, give the Dive order yourself. Surface with Enter works at once, even while the vessel is sailing, and does not cancel its journey. With Shift+Enter you can queue the whole operation: sail, surface, unload and dive. Stop cancels the current order and everything in the queue.",
+          "pl": "Załadunek i desant wymagają pełnego wynurzenia. Okręt ma 12 miejsc, czyli pomieści na przykład 3 katapulty. Pasażerowie nie mogą strzelać. Podczas załadunku nie można się zanurzyć. Po załadunku lub desancie sam wydaj rozkaz zanurzenia. „Wynurz się” zatwierdzone Enterem działa od razu, także w trakcie rejsu, i nie przerywa trasy. Z Shift+Enter dodasz do kolejki całą operację: płyń, wynurz się, wysadź, zanurz się. „Zatrzymaj” anuluje bieżący rozkaz i całą kolejkę."
+        },
+        {
+          "en": "If a fully surfaced submarine sinks within 1 m of a boarding point on the shore, each passenger has an independent 50% chance of survival. Survivors need free space on land. In all other cases, all passengers die. A notice tells you how many reached the shore and where.",
+          "pl": "Jeśli w pełni wynurzony okręt zatonie do 1 m od punktu załadunku przy brzegu, każda przewożona jednostka ma osobno 50% szans na ocalenie. Ocaleni zajmują wolne miejsca na lądzie. W innych warunkach giną wszyscy pasażerowie. Usłyszysz, ile jednostek dotarło na brzeg i gdzie są."
+        },
+        {
+          "en": "One order cycles Default crew, Archers only, Mixed crew, Magic only, then Default crew. Mixed seeks one archer and one magic user, filling a missing kind with the available one. A group receives the announced mode, based on its lowest-numbered transport. Find these orders with A or Shift+A and confirm with Enter.",
+          "pl": "Jeden rozkaz przełącza kolejno obsadę domyślną, tylko łuczników, mieszaną, tylko magiczną i znów domyślną. Mieszana dobiera łucznika oraz użytkownika magii; brakujący rodzaj zastępuje dostępnym. Grupa otrzymuje zapowiedziany tryb, wyznaczony od transportowca z najniższym numerem. Rozkazy przeglądasz klawiszami A lub Shift+A, a zatwierdzasz Enterem."
+        },
+        {
+          "en": "Meteor shower and Blight appear among transport orders when a capable passenger is aboard. The order reserves that caster's mana and seats them if needed. The vehicle approaches spell range while passengers fire, without pursuing enemies. A defensive retreat keeps the task for when the known threat has decreased. Casting does not change crew mode. Regular magical attacks cost no mana; raising the dead requires unloading.",
+          "pl": "Deszcz meteorów i Zaraza pojawiają się w rozkazach pojazdu, gdy jest w nim odpowiedni pasażer. Rozkaz rezerwuje jego manę i w razie potrzeby obsadza nim stanowisko. Pojazd podchodzi na odległość czaru. Pasażerowie mogą w tym czasie strzelać, ale pojazd nie goni wroga. Jeśli musi się wycofać, spróbuje ponownie, gdy zagrożenie zmaleje. Czar nie zmienia trybu obsady. Zwykłe ataki magiczne nie zużywają many; ożywianie zmarłych wymaga wyładunku."
+        },
+        {
+          "en": "An active transport spell succeeds in 80% of attempts; failure spends mana. A second test decides accuracy. An inaccurate successful spell lands 6–12 metres away. Airborne passengers have half their ground accuracy. Sustained incoming fire can lower accuracy by another 30% relative to its current value, including the vehicle's own weapons. Selection details state Risk of missing; terrain can also affect the shot.",
+          "pl": "Aktywny czar z pojazdu udaje się w 80% prób. Niepowodzenie zużywa manę. Osobny test rozstrzyga celność: niecelny udany czar działa 6–12 metrów od wskazanego punktu. Pasażerowie w powietrzu trafiają o połowę rzadziej niż na ziemi. Pod silnym ostrzałem celność spada jeszcze nawet o 30% bieżącej wartości, także dla własnej broni pojazdu. Szczegóły zaznaczenia podają Ryzyko niecelności; na konkretny strzał wpływa też teren."
+        },
+        {
+          "en": "To choose a firing-position occupant, select the transport, find Firing-position crew with A or Shift+A and press Enter. Choose position 1 or 2, then a passenger. If several transports are selected, choose one first. Escape cancels the choice. Crew mode and spells remain separate orders.",
+          "pl": "Aby ręcznie wybrać strzelca, zaznacz transportowiec, znajdź „Obsada stanowisk” klawiszami A lub Shift+A i naciśnij Enter. Wybierz stanowisko 1 albo 2, a następnie pasażera. Przy zaznaczeniu kilku transportowców najpierw wybierasz jeden z nich. Escape anuluje wybór. Przełącznik trybu obsady i czary pozostają osobnymi rozkazami."
+        }
+      ]
+    },
+    {
+      "id": "fire_and_earthworks",
+      "title": {
+        "en": "Arrows, fire and fortifications",
+        "pl": "Strzały, ogień i umocnienia"
+      },
+      "paragraphs": [
+        {
+          "en": "Physical arrow damage against buildings is reduced to 20% before armour. Dark archers also deal a magical component. Research Incendiary arrows at the forge after Reinforced arrows at the mill: 12 gold, 15 timber, 120 seconds. It applies immediately to existing and future ordinary archers, dark archers and skeleton archers, including permitted garrisons and firing positions.",
+          "pl": "Fizyczne obrażenia strzał przeciw budowlom wynoszą 20% zwykłej wartości przed pancerzem. Mroczni łucznicy zadają też część magiczną. Strzały zapalające bada się w kuźni po Wzmocnionych strzałach z młyna: 12 złota, 15 drewna, 120 sekund. Badanie od razu obejmuje obecnych i przyszłych zwykłych łuczników, mrocznych łuczników i szkielety z łukami, także w dozwolonych garnizonach i na stanowiskach."
+        },
+        {
+          "en": "Incendiary hits ignite susceptible buildings and vehicles, not soldiers. Fire has three capped levels and dies down one level every three seconds after the last hit. Wooden buildings burn most readily; mixed construction is less vulnerable, while castles, mage towers, temples and dragon lairs resist strongly. Walls and earthworks cannot burn. A vehicle in a third-level fire may panic and attempt to retreat. Fire and retreat notices appear in Combat and Alerts.",
+          "pl": "Celne strzały zapalają podatne budowle i pojazdy, ale nie żołnierzy. Ogień ma trzy stopnie i ograniczoną maksymalną siłę. Po ostatnim trafieniu przygasa o stopień co trzy sekundy. Drewniane budowle płoną najłatwiej; mieszane są mniej podatne, a zamek, wieża magów, świątynia i smocze gniazdo mają wysoką odporność. Mury i wały nie płoną. Trzeci stopień pożaru może wywołać panikę pojazdu i próbę odwrotu. Komunikaty o ogniu i odwrocie trafiają do Walki i Alertów."
+        },
+        {
+          "en": "New fortifications start as earthworks: 3 gold, no timber, 30 seconds, 200 health and two garrison places. An empty earthwork lets everyone through its narrow passage. With at least one guard, only its own team can pass; opponents must destroy it or go around. Upgrade it to a wall, then a reinforced wall. The wall blocks everyone and needs a separate gate. The previous passage rules remain in force until an upgrade finishes. Gates can burn.",
+          "pl": "Nowe umocnienia zaczynają się od wału ziemnego: 3 złota, bez drewna, 30 sekund, 200 zdrowia i dwa miejsca garnizonu. Pusty wał przepuszcza wszystkich wąskim przejściem. Gdy wartę pełni choć jedna jednostka, przechodzą tylko swoi i sojusznicy; przeciwnik musi wał zniszczyć albo ominąć. Wał ulepszasz w mur, następnie we wzmocniony mur. Mur blokuje wszystkich i wymaga osobnej bramy. Do końca przebudowy obowiązują zasady przechodzenia poprzedniego umocnienia. Bramy mogą się palić."
+        },
+        {
+          "en": "Before starting the upgrade from an earthwork to a wall, confirm the warning that the wall will block your own troops too. You can decline without spending resources.",
+          "pl": "Przed rozpoczęciem ulepszania wału do muru potwierdzasz ostrzeżenie, że mur zablokuje przejście także twoim wojskom. Możesz odmówić bez wydawania surowców."
+        },
+        {
+          "en": "An earthwork requires a completed town hall. Upgrading it to a wall requires a keep, and a reinforced wall requires a castle. A normal gate has no building prerequisite; reinforcing it requires a town hall. A completed higher tier also satisfies a lower-tier requirement.",
+          "pl": "Wał ziemny wymaga ukończonego ratusza. Ulepszenie wału do muru wymaga warowni, a wzmocniony mur wymaga zamku. Zwykła brama nie wymaga innej budowli; wzmocnienie bramy wymaga ratusza. Ukończony wyższy poziom ratusza spełnia też wymagania niższych poziomów."
+        },
+        {
+          "en": "A normal gate has two garrison places; a reinforced gate has four. An earthwork has two, a wall four and a reinforced wall eight. Browsing a fortification reads its occupied posts before its sector.",
+          "pl": "Zwykła brama ma dwa posterunki, a wzmocniona cztery. Wał ma dwa, mur cztery, a wzmocniony mur osiem. Przy przeglądaniu umocnienia usłyszysz obsadę posterunków przed nazwą sektora."
+        },
+        {
+          "en": "Select your field catapults and point to a visible enemy building with Tab. Use A or Shift+A to find Siege and press Enter. Each catapult moves into position and takes 8 game seconds to set up. It can fire up to 16 metres, only at the chosen building in its own sector or a neighbouring one. If the target goes out of sight, firing pauses. Packing up before moving takes 4 game seconds.",
+          "pl": "Zaznacz katapulty w polu i Tabem wskaż widoczny budynek przeciwnika. Klawiszem A lub Shift+A wybierz „Oblężenie” i naciśnij Enter. Katapulty same zajmą pozycje. Rozstawianie trwa 8 sekund gry. Każda katapulta ostrzeliwuje tylko wskazany budynek w swoim lub sąsiednim sektorze, z odległości do 16 metrów. Gdy tracisz cel z oczu, ostrzał ustaje do czasu odzyskania widoczności. Złożenie katapulty przed odjazdem zajmuje 4 sekundy gry."
+        },
+        {
+          "en": "The first volley tells the defender which building is under siege and where the shots come from. You can review this warning in Combat and Alerts. Idle catapult shortcuts skip garrisons, passengers and catapults with orders, including those setting up or packing up.",
+          "pl": "Przy pierwszej salwie obrońca słyszy, który budynek jest oblegany i z którego pola padają strzały. Meldunek można ponownie odczytać w kanałach Walka i Alerty. Skróty wyboru bezczynnych katapult pomijają katapulty w budynkach i pojazdach oraz te, które wykonują rozkaz, rozstawiają się lub składają."
         }
       ]
     },
@@ -176,6 +471,130 @@
         {
           "en": "Shores appear at the boundary between low land and water, on both sides, with their direction and neighbouring sector. A default order on a shore sends land troops to the land side and ships to the water side without crossing it. Loading takes the nearest eligible troops first, skips those too large for the remaining space and breaks distance ties by unit number.",
           "pl": "Brzegi pojawiają się na granicy niskiego lądu i wody, po obu stronach, z kierunkiem i nazwą sąsiedniego pola. Rozkaz domyślny na brzegu kieruje wojska lądowe na stronę lądową, a statki na wodną, bez przekraczania granicy. Załadunek wybiera najbliższe pasujące jednostki, pomija niemieszczące się w pozostałych miejscach, a przy równej odległości wybiera niższy numer jednostki."
+        },
+        {
+          "en": "Once you have explored both sectors, the shore remains available even when both are out of sight. Select troops or a ship, go to either sector, choose the shore with Tab or Shift+Tab and press Backspace.",
+          "pl": "Po odkryciu obu pól brzeg pozostaje dostępny także wtedy, gdy już ich nie widzisz. Zaznacz oddział lub statek, przejdź do jednego z tych pól, wybierz brzeg Tabem lub Shift+Tabem i naciśnij Backspace."
+        },
+        {
+          "en": "Select a transport, choose an order with A or Shift+A and press Enter. Disembark at the vehicle lands troops in the current sector or on the nearest accessible shore. Disembark upon arrival A7 takes the passengers to the indicated sector. A boat or surfaced submarine must sail to within one metre of the boarding point at the shore.",
+          "pl": "Wybierz transportowiec, znajdź rozkaz za pomocą A lub Shift+A i naciśnij Enter. „Desant w miejscu pojazdu” rozpoczyna wyładunek w bieżącym sektorze lub przy najbliższym dostępnym brzegu. „Desant po dotarciu do A7” dostarcza wojska do wskazanego sektora. Łódź i wynurzony okręt podwodny muszą podpłynąć na odległość najwyżej metra od punktu załadunku przy brzegu."
+        },
+        {
+          "en": "The first group disembarks one game second after arrival. Another group follows every second. This also applies to air transports. Each transport can land up to four places of cargo at a time, such as four infantrymen or one catapult. Infantry go first. Archers at firing positions leave last and can cover the landing.",
+          "pl": "Pierwsza grupa wysiada po sekundzie gry od dotarcia na miejsce, a kolejne co sekundę. Dotyczy to także transportowca powietrznego. Z jednego pojazdu naraz wysiadają jednostki zajmujące łącznie do 4 miejsc, na przykład czterej piechurzy albo jedna katapulta. Piechota wychodzi pierwsza. Łucznicy na stanowiskach strzeleckich schodzą na końcu i mogą osłaniać desant."
+        },
+        {
+          "en": "Deliver and return A7 makes one delivery, then returns to the point where the vehicle began that order. Passengers who cannot fit ashore stay aboard and return; a notice explains that there is no room to disembark. The vehicle does not collect another group automatically. A new order replaces the delivery or return. Ordinary combat does not hold up the whole journey, although fire and panic can disrupt movement.",
+          "pl": "„Dostarcz do A7 i wróć” wykonuje jedną dostawę i odsyła pojazd do miejsca, w którym zaczął wykonywać ten rozkaz. Gdy nie wszyscy mieszczą się na lądzie, pozostali wracają na pokładzie; usłyszysz „Brak miejsca na desant na polu A7”. Pojazd nie zabiera sam kolejnego oddziału. Nowy rozkaz zastępuje dostawę lub powrót. Zwykła walka nie zatrzymuje dojazdu na całą potyczkę, lecz pożar i panika mogą utrudnić ruch."
+        },
+        {
+          "en": "Resource shuttle: gold at A7, or timber or stone, needs workers aboard. The vehicle lands its crew at the deposit and waits there, open to attack, while each worker mines one load and boards with it. It then carries the crew to the nearest store, where they deliver their loads as usual and board again, and the cycle repeats until the deposit runs out. No town hall is needed at the deposit, and shuttled loads earn no storage bonus. Soldiers in the spare places land with the workers to guard them and board last. A boat lands the crew on the shore nearest the deposit and the store. A new order to the vehicle ends the shuttle.",
+          "pl": "„Dowóz surowców: złoto z pola A7”, albo drewno lub kamień, wymaga robotników na pokładzie. Pojazd wysadza załogę przy złożu i czeka tam, narażony na atak, aż każdy robotnik wykopie jeden ładunek i wróci z nim na pokład. Potem zawozi załogę do najbliższego magazynu, gdzie robotnicy jak zwykle oddają ładunek i znów wsiadają, a cykl powtarza się do wyczerpania złoża. Przy złożu nie trzeba stawiać ratusza, a za przywieziony ładunek nie ma premii magazynu. Żołnierze na wolnych miejscach wysiadają razem z robotnikami, pilnują ich i wsiadają na końcu. Łódź wysadza załogę na brzegu najbliższym złożu i magazynowi. Nowy rozkaz dla pojazdu kończy dowóz."
+        },
+        {
+          "en": "Passengers must reach the loading point before boarding. The transport waits, and approaching soldiers remain on the map where enemies can attack them. At a shore they approach from the land side while the boat comes alongside from the water. Issuing another order to the transport cancels the waiting pickups. During ordinary travel ordered with Backspace, an equipped transport continues to its destination without chasing enemies or stopping to fight; eligible passengers may keep firing.",
+          "pl": "Pasażerowie muszą podejść do miejsca załadunku, zanim wejdą do środka. Transport czeka, a podchodzący żołnierze nadal są na mapie i mogą zostać zaatakowani. Przy brzegu podchodzą od strony lądu, a łódź podpływa od strony wody. Inny rozkaz dla transportu anuluje oczekujące odbiory. Podczas zwykłego przejazdu zleconego klawiszem Backspace transport zmierza do celu bez pogoni i zatrzymywania się na walkę. Uprawnieni pasażerowie wyposażonego transportu mogą nadal strzelać."
+        },
+        {
+          "en": "If the way to a move, patrol, workplace, repair or construction closes, the order ends, the next queued order begins and you hear a notice. A repair you ordered yourself waits when resources run out and continues once you have them. A vehicle that is being refitted or is on its way to cast a spell does not take passengers.",
+          "pl": "Gdy zamknie się droga do celu marszu, patrolu, miejsca pracy, naprawy lub budowy, rozkaz się kończy, rusza następny z kolejki, a ty słyszysz komunikat. Zlecona przez ciebie naprawa czeka, kiedy zabraknie surowców, i trwa dalej, gdy je zdobędziesz. Pojazd w trakcie przebudowy albo w drodze do rzucenia czaru nie przyjmuje pasażerów."
+        }
+      ]
+    },
+    {
+      "id": "magic_protection",
+      "title": {
+        "en": "Magic and runic circles",
+        "pl": "Magia i kręgi runiczne"
+      },
+      "paragraphs": [
+        {
+          "en": "Recall costs 150 mana and transfers existing troops, counting their housing use under C, with a minimum weight of one per unit. From one, two, three, four or at least five sectors away, its limit is respectively 36, 24, 18, 14 or 12 points. Distance is the straight line between sector centres, rounded up; obstacles do not lengthen it. Nearby units are chosen first, then unit number. Loaded vehicles are skipped unless you point directly to one: the same Recall order then costs 200 mana and transfers that vehicle with all passengers, without other troops or a weight limit. You need the full cost before casting.",
+          "pl": "Przywołanie kosztuje 150 many i przenosi istniejące wojska. Każda jednostka liczy się za tyle punktów, ile zajmuje miejsc pod C, ale co najmniej za jeden. Przy odległości jednego, dwóch, trzech, czterech oraz co najmniej pięciu sektorów limit wynosi odpowiednio 36, 24, 18, 14 i 12 punktów. Odległość mierzymy w linii prostej między środkami sektorów, zaokrąglając w górę; przeszkody jej nie wydłużają. Pierwszeństwo mają jednostki najbliższe wskazanemu punktowi, przy remisie decyduje numer. Załadowane pojazdy są pomijane, chyba że wskażesz konkretny pojazd: ten sam rozkaz kosztuje wtedy 200 many i przenosi pojazd z całym ładunkiem, bez innych wojsk i limitu wagi. Przed rzuceniem trzeba mieć pełną wymaganą ilość many."
+        },
+        {
+          "en": "Research Protection from magic at a temple for 50 gold and 120 seconds; a mage tower is required. Priests then gain a spell costing 100 mana. It protects your and allied units within six metres of the target point for 20 seconds, reducing all magical damage by 50%. The protection follows those units. It affects regular magical attacks, the magical part of dark arrows and damaging spells. Physical attacks and fire from incendiary arrows are unchanged.",
+          "pl": "Ochronę przed magią badasz w świątyni za 50 złota przez 120 sekund; wymagana jest wieża magów. Kapłani otrzymują wtedy czar kosztujący 100 many. Obejmuje własne i sojusznicze jednostki w promieniu sześciu metrów od celu i przez 20 sekund zmniejsza wszystkie obrażenia magiczne o 50%. Osłona pozostaje na jednostkach, gdy odejdą. Działa na zwykłe ataki magiczne, magiczną część mrocznych strzał i czary zadające obrażenia. Nie zmienia ataków fizycznych ani ognia ze strzał zapalających."
+        },
+        {
+          "en": "A worker builds a Runic circle on a meadow for 30 gold and 10 timber in 120 seconds, after a temple has been built. It has 300 health, no armor and cannot burn or be converted. Your mage or priest must be present in its sector, outside any vehicle or garrison, throughout construction. If none remains, work pauses without losing progress or materials and resumes when one returns.",
+          "pl": "Robotnik buduje Krąg runiczny na łące za 30 złota i 10 drewna przez 120 sekund, po wybudowaniu świątyni. Krąg ma 300 zdrowia, nie ma pancerza, nie pali się i nie można go przejąć. Podczas całej budowy w sektorze musi przebywać własny mag lub kapłan, poza pojazdem i garnizonem. Gdy zabraknie takiej jednostki, prace stają bez utraty postępu i materiałów; po jej powrocie wznawiają się automatycznie."
+        },
+        {
+          "en": "A completed circle has one post for a mage or priest. Only an occupied circle protects your and allied troops and buildings, including itself, within 12 metres. One, two, three or four overlapping circles reduce magical damage by 25%, 45%, 57% or 65%; further circles do not increase it. Use the stronger of this protection and the priest spell, never their sum. The keeper does not attack, cast or heal. Protection has no ongoing mana cost, but leaving the circle, including escaping its destruction, leaves the keeper with zero mana. Dismiss the guard turns off that circle. Other protected targets can still be converted.",
+          "pl": "Ukończony krąg ma jeden posterunek dla maga albo kapłana. Tylko obsadzony krąg chroni własne i sojusznicze wojska oraz budowle, także siebie, w promieniu 12 metrów. Jeden, dwa, trzy lub cztery nakładające się kręgi zmniejszają obrażenia magiczne o 25%, 45%, 57% lub 65%; kolejne nie wzmacniają ochrony. Z czarem kapłana działa silniejsza osłona, bez sumowania procentów. Obsada nie atakuje, nie rzuca czarów ani nie leczy. Ochrona nie zużywa many na bieżąco, ale opuszczenie kręgu, także po jego zniszczeniu, pozostawia jednostkę z zerową maną. Zwolnienie warty wyłącza dany krąg. Pozostałe chronione cele nadal można przejmować."
+        },
+        {
+          "en": "Runic circles belong to Fortifications under W/Shift+W. With that group selected, A/Shift+A offers Man the posts, Dismiss the guard and available tower upgrades; Enter executes the chosen order. These group orders affect only your fortifications in the inspected sector. Each building draws its guard from that sector, and each eligible tower pays for its own upgrade. Enter without a chosen order opens the individual-building list.",
+          "pl": "Kręgi runiczne należą do Umocnień pod W/Shift+W. Po wybraniu tej grupy A/Shift+A udostępnia Obsadź posterunki, Zwolnij wartę i dostępne ulepszenia wież; Enter wykonuje wybrany rozkaz. Rozkazy zbiorcze dotyczą wyłącznie własnych umocnień w oglądanym sektorze. Każda budowla przyjmuje obsadę z tego sektora, a każda uprawniona wieża osobno opłaca ulepszenie. Enter bez wybranego rozkazu otwiera listę poszczególnych budynków."
+        },
+        {
+          "en": "For Raise the dead, select your necromancer, point to the location of the bodies and give the spell order. The necromancer approaches until the bodies are within range and casts without another confirmation. Mana is spent only when the spell is performed; cancelling the journey does not spend it.",
+          "pl": "Aby użyć Ożyw zmarłych, wybierz nekromantę, wskaż miejsce ze zwłokami i wydaj rozkaz czaru. Nekromanta podejdzie do wymaganego zasięgu i rzuci czar bez ponownego potwierdzenia. Mana jest zużywana dopiero przy wykonaniu; przerwanie marszu jej nie odbiera."
+        },
+        {
+          "en": "An occupied runic circle emits a short positional sound at intervals. Empty and unfinished circles are silent. Its sound follows the game’s effects-volume settings.",
+          "pl": "Obsadzony krąg co pewien czas wydaje krótki dźwięk przestrzenny. Puste i niedokończone kręgi milczą. Głośność kręgu zależy od ustawień efektów dźwiękowych gry."
+        }
+      ]
+    },
+    {
+      "id": "enemy_search",
+      "title": {
+        "en": "Searching as a group",
+        "pl": "Poszukiwanie przeciwnika"
+      },
+      "paragraphs": [
+        {
+          "en": "Select your troops and use A or Shift+A to choose Search for the enemy, then Enter. Workers offer this order only in offensive stance. The group follows a shared route at the slowest member’s pace, with melee fighters in front, ranged fighters behind, and priests, workers and machines at the rear. It uses only explored routes and observed or remembered enemies. Contacts are reported; health, weapon effectiveness and estimated strength determine whether it fights or withdraws.",
+          "pl": "Zaznacz wojska, wybierz pod A lub Shift+A „Szukaj przeciwnika” i zatwierdź Enterem. Robotnicy mają ten rozkaz tylko w postawie ofensywnej. Grupa idzie wspólną trasą w tempie najwolniejszego: walczący wręcz z przodu, strzelcy za nimi, kapłani, robotnicy i machiny na tyłach. Korzysta wyłącznie z rozpoznanych dróg oraz widzianych lub zapamiętanych przeciwników. Melduje kontakty; o walce lub odwrocie decydują zdrowie, skuteczność broni i ocena sił."
+        },
+        {
+          "en": "After victory, survivors regroup for eight game seconds, then continue. When outmatched they withdraw along their route, with melee fighters covering the rear. After regrouping they can take another safe route without the victory pause. They do not retry an unchanged losing attack. If no safe route remains, searching stops and a single notice appears in Combat and Alerts; give a new order or improve the situation. Searching all reachable terrain ends the order. Behavior contains a switch to repeat searches.",
+          "pl": "Po zwycięstwie ocalali zbierają się przez osiem sekund czasu gry, po czym ruszają dalej. Przy przewadze wroga wycofują się po swoich śladach, osłaniani z tyłu przez wojowników walczących wręcz. Po zebraniu mogą obrać inną bezpieczną drogę bez przerwy, którą robią po zwycięstwie. Nie powtarzają niezmienionego przegranego ataku. Gdy brak bezpiecznej drogi, poszukiwanie zatrzymuje się i jednorazowy meldunek trafia do Walki oraz Alertów; wydaj nowy rozkaz lub popraw sytuację. Przeszukanie całego osiągalnego terenu kończy rozkaz. W „Zachowaniu” znajdziesz przełącznik ponawiania poszukiwań."
+        }
+      ]
+    },
+    {
+      "id": "abandoned_armies",
+      "title": {
+        "en": "After surrender",
+        "pl": "Po kapitulacji"
+      },
+      "paragraphs": [
+        {
+          "en": "Surrender eliminates the commander immediately. Completed buildings and remaining troops become neutral abandoned objects, marked as such when inspected. Buildings stop production, research and fire. Foundations disappear, upgrades are abandoned at the previous completed level, and recruitment and research queues are cleared. Walls still block passage. Only a priest can capture an abandoned building; Runic circles remain immune.",
+          "pl": "Kapitulacja od razu eliminuje dowódcę. Ukończone budynki i pozostałe wojska stają się neutralnymi, opuszczonymi obiektami, oznaczonymi przy przeglądaniu. Budynki przestają produkować, badać i strzelać. Fundamenty znikają, przebudowy są porzucane na poprzednim ukończonym poziomie, a kolejki rekrutacji i badań usuwane. Mury nadal blokują przejście. Opuszczony budynek może przejąć tylko kapłan; Krąg runiczny zachowuje odporność."
+        },
+        {
+          "en": "Building garrisons leave and join the neutral troops; if there is no space outside, they wait inside until an exit becomes available. Transport passengers stay aboard. Abandoned troops defend themselves only after an attack. Your troops and Search for the enemy do not attack them automatically, but you can issue an explicit attack order. Soldiers and vehicles quietly desert in batches each game minute, all within five minutes; passengers leave with their vehicle. Desertion creates no corpses or combat losses. Captured units stop deserting. Buildings remain and can function again after capture.",
+          "pl": "Garnizony opuszczają budynki i dołączają do neutralnych wojsk; przy braku miejsca na zewnątrz czekają w środku na możliwość wyjścia. Pasażerowie transportów zostają na pokładzie. Opuszczone wojska bronią się dopiero po zaatakowaniu. Twoje oddziały, także podczas szukania przeciwnika, nie atakują ich samoczynnie; możesz wydać świadomy rozkaz ataku. Żołnierze i pojazdy odchodzą bezgłośnie partiami co minutę czasu gry, wszyscy w ciągu pięciu minut. Pasażerowie odchodzą razem z pojazdem. Dezercja nie tworzy zwłok ani strat bojowych. Przejęte jednostki przestają dezerterować. Budynki pozostają i po przejęciu mogą znów działać."
+        }
+      ]
+    },
+    {
+      "id": "conversion",
+      "title": {
+        "en": "Conversion",
+        "pl": "Przejęcie"
+      },
+      "paragraphs": [
+        {
+          "en": "After learning Conversion, select a priest, point to a visible enemy or abandoned target and issue the spell with A and Enter. The priest approaches to within 12 metres and must remain in range throughout the spell. Only empty vehicles and buildings can be converted; Runic circles cannot. The spell spends 150 mana when channelling begins, with no refund if interrupted.",
+          "pl": "Po zbadaniu Przejęcia zaznacz kapłana, wskaż widoczny wrogi lub opuszczony obiekt i wydaj rozkaz czaru przez A i Enter. Kapłan podchodzi na odległość 12 metrów i musi utrzymać zasięg przez cały czas czaru. Przejmować można tylko puste pojazdy i budynki; Kręgu runicznego przejąć nie można. Rozpoczęcie czaru kosztuje 150 many. Przerwany czar nie zwraca many."
+        },
+        {
+          "en": "A unit takes six game seconds plus two for each housing place beyond the first; units needing no housing count as one place. An active enemy building takes 20 seconds, an abandoned building ten. Damage alone does not interrupt the spell. Death of the priest, a new order, loss of the target or moving out of range does.",
+          "pl": "Przejęcie jednostki trwa sześć sekund czasu gry i dodatkowe dwie za każde miejsce utrzymania poza pierwszym; jednostki bez utrzymania liczą się jak jedno miejsce. Budynek aktywnego przeciwnika wymaga 20 sekund, opuszczony dziesięciu. Same obrażenia nie przerywają czaru. Przerywa go śmierć kapłana, nowy rozkaz, utrata celu lub wymaganego zasięgu."
+        },
+        {
+          "en": "Mages, necromancers, priests, dark archers, riders, dragons, machine and vehicle crews, and every active building report each new conversion attempt to their owner in Combat and Alerts, without abandoning their current order. Ordinary infantry, archers and workers do not recognize the attempt. A completed conversion is reported as a loss to the previous owner, but is not a death or a kill.",
+          "pl": "Magowie, nekromanci, kapłani, mroczni łucznicy, jeźdźcy, smoki, załogi machin i pojazdów oraz każdy aktywny budynek zgłaszają właścicielowi każdą nową próbę przejęcia w Walce i Alertach. Zachowują swój rozkaz. Zwykli piechurzy, łucznicy i robotnicy nie rozpoznają próby. Udane przejęcie jest zgłaszane poprzedniemu właścicielowi jako strata, ale nie jest śmiercią ani zabiciem przeciwnika."
+        },
+        {
+          "en": "A converted unit automatically withdraws towards the priest. For two game seconds its former team does not automatically select it as a target. Its own attack ends this delay; an explicit enemy attack order bypasses it. Area damage still applies. At double and quadruple speed the delay lasts one and half a real second respectively, so it does not guarantee escape from a large army.",
+          "pl": "Przejęta jednostka automatycznie wycofuje się do kapłana. Przez dwie sekundy czasu gry dawna drużyna nie wybiera jej samoczynnie jako celu. Własny atak kończy ten okres; ręczny rozkaz ataku przeciwnika działa od razu. Obrażenia obszarowe nadal działają. Przy tempie ×2 i ×4 okres trwa odpowiednio sekundę i pół sekundy rzeczywistej, więc nie gwarantuje ucieczki z tłumu wrogów."
         }
       ]
     },
@@ -207,8 +626,8 @@
           "pl": "Alt+M: Przełącz między mapą a stołem."
         },
         {
-          "en": "W / Shift+W: Select a building.",
-          "pl": "W / Shift+W: Wybierz budynek."
+          "en": "W / Shift+W: Select a building or Fortifications; Enter opens the group.",
+          "pl": "W / Shift+W: Wybierz budynek lub Umocnienia; Enter otwiera grupę."
         },
         {
           "en": "Ctrl+W: Include buildings without orders.",
@@ -255,6 +674,14 @@
           "pl": "Alt+D: Wybierz bezczynnych robotników w tym sektorze."
         },
         {
+          "en": "Alt+J: Select idle catapults in this sector.",
+          "pl": "Alt+J: Wybierz bezczynne katapulty w tym sektorze."
+        },
+        {
+          "en": "Ctrl+Alt+J: Select all idle catapults.",
+          "pl": "Ctrl+Alt+J: Wybierz wszystkie bezczynne katapulty."
+        },
+        {
           "en": "Ctrl+D / Ctrl+E: Select all workers.",
           "pl": "Ctrl+D / Ctrl+E: Wybierz wszystkich robotników."
         },
@@ -275,16 +702,48 @@
           "pl": "Ctrl+Shift+S / Ctrl+Alt+S: Wybierz wszystkich robotników i całe wojsko."
         },
         {
-          "en": "R T Y U I O P: Select one soldier by type; Shift goes back.",
-          "pl": "R T Y U I O P: Wybierz jednego żołnierza danego rodzaju; z Shiftem przeglądaj wstecz."
+          "en": "R T Y U I O P: Select one unit: infantry, archer, rider, catapult, dragon, spellcaster or vehicle, in this key order; Shift goes back.",
+          "pl": "R T Y U I O P: Wybierz jedną jednostkę. Kolejne klawisze to piechota, łucznicy, jeźdźcy, katapulty, smoki, jednostki magiczne i pojazdy; z Shiftem przeglądaj wstecz."
         },
         {
-          "en": "F G H J K L ;: Select all local units of the corresponding type.",
-          "pl": "F G H J K L ;: Wybierz wszystkie jednostki danego rodzaju w sektorze."
+          "en": "F G H J K L ;: Select all local units of the corresponding type, in the same order: H selects riders and J selects catapults.",
+          "pl": "F G H J K L ;: Wybierz wszystkie jednostki danego rodzaju w sektorze, w tej samej kolejności: H to jeźdźcy, a J katapulty."
         },
         {
           "en": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Select that unit type across the map.",
           "pl": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Wybierz jednostki tego rodzaju na całej mapie."
+        },
+        {
+          "en": "Alt+P: Cycle through vehicle types in this sector. If you select one vehicle with P, the first press selects all local vehicles of its type if available.",
+          "pl": "Alt+P: Wybieraj po kolei grupy pojazdów jednego typu w tym sektorze. Jeśli zaznaczysz jeden pojazd klawiszem P, pierwsze naciśnięcie wybierze jego typ, o ile jest dostępny."
+        },
+        {
+          "en": "Alt+Shift+P: Cycle through vehicle types across the map. Switching scope keeps the current type if available. Further presses skip absent types.",
+          "pl": "Alt+Shift+P: Wybieraj po kolei grupy pojazdów jednego typu na całej mapie. Przy zmianie zasięgu wyboru zachowasz typ, jeśli jest dostępny. Kolejne naciśnięcia pomijają nieobecne typy."
+        },
+        {
+          "en": "F G K L ;: Repeat within 0.7 seconds to cycle from the full group through the types present and back. Hold Ctrl for the entire map. Holding the key does not advance the cycle.",
+          "pl": "F G K L ;: Powtórz ten sam klawisz w ciągu 0,7 sekundy, żeby po całej grupie wybrać kolejne obecne typy i wrócić do całości. Z Ctrl wybierasz na całej mapie. Przytrzymanie klawisza nie zmienia grupy."
+        },
+        {
+          "en": "F / Ctrl+F: Infantry.",
+          "pl": "F / Ctrl+F: Piechota."
+        },
+        {
+          "en": "G / Ctrl+G: Archers.",
+          "pl": "G / Ctrl+G: Łucznicy."
+        },
+        {
+          "en": "K / Ctrl+K: All dragons, then legendary, great, adult and young dragons.",
+          "pl": "K / Ctrl+K: Wszystkie smoki, potem legendarne, wielkie, dorosłe i młode."
+        },
+        {
+          "en": "L / Ctrl+L: Mages, priests and necromancers.",
+          "pl": "L / Ctrl+L: Magowie, kapłani i nekromanci."
+        },
+        {
+          "en": "; / Ctrl+;: Vehicles. Alt+P and Alt+Shift+P have no time limit.",
+          "pl": "; / Ctrl+;: Pojazdy. Alt+P i Alt+Shift+P działają bez limitu czasu."
         },
         {
           "en": "A / Shift+A: Browse orders for the selection.",
@@ -335,8 +794,8 @@
           "pl": "Space: Znajdź i opisz zaznaczone jednostki."
         },
         {
-          "en": "V: Health of the selection.",
-          "pl": "V: Sprawdź zdrowie zaznaczonych jednostek."
+          "en": "V: Health, mana, passengers, research and upgrade progress.",
+          "pl": "V: Zdrowie, mana, pasażerowie, postęp badań i ulepszania."
         },
         {
           "en": "B: Inspect this sector.",
@@ -498,6 +957,7 @@
     "map": "settings",
     "team_size": "settings",
     "speed": "settings",
-    "spectator_view": "settings"
+    "spectator_view": "settings",
+    "time_pressure": "settings"
   }
 }

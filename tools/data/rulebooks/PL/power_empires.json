@@ -204,6 +204,9 @@
         },
         {
           "pl": "W edytorze naciśnij M i wybierz Sprawdź mapę. Usłyszysz ostrzeżenie, gdy brakuje otwartej drogi lądowej do innego startu, złoża lub pola przejęcia albo gdy gracze mają do tego pola różną liczbę przejść. Enter przeniesie cię do wskazanego sektora. Nadal możesz testować mapę. Komputery potrafią szukać pól przejęcia i utrzymywać je. Czas utrzymania sektora liczy się również dla wojsk obecnych od początku. Pierwsze wejście wymaga wkroczenia na pole."
+        },
+        {
+          "pl": "Presja czasowa to dodatkowe ustawienie stołu, domyślnie wyłączone. Kończy zastój remisem, gdy przez wybraną liczbę prawdziwych minut nie ma walk, strat, dostaw surowców, nowych jednostek, budynków ani badań. Każde z tych zdarzeń zaczyna odliczanie od nowa, więc bitwa nigdy nie skończy się w trakcie walki. Minutę przed remisem usłyszysz ostrzeżenie."
         }
       ]
     },
@@ -299,7 +302,7 @@
           "pl": "Okręt podwodny zajmuje 3 miejsca dla jednostek. Stan miejsc sprawdzisz pod C. Aby załadować oddział, wynurz okręt przy brzegu, zaznacz jednostki na sąsiednim polu lądowym i na tym polu wybierz pod A wejście na pokład okrętu."
         },
         {
-          "pl": "Załadunek i desant wymagają pełnego wynurzenia. Okręt ma 12 miejsc, czyli pomieści na przykład 3 katapulty. Pasażerowie nie mogą strzelać. Podczas załadunku nie można się zanurzyć. Po załadunku lub desancie sam wydaj rozkaz zanurzenia."
+          "pl": "Załadunek i desant wymagają pełnego wynurzenia. Okręt ma 12 miejsc, czyli pomieści na przykład 3 katapulty. Pasażerowie nie mogą strzelać. Podczas załadunku nie można się zanurzyć. Po załadunku lub desancie sam wydaj rozkaz zanurzenia. „Wynurz się” zatwierdzone Enterem działa od razu, także w trakcie rejsu, i nie przerywa trasy. Z Shift+Enter dodasz do kolejki całą operację: płyń, wynurz się, wysadź, zanurz się. „Zatrzymaj” anuluje bieżący rozkaz i całą kolejkę."
         },
         {
           "pl": "Jeśli w pełni wynurzony okręt zatonie do 1 m od punktu załadunku przy brzegu, każda przewożona jednostka ma osobno 50% szans na ocalenie. Ocaleni zajmują wolne miejsca na lądzie. W innych warunkach giną wszyscy pasażerowie. Usłyszysz, ile jednostek dotarło na brzeg i gdzie są."
@@ -308,7 +311,7 @@
           "pl": "Jeden rozkaz przełącza kolejno obsadę domyślną, tylko łuczników, mieszaną, tylko magiczną i znów domyślną. Mieszana dobiera łucznika oraz użytkownika magii; brakujący rodzaj zastępuje dostępnym. Grupa otrzymuje zapowiedziany tryb, wyznaczony od transportowca z najniższym numerem. Rozkazy przeglądasz klawiszami A lub Shift+A, a zatwierdzasz Enterem."
         },
         {
-          "pl": "Meteory i Zaraza pojawiają się w rozkazach pojazdu, gdy jest w nim odpowiedni pasażer. Rozkaz rezerwuje jego manę i w razie potrzeby obsadza nim stanowisko. Pojazd podchodzi na odległość czaru. Pasażerowie mogą w tym czasie strzelać, ale pojazd nie goni wroga. Jeśli musi się wycofać, spróbuje ponownie, gdy zagrożenie zmaleje. Czar nie zmienia trybu obsady. Zwykłe ataki magiczne nie zużywają many; ożywianie zmarłych wymaga wyładunku."
+          "pl": "Deszcz meteorów i Zaraza pojawiają się w rozkazach pojazdu, gdy jest w nim odpowiedni pasażer. Rozkaz rezerwuje jego manę i w razie potrzeby obsadza nim stanowisko. Pojazd podchodzi na odległość czaru. Pasażerowie mogą w tym czasie strzelać, ale pojazd nie goni wroga. Jeśli musi się wycofać, spróbuje ponownie, gdy zagrożenie zmaleje. Czar nie zmienia trybu obsady. Zwykłe ataki magiczne nie zużywają many; ożywianie zmarłych wymaga wyładunku."
         },
         {
           "pl": "Aktywny czar z pojazdu udaje się w 80% prób. Niepowodzenie zużywa manę. Osobny test rozstrzyga celność: niecelny udany czar działa 6–12 metrów od wskazanego punktu. Pasażerowie w powietrzu trafiają o połowę rzadziej niż na ziemi. Pod silnym ostrzałem celność spada jeszcze nawet o 30% bieżącej wartości, także dla własnej broni pojazdu. Szczegóły zaznaczenia podają Ryzyko niecelności; na konkretny strzał wpływa też teren."
@@ -734,6 +737,7 @@
     "map": "settings",
     "team_size": "settings",
     "speed": "settings",
-    "spectator_view": "settings"
+    "spectator_view": "settings",
+    "time_pressure": "settings"
   }
 }

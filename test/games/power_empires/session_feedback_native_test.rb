@@ -59,7 +59,7 @@ loop do
   after=page['rows'].last.first;ceiling=page['ceiling']
 end
 assert_equal(w.unit_mana(0,mage.id),remote.unit_mana(mage.id))
-assert_equal('Going to cast: Storm, E1.',field.send(:unit_activity,[priest.id,:mage,0,1,false,nil],[:cast,:storm,4]))
+assert_equal('Going to cast: Meteor shower, E1.',field.send(:unit_activity,[priest.id,:mage,0,1,false,nil],[:cast,:storm,4]))
 assert(field.send(:action_label,[:cast,[:storm,4],[priest.id]]).include?("Mana #{r::Development::MAGIC[:storm][2]}"),'Spell cost missing')
 
 # Spells are grouped in history and do not speak over the player's navigation.
@@ -67,7 +67,7 @@ a=r::Alerts.new
 assert_equal(nil,a.ingest([[10,:spell,2,:storm,1],[11,:spell,2,:storm,1]],tick:11))
 a.select_channel(:combat)
 note=a.browse(-1);assert_equal(2,note[4]);assert_equal(:spell,note[1])
-assert(field.send(:alert_text,note).include?('Storm'),'Spell name missing')
+assert(field.send(:alert_text,note).include?('Meteor shower'),'Spell name missing')
 a=r::Alerts.new;a.user_input(0)
 a.ingest([[0,:built,0,:mill,1]],tick:0)
 assert_equal(nil,a.ingest([],tick:13),'Stale economy still spoke')

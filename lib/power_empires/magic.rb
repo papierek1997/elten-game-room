@@ -290,7 +290,10 @@ module GameRoomPowerEmpires
           @sites[sq].each_value do |u|
             next unless team==@teams[u.seat] && World::TROOPS.key?(u.kind) && u.hp<(max=maximum_health(u)) &&
               @tree.property(u.kind,'is_healable','1')!='0' && dist.call(u.plot)<=radius**2
+            tenth=(u.hp*10/max).floor
             u.hp=[max,u.hp+amount].min
+            # Heard once for every further tenth of this unit's health.
+            activity(u.sector,:healed,u.plot,source:u) if (u.hp*10/max).floor>tenth
           end
         end
       end

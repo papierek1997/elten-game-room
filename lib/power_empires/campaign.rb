@@ -26,7 +26,7 @@ module GameRoomPowerEmpires
       stage(6,-> { _('The dark archers') },-> { _('Defeat the dark archers. You command priests and cavalry.') }),
       stage(7,-> { _('The lone archer') },-> { _('Defeat the enemy riders. Select your archer to improve it.') }),
       stage(8,-> { _('An army from the fallen') },-> { _('Defeat the enemy. Your necromancer can raise the dead. Reinforced arrows and Incendiary arrows are already researched.') }),
-      stage(9,-> { _('Deadly fog') },-> { _('Defeat all enemy troops and destroy the towers at D1. Enemy archers start at B1 and riders at C1.') }),
+      stage(9,-> { _('Blight') },-> { _('Defeat all enemy troops and destroy the towers at D1. Enemy archers start at B1 and riders at C1.') }),
       stage(10,-> { _('Across the gap') },-> { _('Defeat the cannon towers at C1. Your mage can recall troops.') }),
       stage(11,-> { _('Escort the catapults') },-> { _('Defeat the enemy riders and destroy the cannon towers at J1. Protect your catapults on the way.') }),
       stage(12,-> { _('A path through the forest') },-> { _('Reach B1. Felling trees can open the way.') })
@@ -55,9 +55,9 @@ module GameRoomPowerEmpires
           _('The dark archers are invisible. Your priests start at A1 and your riders at B1. Select a priest and use Reveal this sector on B1, then on C1, so your riders can attack the revealed enemies. The spell lasts ten seconds of game time; cast it again when needed. Defeat all enemies to complete the mission.')
         when STAGES[8]
           [
-            _('You command six necromancers at A1. Use Deadly fog to weaken the enemy troops. It also harms your living units, but does not damage buildings.'),
+            _('You command six necromancers at A1. Use Blight to weaken the enemy troops. It also harms your living units, but does not damage buildings.'),
             _('After the fighting, move close to the fallen and use Raise the dead to create troops for the assault on the towers. The summoned skeleton archers benefit from Reinforced arrows and Incendiary arrows, which are already researched.'),
-            _('With your necromancers selected, choose a spell with A or Shift+A. For Deadly fog, point to the enemy sector and press Enter; for Raise the dead, press Enter near the bodies. Use V to read your mana and F9 to repeat the objective.')
+            _('With your necromancers selected, choose a spell with A or Shift+A. For Blight, point to the enemy sector and press Enter; for Raise the dead, press Enter near the bodies. Use V to read your mana and F9 to repeat the objective.')
           ].join("\n\n")
         when STAGES[9]
           _('Your mage starts at B1 and 130 infantry wait at A1. Recall brings existing troops to the mage for 150 mana. Its capacity depends on distance: 36 housing points from an adjacent sector, falling to 12 at five sectors or farther. Recall the infantry in batches and gather a force before attacking the three cannon towers at C1. You do not need to transfer every soldier to win.')

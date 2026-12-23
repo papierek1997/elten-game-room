@@ -995,6 +995,8 @@ module GameRoomPowerEmpires
       return combat_alert_text(what,kind,place) if %i[offensive siege_alert attack under_attack].include?(what)
       case what
       when :army_claimed then _('%{place}. Neutral army %{number} joined you.') % {place:place,number:kind}
+      when :stalemate_warning then _('Nothing has happened for a long time. Without fighting or progress, the battle ends in a draw in one minute.')
+      when :stalemate then n_('Draw: no fighting or progress for %{count} minute.','Draw: no fighting or progress for %{count} minutes.',kind) % {count:kind}
       when :route_closed then _('%{unit} at %{place}: the way is closed, the order has ended.') % {unit:label(kind),place:place}
       when :rescued
         _('Submarine sunk. Reached the shore at %{place}: %{saved} of %{total}.') % {place:place,saved:kind[0],total:kind[1]}

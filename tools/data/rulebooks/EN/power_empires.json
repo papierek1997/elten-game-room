@@ -204,6 +204,9 @@
         },
         {
           "en": "In the map editor press M and choose Check map. A warning tells you if a start, resource or claim point has no open land route, or if players have different distances to a claim point. Press Enter to visit the sector. You can still test the map. Bots can seek public claim points and stay to hold them. Units already present at the start count towards holding a sector. First entry requires a unit to move into the sector."
+        },
+        {
+          "en": "Time pressure is an optional table setting, off by default. It ends a stalled battle in a draw after the chosen number of real minutes without any fighting, losses, deliveries, new units, buildings or research. Any of these starts the period again, so a battle never ends during a fight. You hear a warning one minute before the draw."
         }
       ]
     },
@@ -299,7 +302,7 @@
           "en": "A submarine uses 3 housing places in the count under C. To board, surface the submarine by the shore. Select the troops on the adjoining land sector and use A to choose Board: Submarine there."
         },
         {
-          "en": "Surface fully before loading or unloading. A submarine has 12 places, enough for 3 catapults. Passengers cannot fire. You cannot dive during boarding. After loading or unloading, give the Dive order yourself."
+          "en": "Surface fully before loading or unloading. A submarine has 12 places, enough for 3 catapults. Passengers cannot fire. You cannot dive during boarding. After loading or unloading, give the Dive order yourself. Surface with Enter works at once, even while the vessel is sailing, and does not cancel its journey. With Shift+Enter you can queue the whole operation: sail, surface, unload and dive. Stop cancels the current order and everything in the queue."
         },
         {
           "en": "If a fully surfaced submarine sinks within 1 m of a boarding point on the shore, each passenger has an independent 50% chance of survival. Survivors need free space on land. In all other cases, all passengers die. A notice tells you how many reached the shore and where."
@@ -308,7 +311,7 @@
           "en": "One order cycles Default crew, Archers only, Mixed crew, Magic only, then Default crew. Mixed seeks one archer and one magic user, filling a missing kind with the available one. A group receives the announced mode, based on its lowest-numbered transport. Find these orders with A or Shift+A and confirm with Enter."
         },
         {
-          "en": "Meteors and Deadly fog appear among transport orders when a capable passenger is aboard. The order reserves that caster's mana and seats them if needed. The vehicle approaches spell range while passengers fire, without pursuing enemies. A defensive retreat keeps the task for when the known threat has decreased. Casting does not change crew mode. Regular magical attacks cost no mana; raising the dead requires unloading."
+          "en": "Meteor shower and Blight appear among transport orders when a capable passenger is aboard. The order reserves that caster's mana and seats them if needed. The vehicle approaches spell range while passengers fire, without pursuing enemies. A defensive retreat keeps the task for when the known threat has decreased. Casting does not change crew mode. Regular magical attacks cost no mana; raising the dead requires unloading."
         },
         {
           "en": "An active transport spell succeeds in 80% of attempts; failure spends mana. A second test decides accuracy. An inaccurate successful spell lands 6–12 metres away. Airborne passengers have half their ground accuracy. Sustained incoming fire can lower accuracy by another 30% relative to its current value, including the vehicle's own weapons. Selection details state Risk of missing; terrain can also affect the shot."
@@ -734,6 +737,7 @@
     "map": "settings",
     "team_size": "settings",
     "speed": "settings",
-    "spectator_view": "settings"
+    "spectator_view": "settings",
+    "time_pressure": "settings"
   }
 }

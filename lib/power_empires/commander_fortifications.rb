@@ -61,10 +61,18 @@ module GameRoomPowerEmpires
       false
     end
 
+    # With no gold left to earn, nobody will replace the army. Its last
+    # soldiers win nothing behind walls that no enemy approaches.
+    def release_garrisons(turn,forts)
+      manned=turn.units.filter_map { |u| u[5][1] if u[5]&.first==:aboard }.uniq
+      forts.each { |fort| @seat.order(:unload,[fort[0]],nil) if manned.include?(fort[0]) }
+    end
+
     def staff_fortifications(turn)
       @garrison_orders={}
       return unless @level==:hard
       forts=ordinary_forts(turn).reject { |u| u[4] }
+      return release_garrisons(turn,forts) if @strategy>=15 && turn.exhausted && !turn.home_threat
       return if forts.empty?
       troops=turn.units.select do |u|
         field_unit?(u) && %i[archer dark_archer skeleton infantry rider grunt].include?(u[1]) && !@scouts.key?(u[0])

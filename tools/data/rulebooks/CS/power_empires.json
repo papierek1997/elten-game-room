@@ -204,6 +204,9 @@
         },
         {
           "cs": "V editoru stiskni M a vyber kontrolu mapy. Hra upozorní na chybějící pozemní cestu k jinému startu, nalezišti nebo sektoru převzetí i na rozdílné vzdálenosti hráčů od tohoto sektoru. Enter tě přesune do sektoru. Mapu můžeš dál testovat. Počítač umí vyhledat a udržet sektor převzetí. Doba držení se počítá i vojskům přítomným od začátku. První vstup vyžaduje přesun do sektoru."
+        },
+        {
+          "cs": "Časový tlak je volitelné nastavení stolu, ve výchozím stavu vypnuté. Ukončí patovou bitvu remízou, když po zvolený počet skutečných minut nenastane žádný boj, ztráta, dodávka surovin, nová jednotka, budova ani výzkum. Každá z těchto událostí spustí odpočet znovu, takže bitva nikdy neskončí uprostřed boje. Minutu před remízou zazní upozornění."
         }
       ]
     },
@@ -299,7 +302,7 @@
           "cs": "Ponorka zabírá 3 místa v limitu armády, který zjistíš klávesou C. Nech ponorku vynořit u břehu. Vyber jednotky v sousedním sektoru na souši a tam klávesou A zvol Naloď se."
         },
         {
-          "cs": "Před nástupem i výstupem se musí ponorka úplně vynořit. Má 12 míst, takže uveze třeba 3 katapulty. Pasažéři nemohou střílet. Během nástupu se nelze ponořit. Po nástupu nebo výstupu musíš vydat příkaz k ponoření."
+          "cs": "Před nástupem i výstupem se musí ponorka úplně vynořit. Má 12 míst, takže uveze třeba 3 katapulty. Pasažéři nemohou střílet. Během nástupu se nelze ponořit. Po nástupu nebo výstupu musíš vydat příkaz k ponoření. Rozkaz Vynořit potvrzený Enterem platí hned, i během plavby, a trasu nezruší. Pomocí Shift+Enter zařadíš do fronty celou akci: plout, vynořit, vysadit a ponořit. Zastavit zruší aktuální rozkaz i celou frontu."
         },
         {
           "cs": "Potopí-li se zcela vynořená ponorka do 1 m od místa nástupu u břehu, má každá přepravovaná jednotka nezávisle 50% šanci na záchranu. Zachráněné jednotky potřebují volné místo na souši. V ostatních případech všichni pasažéři zahynou. Hlášení oznámí, kolik jednotek se dostalo na břeh a kde jsou."
@@ -308,7 +311,7 @@
           "cs": "Jeden příkaz střídá výchozí posádku, pouze lučištníky, smíšenou, pouze magii a opět výchozí. Smíšená hledá jednoho lučištníka a jednoho kouzelníka; chybějící druh nahradí dostupným. Celá skupina dostane oznámený režim podle transportéru s nejnižším číslem. Použij A nebo Shift+A a potvrď Enterem."
         },
         {
-          "cs": "Meteory a Smrtící mlha jsou mezi příkazy transportéru, pokud je na palubě vhodný cestující. Příkaz rezervuje jeho manu a případně ho přesadí. Vozidlo se přiblíží na dosah kouzla, cestující střílejí, ale nepřátele nepronásleduje. Obranný ústup zachová úkol do poklesu známého nebezpečí. Kouzlo nemění režim posádky. Běžné magické útoky manu nestojí; oživování mrtvých vyžaduje vystoupení."
+          "cs": "Déšť meteorů a Nákaza jsou mezi příkazy transportéru, pokud je na palubě vhodný cestující. Příkaz rezervuje jeho manu a případně ho přesadí. Vozidlo se přiblíží na dosah kouzla, cestující střílejí, ale nepřátele nepronásleduje. Obranný ústup zachová úkol do poklesu známého nebezpečí. Kouzlo nemění režim posádky. Běžné magické útoky manu nestojí; oživování mrtvých vyžaduje vystoupení."
         },
         {
           "cs": "Aktivní kouzlo z vozidla uspěje v 80 % pokusů; neúspěch spotřebuje manu. Samostatný test určuje přesnost. Nepřesné úspěšné kouzlo dopadne o 6–12 metrů vedle. Cestující ve vzduchu mají polovinu přesnosti ze země. Silná palba ji může relativně snížit o dalších 30 %, včetně vlastní zbraně vozidla. Podrobnosti výběru hlásí riziko minutí; konkrétní střelu ovlivňuje i terén."
@@ -734,6 +737,7 @@
     "map": "settings",
     "team_size": "settings",
     "speed": "settings",
-    "spectator_view": "settings"
+    "spectator_view": "settings",
+    "time_pressure": "settings"
   }
 }

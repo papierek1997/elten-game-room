@@ -248,7 +248,7 @@ module GameRoomPowerEmpires
       replay.players.each_with_index { |who,i| bots[i]=@game.bot_difficulty(options,who).to_sym if GameRoomParticipants.bot?(who) }
       {match_id:@match,layout:options.fetch('map').to_sym,accounts:replay.players,bots:bots,
        teams:@game.team_assignment(options,players:replay.players)&.seats,spectators:options['spectator_view']==true,
-       speed:options.fetch('speed',1),
+       speed:options.fetch('speed',1),time_pressure:options.fetch('time_pressure',0),
        seed:Digest::SHA256.hexdigest(@match+replay.state[:boot]+@seed_secret)[0,8].to_i(16)&0x7fff_ffff}
     end
     def channel_for(lane,owner,members)
