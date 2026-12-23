@@ -13,7 +13,6 @@ module GameRoomPowerEmpires
       root=program.read_json(path,default:MISSING.dup)
       # A writer may have created the file between the read and this check.
       root=program.read_json(path,default:MISSING.dup) if root==MISSING && exists?(program,path)
-      return {} if root.nil?
       if root==MISSING
         raise Unreadable,path if exists?(program,path)
         return {}

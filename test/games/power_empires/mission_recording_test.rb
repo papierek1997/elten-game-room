@@ -24,6 +24,11 @@ assert(GameRoomPowerEmpires::Journey.new(store,'SomeoneElse').checkpoint(0).nil?
 assert_equal(:abandoned,journey.leave(m))
 next_journey=GameRoomPowerEmpires::Journey.new(store,'PLAYER'); save=next_journey.checkpoint(0)
 replay=next_journey.start(0,snapshot:save)
+# A heavy restore gets a slice per UI update; both commands and ticks
+# count. Stop after the first command even if the 32-step cap is far away.
+assert(!replay.journal.advance { true })
+assert_equal(0,replay.world.tick,'The restoration ignored its per-frame time limit')
+assert_equal(1,replay.world.summary(0)[:sequence])
 assert(!replay.journal.advance(budget:3)); assert(replay.journal.loading?)
 200.times { break if replay.journal.advance(budget:7) }
 assert_equal(expected,reference.call(replay))

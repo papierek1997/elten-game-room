@@ -116,4 +116,28 @@ burst.first(48).each { |pair| busy.send(:record_sound,0,[pair[0],pair[1]]) }
 4.times { busy.step }
 busy.send(:record_sound,0,[0,:walk])
 assert_equal([[0,:walk]],busy.take_activity(0),'Expired sounds must not displace fresh sounds')
+# A muted terrain loop must start again, exactly once, if re-enabled
+# without moving the listener to another sector.
+enabled=true
+voices=[]
+host.define_singleton_method(:game_room_sound_enabled?) { |_| enabled }
+host.define_singleton_method(:create_sound_from_asset) { |_,loop:| voices<<sound.new; voices.last }
+terrain_bank=GameRoomPowerEmpires::Bank.new(host,ids:[])
+recorded=[]
+terrain_bank.recorder=Object.new
+terrain_bank.recorder.define_singleton_method(:field) { |kind,data| recorded<<[kind,data['key']] }
+terrain_mix=GameRoomPowerEmpires::Soundscape.new(terrain_bank,15)
+water=[[0,GameRoomPowerEmpires::Cues::AMBIENT.index(:river),GameRoomPowerEmpires::Terrain.point(0,0)]]
+run=->(tick) { terrain_mix.ambience(water,tick:tick,listener:0); terrain_bank.warm }
+3.times { |t| run.call(t) }
+assert_equal(1,voices.first.plays)
+enabled=false
+run.call(3)
+assert(voices.first.closed)
+enabled=true
+5.times { |i| run.call(i+4) }
+assert_equal(2,voices.size)
+assert_equal(1,voices.last.plays,'Re-enabled loop remained silent')
+terrain_bank.close
+assert_equal([['ambient',1],['drop',1],['ambient',2],['drop',2]],recorded)
 puts 'Power Empires: bounded ambient/battle mix, owner visibility and pool lifecycle passed.'

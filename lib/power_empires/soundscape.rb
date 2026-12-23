@@ -164,15 +164,23 @@ module GameRoomPowerEmpires
         h=@ambient.delete(key)
         h&.close
         @ambient_ids.delete(key)
+        @ambient_gains.delete(key)
+        if @recorder && (record=@record_ambient&.delete(key))
+          @recorder.field('drop',{'key'=>record.first})
+        end
         @pending.delete(key)
         return false
       end
       h=@ambient[key]
+      # A loop has no next firing time. A replacement voice opened after
+      # re-enabling a sound still needs its first play, even in the same sector.
+      start=true if looped && !@ambient_gains.key?(key)
       running = h && start && h.respond_to?(:playing?) && h.playing?
       if h && start && !running && @ambient_ids[key]!=id
         h.close
         @ambient.delete(key)
         @ambient_ids.delete(key)
+        @ambient_gains.delete(key)
         h=nil
       end
       unless h

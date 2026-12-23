@@ -89,6 +89,9 @@ module GameRoomPowerEmpires
         else
           raise Invalid
         end
+        # A long step is indivisible. Yield only between complete journal
+        # entries so a UI deadline cannot repeat or skip an order.
+        break if block_given? && yield
       end
       false
     end

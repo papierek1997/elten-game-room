@@ -36,7 +36,7 @@ module GameRoomPowerEmpires
     end
     def set_checkpoint(id,value)
       Storage.update(@storage,SLOTS) do |doc|
-        slots=doc[@login] ||= {}
+        slots=doc.fetch(@login) { doc[@login]={} }
         raise IOError,'invalid saved missions' unless slots.is_a?(Hash)
         value ? slots[id.to_s]=value : slots.delete(id.to_s)
       end

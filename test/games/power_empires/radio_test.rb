@@ -28,6 +28,9 @@ clock=30.0
 pipe.inbox << ['Alice',{'d'=>reply}]
 guest.tick
 assert_equal({'seat'=>1},guest.take(id))
+pipe.inbox << ['Alice',{'d'=>reply.except('reply')}]
+guest.tick
+assert(!guest.answered?(id),'An incomplete reply recreated an already consumed answer')
 assert_equal(nil,guest.request('order','x'*1400),'An oversized local request raised or occupied a queue slot')
 absent=guest.request('sector',[1,0])
 clock+=30.0

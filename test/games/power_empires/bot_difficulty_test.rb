@@ -19,6 +19,11 @@ view=h.transports.fetch('Bob').room_snapshot(h.table,force:true)
 options=game.options_from_json(view[:table]['game_options'])
 assert(bots.map { |b| game.bot_difficulty(options,b) }==%w[easy hard normal],'Remote participant did not receive individual levels')
 assert(game.bot_difficulty({'difficulty'=>'hard'},'bot:12:9')=='hard','Historical difficulty was not preserved')
+# Participant readouts only need difficulty settings. Never enumerate and
+# translate all maps for each individual computer on refresh.
+reader=game.dup
+def reader.option_definitions(*); raise 'A difficulty label rebuilt the map menu'; end
+assert_equal('hard',reader.bot_difficulty(options,bots[1]))
 assert(game.bot_difficulty({'bot_difficulties'=>{'Alice'=>'hard','bot:12:1'=>'untrusted'}},'bot:12:1')=='easy','Malformed configuration was accepted')
 removed=h.as(owner) { lobby.remove_bot(h.table,snapshot:lobby.snapshot_for(h.table,force:true),participant:bots.first) }
 assert(removed.snapshot.bots==bots.drop(1),'Removing a computer renumbered the remaining identities')

@@ -24,7 +24,7 @@ module GameRoomPowerEmpires
         @playing=false
         @bank.silence
       else
-        seek(0) if @position>=@duration
+        seek(0) if @position>=@duration && !@draining
         @origin=@clock.call-@position/1000.0
         @playing=true
         revive
@@ -33,6 +33,7 @@ module GameRoomPowerEmpires
     def seek(ms)
       return if @valid && !@valid.call
       @position=ms.clamp(0,@duration)
+      @draining=false
       @cursor=@rows.bsearch_index { |r| r['t']>=@position } || @rows.size
       @active.clear; @pending.clear; @bank.silence
       # Only lasting loops are reconstructed. Speech and shots from before
@@ -81,7 +82,11 @@ module GameRoomPowerEmpires
         when 'voice' then @say.call(d['text'])
         when 'ambient'
           @active[d['key']]=d
-          @pending[d['key']]=d unless emit(d)
+          if emit(d)
+            @pending.delete(d['key'])
+          else
+            @pending[d['key']]=d
+          end
         when 'drop'
           @active.delete(d['key']); @pending.delete(d['key']); @bank.keep_ambient(@active.keys)
         end
@@ -89,8 +94,8 @@ module GameRoomPowerEmpires
       end
       # A dense frame is capped at 64 rows. Keep the position on the last
       # row played so seeking and pausing stay in step with the cursor.
-      behind=(row=@rows[@cursor]) && row['t']<=target
-      @position=behind ? @rows[@cursor-1]['t'] : target
+      @draining=(row=@rows[@cursor]) && row['t']<=target
+      @position=@draining ? @rows[@cursor-1]['t'] : target
       if @cursor==@rows.size && target>=@duration
         @playing=false; @bank.keep_ambient([])
       end

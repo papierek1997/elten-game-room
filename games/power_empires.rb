@@ -66,7 +66,11 @@ module GameRoomGames
       [['easy',_('Easy')],['normal',_('Normal')],['hard',_('Hard')]]
     end
     def normalize_options(values)
-      result=super
+      normalize_bot_options(values,super)
+    end
+    # Reading one row in the waiting room must not rebuild every map choice.
+    # Use the same validation for raw options and the full table configuration.
+    private def normalize_bot_options(values,result={})
       source=values.is_a?(Hash) ? values : {}
       legacy=source['difficulty'] || source[:difficulty]
       result['difficulty']=%w[easy normal hard].include?(legacy) ? legacy : 'easy'
@@ -77,7 +81,7 @@ module GameRoomGames
       result
     end
     def bot_difficulty(options,participant)
-      values=normalize_options(options)
+      values=normalize_bot_options(options)
       values['bot_difficulties'].fetch(participant.to_s.downcase,values['difficulty'])
     end
     def with_bot_difficulty(options,participant,level,players:)

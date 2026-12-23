@@ -40,6 +40,11 @@ module GameRoomPowerEmpires
       @world.take_activity(seat)
       @world.take_events(seat)
     end
+    # Keep the fractional step earned before the pause, not the elapsed
+    # pause itself. Normal frames, including background ones, still catch up.
+    def resume_clock
+      @last=@clock.call
+    end
     def frame(background:false)
       return 0 if @done || @closed
       now=@clock.call

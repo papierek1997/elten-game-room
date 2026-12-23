@@ -37,6 +37,7 @@ damage={
   'zeros'=>->(bytes) { "\0"*bytes.bytesize },
   'byte order mark'=>->(bytes) { "\xEF\xBB\xBF".b+bytes },
   'empty'=>->(_bytes) { '' },
+  'JSON null'=>->(_bytes) { 'null' },
   'list'=>->(_bytes) { '[]' }
 }
 
@@ -79,11 +80,14 @@ GameRoomTest::TemporaryDirectory.create('pe-damaged') do |dir|
     assert_equal(broken.b,File.binread(saved))
   end
   # Valid JSON with a wrong entry is somebody's data too.
-  File.binwrite(saved,'{"alice":"text"}')
-  journey.start(0)
-  assert_equal(false,journey.save_mission)
-  journey.leave(journey.mission)
-  assert_equal('{"alice":"text"}',File.binread(saved))
+  ['text',nil,false,[]].each do |invalid|
+    original=JSON.generate('bob'=>{'0'=>{'seed'=>2}},'alice'=>invalid)
+    File.binwrite(saved,original)
+    journey.start(0)
+    assert_equal(false,journey.save_mission,'Malformed mission list must not be overwritten')
+    journey.leave(journey.mission)
+    assert_equal(original,File.binread(saved))
+  end
   damage.each do |name,change|
     broken=change.call(File.binread(progress))
     good=File.binread(progress)

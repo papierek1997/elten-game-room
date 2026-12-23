@@ -48,6 +48,7 @@ end
 # Native list alerts also query the Braille device list on the pinned host.
 def SpeechOutput.list; []; end unless SpeechOutput.respond_to?(:list)
 def Session.name; 'Alice'; end
+def Session.token; 'first-editor-visit'; end
 pe=GameRoomPowerEmpires
 game=GameRoomGames::CATALOG.build('power_empires')
 assert_equal('design',game.normalize_options({'mode'=>'design'})['mode'])
@@ -525,3 +526,14 @@ Thread.current[:game_room_test_runtime]=old_runtime
   assert_equal(game.default_options,game.build_table_preparation(program).prepare(game.default_options))
 end
 puts 'All five languages, editor entry and returning without a table passed.'
+
+# Opening the editor under the same name again does not grant an old
+# form permission to write on behalf of the new login.
+stale=pe::MapEditor.new(program,account:'Alice')
+require_relative '../../../lib/power_empires/campaign_screen'
+mission=pe::CampaignScreen.new(program,account:'Alice',choose:->(*) { raise 'Private mission list reopened after sign-in' })
+stale.instance_variable_set(:@project,pe::MapProject.build(name:'Expired'))
+def Session.token; 'new-editor-visit'; end
+mission.show
+assert(!stale.send(:save),'An expired editor wrote another visit’s project')
+assert(!pe::ProjectLibrary.new(program,'Alice').projects.key?('Expired'),'Project appeared after a second login')

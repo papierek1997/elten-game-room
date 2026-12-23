@@ -69,6 +69,13 @@ module GameRoomPowerEmpires
       @progress ||= GameRoomRealtime::Progress.new(program:@program,clock:@clock,key:[@match,@viewer]) { |bg| frame(background:bg) }
       @progress.attach(form)
     end
+    # Map orders bypass the common turn-based action dispatcher. Stop both
+    # the host's direct actions and new submissions to the guest queue.
+    def table_paused=(paused)
+      @authority.table_paused=paused if @authority
+      @guest.seat.table_paused=paused if @guest
+      paused ? silence : @battle&.resume_clock
+    end
     def silence
       @battle&.silence
       @guest&.silence

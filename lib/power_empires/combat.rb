@@ -104,19 +104,21 @@ module GameRoomPowerEmpires
     end
 
     def sector_targets(team,seat,s,air,focus,layer=nil)
+      return [] if focus && s!=focus[1]
       positions={}
       x0=y0=101; x1=y1=-1; lowest=nil
       @sites[s].each_value do |v|
+        next if @teams[v.seat]==team || (!air && v.medium==:air)
+        next if focus && (v.kind!=focus[2] || focus[3] && v.id!=focus[3])
         next if layer && Combat.bridge_blocks?(layer,v.kind,@bridges[s])
         next if conversion_protected?(v,team,focus) || abandoned_target_ignored?(v,team,focus)
-        next if @teams[v.seat]==team || (!air && v.medium==:air) || !perceived?(seat,v)
-        next if focus && (s!=focus[1] || v.kind!=focus[2] || focus[3] && v.id!=focus[3])
+        next unless perceived?(seat,v)
         height=elevation(v,s); key=[v.plot,height]; power=v.kind==:dragon ? active_weapon(v).power : @menace.fetch(v.kind)
         power+=@mounted[v.id].sum { |gun| @menace[gun.kind] } if @mounted.key?(v.id)
         prev=positions[key]
         next if prev && (prev[3]>power || prev[3]==power && prev[4]<v.id)
         px,py=v.plot.divmod(101)
-        positions[key]=[px,py,height,power,v.id,v]
+        positions[key]=[px,py,height,power,v.id,v,passive_building?(v)]
         x0=px if px<x0; x1=px if px>x1; y0=py if py<y0; y1=py if py>y1
         lowest=height if !lowest || height<lowest
       end
@@ -129,7 +131,11 @@ module GameRoomPowerEmpires
     end
 
     def ignore_passive_building?(u,v)
-      marching_under_fire?(u) && World::BUILDINGS.key?(v.kind) && !@weapons.key?(v.kind) &&
+      marching_under_fire?(u) && passive_building?(v)
+    end
+
+    def passive_building?(v)
+      World::BUILDINGS.key?(v.kind) && !@weapons.key?(v.kind) &&
         !@mounted.key?(v.id) && !@passengers[v.id]&.any? && !exit_structure?(v.kind)
     end
 
@@ -147,7 +153,8 @@ module GameRoomPowerEmpires
       s=platform.sector
       longbow=weapon.longbow && @known[u.seat][:longbows]
       h=firing_height(u,platform)
-      key=[@teams[u.seat],u.kind,weapon.max,s,platform.plot,h,!!longbow,!!u.aboard,layer,!!marching_under_fire?(u),u.order&.first==:focus_fire ? u.order : nil]
+      marching=!!marching_under_fire?(u)
+      key=[@teams[u.seat],u.kind,weapon.max,s,platform.plot,h,!!longbow,!!u.aboard,layer,marching,u.order&.first==:focus_fire ? u.order : nil]
       solutions[key] ||= begin
         x,y=platform.plot.divmod(101)
         reach=weapon.max+(longbow ? @metre : 0)+@contact_margin
@@ -167,10 +174,10 @@ module GameRoomPowerEmpires
             next if bx*bx+by*by > far*far
           end
           closed=melee && !same && !(map.crossing(s,other) && map.passable?(s,other,@teams[u.seat]))
-          positions.each do |xx,yy,height,power,id,v|
-            next if closed && !barrier_facing?(v,s)
+          positions.each do |xx,yy,height,power,id,v,passive|
             break if power<vp
-            next if ignore_passive_building?(u,v)
+            next if marching && passive
+            next if closed && !barrier_facing?(v,s)
             dx=xx-origin_x; dy=yy-origin_y; dist=dx*dx+dy*dy
             max=ballistic && h>height ? (reach+@extra_reach[h-height])**2 : flat
             if dist<=max && dist>=min
@@ -312,9 +319,8 @@ module GameRoomPowerEmpires
         atk=@known[u.seat]; boosts=@bonuses.fetch(u.kind)
         power=weapon.power+(atk[:steel] ? boosts[0] : 0)+(atk[:shafts] ? boosts[1] : 0)
         struck=weapon.splash>0 ? splash_targets(u,victim,weapon,splashes) : [victim]
-        struck.each do |v|
-          strike(Shot.new(u,platform,victim,weapon,power,atk,attack_mode,besieging),v,tally)
-        end
+        shot=Shot.new(u,platform,victim,weapon,power,atk,attack_mode,besieging)
+        struck.each { |v| strike(shot,v,tally) }
         u.engaged_id=victim.id
         u.engaged_until=u.attack_at=@tick+weapon.period
       end
@@ -348,7 +354,7 @@ module GameRoomPowerEmpires
     # One shot, fired from its platform at its victim, landing on v.
     def strike(shot,v,tally)
       u,platform,victim,weapon,power,atk=shot.unit,shot.platform,shot.victim,shot.weapon,shot.power,shot.atk
-      exchanges,attacks,harm,dealers=tally.to_a
+      exchanges,attacks,harm,dealers=tally.exchanges,tally.attacks,tally.harm,tally.dealers
       provoke_abandoned(v,u)
       exchanges[[u.seat,platform.sector,v.seat,v.sector]]=true
       record_incoming(u,v,weapon)

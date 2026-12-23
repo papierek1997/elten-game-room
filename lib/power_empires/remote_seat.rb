@@ -22,6 +22,7 @@ module GameRoomPowerEmpires
     LIMIT=64
     attr_reader :width,:height,:roster,:summary,:technologies,:number,:revision,:notice_tick,:public_result
     attr_reader :tree,:sector_metres
+    attr_writer :table_paused
     def initialize(radio,clock:-> {Process.clock_gettime(Process::CLOCK_MONOTONIC)})
       @radio,@clock=radio,clock
       @orders,@receipts,@notices=[],[],[]
@@ -149,6 +150,7 @@ module GameRoomPowerEmpires
     def take_notices; @notices.shift(@notices.size); end
     def order(kind,ids,target=nil); order_group(kind,ids,target); end
     def order_group(kind,ids,target=nil)
+      return :paused if @table_paused
       return :unavailable unless !observer? && !eliminated? && ready? && @radio.ready && !@summary[:outcome] && Match::KINDS.key?(kind.to_s)
       return :unavailable unless kind==:resign ? ids.empty? && target.nil? : !ids.empty?
       if OrderQueue.foundation?(kind,target) || kind==:search
@@ -388,6 +390,18 @@ module GameRoomPowerEmpires
       return unless data.is_a?(Hash) && data['sector']==@sector && arg[0]==@sector && arg[1]==@sector_page
       visibility=enum(data['visibility'])
       return unless %i[visible remembered unknown].include?(visibility)
+      # Live objects and remembered contacts use different lists. A scout
+      # may enter or leave between pages; the next page is not a continuation.
+      if data['page']==0
+        @sector_visibility=visibility
+      elsif visibility!=@sector_visibility && @sector_page.positive?
+        @sector_page=0
+        @seen=@entry=nil
+        @seen={visibility:visibility,terrain:enum(data['terrain']),last_contacts:{},counts:{},build:[]} unless visibility==:visible
+        @next[spectating? ? :watch : :sector]=0.0
+        @revision+=1
+        return
+      end
       if data['page']==0 && (arg[3] || @sector)==(@listening_at || @sector)
         @ambient_at,@ambient_time=arg[3] || @sector,@clock.call
         @ambient=Array(data['ambient']).first(Cues::AMBIENT_LIMIT).select do |r|
@@ -453,10 +467,13 @@ module GameRoomPowerEmpires
         @next[:sector]=0.0
       else
         @sector_page=0
+        # Inserts/removals can move an object over a page boundary. Keep
+        # the latest coordinates, without duplicating a target in the list.
+        objects=page.zero? ? @object_rows : @object_rows.to_h { |r| [r[0]==0 ? r[1] : r.first(3),r] }.values
         @seen={visibility:visibility,terrain:enum(data['terrain']),partial:data['partial']==true,ground:data['ground']==true,water:data['water']==true,
             air:data['air']==true,high:data['high']==true,counts:@sector_rows.dup,
             deposits:data['resources'],build:@sector_build,plots:@plots,exits:@exits,wall_exits:@wall_exits,water_edges:@water_edges,wrap_exits:@wrap_exits,
-            marks:@marks,points:@sector_points,objects:@object_rows.dup,shores:@shores,wrap_only_exits:@wrap_only_exits}
+            marks:@marks,points:@sector_points,objects:objects,shores:@shores,wrap_only_exits:@wrap_only_exits}
         @revision+=1
         remember_navigation
       end
@@ -506,7 +523,7 @@ module GameRoomPowerEmpires
       when :order
         finish_chunk(arg,data)
       when :hello
-        apply_hello(data)
+        apply_hello(data) unless arg==:superseded
       when :units
         apply_roster_page(arg, data)
       when :sector
@@ -609,6 +626,7 @@ module GameRoomPowerEmpires
       row=@orders.first
       return unless row && row[4]==arg['n']
       result = data.is_a?(Array) && data[0]==row[4] ? STATUS[data[1]] : nil
+      result=:paused if data.is_a?(Array) && data[0].nil? && data[1]=='paused'
       @orders.shift
       group=row[3]
       if row[0]==:formation
@@ -640,7 +658,9 @@ module GameRoomPowerEmpires
       else
         @orders.shift while @orders.first && @orders.first[3].equal?(group)
         @sequence=nil
-        @next[:hello]=0.0
+        # A refused command may still consume its sequence number. Drain,
+        # but never rebase from, a snapshot requested before this receipt.
+        @jobs[:hello][1]=:superseded if @jobs.key?(:hello)
       end
       @next[:sector]=@next[:units]=@next[:hello]=0.0
       @receipts.shift if @receipts.size>=LIMIT

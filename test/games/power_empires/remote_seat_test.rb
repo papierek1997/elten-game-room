@@ -284,3 +284,57 @@ sync.call
 assert_equal([1,0,nil,nil],guest.automation_flags(keep.id)[4])
 assert_equal(4,pe::Controls.new(guest).post_capacity(guest.roster.find { |r| r.first==keep.id }))
 puts 'Private authority receipts and remote tower state passed.'
+
+# The previous economy/sequence snapshot can arrive after a rejection.
+# The next independent order must execute, not replay the same rejection.
+class LateBaselineLane < RtsPrivateTestLane
+  attr_accessor :hold
+  def request(type,arg)
+    id=super
+    @held=id if @hold && type=='hello'
+    id
+  end
+  def answered?(id); @hold && id==@held ? false : super; end
+  def pending?(id); @hold && id==@held || super; end
+end
+battle=pe::World.new(**pe::Scenarios.skirmish(:crossroads,2))
+late=LateBaselineLane.new(pe::Match.new(battle,%w[Alice Bob]),'Bob')
+t=0.0
+orders=pe::RemoteSeat.new(late,clock:->{t})
+pump=->(n) { n.times { late.tick; orders.refresh; t+=0.1 } }
+pump.call(5)
+late.hold=true
+t+=1.0
+pump.call(2)
+assert_equal(:queued,orders.order(:rally,[999],223))
+assert_equal(:queued,orders.order(:rally,[5],223))
+pump.call(2)
+late.hold=false
+pump.call(15)
+assert_equal([1,2],late.log.filter_map { |op,arg| arg['n'] if op=='order' },'A stale baseline reused an already rejected order number')
+assert_equal([:selection,:ok],orders.take_receipts)
+assert_equal(2,battle.summary(1)[:sequence])
+assert_equal(223,battle.factory(1,5)[:rally])
+
+# A scout returns while the guest is paging through remembered contacts.
+# The live tail must not be joined to remembered or unrelated sector data.
+scout=pe::RemoteSeat.new(late,clock:->{t})
+4.times { late.tick;scout.refresh;t+=0.1 }
+scout.survey(224)
+fog={'sector'=>224,'page'=>0,'last'=>1,'visibility'=>'remembered','terrain'=>'plain',
+  'memory'=>[[0,'archer',2]],'exits'=>[[223,'path',1]]}
+tail=page.merge('page'=>1,'objects'=>[[0,99,0,'archer',2200,0,0,1]])
+scout.send(:apply,:sector,[224,0],fog)
+scout.send(:apply,:sector,[224,1],tail)
+assert_equal([224,0],scout.send(:sector_query))
+assert_equal([],scout.objects(224))
+assert_equal([],scout.build_choices(224))
+scout.send(:apply,:sector,[224,0],page.merge('objects'=>[[0,99,0,'archer',2100,0,0,1]]))
+scout.send(:apply,:sector,[224,1],tail)
+assert_equal([99],scout.objects(224).map { |r| r[1] })
+assert_equal(2200,scout.target_point(224,[:entity,99]))
+scout.send(:apply,:sector,[224,0],page)
+scout.send(:apply,:sector,[224,1],fog.merge('page'=>1))
+assert_equal([],scout.objects(224))
+assert_equal([224,0],scout.send(:sector_query))
+assert_equal({},scout.survey(224)[:last_contacts])

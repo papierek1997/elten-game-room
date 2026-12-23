@@ -407,6 +407,7 @@ module GameRoomPowerEmpires
       side=ListBox.new(@project.players.each_index.map { |j| owner_label(j+1) },header:_('Player'),quiet:true)
       ok,cancel=Button.new(_('Explore')),Button.new(_('Cancel'))
       form=GameRoomUI::Form.new([groups,list,clear,side,ok,cancel],program:@program,quiet:true)
+      form.close_unless(&@valid)
       form.accept_button,form.cancel_button=ok,cancel
       result=nil
       clear.on(:press) do

@@ -22,8 +22,14 @@ module GameRoomPowerEmpires
     def remember_sector_presence
       @sector_dirty.each_key do |sector|
         @public_seats.times do |seat|
+          # An unseen square can never be held. Avoid inspecting a whole
+          # marching army on behalf of every commander outside its sight.
+          unless visible?(seat,sector)
+            @sector_held[seat].delete(sector)
+            next
+          end
           friendly,enemy=sector_presence(seat,sector)
-          if !friendly || !visible?(seat,sector)
+          if !friendly
             @sector_held[seat].delete(sector)
           elsif !enemy
             @sector_held[seat][sector]=true
@@ -38,7 +44,7 @@ module GameRoomPowerEmpires
       @sites[sector].each_value do |unit|
         if allied?(seat,unit.seat)
           friendly=true if !unit.aboard && (!troops || World::TROOPS.key?(unit.kind))
-        elsif perceived?(seat,unit) && !abandoned?(unit)
+        elsif !enemy && !abandoned?(unit) && perceived?(seat,unit)
           enemy=true
         end
         break if friendly && enemy

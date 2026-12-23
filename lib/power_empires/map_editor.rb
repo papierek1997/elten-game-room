@@ -46,12 +46,13 @@ module GameRoomPowerEmpires
     attr_reader :grid
     def initialize(program,account:,speed:1)
       @program,@account,@speed=program,account,speed
+      @valid=GameRoomUI.login_scope(program,user:account)
       @library=ProjectLibrary.new(program,account)
     end
 
     def show
       index=0
-      loop do
+      while @valid.call
         begin
           index=choose(_('Map design'),[_('New map'),_('Open project'),_('Copy a skirmish map'),_('Back')],index)
           return if index.nil? || index==3
@@ -68,6 +69,7 @@ module GameRoomPowerEmpires
             project=index==2 ? copy_project(names) : new_project(names)
             next unless project
           end
+          return unless @valid.call
           edit(project,new_file:index!=1)
         rescue MapProject::Invalid,KeyError,JSON::ParserError
           message(_('This map project is invalid.'))
@@ -85,7 +87,7 @@ module GameRoomPowerEmpires
     end
 
     def choose(title,options,index=0)
-      GameRoomUI.choose_index(title,options,program:@program,index:index)
+      GameRoomUI.choose_index(title,options,program:@program,index:index,valid:@valid)
     end
 
     def message(text)
@@ -93,6 +95,7 @@ module GameRoomPowerEmpires
         text:text,quiet:true)
       close=Button.new(_('Close'))
       form=GameRoomUI::Form.new([field,close],program:@program,quiet:true)
+      form.close_unless(&@valid)
       form.accept_button=form.cancel_button=close
       close.on(:press) { form.resume }
       form.wait
@@ -113,6 +116,7 @@ module GameRoomPowerEmpires
       end
       ok,cancel=Button.new(accept),Button.new(_('Cancel'))
       form=GameRoomUI::Form.new(controls+[ok,cancel],program:@program,quiet:true)
+      form.close_unless(&@valid)
       yield form,controls if block_given?
       form.accept_button,form.cancel_button=ok,cancel
       result=nil
@@ -150,7 +154,7 @@ module GameRoomPowerEmpires
       end
       cancel.on(:press) { form.resume }
       form.wait
-      result
+      result if @valid.call
     end
 
     # The form stays filled in, so only the name has to be corrected.
@@ -223,7 +227,8 @@ module GameRoomPowerEmpires
     end
 
     def save
-      storage { @library.save(@project) }
+      return false unless @valid.call
+      return false unless storage { @valid.call && @library.save(@project) }
       @dirty=false
       true
     rescue IOError,SystemCallError,JSON::ParserError
@@ -242,6 +247,7 @@ module GameRoomPowerEmpires
       close=Button.new(_('Back'))
       form=GameRoomUI::Form.new([@grid,close],program:@program,quiet:true)
       form.extend(DesignRouting)
+      form.close_unless(&@valid)
       form.cancel_button=close
       form.hide(close)
       close.on(:press) { @action=:close;form.resume }
@@ -261,7 +267,7 @@ module GameRoomPowerEmpires
         @grid.header=[@notice || project.data['name'],@explorer ? _('Exploration') : nil].compact.join('. ')
         @notice=@action=nil
         form.wait
-        break unless @action
+        break unless @valid.call && @action
         if @action==:close
           next unless choose(_('Leave the map editor?'),[_('No'),_('Yes')])==1
           break if !@dirty || save || confirm(_('Discard unsaved changes?').dup)

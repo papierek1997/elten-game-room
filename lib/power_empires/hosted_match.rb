@@ -49,6 +49,7 @@ module GameRoomPowerEmpires
     end
 
     attr_reader :world,:mode
+    attr_writer :table_paused
     def initialize(match_id:,layout:,seed:,accounts:,owner:,teams:nil,bots:{},spectators:false,speed:1,time_pressure:0)
       raise Invalid,'invalid match identifier' unless match_id.is_a?(String) && match_id.bytesize.between?(1,96)
       raise Invalid,'invalid table roster' unless accounts.is_a?(Array) && accounts.size.between?(1,GameRoomTableControl::MAX_SEATS)
@@ -83,12 +84,12 @@ module GameRoomPowerEmpires
     def sound_frame(...); @game.sound_frame(...); end
     def practice_allowed?(...); @game.practice_allowed?(...); end
     def step
-      return unless @mode==:running
+      return if @table_paused || @mode!=:running
       @commanders.each_value(&:update)
       @world.step
     end
     def receive(sender,msg)
-      return [nil,'paused'] unless @mode==:running || @replaying_computers
+      return [nil,'paused'] unless (@mode==:running && !@table_paused) || @replaying_computers
       seat=@seats[sender.to_s.downcase]
       return [nil,'spectator'] if seat.nil?
       return [nil,'invalid'] unless msg.is_a?(Hash)

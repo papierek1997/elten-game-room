@@ -79,7 +79,9 @@ module GameRoomPowerEmpires
           @audio.subscribe(sender,client,@authority) if op=='hello' && data&.key?('seat')
           send_to(sender,{'request'=>n,'client'=>client,'reply'=>op,'data'=>data})
         else
-          next unless sender.casecmp?(@owner) && client==@client_nonce && @pending[n]&.first == body['reply']
+          next unless sender.casecmp?(@owner) && client==@client_nonce
+          pending=@pending[n]
+          next unless pending && pending.first==body['reply']
           if body.key?('part')
             completed=receive_part(n,body['part'])
             next unless completed

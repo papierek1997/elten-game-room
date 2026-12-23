@@ -55,8 +55,9 @@ module GameRoomPowerEmpires
     end
     def update_table_control(session)
       @owner=session['__table_owner'] if session['__table_owner'].is_a?(String) && !session['__table_owner'].empty?
-      @battle&.silence if !@frozen && session['__frozen']==true
-      @frozen=session['__frozen']==true
+      frozen=session['__frozen']==true
+      @battle.table_paused=frozen if @battle && frozen != !!@frozen
+      @frozen=frozen
     end
     def context_data; {'power_empires_boot'=>@boot,'power_empires_result'=>@result,'power_empires_referee'=>@receipt}; end
     def before_wait(replay,_viewer)
@@ -126,6 +127,7 @@ module GameRoomPowerEmpires
           authority:authority,bank:bank,channel:channel,make_field:method(:make_field),on_field:method(:install_field),
           on_spectator:-> { @control=readout(_('Waiting for the next battle. Map viewing is disabled at this table.')); @refresh=true },
           on_result:->(_side){ capture_result },publish_result:->(side){ w=@battle.authority.world; @result=JSON.generate([side.to_s,(0...w.seats).map { |i| w.summary(i)[:score] },w.victory_surrenders,w.economic_defeats]) })
+        @battle.table_paused=!!@frozen if @frozen || restored
         @playing_generation=generation
         @ever_started=true if authority
       rescue StandardError

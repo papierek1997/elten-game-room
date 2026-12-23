@@ -4,6 +4,11 @@ require_relative '../../support/assertions'
 require_relative '../../../lib/power_empires/campaign_screen'
 include GameRoomTest::Assertions
 
+module Session
+  def self.name; 'BriefingTest'; end
+  def self.token; 'campaign-result'; end
+end
+
 class CampaignResultDriver
   attr_reader :form
   def initialize(steps)
@@ -41,8 +46,8 @@ end
   program=Object.new
   saved=[]
   program.define_singleton_method(:save_audio_history) { |screen| saved<<screen }
-  screen=GameRoomPowerEmpires::CampaignScreen.allocate
-  screen.instance_variable_set(:@program,program)
+  program.define_singleton_method(:read_json) { |_path,default:| default }
+  screen=GameRoomPowerEmpires::CampaignScreen.new(program,account:Session.name)
   screen.instance_variable_set(:@say,->(*) { raise 'A separate announcement would be cut by result focus' })
   screen.instance_variable_set(:@say_automatically,->(line) { speak(line,stop:false,break_sequence:false) })
   screen.instance_variable_set(:@choose,->(*) { raise 'Result must not be a transient choice list' })

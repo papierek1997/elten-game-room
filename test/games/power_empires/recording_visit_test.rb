@@ -72,4 +72,31 @@ reader=GameRoomPowerEmpires::RecordingPlayer.new(Object.new,tape,bank:sink,clock
 reader.toggle; reader.tick; clock=0.5; reader.tick
 raise 'Replay changed the actor or pitch' unless hear==[[26103,-2],[26103,-2],[26103,-4],[6006,-1],[6004,-1],[6121,nil]]
 raise 'Replay did not use current buildings' unless buildings==[6122,6116,6117,6118,6121,6115,6119,6120,6121,6122]
+# A late load can be followed by a newer position in the same frame.
+# Once the new position plays, do not replay the older position afterwards.
+positions=[]
+sink.define_singleton_method(:ambient) { |_,_,x,*_,**kw| positions<<x; positions.size>1 }
+ambient_rows=[1,2].map do |x|
+  {'kind'=>'field','t'=>100,'data'=>{'op'=>'ambient','key'=>1,'id'=>6115,'xy'=>[x,0],'gain'=>1,'loop'=>false,'start'=>true}}
+end
+moving=value.merge('timeline'=>[value['timeline'].first,*ambient_rows,value['timeline'].last])
+doc.validate(moving)
+clock=0.0
+reader=GameRoomPowerEmpires::RecordingPlayer.new(Object.new,moving,bank:sink,clock:-> { clock },voice:->(_) {})
+reader.toggle; reader.tick; clock=0.2; reader.tick; reader.tick
+raise 'Replayed an obsolete position after successful audio' unless positions==[1,2]
+# A burst may share the final timestamp. Resuming mid-burst must not
+# rewind to the beginning or silently skip the rest of the batch.
+dense=75.times.map { |i| {'kind'=>'field','t'=>3000,'data'=>{'op'=>'voice','text'=>"End #{i}"}} }
+tail=value.merge('timeline'=>[value['timeline'].first,*dense,value['timeline'].last])
+doc.validate(tail)
+sink.define_singleton_method(:silence) {}
+sink.define_singleton_method(:keep_ambient) { |_| }
+spoken=[]
+clock=0.0
+reader=GameRoomPowerEmpires::RecordingPlayer.new(Object.new,tail,bank:sink,clock:-> { clock },voice:->(s) { spoken<<s })
+reader.toggle; reader.tick; clock=3.0; reader.tick
+raise 'Test did not reach a capped final batch' unless reader.playing && spoken.size==63
+reader.toggle; reader.toggle; reader.tick
+raise 'Resuming a dense final batch restarted the replay' unless !reader.playing && spoken==dense.map { |r| r['data']['text'] }
 puts 'PASS Power Empires library playback respects case, revoked visits and covered timers'

@@ -48,7 +48,7 @@ class ClientHandover
   end
 
   attr_reader :clients,:state
-  attr_accessor :owner
+  attr_accessor :owner, :paused
   def initialize
     @now,@owner,bus=0.0,'Alice',{}
     @game=GameRoomGames::PowerEmpires.new
@@ -67,7 +67,7 @@ class ClientHandover
   def sync
     replay=-> { Replayed.new(PLAYERS,@state.merge(owner:@owner)) }
     @clients.each do |name,client|
-      client.update_table_control('__table_owner'=>@owner)
+      client.update_table_control('__table_owner'=>@owner, '__frozen'=>@paused)
       client.before_wait(replay.call,name)
     end
     return unless (client=@clients[@owner])
@@ -92,6 +92,39 @@ class ClientHandover
 end
 GameRoomPowerEmpires.send(:remove_const,:Bank)
 GameRoomPowerEmpires.const_set(:Bank,ClientHandover::SilentBank)
+
+# Paused wall time must not be replayed as four sudden world steps on resume.
+table=ClientHandover.new
+begin
+  table.run(3)
+  before=table.world('Alice').tick
+  table.paused=true
+  table.run(20)
+  assert_equal(before,table.world('Alice').tick)
+  host=table.clients['Alice'].battle.authority.seat(0)
+  guest=table.clients['Bob'].battle.guest.seat
+  seqs=[host.summary[:sequence],guest.summary[:sequence]]
+  [host,guest].each do |seat|
+    hall=seat.roster.find { |r| r[1]==:hall }.first
+    assert_equal(:paused,seat.order(:rally,[hall],1),'The map accepted an order during a pause')
+  end
+  table.paused=false
+  table.run(0.05)
+  assert(table.world('Alice').tick-before<=1,'Resume ran a backlog of paused world time')
+  table.run(1)
+  assert((4..5).cover?(table.world('Alice').tick-before))
+  assert_equal(seqs,2.times.map { |i| table.world('Alice').summary(i)[:sequence] })
+  [host,guest].each do |seat|
+    hall=seat.roster.find { |r| r[1]==:hall }.first
+    assert_equal(seat==host ? :ok : :queued,seat.order(:rally,[hall],1))
+  end
+  table.run(1)
+  # The real map consumes receipts on each frame. Check the world instead.
+  assert_equal(seqs.map { |n| n+1 },2.times.map { |i| table.world('Alice').summary(i)[:sequence] })
+  assert_equal([1,1],2.times.map { |i| table.world('Alice').factory(i,[host,guest][i].roster.find { |r| r[1]==:hall }.first)[:rally] })
+ensure
+  table.close
+end
 
 def handover
   table=ClientHandover.new

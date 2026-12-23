@@ -7,6 +7,10 @@ require_relative '../../../lib/game_surfaces/specifications'
 include GameRoomTest::Assertions
 
 r=GameRoomPowerEmpires
+module Session
+  def self.name; 'SpeechTest'; end
+  def self.token; 'campaign-test'; end
+end
 program=Object.new
 program.define_singleton_method(:read_json) { |_path,default:| default }
 program.define_singleton_method(:update_json) { |*| raise 'Speech test must not save' }

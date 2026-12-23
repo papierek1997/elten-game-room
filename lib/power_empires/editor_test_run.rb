@@ -47,12 +47,14 @@ module GameRoomPowerEmpires
       back=Button.new(_('Return to map design'))
       form=GameRoomUI::Form.new([field.grid,back],program:@program,quiet:true)
       form.extend(MapTabRouting)
+      form.close_unless(&@valid)
       form.cancel_button=back
       back.on(:press) { form.resume }
       battle=Battle.new(world,advance:-> { opponents.each(&:update);world.step },speed:@speed,finished:->(_side){ form.resume })
       battle.listen(0,field:field,mix:mix)
       progress=GameRoomRealtime::Progress.new(program:@program,key:[:power_empires_editor,object_id],
         clock:-> {Process.clock_gettime(Process::CLOCK_MONOTONIC)}) do |bg|
+        next unless @valid.call
         bank.warm(2)
         battle.frame(background:bg)
       end

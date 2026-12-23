@@ -1114,6 +1114,12 @@ UI to hide it. Observers do not acquire a player's orders, and player
 selections and control groups stay local. No army state or private orders are
 published to the table.
 
+A table freeze stops the simulation and both local and remote order entry.
+On resume, preserve the unspent fraction of a tick, not time spent paused.
+A refusal may consume an order number: only a baseline requested after
+the refusal can establish the next number. A lost receipt, in contrast,
+requires retrying the same order with the same number.
+
 Reconnect needs an acknowledged baseline before replaceable deltas;
 newest-only packets must not drop unique fragments. Publishing a new host
 alone does not transfer the world: use an explicitly acknowledged handover or
@@ -1124,7 +1130,9 @@ perspectives, surrender, handover journals and boarding are specified in
 
 The remote navigation cache keeps only disclosed static geography, no live
 army data, and clears on reconnection or a change of observation perspective.
-Remote continuation pages keep fresh boundary observations.
+Remote continuation pages keep fresh boundary observations. If visibility
+changes between pages, discard the partial list and start from page zero.
+An entity moving across a page boundary has one entry at its latest position.
 
 ### Identifiers and formats
 
@@ -1148,7 +1156,8 @@ strategy 15, 27 strategy 14, 24–26 strategy 13, 22 strategy 12, 21 strategy 11
 15–17 strategy 8, 10–14 strategies 3–7, 6–9 strategy 2 and 4–5 strategy 1.
 Earlier versions also switch off later rule sets through the `legacy_*` world
 methods called in `prepare_restore`; mission formats do the same in
-`MissionJournal#load`.
+`MissionJournal#load`. During interactive restore, yield between complete
+orders or ticks after about 12 ms or the batch limit, whichever comes first.
 
 ## Map editor
 
@@ -1164,7 +1173,10 @@ Enter shows the current value of each setting; when editing an area, settings
 that vary across the selection say so. M opens project actions and help. Each
 change saves under the current account in `power-empires-map-projects.json`;
 Ctrl+S retries saving. A file that cannot be read is reported and never
-replaced (`Storage`); the same holds for campaign progress and saved missions. Ctrl+Z and Ctrl+Y move through up to 24 edits while the
+replaced (`Storage`); the same holds for campaign progress and saved missions.
+Only a missing file can start empty. The editor and campaign belong to one
+login session, even if the next login uses the same account.
+Ctrl+Z and Ctrl+Y move through up to 24 edits while the
 project remains open. Escape on the grid asks before exiting, with No
 selected by default.
 

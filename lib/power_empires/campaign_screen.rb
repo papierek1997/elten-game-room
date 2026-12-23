@@ -19,15 +19,16 @@ module GameRoomPowerEmpires
       @program=program
       @presentation=PresentationSettings.new(program)
       @speed,@account,@game=speed,account,game
+      @valid=GameRoomUI.login_scope(program,user:account)
       @rules=rules
-      @choose=choose || ->(title,labels,index) { GameRoomUI.choose_index(title,labels,program:program,index:index) }
+      @choose=choose || ->(title,labels,index) { GameRoomUI.choose_index(title,labels,program:program,index:index,valid:@valid) }
       @say=say || ->(line){ speak(line) }
       @say_automatically=say_automatically || ->(line){ speak(line,stop:false,break_sequence:false) }
       @confirm=confirm_action || ->(line){ confirm(line.dup) }
     end
     def show
-      return unless journey
-      loop do
+      return unless @valid.call && journey
+      while @valid.call
         options=@journey.choices
         labels=options.map do |id|
           title=stage_title(id)
@@ -37,13 +38,13 @@ module GameRoomPowerEmpires
         break unless index.is_a?(Integer) && index.between?(0,options.size-1)
         run(options.fetch(index))
       end
-      @say.call(_('Campaign progress could not be saved.')) unless @journey.save
+      @say.call(_('Campaign progress could not be saved.')) if @valid.call && !@journey.save
     end
 
     def run(id)
-      return unless journey
+      return unless @valid.call && journey
       snapshot=chosen_snapshot(id)
-      return if snapshot==:cancelled
+      return if snapshot==:cancelled || !@valid.call
       story=start_story(id,snapshot)
       return unless story
       begin
@@ -61,12 +62,16 @@ module GameRoomPowerEmpires
           objective:story.method(:goal),introduction:!!snapshot,confirm:@confirm,soundscape:mix,presentation:@presentation,program:@program)
         leave=Button.new(_('Leave mission'))
         save=Button.new(_('Save mission'))
-        save.on(:press) { @say.call(@journey.save_mission ? _('Mission saved.') : _('The mission could not be saved.')) }
+        save.on(:press) do
+          next unless @valid.call
+          @say.call(@journey.save_mission ? _('Mission saved.') : _('The mission could not be saved.'))
+        end
         replay=Button.new(_('Save battle replay')) if @game
-        replay&.on(:press) { @program.save_audio_history(self) }
+        replay&.on(:press) { @program.save_audio_history(self) if @valid.call }
         fields=[field.grid,save,replay,leave].compact
         form=GameRoomUI::Form.new(fields,program:@program,quiet:true)
         form.extend(MapTabRouting)
+        form.close_unless(&@valid)
         form.game_room_background_help_enabled=true
         form.cancel_button=leave
         GameRoomRules.bind_ctrl_f1(form,fields,&@rules) if @rules
@@ -75,7 +80,7 @@ module GameRoomPowerEmpires
             form.resume
           else
             decision=@choose.call(_('Leave mission'),[_('Return to mission'),_('Save and leave'),_('Leave without saving')],0)
-            if decision==2 || decision==1 && @journey.save_mission
+            if !@valid.call || decision==2 || decision==1 && @journey.save_mission
               form.resume
             elsif decision==1
               @say.call(_('The mission could not be saved.'))
@@ -87,10 +92,12 @@ module GameRoomPowerEmpires
         # Decode a small batch per form update, never inside a key handler.
         progress=GameRoomRealtime::Progress.new(program:@program,key:[:power_empires_campaign,id],
           clock:-> {Process.clock_gettime(Process::CLOCK_MONOTONIC)}) do |bg|
+          next unless @valid.call
           bank.warm(2)
           if story.journal.loading?
             begin
-              story.journal.advance
+              deadline=clock.call+0.012
+              story.journal.advance { clock.call>=deadline }
             rescue MissionJournal::Invalid
               @say.call(_('The saved mission could not be read. Choose Restart mission to play from the beginning.'))
               form.resume
@@ -111,8 +118,9 @@ module GameRoomPowerEmpires
         progress&.close
         battle&.close
         bank&.close
-        result=@journey.leave(story)
+        result=@journey.leave(story) if @valid.call
       end
+      return unless @valid.call
       present_result(story, result, id)
       result
     end
@@ -151,13 +159,14 @@ module GameRoomPowerEmpires
       start=Button.new(_('Start mission'))
       back=Button.new(_('Cancel'))
       form=GameRoomUI::Form.new([text,start,back],program:@program,quiet:true)
+      form.close_unless(&@valid)
       form.accept_button=start
       form.cancel_button=back
       accepted=false
       start.on(:press) { accepted=true;form.resume }
       back.on(:press) { form.resume }
       form.wait
-      accepted
+      accepted && @valid.call
     end
 
     def present_result(story, result, id)
@@ -176,6 +185,7 @@ module GameRoomPowerEmpires
       close=Button.new(_('Close'))
       save=Button.new(_('Save battle replay')) if @recording
       form=GameRoomUI::Form.new([summary,close,save].compact,program:@program,quiet:true)
+      form.close_unless(&@valid)
       form.accept_button=form.cancel_button=close
       close.on(:press) { form.resume }
       save&.on(:press) { @program.save_audio_history(self) }
