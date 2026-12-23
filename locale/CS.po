@@ -572,6 +572,13 @@ msgstr[0] "%{count} pár"
 msgstr[1] "%{count} páry"
 msgstr[2] "%{count} párů"
 
+#: games/ludo.rb:621
+msgid "%{count} pawn of %{player}"
+msgid_plural "%{count} pawns of %{player}"
+msgstr[0] "%{count} figurku hráče %{player}"
+msgstr[1] "%{count} figurky hráče %{player}"
+msgstr[2] "%{count} figurek hráče %{player}"
+
 #: games/base/options.rb:63
 msgid "%{count} point"
 msgid_plural "%{count} points"
@@ -1012,15 +1019,23 @@ msgstr "%{mission} – splněno"
 msgid "%{mode}: started %{started}, completed %{completed}"
 msgstr ""
 
-#: games/ludo.rb:606
+#: games/ludo.rb:601
 msgid "%{move}; breaks a blockade"
 msgstr "%{move}; ruší blokádu"
+
+#: games/ludo.rb:623
+msgid "%{move}; captures %{pawns}"
+msgstr "%{move}; vyhodí %{pawns}"
+
+#: games/ludo.rb:617
+msgid "%{move}; captures a pawn of %{player}"
+msgstr "%{move}; vyhodí figurku hráče %{player}"
 
 #: games/ludo.rb:596
 msgid "%{move}; captures an opposing pawn"
 msgstr "%{move}; vyhodí soupeřovu figurku"
 
-#: games/ludo.rb:609
+#: games/ludo.rb:604
 msgid "%{move}; forms a blockade"
 msgstr "%{move}; tvoří blokádu"
 
@@ -1028,11 +1043,11 @@ msgstr "%{move}; tvoří blokádu"
 msgid "%{move}; opposing pawns captured: %{count}"
 msgstr "%{move}; počet vyhozených soupeřových figurek: %{count}"
 
-#: games/ludo.rb:603
+#: games/ludo.rb:598
 msgid "%{move}; passes a blockade"
 msgstr "%{move}; přeskakuje blokádu"
 
-#: games/ludo.rb:600
+#: games/ludo.rb:595
 msgid "%{move}; safe field"
 msgstr "%{move}; bezpečné pole"
 
@@ -1243,14 +1258,14 @@ msgstr "%{place} dobyto. Celkem zneškodněno: %{units}."
 msgid "%{place} under repeated attack."
 msgstr "%{place} pod opakovanými útoky."
 
-#: games/ludo.rb:670
+#: games/ludo.rb:685
 msgid "%{place}, %{count} pawn"
 msgid_plural "%{place}, %{count} pawns"
 msgstr[0] "%{place}, %{count} figurka"
 msgstr[1] "%{place}, %{count} figurky"
 msgstr[2] "%{place}, %{count} figurek"
 
-#: games/ludo.rb:672
+#: games/ludo.rb:682
 msgid "%{place}, blockade"
 msgstr "%{place}, blokáda"
 
@@ -2032,7 +2047,7 @@ msgstr ""
 msgid "%{player} has no legal move; the turn is passed."
 msgstr "Hráč %{player} nemá žádný přípustný tah; na řadě je další hráč."
 
-#: games/ludo.rb:736
+#: games/ludo.rb:749
 msgid "%{player} has no legal pawn move."
 msgstr "Hráč %{player} nemá žádný povolený tah figurkou."
 
@@ -2349,7 +2364,7 @@ msgstr "Hráč %{player} přesunul figurku: %{from}, nyní %{to}."
 msgid "%{player} moved from %{from} to %{to}."
 msgstr "Hráč %{player} se přesunul z %{from} na %{to}."
 
-#: games/ludo.rb:817
+#: games/ludo.rb:830
 msgid "%{player} moved pawn %{pawn} from %{from} to %{to}."
 msgstr "Hráč %{player} přesunul figurku %{pawn} z %{from} na %{to}."
 
@@ -2885,7 +2900,7 @@ msgctxt "cat_head_tail"
 msgid "%{player} rolled %{roll} and now has %{points} points in this turn."
 msgstr "Hráč %{player} hodil %{roll}. Body v tomto tahu: %{points}."
 
-#: games/ludo.rb:508 games/ludo.rb:721
+#: games/ludo.rb:508 games/ludo.rb:734
 msgid "%{player} rolled %{value}."
 msgstr "Hráč %{player} hodil %{value}."
 
@@ -3062,7 +3077,7 @@ msgstr "Hráč %{player} vyhodil figurku hráče %{opponent} zpět na základnu 
 msgid "%{player} sent a pawn belonging to %{opponent} back to the base."
 msgstr "Hráč %{player} poslal figurku hráče %{opponent} zpět na základnu."
 
-#: games/ludo.rb:823
+#: games/ludo.rb:836
 msgid "%{player} sent pawn %{pawn} belonging to %{opponent} back to the base."
 msgstr "Hráč %{player} poslal figurku %{pawn} hráče %{opponent} zpět na základnu."
 
@@ -3531,7 +3546,7 @@ msgstr "%{player}, %{from} %{to}."
 msgid "%{player}, %{from}; will move to %{to}"
 msgstr "%{player}, %{from}; nová pozice: %{to}"
 
-#: games/ludo.rb:666
+#: games/ludo.rb:677
 msgid "%{player}, %{position}"
 msgstr "%{player}, %{position}"
 
@@ -3712,11 +3727,11 @@ msgstr "%{player}: %{points} bodů v tomto kole; celkem %{total}."
 msgid "%{player}: %{points} tournament points"
 msgstr "%{player}: %{points} turnajových bodů"
 
-#: games/ludo.rb:372 games/ludo.rb:693
+#: games/ludo.rb:372 games/ludo.rb:706
 msgid "%{player}: %{positions}"
 msgstr "%{player}: %{positions}"
 
-#: games/ludo.rb:333 games/ludo.rb:684 games/ludo_two_gates.rb:100
+#: games/ludo.rb:333 games/ludo.rb:697 games/ludo_two_gates.rb:100
 msgid "%{player}: %{positions}."
 msgstr "%{player}: %{positions}."
 
@@ -4224,7 +4239,7 @@ msgstr "%{text} Vyhození %{index} z %{count}."
 msgid "%{text} Declared: %{choice}."
 msgstr "%{text} Ohlášeno: %{choice}."
 
-#: games/ludo.rb:813
+#: games/ludo.rb:826
 msgid "%{text} Passed a blockade."
 msgstr "%{text} Přeskočena blokáda."
 
@@ -6599,6 +6614,11 @@ msgstr "; požadovaná hodnota %{rank}"
 msgid "@: keep one selected die showing 2."
 msgstr "@: ponechte jednu vybranou kostku s hodnotou 2."
 
+#: games/ludo_two_gates.rb:145
+msgctxt "Ludo base"
+msgid "A"
+msgstr "A"
+
 #: games/generated/rulebooks/power_empires.rb:178
 msgid "A / Shift+A: Browse orders for the selection."
 msgstr "A / Shift+A: Procházej příkazy pro vybrané jednotky."
@@ -7068,6 +7088,10 @@ msgstr "Cesta lesem"
 #: games/generated/rulebooks/ludo_two_gates.rb:14
 msgid "A pawn does not go all the way round. After 52 squares it reaches your other gate and turns into the home lane in front of it. A pawn from base 1 therefore finishes in home lane 2, and a pawn from base 2 in home lane 1. Each home lane has six squares, the last of which is the finish, and opponents cannot enter it."
 msgstr "Figurka neobchází celou desku. Po 52 polích dojde k tvé druhé bráně a odbočí na cílovou dráhu před ní. Figurka ze základny 1 proto končí na cílové dráze 2 a figurka ze základny 2 na cílové dráze 1. Každá cílová dráha má šest polí, poslední z nich je cíl a soupeři na ni nesmějí."
+
+#: games/generated/rulebooks/ludo_two_gates.rb:14
+msgid "A pawn does not go all the way round. After 52 squares it reaches your other gate and turns into the home lane in front of it. A pawn from base A therefore finishes in home lane B, and a pawn from base B in home lane A. Each home lane has six squares, the last of which is the finish, and opponents cannot enter it."
+msgstr "Figurka neobchází celou desku. Po 52 polích dojde k tvé druhé bráně a odbočí na cílovou dráhu před ní. Figurka ze základny A proto končí na cílové dráze B a figurka ze základny B na cílové dráze A. Každá cílová dráha má šest polí, poslední z nich je cíl a soupeři na ni nesmějí."
 
 #: games/generated/rulebooks/chess.rb:15
 msgid "A pawn moves forward towards the opponent's starting side. It advances one square into an empty square. From its starting row it may instead advance two, provided both squares are empty. It captures differently: one square diagonally forward. A pawn cannot move backwards or capture straight ahead."
@@ -9755,7 +9779,7 @@ msgstr "Na konci každý otevře své truhly, i vyřazení hráči. Pro každou 
 msgid "At the end, subtract each player's unused tile values. If someone emptied their rack with an empty bag, add the others' unused values to that player's score. With a blocked board there is no such bonus. Blanks cost zero. The highest adjusted score wins; equal highest scores share the result. Save only after submitting or cancelling the local draft."
 msgstr ""
 
-#: games/ludo.rb:626
+#: games/ludo.rb:637
 msgid "At the finish: %{count} of %{total} pawns"
 msgstr "Figurky v cíli: %{count} z %{total}"
 
@@ -10118,6 +10142,11 @@ msgstr ""
 #: games/generated/rulebooks/mancala.rb:21
 msgid "Ayoayo: one move can continue through several pits"
 msgstr ""
+
+#: games/ludo_two_gates.rb:145
+msgctxt "Ludo base"
+msgid "B"
+msgstr "B"
 
 #: games/generated/rulebooks/sound_rts.rb:32
 msgid "B / Shift+B: next or previous building."
@@ -18899,6 +18928,10 @@ msgstr "Každý sám za sebe"
 msgid "Every player has two gates, exactly half the track apart. In seating order, the first gates are on squares 1, 14, 27 and 40, and the second gates on squares 53, 66, 79 and 92. Pawns from base 1 come onto the track at your first gate, and pawns from base 2 at your second gate."
 msgstr "Každý hráč má dvě brány, vzdálené od sebe přesně o polovinu dráhy. Podle pořadí u stolu leží první brány na polích 1, 14, 27 a 40 a druhé na polích 53, 66, 79 a 92. Figurky ze základny 1 vstupují na dráhu u tvé první brány, figurky ze základny 2 u druhé."
 
+#: games/generated/rulebooks/ludo_two_gates.rb:13
+msgid "Every player has two gates, exactly half the track apart. In seating order, the first gates are on squares 1, 14, 27 and 40, and the second gates on squares 53, 66, 79 and 92. Pawns from base A come onto the track at your first gate, and pawns from base B at your second gate."
+msgstr "Každý hráč má dvě brány, vzdálené od sebe přesně o polovinu dráhy. Podle pořadí u stolu leží první brány na polích 1, 14, 27 a 40 a druhé na polích 53, 66, 79 a 92. Figurky ze základny A vstupují na dráhu u tvé první brány, figurky ze základny B u druhé."
+
 msgid "Every player receives an empty score sheet. The table master chooses the number of complete matches and the optional categories."
 msgstr ""
 
@@ -22973,7 +23006,7 @@ msgstr ""
 msgid "In base %{gate}: %{count}"
 msgstr "Na základně %{gate}: %{count}"
 
-#: games/ludo.rb:633
+#: games/ludo.rb:644
 msgid "In base: %{count}"
 msgstr "Na základně: %{count}"
 
@@ -29375,6 +29408,10 @@ msgstr "Figurka %{pawn}: %{position}"
 #: games/generated/rulebooks/ludo_two_gates.rb:15
 msgid "Pawns from base 1 therefore run from your first gate to your second, and pawns from base 2 from your second gate back to your first. Between them they cover the whole track, so keep an eye on both halves. Press G to hear where your gates and home lanes are."
 msgstr "Figurky ze základny 1 tedy jdou od tvé první brány ke druhé a figurky ze základny 2 od druhé zpět k první. Dohromady projdou celou dráhu, proto hlídej obě její poloviny. Klávesou G si připomeneš, kde leží tvé brány a cílové dráhy."
+
+#: games/generated/rulebooks/ludo_two_gates.rb:15
+msgid "Pawns from base A therefore run from your first gate to your second, and pawns from base B from your second gate back to your first. Between them they cover the whole track, so keep an eye on both halves. Press G to hear where your gates and home lanes are."
+msgstr "Figurky ze základny A tedy jdou od tvé první brány ke druhé a figurky ze základny B od druhé zpět k první. Dohromady projdou celou dráhu, proto hlídej obě její poloviny. Klávesou G si připomeneš, kde leží tvé brány a cílové dráhy."
 
 #: games/ludo.rb:336
 msgid "Pawns in base: %{pawns}"
@@ -35990,6 +36027,10 @@ msgstr ""
 msgid "Shift+V: browse everyone's pawns by track square, then home lanes, bases and the finish. Groups give the number of pawns and indicate blockades."
 msgstr "Shift+V: prohlédnout figurky všech hráčů podle polí dráhy, potom v cílových drahách, základnách a cíli. U skupin se uvádí počet figurek a případná blokáda."
 
+#: games/generated/rulebooks/ludo.rb:34 games/generated/rulebooks/ludo_two_gates.rb:47
+msgid "Shift+V: browse everyone's pawns by track square, then home lanes, bases and the finish. You hear the word blockade for a blockade and the number of pawns for any other group."
+msgstr "Shift+V: prohlédnout figurky všech hráčů podle polí dráhy, potom v cílových drahách, základnách a cíli. U blokády zazní slovo blokáda, u jiné skupiny počet figurek."
+
 #: games/generated/rulebooks/ludo.rb:34
 msgid "Shift+V: browse everyone's pawns in track order, then home lanes, bases and finished pawns."
 msgstr "Shift+V: procházejte figurky všech hráčů podle pořadí na společné dráze, poté v cílových uličkách, na základnách a v cíli."
@@ -42602,7 +42643,7 @@ msgstr "Tři šestky za sebou ukončí tah"
 msgid "Three consecutive sixes lose the turn is on by default. The third six ends your turn without a move for that roll. Moves made after the first two sixes stay on the board: they are not undone."
 msgstr ""
 
-#: games/ludo.rb:726
+#: games/ludo.rb:739
 msgid "Three consecutive sixes; %{player}'s turn ends."
 msgstr "Tři šestky za sebou; tah hráče %{player} končí."
 
@@ -48276,7 +48317,7 @@ msgstr "v bankrotu"
 msgid "bar"
 msgstr "bar"
 
-#: games/ludo.rb:1045
+#: games/ludo.rb:1058
 msgid "base"
 msgstr "základna"
 
@@ -48899,7 +48940,7 @@ msgstr "vykřičník"
 msgid "fan"
 msgstr "fan"
 
-#: games/ludo.rb:1046
+#: games/ludo.rb:1059
 msgid "finish"
 msgstr "cíl"
 
@@ -49095,7 +49136,7 @@ msgstr "cílová dráha"
 msgid "home lane %{gate}, square %{position} of %{total}"
 msgstr "cílová dráha %{gate}, pole %{position} z %{total}"
 
-#: games/ludo.rb:1048
+#: games/ludo.rb:1061
 msgid "home lane %{position} of %{total}"
 msgstr "cílová dráha, pole %{position} z %{total}"
 
@@ -49521,7 +49562,7 @@ msgstr "orčí dělníci"
 msgid "out"
 msgstr "vyřazen"
 
-#: games/ludo.rb:372 games/ludo.rb:616
+#: games/ludo.rb:372 games/ludo.rb:627
 msgid "out of the game"
 msgstr "mimo hru"
 
@@ -50703,7 +50744,7 @@ msgstr "horní mantinel"
 msgid "track"
 msgstr "dráha"
 
-#: games/ludo.rb:1054
+#: games/ludo.rb:1067
 msgid "track %{position}"
 msgstr "dráha %{position}"
 

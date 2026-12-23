@@ -22,13 +22,13 @@
           "en": "The shared track has 104 squares, twice as many as in ordinary Ludo. Pawns move towards higher numbers, and after square 104 they continue on square 1."
         },
         {
-          "en": "Every player has two gates, exactly half the track apart. In seating order, the first gates are on squares 1, 14, 27 and 40, and the second gates on squares 53, 66, 79 and 92. Pawns from base 1 come onto the track at your first gate, and pawns from base 2 at your second gate."
+          "en": "Every player has two gates, exactly half the track apart. In seating order, the first gates are on squares 1, 14, 27 and 40, and the second gates on squares 53, 66, 79 and 92. Pawns from base A come onto the track at your first gate, and pawns from base B at your second gate."
         },
         {
-          "en": "A pawn does not go all the way round. After 52 squares it reaches your other gate and turns into the home lane in front of it. A pawn from base 1 therefore finishes in home lane 2, and a pawn from base 2 in home lane 1. Each home lane has six squares, the last of which is the finish, and opponents cannot enter it."
+          "en": "A pawn does not go all the way round. After 52 squares it reaches your other gate and turns into the home lane in front of it. A pawn from base A therefore finishes in home lane B, and a pawn from base B in home lane A. Each home lane has six squares, the last of which is the finish, and opponents cannot enter it."
         },
         {
-          "en": "Pawns from base 1 therefore run from your first gate to your second, and pawns from base 2 from your second gate back to your first. Between them they cover the whole track, so keep an eye on both halves. Press G to hear where your gates and home lanes are."
+          "en": "Pawns from base A therefore run from your first gate to your second, and pawns from base B from your second gate back to your first. Between them they cover the whole track, so keep an eye on both halves. Press G to hear where your gates and home lanes are."
         }
       ]
     },
@@ -149,7 +149,7 @@
           "en": "V: browse your pawns while playing, grouped by position."
         },
         {
-          "en": "Shift+V: browse everyone's pawns by track square, then home lanes, bases and the finish. Groups give the number of pawns and indicate blockades."
+          "en": "Shift+V: browse everyone's pawns by track square, then home lanes, bases and the finish. You hear the word blockade for a blockade and the number of pawns for any other group."
         },
         {
           "en": "P: while playing, hear your pawns' positions and the numbers in your bases and at the finish."
