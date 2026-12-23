@@ -434,6 +434,12 @@ msgid_plural "%{count} pairs"
 msgstr[0] "%{count} pareja"
 msgstr[1] "%{count} parejas"
 
+#: games/ludo.rb:621
+msgid "%{count} pawn of %{player}"
+msgid_plural "%{count} pawns of %{player}"
+msgstr[0] "%{count} ficha de %{player}"
+msgstr[1] "%{count} fichas de %{player}"
+
 #: games/base/options.rb:63
 msgid "%{count} point"
 msgid_plural "%{count} points"
@@ -805,15 +811,23 @@ msgstr "de %{minimum} a %{maximum}"
 msgid "%{mode}: started %{started}, completed %{completed}"
 msgstr ""
 
-#: games/ludo.rb:606
+#: games/ludo.rb:601
 msgid "%{move}; breaks a blockade"
 msgstr "%{move}; rompe una barrera"
+
+#: games/ludo.rb:623
+msgid "%{move}; captures %{pawns}"
+msgstr "%{move}; captura %{pawns}"
+
+#: games/ludo.rb:617
+msgid "%{move}; captures a pawn of %{player}"
+msgstr "%{move}; captura una ficha de %{player}"
 
 #: games/ludo.rb:596
 msgid "%{move}; captures an opposing pawn"
 msgstr "%{move}; captura una ficha rival"
 
-#: games/ludo.rb:609
+#: games/ludo.rb:604
 msgid "%{move}; forms a blockade"
 msgstr "%{move}; forma una barrera"
 
@@ -821,11 +835,11 @@ msgstr "%{move}; forma una barrera"
 msgid "%{move}; opposing pawns captured: %{count}"
 msgstr "%{move}; fichas rivales capturadas: %{count}"
 
-#: games/ludo.rb:603
+#: games/ludo.rb:598
 msgid "%{move}; passes a blockade"
 msgstr "%{move}; atraviesa una barrera"
 
-#: games/ludo.rb:600
+#: games/ludo.rb:595
 msgid "%{move}; safe field"
 msgstr "%{move}; casilla segura"
 
@@ -964,13 +978,13 @@ msgstr "%{piece} de %{from} a %{to}."
 msgid "%{piece}; %{cell}"
 msgstr "%{piece}; %{cell}"
 
-#: games/ludo.rb:670
+#: games/ludo.rb:685
 msgid "%{place}, %{count} pawn"
 msgid_plural "%{place}, %{count} pawns"
 msgstr[0] "%{place}, %{count} ficha"
 msgstr[1] "%{place}, %{count} fichas"
 
-#: games/ludo.rb:672
+#: games/ludo.rb:682
 msgid "%{place}, blockade"
 msgstr "%{place}, bloqueo"
 
@@ -1723,7 +1737,7 @@ msgstr ""
 msgid "%{player} has no legal move; the turn is passed."
 msgstr "%{player} no tiene ningún movimiento válido; pasa el turno."
 
-#: games/ludo.rb:736
+#: games/ludo.rb:749
 msgid "%{player} has no legal pawn move."
 msgstr "%{player} no puede mover ninguna ficha."
 
@@ -2053,7 +2067,7 @@ msgstr "%{player} ha movido una ficha de %{from} a %{to}."
 msgid "%{player} moved from %{from} to %{to}."
 msgstr "%{player} se ha movido de %{from} a %{to}."
 
-#: games/ludo.rb:817
+#: games/ludo.rb:830
 msgid "%{player} moved pawn %{pawn} from %{from} to %{to}."
 msgstr "%{player} ha movido la ficha %{pawn} de %{from} a %{to}."
 
@@ -2586,7 +2600,7 @@ msgctxt "cat_head_tail"
 msgid "%{player} rolled %{roll} and now has %{points} points in this turn."
 msgstr "%{player} ha sacado %{roll} y ahora tiene %{points} puntos en este turno."
 
-#: games/ludo.rb:508 games/ludo.rb:721
+#: games/ludo.rb:508 games/ludo.rb:734
 msgid "%{player} rolled %{value}."
 msgstr "%{player} ha sacado %{value}."
 
@@ -2760,7 +2774,7 @@ msgstr "%{player} ha enviado una ficha de %{opponent} de vuelta a la base %{base
 msgid "%{player} sent a pawn belonging to %{opponent} back to the base."
 msgstr "%{player} ha enviado una ficha de %{opponent} de vuelta a la base."
 
-#: games/ludo.rb:823
+#: games/ludo.rb:836
 msgid "%{player} sent pawn %{pawn} belonging to %{opponent} back to the base."
 msgstr "%{player} ha enviado la ficha %{pawn} de %{opponent} de vuelta a la base."
 
@@ -3219,7 +3233,7 @@ msgstr "%{player}, %{from} %{to}."
 msgid "%{player}, %{from}; will move to %{to}"
 msgstr "%{player}, %{from}; pasará a %{to}"
 
-#: games/ludo.rb:666
+#: games/ludo.rb:677
 msgid "%{player}, %{position}"
 msgstr "%{player}, %{position}"
 
@@ -3416,11 +3430,11 @@ msgstr "%{player}: %{points} puntos en esta ronda; total %{total}."
 msgid "%{player}: %{points} tournament points"
 msgstr "%{player}: %{points} puntos del torneo"
 
-#: games/ludo.rb:372 games/ludo.rb:693
+#: games/ludo.rb:372 games/ludo.rb:706
 msgid "%{player}: %{positions}"
 msgstr "%{player}: %{positions}"
 
-#: games/ludo.rb:333 games/ludo.rb:684 games/ludo_two_gates.rb:100
+#: games/ludo.rb:333 games/ludo.rb:697 games/ludo_two_gates.rb:100
 msgid "%{player}: %{positions}."
 msgstr "%{player}: %{positions}."
 
@@ -3920,7 +3934,7 @@ msgstr "%{text} Captura %{index} de %{count}."
 msgid "%{text} Declared: %{choice}."
 msgstr "%{text} Declaración: %{choice}."
 
-#: games/ludo.rb:813
+#: games/ludo.rb:826
 msgid "%{text} Passed a blockade."
 msgstr "%{text} Ha atravesado una barrera."
 
@@ -6340,6 +6354,11 @@ msgstr ""
 msgid "@: keep one selected die showing 2."
 msgstr "@: conserva un dado seleccionado con el valor 2."
 
+#: games/ludo_two_gates.rb:145
+msgctxt "Ludo base"
+msgid "A"
+msgstr "A"
+
 #: games/ludo.rb:412
 msgid "A 1 allows leaving the base"
 msgstr "Un 1 permite salir de la base"
@@ -6785,6 +6804,10 @@ msgstr ""
 #: games/generated/rulebooks/ludo_two_gates.rb:14
 msgid "A pawn does not go all the way round. After 52 squares it reaches your other gate and turns into the home lane in front of it. A pawn from base 1 therefore finishes in home lane 2, and a pawn from base 2 in home lane 1. Each home lane has six squares, the last of which is the finish, and opponents cannot enter it."
 msgstr "Una ficha no da la vuelta completa. Tras 52 casillas llega a tu otra puerta y entra en el pasillo de llegada que hay delante de ella. Por eso una ficha de la base 1 termina en el pasillo 2, y una de la base 2 en el pasillo 1. Cada pasillo tiene seis casillas, la última es la meta y los rivales no pueden entrar en él."
+
+#: games/generated/rulebooks/ludo_two_gates.rb:14
+msgid "A pawn does not go all the way round. After 52 squares it reaches your other gate and turns into the home lane in front of it. A pawn from base A therefore finishes in home lane B, and a pawn from base B in home lane A. Each home lane has six squares, the last of which is the finish, and opponents cannot enter it."
+msgstr "Una ficha no da la vuelta completa. Tras 52 casillas llega a tu otra puerta y entra en el pasillo de llegada que hay delante de ella. Por eso una ficha de la base A termina en el pasillo B, y una de la base B en el pasillo A. Cada pasillo tiene seis casillas, la última es la meta y los rivales no pueden entrar en él."
 
 #: games/generated/rulebooks/chess.rb:15
 msgid "A pawn moves forward towards the opponent's starting side. It advances one square into an empty square. From its starting row it may instead advance two, provided both squares are empty. It captures differently: one square diagonally forward. A pawn cannot move backwards or capture straight ahead."
@@ -9219,7 +9242,7 @@ msgstr "Al final todos abren sus cofres, incluso los jugadores eliminados. Usa A
 msgid "At the end, subtract each player's unused tile values. If someone emptied their rack with an empty bag, add the others' unused values to that player's score. With a blocked board there is no such bonus. Blanks cost zero. The highest adjusted score wins; equal highest scores share the result. Save only after submitting or cancelling the local draft."
 msgstr ""
 
-#: games/ludo.rb:626
+#: games/ludo.rb:637
 msgid "At the finish: %{count} of %{total} pawns"
 msgstr "En la meta: %{count} de %{total} fichas"
 
@@ -9570,6 +9593,11 @@ msgstr ""
 #: games/generated/rulebooks/mancala.rb:21
 msgid "Ayoayo: one move can continue through several pits"
 msgstr ""
+
+#: games/ludo_two_gates.rb:145
+msgctxt "Ludo base"
+msgid "B"
+msgstr "B"
 
 #: games/generated/rulebooks/balut.rb:12
 msgid "B also opens the score sheet. Left and Right let you inspect the row's earlier entries, their sum and the points available for that category. The table shows what you still need to earn those points, or that they are no longer possible. Entries in the table are not the game points that decide the winner."
@@ -17560,6 +17588,10 @@ msgstr "Cada jugador por su cuenta"
 msgid "Every player has two gates, exactly half the track apart. In seating order, the first gates are on squares 1, 14, 27 and 40, and the second gates on squares 53, 66, 79 and 92. Pawns from base 1 come onto the track at your first gate, and pawns from base 2 at your second gate."
 msgstr "Cada jugador tiene dos puertas, separadas exactamente por medio recorrido. Por orden de asiento, las primeras puertas están en las casillas 1, 14, 27 y 40, y las segundas en las casillas 53, 66, 79 y 92. Las fichas de la base 1 salen al recorrido por tu primera puerta, y las de la base 2 por la segunda."
 
+#: games/generated/rulebooks/ludo_two_gates.rb:13
+msgid "Every player has two gates, exactly half the track apart. In seating order, the first gates are on squares 1, 14, 27 and 40, and the second gates on squares 53, 66, 79 and 92. Pawns from base A come onto the track at your first gate, and pawns from base B at your second gate."
+msgstr "Cada jugador tiene dos puertas, separadas exactamente por medio recorrido. Por orden de asiento, las primeras puertas están en las casillas 1, 14, 27 y 40, y las segundas en las casillas 53, 66, 79 y 92. Las fichas de la base A salen al recorrido por tu primera puerta, y las de la base B por la segunda."
+
 msgid "Every player receives an empty score sheet. The table master chooses the number of complete matches and the optional categories."
 msgstr ""
 
@@ -21255,7 +21287,7 @@ msgstr ""
 msgid "In base %{gate}: %{count}"
 msgstr "En la base %{gate}: %{count}"
 
-#: games/ludo.rb:633
+#: games/ludo.rb:644
 msgid "In base: %{count}"
 msgstr "En la base: %{count}"
 
@@ -27309,6 +27341,10 @@ msgstr "Ficha %{pawn}: %{position}"
 msgid "Pawns from base 1 therefore run from your first gate to your second, and pawns from base 2 from your second gate back to your first. Between them they cover the whole track, so keep an eye on both halves. Press G to hear where your gates and home lanes are."
 msgstr "Así, las fichas de la base 1 van de tu primera puerta a la segunda, y las de la base 2, de la segunda a la primera. Entre todas cubren el recorrido completo, así que vigila las dos mitades. Pulsa G para recordar dónde están tus puertas y tus pasillos."
 
+#: games/generated/rulebooks/ludo_two_gates.rb:15
+msgid "Pawns from base A therefore run from your first gate to your second, and pawns from base B from your second gate back to your first. Between them they cover the whole track, so keep an eye on both halves. Press G to hear where your gates and home lanes are."
+msgstr "Así, las fichas de la base A van de tu primera puerta a la segunda, y las de la base B, de la segunda a la primera. Entre todas cubren el recorrido completo, así que vigila las dos mitades. Pulsa G para recordar dónde están tus puertas y tus pasillos."
+
 #: games/ludo.rb:336
 msgid "Pawns in base: %{pawns}"
 msgstr "Fichas en la base: %{pawns}"
@@ -33315,6 +33351,10 @@ msgstr ""
 #: games/generated/rulebooks/ludo.rb:34 games/generated/rulebooks/ludo_two_gates.rb:47
 msgid "Shift+V: browse everyone's pawns by track square, then home lanes, bases and the finish. Groups give the number of pawns and indicate blockades."
 msgstr "Shift+V: revisar las fichas de todos por orden de casilla en el recorrido, luego en los pasillos de llegada, las bases y la meta. Se indica cuántas fichas están juntas y si forman una barrera."
+
+#: games/generated/rulebooks/ludo.rb:34 games/generated/rulebooks/ludo_two_gates.rb:47
+msgid "Shift+V: browse everyone's pawns by track square, then home lanes, bases and the finish. You hear the word blockade for a blockade and the number of pawns for any other group."
+msgstr "Shift+V: revisar las fichas de todos por orden de casilla en el recorrido, luego en los pasillos de llegada, las bases y la meta. Las barreras se anuncian con la palabra «barrera»; en los demás grupos se indica cuántas fichas están juntas."
 
 #: games/generated/rulebooks/ludo.rb:34
 msgid "Shift+V: browse everyone's pawns in track order, then home lanes, bases and finished pawns."
@@ -39489,7 +39529,7 @@ msgstr "Tres seises consecutivos hacen perder el turno"
 msgid "Three consecutive sixes lose the turn is on by default. The third six ends your turn without a move for that roll. Moves made after the first two sixes stay on the board: they are not undone."
 msgstr ""
 
-#: games/ludo.rb:726
+#: games/ludo.rb:739
 msgid "Three consecutive sixes; %{player}'s turn ends."
 msgstr "Tres seises consecutivos; termina el turno de %{player}."
 
@@ -44972,7 +45012,7 @@ msgstr "en bancarrota"
 msgid "bar"
 msgstr "barra"
 
-#: games/ludo.rb:1045
+#: games/ludo.rb:1058
 msgid "base"
 msgstr "base"
 
@@ -45543,7 +45583,7 @@ msgstr "signo de exclamación"
 msgid "fan"
 msgstr "fan"
 
-#: games/ludo.rb:1046
+#: games/ludo.rb:1059
 msgid "finish"
 msgstr "meta"
 
@@ -45728,7 +45768,7 @@ msgstr "pasillo de meta"
 msgid "home lane %{gate}, square %{position} of %{total}"
 msgstr "pasillo %{gate}, casilla %{position} de %{total}"
 
-#: games/ludo.rb:1048
+#: games/ludo.rb:1061
 msgid "home lane %{position} of %{total}"
 msgstr "pasillo de meta, %{position} de %{total}"
 
@@ -46103,7 +46143,7 @@ msgstr "grupo naranja"
 msgid "out"
 msgstr "fuera"
 
-#: games/ludo.rb:372 games/ludo.rb:616
+#: games/ludo.rb:372 games/ludo.rb:627
 msgid "out of the game"
 msgstr "fuera de la partida"
 
@@ -47291,7 +47331,7 @@ msgstr "banda superior"
 msgid "track"
 msgstr "recorrido"
 
-#: games/ludo.rb:1054
+#: games/ludo.rb:1067
 msgid "track %{position}"
 msgstr "recorrido %{position}"
 

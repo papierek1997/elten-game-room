@@ -143,7 +143,7 @@
           "es": "V: revisar tus fichas mientras juegas, agrupadas por posición."
         },
         {
-          "es": "Shift+V: revisar las fichas de todos por orden de casilla en el recorrido, luego en los pasillos de llegada, las bases y la meta. Se indica cuántas fichas están juntas y si forman una barrera."
+          "es": "Shift+V: revisar las fichas de todos por orden de casilla en el recorrido, luego en los pasillos de llegada, las bases y la meta. Las barreras se anuncian con la palabra «barrera»; en los demás grupos se indica cuántas fichas están juntas."
         },
         {
           "es": "P: consultar mientras juegas la posición de tus fichas y cuántas tienes en la base y en la meta."

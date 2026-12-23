@@ -143,7 +143,7 @@
           "pl": "V: przejrzyj swoje pionki, gdy grasz. Pionki w jednym miejscu są pogrupowane."
         },
         {
-          "pl": "Shift+V: przejrzyj pionki wszystkich graczy według pól toru, następnie ścieżek do domu, baz i mety. Przy grupie usłyszysz liczbę pionków oraz informację, czy tworzą blokadę."
+          "pl": "Shift+V: przejrzyj pionki wszystkich graczy według pól toru, następnie ścieżek do domu, baz i mety. Przy blokadzie usłyszysz słowo „blokada”, a przy innej grupie liczbę pionków."
         },
         {
           "pl": "P: gdy grasz, odczytaj pozycje swoich pionków oraz liczbę pionków w bazie i na mecie."

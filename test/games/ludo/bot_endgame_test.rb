@@ -68,7 +68,7 @@ end
   # A read-only position groups all pawns, but does not change move IDs.
   position = blank.call(2)
   position[:pawns][0][0, 3] = [10, 10, 12]
-  assert(game.send(:pawn_status_labels, position, 0).include?("track 11, 2 pawns, blockade"), "#{game.id}: missing grouped blockade")
+  assert(game.send(:pawn_status_labels, position, 0).include?("track 11, blockade"), "#{game.id}: missing grouped blockade")
   label = game.send(:move_choice_label, position, 0, 0)
   assert(label.include?("breaks a blockade") && label.include?("forms a blockade"), "#{game.id}: missing blockade consequences")
   assert(game.send(:legal_pawn_indices, position, 0).include?(1) == (game.id == "ludo"),

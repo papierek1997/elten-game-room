@@ -155,6 +155,13 @@ card_variants.each do |id, hashes|
   checkpoints = item.fetch('steps') + [item.fetch('final')]
   hashes.each { |index, hash| checkpoints.fetch(Integer(index,10))['replay'] = hash }
 end
+# Ludo: two gates names its bases A and B instead of 1 and 2. Only that history
+# text differs: base_letters_contract_test restores every original full hash
+# and verifies unchanged inputs, events, legal moves, actors and RNG.
+base_letters = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v2/ludo_two_gates_base_letters.json'), encoding: 'UTF-8'))
+two_gates = cases.find { |entry| entry.fetch('game') == 'ludo_two_gates' }
+two_gates_checkpoints = two_gates.fetch('steps') + [two_gates.fetch('final')]
+base_letters.each { |index, hash| two_gates_checkpoints.fetch(Integer(index, 10))['replay'] = hash }
 custom_games = [duck, cash_auction, darts].map { |item| item.fetch('game') }
 reviewed_replays = JSON.parse(File.read(File.join(__dir__, 'fixtures/contracts/v5/stable_audit_replays.json')))
 assert_equal(%w[belote billiards chess cribbage darts hearts jass kosciane mahjong mancala mania_pisania], reviewed_replays.keys.sort)

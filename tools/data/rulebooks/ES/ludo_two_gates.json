@@ -22,13 +22,13 @@
           "es": "El recorrido común tiene 104 casillas, el doble que en el juego normal. Las fichas avanzan hacia números más altos y, después de la casilla 104, siguen por la 1."
         },
         {
-          "es": "Cada jugador tiene dos puertas, separadas exactamente por medio recorrido. Por orden de asiento, las primeras puertas están en las casillas 1, 14, 27 y 40, y las segundas en las casillas 53, 66, 79 y 92. Las fichas de la base 1 salen al recorrido por tu primera puerta, y las de la base 2 por la segunda."
+          "es": "Cada jugador tiene dos puertas, separadas exactamente por medio recorrido. Por orden de asiento, las primeras puertas están en las casillas 1, 14, 27 y 40, y las segundas en las casillas 53, 66, 79 y 92. Las fichas de la base A salen al recorrido por tu primera puerta, y las de la base B por la segunda."
         },
         {
-          "es": "Una ficha no da la vuelta completa. Tras 52 casillas llega a tu otra puerta y entra en el pasillo de llegada que hay delante de ella. Por eso una ficha de la base 1 termina en el pasillo 2, y una de la base 2 en el pasillo 1. Cada pasillo tiene seis casillas, la última es la meta y los rivales no pueden entrar en él."
+          "es": "Una ficha no da la vuelta completa. Tras 52 casillas llega a tu otra puerta y entra en el pasillo de llegada que hay delante de ella. Por eso una ficha de la base A termina en el pasillo B, y una de la base B en el pasillo A. Cada pasillo tiene seis casillas, la última es la meta y los rivales no pueden entrar en él."
         },
         {
-          "es": "Así, las fichas de la base 1 van de tu primera puerta a la segunda, y las de la base 2, de la segunda a la primera. Entre todas cubren el recorrido completo, así que vigila las dos mitades. Pulsa G para recordar dónde están tus puertas y tus pasillos."
+          "es": "Así, las fichas de la base A van de tu primera puerta a la segunda, y las de la base B, de la segunda a la primera. Entre todas cubren el recorrido completo, así que vigila las dos mitades. Pulsa G para recordar dónde están tus puertas y tus pasillos."
         }
       ]
     },
@@ -149,7 +149,7 @@
           "es": "V: revisar tus fichas mientras juegas, agrupadas por posición."
         },
         {
-          "es": "Shift+V: revisar las fichas de todos por orden de casilla en el recorrido, luego en los pasillos de llegada, las bases y la meta. Se indica cuántas fichas están juntas y si forman una barrera."
+          "es": "Shift+V: revisar las fichas de todos por orden de casilla en el recorrido, luego en los pasillos de llegada, las bases y la meta. Las barreras se anuncian con la palabra «barrera»; en los demás grupos se indica cuántas fichas están juntas."
         },
         {
           "es": "P: consultar mientras juegas la posición de tus fichas y cuántas tienes en las bases y en la meta."
