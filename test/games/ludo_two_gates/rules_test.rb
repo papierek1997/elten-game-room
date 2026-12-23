@@ -38,18 +38,18 @@ assert(start.state[:pawns].all? { |pawns| pawns == [-1] * 8 }, "Pawns do not sta
 two_player = game.replay(session, [], NewGamesRepository.new(%w[Alice Bob]))
 assert(two_player.state[:pawns].length == 2, "Two-player start has the wrong roster")
 own = game.game_shortcuts(start, "Alice").find { |s| s.key == "p" && s.modifiers.empty? }
-assert(own.message == "Alice: In base 1: 4; In base 2: 4.", "P does not report both bases: #{own.message}")
+assert(own.message == "Alice: In base A: 4; In base B: 4.", "P does not report both bases: #{own.message}")
 gates = game.game_shortcuts(start, "Bob").find { |s| s.key == "g" }
-assert(gates.message == "Bob: Base 1: enters at track 14, finishes in home lane 2 before track 66; Base 2: enters at track 66, finishes in home lane 1 before track 14.",
+assert(gates.message == "Bob: Base A: enters at track 14, finishes in home lane B before track 66; Base B: enters at track 66, finishes in home lane A before track 14.",
   "G does not describe Bob's gates: #{gates.message}")
 all_list = game.game_shortcuts(start, "Alice").find { |s| s.key == "v" && s.modifiers == [:shift] }
-assert(all_list.choices.map(&:label) == players.flat_map { |name| ["#{name}, base 1, 4 pawns", "#{name}, base 2, 4 pawns"] },
+assert(all_list.choices.map(&:label) == players.flat_map { |name| ["#{name}, base A, 4 pawns", "#{name}, base B, 4 pawns"] },
   "Shift+V does not group waiting pawns: #{all_list.choices.map(&:label).inspect}")
 
 # Spectators get everyone's gates and positions, not commands about own pawns.
 watching = game.game_shortcuts(start, "Watcher")
 assert(watching.none? { |s| %w[p v].include?(s.key) && s.modifiers.empty? }, "A spectator is offered commands for own pawns")
-assert(players.all? { |name| watching.find { |s| s.key == "g" }.message.include?("#{name}: Base 1") }, "A spectator cannot read every gate")
+assert(players.all? { |name| watching.find { |s| s.key == "g" }.message.include?("#{name}: Base A") }, "A spectator cannot read every gate")
 assert(watching.find { |s| s.key == "p" && s.modifiers == [:shift] }.label == "read all players' pawn positions", "Shift+P mentions opponents to a spectator")
 
 # A six offers one exit per base, not eight identical choices.
@@ -58,12 +58,12 @@ rolled = game.replay(session, events, repository)
 actions = game.legal_actions(rolled, "Alice")
 assert(actions.map { |a| a["pawn"] } == %w[0 4], "A six should offer exactly one exit per base: #{actions.inspect}")
 labels = game.surface_spec(rolled, "Alice").items.map(&:label)
-assert(labels == ["Alice, base 1; will move to track 1; safe field", "Alice, base 2; will move to track 53; safe field"],
+assert(labels == ["Alice, base A; will move to track 1; safe field", "Alice, base B; will move to track 53; safe field"],
   "Exit choices are not described by base and gate: #{labels.inspect}")
 after = append_surface_action(game, session, repository, events, rolled, "Alice", actions.last)
 assert(after.state[:pawns][0][4] == 0 && after.state[:pawns][0].count(0) == 1, "The pawn did not leave base 2")
 assert(after.current_player == "Alice" && after.state[:phase] == :awaiting_roll, "A six did not grant another roll")
-assert(game.describe_event(events.last, repository, after, "Bob").any? { |m| m == "Alice moved a pawn from base 2 to track 53." },
+assert(game.describe_event(events.last, repository, after, "Bob").any? { |m| m == "Alice moved a pawn from base B to track 53." },
   "Leaving base 2 was not announced with its gate")
 replayed = game.replay(session, events, repository)
 assert(replayed.state[:pawns] == after.state[:pawns], "Replay is not deterministic")
@@ -72,9 +72,9 @@ assert(replayed.state[:pawns] == after.state[:pawns], "Replay is not determinist
 state = game.send(:initial_state, players, game.default_options)
 label = ->(player, pawn, progress) { game.send(:progress_label, player, pawn, progress) }
 assert(label.(0, 0, 51) == "track 52", "Base 1 pawn's last track square is wrong")
-assert(label.(0, 0, 52) == "home lane 2, square 1 of 6", "Base 1 pawn does not turn into home lane 2")
+assert(label.(0, 0, 52) == "home lane B, square 1 of 6", "Base A pawn does not turn into home lane B")
 assert(label.(0, 4, 51) == "track 104", "Base 2 pawn's last track square is wrong")
-assert(label.(0, 4, 52) == "home lane 1, square 1 of 6", "Base 2 pawn does not turn into home lane 1")
+assert(label.(0, 4, 52) == "home lane A, square 1 of 6", "Base B pawn does not turn into home lane A")
 assert(label.(1, 4, 50) == "track 12", "Bob's base 2 pawn does not wrap past square 104")
 assert(label.(0, 0, Game::FINISH_PROGRESS) == "finish", "Finish label is wrong")
 
@@ -97,12 +97,12 @@ cap[:pawns][1][5] = 4
 history = []
 game.send(:apply_pawn_move_index!, cap, "Alice", 0, 4, 900, history)
 assert(cap[:pawns][1][5] == -1, "Captured pawn did not return to its base")
-assert(game.send(:pawn_status_labels, cap, 1) == ["In base 1: 4", "In base 2: 4"], "Captured pawn did not go back to the base it came from")
+assert(game.send(:pawn_status_labels, cap, 1) == ["In base A: 4", "In base B: 4"], "Captured pawn did not go back to the base it came from")
 capture = history.find { |entry| entry.kind == :capture }
-assert(capture&.text == "Alice sent a pawn belonging to Bob back to base 2." && capture.value[:captured_base] == 2,
+assert(capture&.text == "Alice sent a pawn belonging to Bob back to base B." && capture.value[:captured_base] == 2,
   "Capture did not identify the base to which the pawn returned")
 assert(game.send(:displayed_capture, "Alice", "Bob", capture.value) ==
-  "Alice: captured a pawn of Bob on track 70; back to base 2.", "Capture feedback lost its destination base")
+  "Alice: captured a pawn of Bob on track 70; back to base B.", "Capture feedback lost its destination base")
 
 # Gate squares are safe, including the second gates.
 safe = game.send(:initial_state, players, game.default_options)
@@ -188,16 +188,18 @@ wrapped[:pawns][1][0] = -1
 assert(game.send(:legal_pawn_indices, wrapped, 1).include?(0), "Blockade prevented entry on the player's own gate")
 assert(!game.send(:move_choice_label, wrapped, 1, 0).include?('passes a blockade'), "Entry was called a pass")
 
-# Grouped browsing names counts and blockades, also across both bases.
+# Grouped browsing calls a group on the track a blockade, without counting
+# its pawns, and counts groups elsewhere, also across both bases.
 grouped = game.send(:initial_state, players.first(2), game.default_options)
 grouped[:pawns][0] = [52, 52, 57, 57, 0, 0, 5, -1]
 grouped[:pawns][1][0] = 3
 labels = game.send(:all_pawn_browse_choices, grouped).map(&:label)
-assert(labels == ["Bob, track 17", "Alice, track 53, 2 pawns, blockade", "Alice, track 58",
-  "Alice, home lane 2, square 1 of 6, 2 pawns", "Alice, base 2", "Bob, base 1, 3 pawns", "Bob, base 2, 4 pawns",
+assert(labels == ["Bob, track 17", "Alice, track 53, blockade", "Alice, track 58",
+  "Alice, home lane B, square 1 of 6, 2 pawns", "Alice, base B", "Bob, base A, 3 pawns", "Bob, base B, 4 pawns",
   "Alice, finish, 2 pawns"], "Wrong grouped pawn list: #{labels.inspect}")
 grouped[:options] = grouped[:options].merge("blockades" => false)
 assert(game.send(:all_pawn_browse_choices, grouped).none? { |choice| choice.label.include?("blockade") }, "Disabled blockades are still announced")
+assert(game.send(:all_pawn_browse_choices, grouped).map(&:label).include?("Alice, track 53, 2 pawns"), "A group without blockades lost its count")
 
 # Two pawns of one base on the same square are offered once.
 same = game.send(:initial_state, players, game.default_options)

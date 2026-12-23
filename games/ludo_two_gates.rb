@@ -91,9 +91,9 @@ module GameRoomGames
       players.map do |player|
         gates = bases_per_player.times.map do |base|
           _("Base %{base}: enters at track %{entry}, finishes in home lane %{lane} before track %{turn}") % {
-            base: base + 1,
+            base: gate_name(base),
             entry: entry_index(player, base) + 1,
-            lane: target_base(base) + 1,
+            lane: gate_name(target_base(base)),
             turn: entry_index(player, target_base(base)) + 1
           }
         end
@@ -102,18 +102,18 @@ module GameRoomGames
     end
 
     def progress_label(player, pawn, progress)
-      return _("base %{gate}") % {gate: base_of(pawn) + 1} if progress < 0
+      return _("base %{gate}") % {gate: gate_name(base_of(pawn))} if progress < 0
       return super unless progress.between?(LAP_LENGTH, FINISH_PROGRESS - 1)
 
       _("home lane %{gate}, square %{position} of %{total}") % {
-        gate: target_base(base_of(pawn)) + 1, position: progress - LAP_LENGTH + 1, total: HOME_LANE_LENGTH
+        gate: gate_name(target_base(base_of(pawn))), position: progress - LAP_LENGTH + 1, total: HOME_LANE_LENGTH
       }
     end
 
     def base_status_labels(pawns)
-      pawns.each_slice(PAWNS_PER_BASE).with_index(1).filter_map do |own, base|
+      pawns.each_slice(PAWNS_PER_BASE).with_index.filter_map do |own, base|
         count = own.count(&:negative?)
-        _("In base %{gate}: %{count}") % {gate: base, count: count} if count > 0
+        _("In base %{gate}: %{count}") % {gate: gate_name(base), count: count} if count > 0
       end
     end
 
@@ -126,7 +126,7 @@ module GameRoomGames
     def displayed_capture(player, opponent, data)
       _("%{player}: captured a pawn of %{opponent} on %{field}; back to base %{base}.") % {
         player: player, opponent: opponent, field: progress_label(data[:ludo_seat], data[:pawn], data[:to]),
-        base: data[:captured_base]}
+        base: gate_name(data[:captured_base] - 1)}
     end
 
     def recorded_move(actor, _pawn, from, to)
@@ -135,8 +135,14 @@ module GameRoomGames
 
     def recorded_capture(actor, opponent, pawn)
       _("%{player} sent a pawn belonging to %{opponent} back to base %{base}.") % {
-        player: participant_name(actor), opponent: participant_name(opponent), base: base_of(pawn) + 1
+        player: participant_name(actor), opponent: participant_name(opponent), base: gate_name(base_of(pawn))
       }
+    end
+
+    # Bases and the home lanes in front of them are named by letters, so that
+    # their names cannot be mistaken for track squares or pawn counts.
+    def gate_name(base)
+      base.zero? ? p_("Ludo base", "A") : p_("Ludo base", "B")
     end
 
     def recorded_pawn(pawn); {pawn: pawn}; end

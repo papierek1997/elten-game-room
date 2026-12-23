@@ -22,13 +22,13 @@
           "pl": "Wspólny tor ma sto cztery pola, dwa razy więcej niż w zwykłym chińczyku. Pionki idą w stronę kolejnych numerów, a po polu 104 przechodzą na pole 1."
         },
         {
-          "pl": "Każdy gracz ma dwie bramy, oddalone od siebie dokładnie o pół toru. Według kolejności przy stole pierwsze bramy leżą na polach 1, 14, 27 i 40, a drugie na polach 53, 66, 79 i 92. Pionki z bazy 1 wchodzą na tor przy Twojej pierwszej bramie, a pionki z bazy 2 przy drugiej."
+          "pl": "Każdy gracz ma dwie bramy, oddalone od siebie dokładnie o pół toru. Według kolejności przy stole pierwsze bramy leżą na polach 1, 14, 27 i 40, a drugie na polach 53, 66, 79 i 92. Pionki z bazy A wchodzą na tor przy Twojej pierwszej bramie, a pionki z bazy B przy drugiej."
         },
         {
-          "pl": "Pionek nie okrąża całej planszy. Po 52 polach dociera do Twojej drugiej bramy i skręca na leżącą przed nią ścieżkę do domu. Pionek z bazy 1 kończy więc wędrówkę w domu 2, a pionek z bazy 2 w domu 1. Każda ścieżka do domu ma sześć pól, ostatnie z nich to meta, a przeciwnicy nie mogą na nią wejść."
+          "pl": "Pionek nie okrąża całej planszy. Po 52 polach dociera do Twojej drugiej bramy i skręca na leżącą przed nią ścieżkę do domu. Pionek z bazy A kończy więc wędrówkę w domu B, a pionek z bazy B w domu A. Każda ścieżka do domu ma sześć pól, ostatnie z nich to meta, a przeciwnicy nie mogą na nią wejść."
         },
         {
-          "pl": "Pionki z bazy 1 idą więc od Twojej pierwszej bramy do drugiej, a pionki z bazy 2 od drugiej z powrotem do pierwszej. Razem obejmują cały tor, dlatego pilnuj obu jego połówek. Klawisz G przypomni Ci, gdzie leżą Twoje bramy i domy."
+          "pl": "Pionki z bazy A idą więc od Twojej pierwszej bramy do drugiej, a pionki z bazy B od drugiej z powrotem do pierwszej. Razem obejmują cały tor, dlatego pilnuj obu jego połówek. Klawisz G przypomni Ci, gdzie leżą Twoje bramy i domy."
         }
       ]
     },
@@ -149,7 +149,7 @@
           "pl": "V: przejrzyj swoje pionki, gdy grasz. Pionki w jednym miejscu są pogrupowane."
         },
         {
-          "pl": "Shift+V: przejrzyj pionki wszystkich graczy według pól toru, następnie ścieżek do domu, baz i mety. Przy grupie usłyszysz liczbę pionków oraz informację, czy tworzą blokadę."
+          "pl": "Shift+V: przejrzyj pionki wszystkich graczy według pól toru, następnie ścieżek do domu, baz i mety. Przy blokadzie usłyszysz słowo „blokada”, a przy innej grupie liczbę pionków."
         },
         {
           "pl": "P: gdy grasz, odczytaj pozycje swoich pionków oraz liczbę pionków w bazach i na mecie."

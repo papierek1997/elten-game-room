@@ -22,13 +22,13 @@
           "cs": "Společná dráha má 104 polí, dvakrát víc než v obyčejné hře. Figurky postupují ve směru rostoucích čísel a po poli 104 následuje opět pole 1."
         },
         {
-          "cs": "Každý hráč má dvě brány, vzdálené od sebe přesně o polovinu dráhy. Podle pořadí u stolu leží první brány na polích 1, 14, 27 a 40 a druhé na polích 53, 66, 79 a 92. Figurky ze základny 1 vstupují na dráhu u tvé první brány, figurky ze základny 2 u druhé."
+          "cs": "Každý hráč má dvě brány, vzdálené od sebe přesně o polovinu dráhy. Podle pořadí u stolu leží první brány na polích 1, 14, 27 a 40 a druhé na polích 53, 66, 79 a 92. Figurky ze základny A vstupují na dráhu u tvé první brány, figurky ze základny B u druhé."
         },
         {
-          "cs": "Figurka neobchází celou desku. Po 52 polích dojde k tvé druhé bráně a odbočí na cílovou dráhu před ní. Figurka ze základny 1 proto končí na cílové dráze 2 a figurka ze základny 2 na cílové dráze 1. Každá cílová dráha má šest polí, poslední z nich je cíl a soupeři na ni nesmějí."
+          "cs": "Figurka neobchází celou desku. Po 52 polích dojde k tvé druhé bráně a odbočí na cílovou dráhu před ní. Figurka ze základny A proto končí na cílové dráze B a figurka ze základny B na cílové dráze A. Každá cílová dráha má šest polí, poslední z nich je cíl a soupeři na ni nesmějí."
         },
         {
-          "cs": "Figurky ze základny 1 tedy jdou od tvé první brány ke druhé a figurky ze základny 2 od druhé zpět k první. Dohromady projdou celou dráhu, proto hlídej obě její poloviny. Klávesou G si připomeneš, kde leží tvé brány a cílové dráhy."
+          "cs": "Figurky ze základny A tedy jdou od tvé první brány ke druhé a figurky ze základny B od druhé zpět k první. Dohromady projdou celou dráhu, proto hlídej obě její poloviny. Klávesou G si připomeneš, kde leží tvé brány a cílové dráhy."
         }
       ]
     },
@@ -149,7 +149,7 @@
           "cs": "V: prohlédnout vlastní figurky během hry, seskupené podle polohy."
         },
         {
-          "cs": "Shift+V: prohlédnout figurky všech hráčů podle polí dráhy, potom v cílových drahách, základnách a cíli. U skupin se uvádí počet figurek a případná blokáda."
+          "cs": "Shift+V: prohlédnout figurky všech hráčů podle polí dráhy, potom v cílových drahách, základnách a cíli. U blokády zazní slovo blokáda, u jiné skupiny počet figurek."
         },
         {
           "cs": "P: během hry přečíst polohy vlastních figurek a jejich počty v základnách a v cíli."
