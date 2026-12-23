@@ -18,8 +18,11 @@ It is not part of the runtime or installer. Run commands from the repository roo
 | `encode_audio.rb` | Encode an original recording to Opus; arguments: input, new output, optionally FFmpeg and FFprobe. [Profile](BUILDING.md). |
 | `generate-pong-echo.rb` | Generate Pong's echo effect from deterministic PCM to Opus. |
 | `prepare-duck-marimba.rb` | Prepare the approved marimba source as a short Duck Racing note; arguments: source, new output, optionally FFmpeg and FFprobe. It refuses to overwrite the output. |
+| `prepare-power-empires-audio.rb` | Convert the Power Empires effect bank from a clean SoundRTS checkout at the pinned revision; argument: that checkout. Writes a fresh bank and `bank.json` with source and output SHA-256 under ignored `tmp/power-empires-audio/`, never into `Audio/`. [Provenance](POWER_EMPIRES.md#upstream-soundrts-provenance). |
+| `compile-power-empires-layouts.py` | Regenerate `lib/power_empires/original_layouts.rb` and `map_index.rb` from the declarative maps, campaigns, rule files and integer trigonometry tables of a clean SoundRTS checkout at the pinned revision; arguments: checkout, destination `original_layouts.rb`. Executes no upstream code. |
 | `stage-release.rb` | The sole staging interface: runtime-file list, dependency verification and SHA-256 snapshot. [Procedure](BUILDING.md). |
 | `benchmark-runtime.rb` | Repeatable measurements of CPU, allocations, replay, views and bots. [Methodology](BENCHMARKS.md). |
+| `benchmark-power-empires.rb` | Local Power Empires simulation benchmark: eight armies of 32, 128 and 256 troops march and fight on Crossroads; prints p50/p95/max tick and order times as JSON. No CI threshold. |
 | `spades.rb` | Train and evaluate Spades bot profiles: `train` or `evaluate`. [Usage](BOT_TRAINING.md). |
 
 `support/` contains libraries shared by these commands and tests.

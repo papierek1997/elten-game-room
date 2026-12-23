@@ -13,7 +13,7 @@ module GameRoomEventProtocol
   module_function
 
   def valid_interruption_reason?(reason, game)
-    reason == 'not_enough_players' || (reason == 'rts_authority_lost' && game == 'sound_rts')
+    reason == 'not_enough_players' || (reason == 'power_empires_authority_lost' && game == 'power_empires')
   end
 
   def single_line_text?(value, limit, empty: false)

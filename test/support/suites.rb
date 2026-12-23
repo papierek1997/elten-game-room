@@ -36,6 +36,8 @@ module GameRoomTestSuites
     'fixed_team_budget_nodes_test.rb' => 600,
     'team_group_tiebreak_test.rb' => 600,
     'biblios_private_cards_test.rb' => 300,
+    # One whole JS11 battle including the neutral camp: about 60 s on Windows.
+    'neutral_stronghold_test.rb' => 420,
     # Complete two- and three-player private Rummy, including cold return and
     # host transfer: measured 229 s on Windows with all history checks intact.
     'rummy_private_cards_test.rb' => 600,

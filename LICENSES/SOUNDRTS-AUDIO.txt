@@ -1,8 +1,14 @@
-Recordings for the SoundRTS adaptation in Power Games
+Power Empires recordings in Power Games
+
+Power Empires is inspired by SoundRTS. Most of its recordings come from the
+upstream SoundRTS project; the remaining recordings, listed after the
+SoundRTS section, come from other sources under their own terms.
+
+Recordings from SoundRTS
 
 Source: https://github.com/soundmud/soundrts
 Revision: f3bd98384fb991e17b55e2f40bf31bf9e1f14989
-Source paths: mods/soundpack/ui/effects (47 recordings, all included)
+Source paths: mods/soundpack/ui/effects (43 of the 47 original recordings)
 and res/ui/effects (additional recordings used only where there is no modded cue,
 including the original positional target marker, effect 1003).
 The production counts (6000–6010 and 6100–6110), acknowledgements
@@ -11,10 +17,100 @@ come from res/ui/actor and the cs, es and ru actor banks.
 There is no separate Polish recording of the production counts in this
 revision; it uses the original default actor. The locale prefixes in the
 Power Games asset IDs keep different recordings of one line distinct.
-All recordings were encoded as Opus without trimming or level changes.
+The SoundRTS recordings were encoded as Opus at their original levels.
+The attack alert (power_empires_1078.opus) retains its original opening.
+Its last trumpet note and reverb were shortened with a crossfade and fade-out
+to give a total duration of 1.96 seconds. The other SoundRTS recordings
+were not trimmed. The additional recordings below have their own edit notes.
+
+The outgoing attack signal (power_empires_6123.opus) is a separate four-note
+arrangement of the trumpet from mods/soundpack/ui/effects/1078.ogg.
+It uses pitched excerpts with crossfaded note releases and short room reverb.
+The mono arrangement was encoded as 48 kHz Opus, 144 kb/s VBR, 20 ms frames.
 
 The Power Games maintainer confirmed on 2026-11-24 that they have permission
-to distribute these recordings in Power Games. This does not grant others a
-general permission to redistribute them independently. SoundRTS's BSD notice
+to distribute the SoundRTS recordings described above in Power Games. This
+does not grant others a general permission to redistribute them independently. SoundRTS's BSD notice
 for its Python code is not a licence for the sound recordings. See the source
 project's README.txt for its credits and notices.
+
+Additional recordings, not from the SoundRTS bank
+
+power_empires_6114.opus — "magical doublejump" by busukbangak
+Source: https://freesound.org/s/863728/
+Licence: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+Downloaded: 2026-12-08, Freesound preview-hq-ogg version.
+Converted once from that Vorbis preview to Opus (144 kb/s VBR, 48 kHz,
+20 ms frames), with original channels, levels and duration preserved.
+Used as the positional sound of an active runic circle.
+
+power_empires_6115.opus — Pig farm, independent recording mix for Power Empires
+"Snorting Pig" by Caroline Ford, https://soundbible.com/1019-Snorting-Pig.html
+"Pig Oink" by Mike Koenig, https://soundbible.com/1221-Pig-Oink.html
+Both recordings and the edited mix are under Creative Commons Attribution 3.0
+Unported, https://creativecommons.org/licenses/by/3.0/ (see CC-BY-3.0.txt).
+Edits on 15 December 2026 include trimming, speed and tonal adjustments,
+layering, short room reflections, level adjustment and Opus encoding.
+Used for orc pig farms only.
+
+power_empires_6122.opus — Human farm, feeding hens (10)
+"Chickens demanding food" by alys, PD Sounds, public domain
+https://commons.wikimedia.org/wiki/File:Chickens_demanding_food.ogg
+Edits include selecting a short excerpt, high-pass filtering, fading,
+level adjustment, mono mix and Opus encoding.
+
+power_empires_6116.opus — Town hall, market ambience A
+Sources from Sounds of Changes, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+(see CC-BY-4.0.txt). The resulting mix is distributed under CC BY 4.0.
+"Christmas market in Krakow" by Monika Widzicka, Museum of Municipal Engineering
+https://www.soundsofchanges.eu/sound/christmas-market-in-krakow/
+"Christmas market in Ljubljana city centre - part 3" by Dušan Oblak, Technical Museum of Slovenia
+https://www.soundsofchanges.eu/sound/christmas-market-in-ljubljana-city-centre-part-3/
+"Tampere Market Hall at Christmas Time" by Henri Pyöriä, Werstas
+https://www.soundsofchanges.eu/sound/tampere-market-hall-at-christmas-time/
+Edits on 16 December 2026 include reordering, reversing and blending short
+fragments, rate and tone adjustment, room reflections, mono mix, level
+adjustment and Opus encoding.
+
+Building mixes for Power Empires, edited on 16 December 2026.
+Edits include selecting and filtering sounds, varying speed and levels,
+reordering, reversing and blending short crowd fragments, mixing to mono,
+room reflections where appropriate and encoding to Opus. Public domain
+designations are those given by the sources. The edits are available
+under CC BY 4.0, with the original source terms listed below.
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ (CC-BY-4.0.txt)
+CC BY 3.0: https://creativecommons.org/licenses/by/3.0/ (CC-BY-3.0.txt)
+CC0: https://creativecommons.org/publicdomain/zero/1.0/ (CC0-1.0.txt)
+
+power_empires_6117.opus — Keep, gates with background crowd (07)
+"Opening lock and door" by RPG, CC0
+https://opengameart.org/content/opening-lock-and-door
+"Tampere Market Hall at Christmas Time" by Henri Pyöriä, Werstas, CC BY 4.0
+https://www.soundsofchanges.eu/sound/tampere-market-hall-at-christmas-time/
+
+power_empires_6118.opus — Castle, feast (09)
+"Restaurant Ambiance" by stephan, public domain
+https://soundbible.com/1664-Restaurant-Ambiance.html
+"Flea market in the rain" by stephan, PD Sounds, public domain
+https://commons.wikimedia.org/wiki/File:Flea_market_in_the_rain.ogg
+
+power_empires_6119.opus — Barracks, muster (23)
+"Christmas market in Krakow" by Monika Widzicka, Museum of Municipal Engineering, CC BY 4.0
+https://www.soundsofchanges.eu/sound/christmas-market-in-krakow/
+"Large Chains" by Mike Koenig, CC BY 3.0
+https://soundbible.com/1101-Large-Chains.html
+"Soldiers Marching" by Mike Koenig, CC BY 3.0
+https://soundbible.com/1329-Soldiers-Marching.html
+
+power_empires_6120.opus — Great hall, council (25)
+"Shopping Mall Ambiance" by Natalie, public domain
+https://soundbible.com/1265-Shopping-Mall-Ambiance.html
+"Judges Gavel" by minuteman, public domain
+https://soundbible.com/1585-Judges-Gavel.html
+
+power_empires_6121.opus — Workshop, wheelwright (18)
+"Wheelwright: wood saw" by Monika Widzicka, Museum of Municipal Engineering
+https://www.soundsofchanges.eu/sound/wheelwright-wood-saw/
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ (CC-BY-4.0.txt)
+Edited on 16 December 2026. A short excerpt was filtered, trimmed, faded,
+level-adjusted, mixed to mono and encoded as Opus.

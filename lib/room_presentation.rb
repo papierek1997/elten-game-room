@@ -16,12 +16,14 @@ module RoomPresentation
     user_rows(members, **options).map(&:label)
   end
 
-  def user_rows(members, bots: [], observers: [], owner:, players:, active:, team_assignment: nil, statuses: {}, scores: nil)
+  def user_rows(members, bots: [], observers: [], owner:, players:, active:, team_assignment: nil, statuses: {}, scores: nil, details: {})
     participants = GameRoomParticipants.unique(members.to_a + bots.to_a + players.to_a)
     participants.map do |participant|
       roles = []
       roles << _("table master") if GameRoomParticipants.human?(participant) && same_user?(participant, owner)
       roles << _("computer") if GameRoomParticipants.bot?(participant)
+      detail = participant_status(details, participant)
+      roles << detail unless detail.to_s.empty?
       observes_next = includes_user?(observers, participant)
       if active
         current_player = includes_user?(players, participant)
@@ -61,7 +63,12 @@ module RoomPresentation
       room.members, bots: room.bots.to_a, observers: room.observers.to_a, owner: owner,
       players: listed_players, active: active,
       team_assignment: active ? game.team_assignment(options, players: players) : game&.prepared_team_assignment(options, players: room.game_participants),
-      statuses: statuses, scores: replay == nil ? nil : game.participant_scores(replay)
+      statuses: statuses, scores: replay == nil ? nil : game.participant_scores(replay),
+      details: game.respond_to?(:bot_difficulty_choices) ?
+        GameRoomParticipants.unique(room.bots.to_a + listed_players).select { |who| GameRoomParticipants.bot?(who) }.to_h do |who|
+          level = game.bot_difficulty_choices.to_h.fetch(game.bot_difficulty(options, who))
+          [who, _("Difficulty level: %{level}") % {level: level}]
+        end : {}
     )
   end
 

@@ -5,7 +5,7 @@ require_relative "game_sound_output"
 require_relative "game_spatial_sound"
 require_relative "game_room_preferences"
 require_relative "game_round_cues"
-require_relative "sound_rts/cues"
+require_relative "power_empires/cues"
 
 module GameRoomSounds
   ASSET_NAMES = (%w[
@@ -168,7 +168,7 @@ module GameRoomSounds
     typing_survival_easy
     typing_survival_medium
     typing_survival_hard
-  ] + GameRoomRTS::Cues::ALL_IDS.map { |id| GameRoomRTS::Cues.name(id) }).freeze
+  ] + GameRoomPowerEmpires::Cues::ALL_IDS.map { |id| GameRoomPowerEmpires::Cues.name(id) }).freeze
 
   BATTLESHIP_HITS = %w[hit_ship1 hit_ship2].freeze
   BATTLESHIP_LAUNCHES = %w[rocket_launch1 rocket_launch2 rocket_launch3].freeze

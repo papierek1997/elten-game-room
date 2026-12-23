@@ -624,6 +624,25 @@ the shared invitation action after their own context actions. Other fields
 keep the form's ordinary invitation action. This changes menu order only:
 Ctrl+J still uses the same invitation picker and admission checks.
 
+### Invitation shortcut ownership
+
+`GameRoomUI::Form#game_room_invitation_shortcut?` (`lib/game_room_ui.rb`)
+decides, for the currently focused field, whether Ctrl+J belongs to the
+invitation action. The default returns true. When it returns false, three things change
+together: the form handler does not accept an invitation on Ctrl+J, the
+“Accept invitation” context-menu item is added without its `j` accelerator
+(the native global menu dispatches accelerators before `Form#update`, so the
+form handler alone cannot keep the key), and F1 omits the Ctrl+J entry. The
+context-menu item itself, the widget and notifications are unaffected.
+Evaluate the hook on every call from the focused field; do not cache it.
+
+Power Empires (`lib/power_empires/map_keys.rb`) is the only override: it
+returns false while its battlefield `MapGrid` is focused, where Ctrl+J
+selects catapults. It returns true in chat, history and other fields of the
+same form, and while a background help dialog is stacked over the map.
+Override the hook only for a field that owns the chord itself, and keep
+invitations reachable from the context menu. Regression: `test/games/power_empires/map_invitation_native_test.rb`.
+
 An open tournament action list follows its next registration/start/deadline
 boundary with one local, one-shot timer, including when the viewer has not
 registered and receives no coordinator wake. Updating actions preserves their

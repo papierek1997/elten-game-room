@@ -11,6 +11,7 @@ require_relative "game_sounds"
 require_relative "game_event_presentation"
 require_relative "game_chat_commands"
 require_relative "game_history_navigation"
+require_relative "local_history_timeline"
 require_relative "game_shortcut_bindings"
 require_relative "room_presentation"
 require_relative "participant_menu"
@@ -1397,9 +1398,10 @@ class GameScreen
       []
     end
     if @activity_repository == nil
-      return game_entries.map do |entry|
+      entries=game_entries.map do |entry|
         GameRoomHistory::Entry.new(text: entry.text.to_s, category: :game)
-      end + local_entries
+      end
+      return merge_local_client_history(entries,local_entries)
     end
 
     entries = @activity_repository.merged_history_entries(
@@ -1409,7 +1411,18 @@ class GameScreen
       game_name: @game_name,
       read_only: read_only
     )
-    local_entries.empty? ? entries : entries + local_entries
+    merge_local_client_history(entries,local_entries)
+  end
+
+  def merge_local_client_history(entries,local)
+    unless @game_client.respond_to?(:chronological_local_history?) && @game_client.chronological_local_history?
+      return local.empty? ? entries : entries+local
+    end
+    unless @local_timeline_client.equal?(@game_client)
+      @local_timeline_client=@game_client
+      @local_timeline=GameRoomHistory::LocalTimeline.new
+    end
+    @local_timeline.merge(entries,local)
   end
 
   def combined_history_items(replay)

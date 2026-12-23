@@ -347,10 +347,10 @@
     "source": "games/billiards.rb",
     "output": "games/generated/rulebooks/billiards.rb"
   },
-  "sound_rts.json": {
-    "class": "SoundRTS",
+  "power_empires.json": {
+    "class": "PowerEmpires",
     "kind": "class",
-    "source": "games/sound_rts.rb",
-    "output": "games/generated/rulebooks/sound_rts.rb"
+    "source": "games/power_empires.rb",
+    "output": "games/generated/rulebooks/power_empires.rb"
   }
 }

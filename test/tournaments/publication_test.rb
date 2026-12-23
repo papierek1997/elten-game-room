@@ -279,7 +279,7 @@ PublicationTest.test('bounded choice wszystkich modeli zachowują dokładne wart
   GameRoomGames::CATALOG.ids.each do |id|
     game = GameRoomGames::CATALOG.build(id)
     variants = PublicationTest.choice_variants(game)
-    if id == 'sound_rts'
+    if id == 'power_empires'
       maps = game.effective_option_definitions.find { |definition| definition.key.to_s == 'map' }.choices.map(&:value)
       assert_equal(maps.sort, variants.filter_map { |options| options['map'] }.uniq.sort,
         'The RTS publication check must exercise every selectable map')
@@ -308,7 +308,7 @@ PublicationTest.test('bounded choice wszystkich modeli zachowują dokładne wart
   assert_equal(GameRoomGames::CATALOG.ids.length, counts.length)
   # Keep the original budget for all stable games. The separate RTS branch
   # also exercises its complete map catalogue under the per-game limit above.
-  assert(counts.reject { |id, _| id == 'sound_rts' }.values.sum.between?(1, 1024), 'Niepełny albo nieograniczony przegląd choice')
+  assert(counts.reject { |id, _| id == 'power_empires' }.values.sum.between?(1, 1024), 'Niepełny albo nieograniczony przegląd choice')
   puts JSON.generate({ 'choice_variants_by_game' => counts, 'total' => counts.values.sum }, ascii_only: true)
 end
 
