@@ -111,9 +111,10 @@ module GameRoomPowerEmpires
     def resume_after_repair(unit,order)
       if order && !@legacy_repair_resumption
         _,sector,material,point=order
+        material ||= @stock[sector]&.index(&:positive?)
         reachable=map.next_step(unit.sector,sector,:land,@teams[unit.seat])
-        deposit=@stock[sector]&.[](material).to_i.positive? &&
-          (!point || @resource_nodes[sector].any? { |m,q,p| m==material && q.positive? && p==point })
+        deposit=material && @stock[sector]&.[](material).to_i.positive? &&
+          (!point || @resource_nodes[sector].any? { |m,q,p| m==material && q.positive? && (!@legacy_order_rules || p==point) })
         # A load already carried still needs delivery even if its deposit ran out.
         order=nil unless store_for(unit,unit.cargo ? unit.cargo[0] : material) &&
           (unit.cargo || reachable && deposit)

@@ -898,7 +898,7 @@ module GameRoomPowerEmpires
     def shuttle_activity(task)
       place=@grid.coordinate_label(task[1]%@seat.width,task[1]/@seat.width)
       case task[3].to_s
-      when 'out' then _('Resource shuttle: flying the crew to %{place}') % {place:place}
+      when 'out' then _('Resource shuttle: taking the crew to %{place}') % {place:place}
       when 'dig' then _('Resource shuttle: waiting for loads at %{place}') % {place:place}
       when 'home' then _('Resource shuttle: carrying loads to the store')
       else _('Resource shuttle: waiting for the crew at the store')
@@ -995,6 +995,7 @@ module GameRoomPowerEmpires
       return combat_alert_text(what,kind,place) if %i[offensive siege_alert attack under_attack].include?(what)
       case what
       when :army_claimed then _('%{place}. Neutral army %{number} joined you.') % {place:place,number:kind}
+      when :route_closed then _('%{unit} at %{place}: the way is closed, the order has ended.') % {unit:label(kind),place:place}
       when :rescued
         _('Submarine sunk. Reached the shore at %{place}: %{saved} of %{total}.') % {place:place,saved:kind[0],total:kind[1]}
       when :conversion_attempt,:conversion_started
@@ -1448,6 +1449,9 @@ module GameRoomPowerEmpires
       when :upgrading then _('The selected unit is being upgraded.')
       when :passengers then _('There is no room for more passengers.')
       when :workers then _('A worker is needed in this sector.')
+      when :vehicle_busy then _('The vehicle is busy with refitting or a spell.')
+      when :no_passengers then _('Nobody here can board.')
+      when :no_crew then _('Take a worker aboard first.')
       when :busy then _('Your previous orders are still being sent.')
       when :paused then _('The battle is paused.')
       else _('That order is no longer available.')

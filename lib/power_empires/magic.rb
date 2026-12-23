@@ -53,7 +53,9 @@ module GameRoomPowerEmpires
       radius=metres(@tree.property(Development::ABILITY[spell],'effect_radius',6))
       return :cooldown if caster.spell_at.to_i>@tick
       return :sector unless map.sector?(target)
-      return :sector unless spell==:vision || visible?(seat,target)
+      unless spell==:vision || visible?(seat,target)
+        return approach_unseen(caster,spell,target,detail,point,travelling)
+      end
       d=map.distance(caster.sector,target)
       return :mana if available_mana(caster)-(from_transport ? 0 : @mana_reservations.fetch(caster.id,0))<mana_cost
       effect=@tree.list(Development::ABILITY.fetch(spell),'effect')
@@ -203,6 +205,8 @@ module GameRoomPowerEmpires
       record_neutralization(u,to) if acquisition
       forget_conversion(u)
       @repeat_search&.delete(u.id)
+      # Only the abandoned schedule had switched their own work off.
+      u.auto_gather=u.auto_repair=nil if !@legacy_order_rules && acquisition && abandoned?(u)
       forget_abandonment(u) if acquisition
       cancel_refit(u,refund:false)
       cancel_deck_cast(u)

@@ -179,6 +179,11 @@ module GameRoomPowerEmpires
     # type. Resolve it once on the referee, then let each original unit
     # interpret it (worker gathers, barracks rallies, footman moves).
     def default_at(seat,ids,descriptor)
+      return default_orders(seat,ids,descriptor) if @legacy_order_rules || !ids.is_a?(Array)
+      release_retasked_crew(:contextual,ids.map { |id| @owned[seat][id] }) { default_orders(seat,ids,descriptor) }
+    end
+
+    def default_orders(seat,ids,descriptor)
       return :finished if @outcome || @withdrawn[seat]
       return :selection unless ids.is_a?(Array) && ids.size.between?(1,256) && ids.uniq.size==ids.size
       units=ids.map { |id| @owned[seat][id] }

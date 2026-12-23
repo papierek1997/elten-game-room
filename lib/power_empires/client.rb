@@ -297,7 +297,7 @@ module GameRoomPowerEmpires
       @restoring_said ||= now
       return if now-@restoring_said<RESTORING_INTERVAL
       @restoring_said=now
-      speak(_('Restoring the battle: %{percent}%.') % {percent:percent},stop:false,break_sequence:false)
+      speak(_('Restoring the battle: %{percent}%%.') % {percent:percent},stop:false,break_sequence:false)
     end
     def warn_about_full_journal
       return if @journal_warned || !@battle&.authority || @battle.authority.transferable?

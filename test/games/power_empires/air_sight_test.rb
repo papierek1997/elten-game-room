@@ -82,7 +82,7 @@ assert(!w.visible?(0,31))
 # Old journals can start with an aircraft on the map. A new game keeps
 # the precise radius and the old one retains its original cave coverage.
 archive=MissionJournal.new(air_test_world(seats:1),'sight',51).snapshot
-assert_equal(14,archive['format'])
+assert_equal(15,archive['format'])
 old=air_test_world(seats:1)
 old.send(:lent_unit,0,:air_transport,40)
 old_target=old.send(:lent_unit,1,:dark_archer,31)

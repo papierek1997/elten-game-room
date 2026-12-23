@@ -90,6 +90,8 @@ module GameRoomPowerEmpires
       notice(caster.seat,:spell,victim.sector,:conversion)
       return unless World::TROOPS.key?(victim.kind)
       (@conversion_grace||={})[victim.id]=[team,@tick+8]
+      # A ship cannot walk to the priest, nor can troops cross a wall.
+      return if !@legacy_order_rules && !map.next_step(victim.sector,caster.sector,victim.medium,@teams[victim.seat])
       set_order(victim,[:position,caster.sector,caster.plot])
       set_priority(victim,true)
     end

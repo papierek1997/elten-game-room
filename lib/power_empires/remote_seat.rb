@@ -16,7 +16,7 @@ module GameRoomPowerEmpires
       Match::KINDS.values+Terrain::TYPES+%i[packing_siege converting conversion_attempt conversion_started conversion_interrupted construction search_contact search_complete search_blocked aboard board_wait housing wood gold stone prerequisite visible remembered unknown plain lake sea pass
       mountain river path bridge portal teleport ford forest marsh depleted built lost under_attack attack offensive sector_secured sector_defended sector_harassed sector_progress spell melee ranged mixed surrender eliminated defeat no_recovery researched queue_failed no_launch_space unload_blocked return_delivery shuttle dig drop draw default archers magic paused_research paused_upgrade fire panic retreat retrofitted spell_failed]).uniq.to_h { |k| [k.to_s,k] }.freeze
     STATUS=%w[ok paused selection invalid route route_full shore no_target cooldown site prerequisite resources housing finished surface_first submarine_busy
-      duplicate gap sequence unavailable sector spell mana busy upgrading transport passengers workers deposit research building known store no_repairs queue_full rune_keeper cannot_land cannot_take_off].to_h { |v| [v,v.to_sym] }.freeze
+      duplicate gap sequence unavailable sector spell mana busy upgrading transport passengers workers deposit research building known store no_repairs queue_full rune_keeper cannot_land cannot_take_off vehicle_busy no_passengers no_crew].to_h { |v| [v,v.to_sym] }.freeze
     DEFAULT_TECH={known:[].freeze,researching:{}.freeze,ordered_research:[].freeze,available:[].freeze,upgrades:{}.freeze,spells:[].freeze}.freeze
     LOADING={visibility: :loading}.freeze
     LIMIT=64

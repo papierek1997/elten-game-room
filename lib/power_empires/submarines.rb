@@ -81,7 +81,10 @@ module GameRoomPowerEmpires
       # random stream leaves combat rolls unchanged and replays identically.
       cargo.delete_if do |id,_|
         next false unless @rescue_random.rand(2).zero? && !spots.empty?
-        land_passenger(ship,@entities.fetch(id),shore,spots.shift)
+        rider=@entities.fetch(id)
+        land_passenger(ship,rider,shore,spots.shift)
+        # The deserted vessel carried the deadline for everybody aboard.
+        @desertions[id] ||= @tick+1200 if !@legacy_order_rules && abandoned?(rider)
         true
       end
       notice(ship.seat,:rescued,shore,[aboard-cargo.size,aboard])

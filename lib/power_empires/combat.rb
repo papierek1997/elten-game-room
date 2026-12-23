@@ -235,6 +235,7 @@ module GameRoomPowerEmpires
       s=u.sector; team=@teams[u.seat]
       strength=->(square) { weight[[team,square]] ||= @sites[square].each_value.sum do |v|
         next 0 if v.unfinished || !@weapons[v.kind] || !perceived?(u.seat,v)
+        next 0 if !@legacy_order_rules && abandoned_target_ignored?(v,team,false)
         active_weapon(v).power * (@teams[v.seat]==team ? 1 : -1)
       end }
       now=strength.call(s)

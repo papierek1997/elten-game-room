@@ -18,9 +18,9 @@ module GameRoomPowerEmpires
       return :transport unless mobile_transport?(ship)
       sector,material=target if target.is_a?(Array) && target.size==2
       return :deposit unless map.sector?(sector) && material.is_a?(Integer) && material.between?(0,@materials-1) &&
-        @stock[sector]&.[](material).to_i.positive?
+        (@legacy_order_rules ? @stock[sector]&.[](material).to_i.positive? : known_deposit?(ship.seat,sector,material))
       crew=(@passengers[ship.id] || {}).keys.filter_map { |id| @entities[id] }
-      return :passengers unless crew.any? { |u| World::WORKERS.include?(u.kind) }
+      return @legacy_order_rules ? :passengers : :no_crew unless crew.any? { |u| World::WORKERS.include?(u.kind) }
       destination=unloading_destination(ship,sector)
       return :shore unless destination
       return :store unless shuttle_home(ship,material)
@@ -88,7 +88,7 @@ module GameRoomPowerEmpires
     end
 
     def shuttle_dig(ship,crew,sector,material)
-      left=@stock[sector][material].positive?
+      left=@stock[sector]&.[](material).to_i.positive?
       workers,guards=crew.partition { |u| World::WORKERS.include?(u.kind) }
       # A worker boards with its load, or empty-handed once the deposit is gone.
       # Those still walking or mining get here through shuttle_worker.
@@ -142,7 +142,7 @@ module GameRoomPowerEmpires
       return unless ashore.empty?
       if crew.any? { |u| World::WORKERS.include?(u.kind) && u.cargo }
         ship.order=[:shuttle,sector,material,:home]
-      elsif @stock[sector][material].positive?
+      elsif @stock[sector]&.[](material).to_i.positive?
         ship.order=[:shuttle,sector,material,:out]
       else
         end_shuttle(ship) if finish_transport(ship,:unload,ship.order[4],nil)

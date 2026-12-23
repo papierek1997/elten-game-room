@@ -133,6 +133,7 @@ end
   crew.each { |u| w.send(:board_rider,ship,u,initial:true) }
   bank=w.instance_variable_get(:@economies)[0]
   gold=bank.gold
+  w.instance_variable_get(:@charted_deposits)[0][3]=true
   assert_equal(:ok,Seat.new(w,0).order(:shuttle,[ship.id],[3,0]))
   departures=[]
   800.times do

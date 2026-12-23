@@ -36,7 +36,7 @@ assert(lines[ship.id].last.end_with?("Delivering to #{place}, then returning. Pa
 200.times { world.step; record.call; break if ship.order&.first==:return_delivery }
 assert(lines[ship.id].last.include?('Returning to'),'Return leg is silent')
 row=seat.roster.find { |x| x[0]==ship.id }
-{out:'Resource shuttle: flying the crew to',dig:'Resource shuttle: waiting for loads at',
+{out:'Resource shuttle: taking the crew to',dig:'Resource shuttle: waiting for loads at',
  home:'Resource shuttle: carrying loads to the store',drop:'Resource shuttle: waiting for the crew at the store'}.each do |phase,text|
   assert(field.send(:transport_activity,row,[:shuttle,far,0,phase]).start_with?(text),"Silent shuttle leg #{phase}")
 end

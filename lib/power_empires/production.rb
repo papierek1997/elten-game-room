@@ -264,6 +264,7 @@ module GameRoomPowerEmpires
     def retype(id,type)
       @factories.fetch(id).type=type if @factories.key?(id)
     end
+    def legacy_resumption!; @legacy_resumption=true; end
     def hold_upgrade(id,hold)
       return unless (f=@factories[id])
       if hold
@@ -308,7 +309,7 @@ module GameRoomPowerEmpires
       @wood += wood if refund
       @stone += stone if stone && refund
       f.due = f.paid = nil
-      @waiting[id]=true if f.repeat && @factories.key?(id)
+      @waiting[id]=true if (f.repeat || !@legacy_resumption && @resume_research[id]) && @factories.key?(id)
       wake
     end
 
