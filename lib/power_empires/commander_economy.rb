@@ -62,6 +62,12 @@ module GameRoomPowerEmpires
     end
 
     def economic_route_safe?(from,to,escaping:false)
+      return route_clear_of_enemies?(from,to,escaping) unless @route_safety
+      key=[from,to,escaping]
+      @route_safety.fetch(key) { @route_safety[key]=route_clear_of_enemies?(from,to,escaping) }
+    end
+
+    def route_clear_of_enemies?(from,to,escaping)
       path=@chart.route_sectors(:land,from,to)
       !path.empty? && path.none? do |s|
         next false if escaping && s==from && from!=to

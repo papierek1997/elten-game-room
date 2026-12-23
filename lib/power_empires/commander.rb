@@ -121,7 +121,7 @@ module GameRoomPowerEmpires
       seats.sort.rotate(seed.to_i%seats.size).each_with_index.to_h { |seat,i| [seat,[i,seats.size]] }
     end
 
-    def initialize(seat, difficulty: :normal, seed: 0, scripted:false,strategy:scripted ? 1 : 14,slot:nil)
+    def initialize(seat, difficulty: :normal, seed: 0, scripted:false,strategy:scripted ? 1 : 15,slot:nil)
       @strategy=strategy
       # Scripted campaign opponents keep the pace their missions were tuned for.
       @budget=ORDER_BUDGET.fetch(difficulty) unless scripted
@@ -187,6 +187,8 @@ module GameRoomPowerEmpires
       end
       stage=plan_stronghold(turn)
       mark_camp_zone(turn)
+      # Contacts and charted roads stay fixed for the rest of this pass.
+      @route_safety={}
       if stage
         # The force is paid for with gold from the whole map, much of it
         # unseen, and a town hall needs a deposit in sight.
@@ -709,6 +711,12 @@ module GameRoomPowerEmpires
             destination=@enemy.keys.any? { |s| !island.key?(s) && @chart.land?(s) && sky.key?(s) }
             destination&&=beatable_targets(army,island).any? { |s| !island.key?(s) && sky.key?(s) } if @strategy>=13
             next if !destination && @strategy>=13 && collect_stranded(ship,army,reserved,sky)
+            # A beatable enemy on this land is a destination as well: the
+            # aircraft sets troops down behind its walls.
+            if @strategy>=15 && !destination && beatable_targets(army,island).empty?
+              explore_by_air(ship,sky,home)
+              next
+            end
             next unless destination || @chart.frontier(sky,:air).any? { |s| s!=at }
           end
           if at!=home
@@ -763,6 +771,16 @@ module GameRoomPowerEmpires
       end
       reserved
     end
+    # Nobody boards without a landing in sight. An empty carrier looks for
+    # one along the edge of the explored sky, then waits at home.
+    def explore_by_air(ship,sky,home)
+      id,_,at=ship
+      frontier=@chart.frontier(sky,:air).reject { |s| s==at || @enemy.key?(s) || mine_danger(s).positive? }
+      return if ship[5]&.first==:move && ship[5][1]!=at && frontier.include?(ship[5][1])
+      goal=frontier.min_by { |s| [sky[s],s] } || home
+      @seat.order(:move,[id],goal) unless at==goal || ship[5]==[:move,goal]
+    end
+
     # Known enemy positions the whole army could take. A neutral guard of a
     # hundred dragons is not a destination for a handful of archers.
     def beatable_targets(army,island)

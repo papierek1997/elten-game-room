@@ -18,5 +18,5 @@ shuttled=false
 assert(shuttled,'Commander never shuttled to the gold island')
 assert(w.instance_variable_get(:@stock)[4][0]<300,'No gold was mined on the far island')
 assert(w.roster(0).none? { |u| %i[hall great_hall].include?(u[1]) && u[2]==4 },'Commander built a hall instead of shuttling')
-assert(bot.instance_variable_get(:@detector_ids).to_h.empty? || !bot.instance_variable_get(:@detector_ids).key?(ship.id),'Shuttle vehicle was sent detecting')
+assert(w.instance_variable_get(:@scores)[0][5].positive?,'No load reached the store')
 puts 'Commander shuttle: workers mine a gold island without a town hall.'
