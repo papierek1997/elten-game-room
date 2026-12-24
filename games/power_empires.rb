@@ -163,7 +163,9 @@ module GameRoomGames
           winner = units.fetch(value.to_i) unless draw
           entry = result_history(event_id: repository.event_id(event),winner: winner,draw: draw)
           if winner && teams
-            entry.text = _('%{player} won the game.') % {player: teams.members_for(winner).map { |p| participant_name(p) }.join(', ')}
+            names=teams.members_for(winner).map { |p| participant_name(p) }
+            entry.text = names.one? ? (_('%{player} won the game.') % {player:names.first}) :
+              (_('Game winners: %{players}.') % {players:names.join(', ')})
           end
           if winner && capitulations && !capitulations.empty?
             reason=capitulations.map { |i| _('%{player} capitulated.') % {player:participant_name(players.fetch(i))} }.join(' ')

@@ -65,6 +65,15 @@ driver.answer=[13,2]
 driver.frame(form,driver.tap(122,modifiers:[18]))
 assert_equal(1,seat.spectator_perspective)
 assert_equal('Perspective: Bob',said.last)
+successor=r::RemoteSeat.new(r::LocalObservation.new(host,'Coach'),clock:->{now})
+16.times { successor.refresh;now+=0.1 }
+restored=r::SpectatorField.new(successor,announce:->(s){said<<s},objective:->{''},
+  choose:->(*){nil},confirm:->(*){false},skirmish:true)
+restored.resume_navigation(field.navigation)
+assert_equal(1,successor.spectator_perspective,'Changing the host reset the observer to the full map')
+successor.send(:reconnect)
+16.times { successor.refresh; now+=0.1 }
+assert_equal(1,successor.spectator_perspective,'Reconnecting reset the observer to the full map')
 assert_equal(0,form.index)
 assert(!EltenAPI::KeyboardState.current.pressed[13],'Perspective confirmation leaked Enter')
 pump.call
@@ -81,6 +90,8 @@ assert_equal(:visible,seat.survey(enemy_sector)[:visibility])
 field.remote_frame
 field.dispatch(:inspect)
 assert(said.last.include?('Alice'),'Full map did not identify unit owners')
+assert_equal(1,said.last.scan('Timber').length,said.last)
+assert(!said.last.include?('..'),said.last)
 field.dispatch(:next_object)
 assert(said.last.include?('Alice'),'Object browsing lost the owner')
 field.dispatch(:examine)

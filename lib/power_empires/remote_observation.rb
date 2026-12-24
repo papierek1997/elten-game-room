@@ -45,6 +45,7 @@ module GameRoomPowerEmpires
       end
       @width,@height=*size
       @spectator_seats=count
+      @spectator_perspective=nil if @spectator_perspective && @spectator_perspective>=count
       @tree=TechTree.for_layer(data['rules'])
       @original=data['original']==true
       metres=data['metres']

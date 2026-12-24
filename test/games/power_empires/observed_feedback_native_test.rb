@@ -55,6 +55,13 @@ assert(field.send(:plan_details,locked).include?('Recruitment is unavailable dur
 180.times { w.step }
 field.dispatch(:selection)
 assert(said.last.include?('Upgrade in progress'),'Upgrade status was missing')
+# Guests know the building's job before the detailed factory reply arrives.
+seat.define_singleton_method(:factory) { |_id| nil }
+field.dispatch(:unit_status)
+assert_equal(1,said.last.scan('Upgrade in progress').size,'First status query missed the ongoing upgrade')
+seat.singleton_class.remove_method(:factory)
+field.dispatch(:unit_status)
+assert_equal(1,said.last.scan('Upgrade in progress').size,'Factory details duplicated the upgrade')
 field.dispatch(:health)
 assert(said.last.include?('Upgrade: 20%.'),'V omitted upgrade progress')
 assert(!said.last.include?('.0'),'Health contained meaningless decimal zeroes')
@@ -74,6 +81,10 @@ assert(!text.include?('Currently:'),'Homogeneous recruitment repeated the active
 2.times { assert_equal(:ok,seat.order(:train_once,[barracks.id],:infantry)) }
 text=field.send(:describe_selection)
 assert(text.include?('Recruitment: 5 archers, 2 infantry soldiers. Currently: Archer'),'Mixed recruitment omitted counts or current type')
+seat.define_singleton_method(:factory) { |_id| nil }
+field.dispatch(:unit_status)
+assert(said.last.include?('Recruitment: 5 archers, 2 infantry soldiers. Currently: Archer'),'An uncached building lost its queue')
+seat.singleton_class.remove_method(:factory)
 wire=r::Match.new(w,%w[A B])
 remote=r::RemoteSeat.new(Object.new)
 remote.send(:apply,:factory,barracks.id,JSON.parse(JSON.generate(wire.query('A','factory',barracks.id))))

@@ -163,21 +163,22 @@ module GameRoomPowerEmpires
     end
     def tick
       @progress&.update
-      return unless @defeat_pending && !@showing_defeat && @view_form && !@closed && !@end_status
-      @defeat_pending=false; @showing_defeat=true
+      return unless @defeat_pending && !@defeat_dialog && @view_form && !@closed && !@end_status && !@battle_over
+      return unless @battle&.field
+      @defeat_pending=false
       showing_here=true
       choice=DefeatDialog.show(program:@program,progress:@progress,parent:@view_form,
         cause_first:@economic_defeat,
-        text:@economic_defeat ? economic_loss_text : _('All your units have been defeated. You lose this match. You can still explore the map and follow a surviving ally.'),
-        announce:->(line) { @loss_presented=true; speak(line,stop:false,break_sequence:false) })
-      return if @closed || @end_status || !@battle
+        text:@economic_defeat ? economic_loss_text : @battle.field.defeat_text,
+        announce:->(line) { @loss_presented=true; speak(line,stop:false,break_sequence:false) }) { |form| @defeat_dialog=form }
+      return if @closed || @end_status || @battle_over || !@battle
       target=choice==:watch ? @battle.field&.grid : @view_form.send(:power_empires_chat_field,@view_form.fields.compact)
       if target && @view_form.fields.include?(target)
         @view_form.index=@view_form.fields.index(target)
         @view_form.focus
       end
     ensure
-      @showing_defeat=false if showing_here
+      @defeat_dialog=nil if showing_here
     end
     def local_history_entries; @local_history.dup; end
     def chronological_local_history?; true; end
@@ -311,6 +312,10 @@ module GameRoomPowerEmpires
       @handoff=@handoff_from=@handoff_to=@receipt=nil
     end
     def capture_result(finish:false)
+      # The last elimination can precede the public result by several frames.
+      # There is no longer a battle to watch, even with the dialog open.
+      @battle_over=true
+      @defeat_dialog&.resume
       seat=@battle&.guest&.seat
       values=if seat
         seat.summary&.[](:score)
@@ -345,6 +350,7 @@ module GameRoomPowerEmpires
         participant_name:->(side){ name=@participants&.[](side) if side.is_a?(Integer) && side>=0; GameRoomParticipants.display_name(name) if name })
     end
     def stop_battle
+      @defeat_dialog&.resume
       @battle&.close
       @battle=@control=nil
     end

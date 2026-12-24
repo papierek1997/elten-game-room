@@ -14,6 +14,7 @@ original=seat.roster.first
 view.directory_select([original[0]])
 w.instance_variable_get(:@owned)[0].values.dup.each { |u| w.send(:kill,u) };w.step
 field.receive_notices(w.take_events(0),tick:w.tick)
+assert(field.defeat_text.include?('follow a surviving ally'),'Team loss omitted the surviving partner')
 assert(view.selection.empty?,'Old command selection survived elimination')
 field.dispatch(:all_workers)
 assert(said.last.start_with?('Observing B:'),said.last)
@@ -32,6 +33,15 @@ w.instance_variable_get(:@owned)[1].values.dup.each { |u| w.send(:kill,u) };w.st
 field.dispatch(:all_workers)
 assert(said.last.include?('Only an ally'),said.last)
 assert(view.selection.empty?,'Dead ally selection survived')
+assert_equal('You lost this battle. You can still explore the map.',field.defeat_text)
+solo=r::HostedMatch.new(match_id:'solo-defeat',layout: :m1,seed:42,accounts:%w[A B C],owner:'A')
+solo_seat=solo.seat(0)
+solo_seat.enable_participant_observation
+solo_field=r::Playfield.new(solo_seat,announce:->(*){},choose:->(*){},objective:->{''},confirm:->(*){true},skirmish:true)
+assert(!solo_field.defeat_text.include?('ally'),'Free-for-all defeat suggested a nonexistent ally')
+assert_equal(:ok,solo_seat.order(:resign,[]))
+solo.step
+assert_equal('Surrendered.',solo_field.defeat_text)
 
 # Native persistent summary: twenty idle UI frames do not dismiss it, the
 # actual shared battle timer continues and returns to its former form.
@@ -76,4 +86,26 @@ assert_equal(['A defeated.','B defeated.'],client.local_history_entries)
 assert_equal(2,client.local_history_revision)
 assert(client.instance_variable_get(:@economic_defeat),'No cause on persistent screen')
 assert(client.instance_variable_get(:@defeat_pending),'Defeat did not schedule its persistent screen')
+# The host can finish the battle while a participant is still deciding
+# whether to keep watching. Do not wait for a click after that point.
+driver=$native_tutorial_driver=DefeatNativeDriver.new
+driver.exit_key=27
+parent=GameRoomUI::Form.new([EditBox.new('Chat',quiet:true)],quiet:true)
+parent.extend(r::MapTabRouting)
+steps=0
+progress=GameRoomRealtime::Progress.new(program:Object.new,clock:->{driver.frames*0.1},key:[:last_army]) do
+  steps+=1
+  client.send(:capture_result) if steps==6
+end
+client.instance_variable_set(:@progress,progress)
+client.instance_variable_set(:@view_form,parent)
+client.instance_variable_set(:@battle,Struct.new(:guest,:authority,:field).new(nil,nil,field))
+client.define_singleton_method(:speak){ |*,**| }
+client.tick
+assert(driver.dialog && steps.between?(6,12),"Obsolete defeat dialog needed dismissal: #{steps}")
+assert_equal(parent,progress.instance_variable_get(:@form))
+client.instance_variable_set(:@defeat_pending,true)
+client.tick
+assert(steps<15,'Offered to watch a battle that was already over')
+progress.close
 puts 'Participant feedback: ally-only read-only controls, persistent defeat buttons, live timer, focus owner and deduplicated fate history passed.'

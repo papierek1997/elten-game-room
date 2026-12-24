@@ -13,6 +13,14 @@ module GameRoomPowerEmpires
     def eliminated?; @seat.respond_to?(:eliminated?) && @seat.eliminated?; end
     def participant_fates; @seat.respond_to?(:participant_fates) ? @seat.participant_fates : []; end
     def economic_defeat?; @seat.summary&.[](:no_recovery)==true; end
+    def defeat_text
+      return _('Surrendered.') if @seat.respond_to?(:number) && @seat.number && participant_fates[@seat.number]==:surrender
+      if @seat.respond_to?(:observation_allies) && @seat.observation_allies.any?
+        _('All your units have been defeated. You lose this match. You can still explore the map and follow a surviving ally.')
+      else
+        _('You lost this battle. You can still explore the map.')
+      end
+    end
     def sync_observation
       return unless eliminated?
       target=@seat.observation_target if @seat.respond_to?(:observation_target)

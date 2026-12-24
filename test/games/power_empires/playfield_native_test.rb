@@ -16,6 +16,11 @@ words=[]
 field=GameRoomPowerEmpires::Playfield.new(seat,announce:->(s){words<<s},objective:-> {''},
   choose:->(*_){nil},confirm:->(_){false})
 grid=field.grid
+field.dispatch(:inspect)
+detail=words.pop
+assert_equal(1,detail.scan('Worker').length,detail)
+assert_equal(1,detail.scan('Timber').length,detail)
+assert(detail.include?('Your units:') && detail.include?('Gold deposit:') && !detail.include?('Friendly'),detail)
 # A table rebuilds its phase-dependent shortcuts on every wait, whether the
 # map still has focus or not. Its real W/E/etc. bindings belong to the field.
 2.times { GameRoomContextHelp.replace([grid],[],source: :game) }

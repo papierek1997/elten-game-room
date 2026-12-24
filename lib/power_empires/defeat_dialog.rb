@@ -14,6 +14,7 @@ module GameRoomPowerEmpires
       watch.on(:press) { choice=:watch; form.resume }
       back.on(:press) { form.resume }
       progress&.attach(form)
+      yield form if block_given?
       form.wait
       choice
     ensure

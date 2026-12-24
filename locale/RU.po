@@ -8877,9 +8877,9 @@ msgstr "Все ваши матчи на этом этапе завершены."
 msgid "All your units have been defeated. You lose this match. You can still explore the map and follow a surviving ally."
 msgstr "Все твои войска разбиты. Ты проигрываешь эту партию. Ты можешь изучать карту и следить за союзником, который ещё в игре."
 
-#: lib/power_empires/client.rb:161 lib/power_empires/playfield.rb:936
-msgid "All your units have been defeated. You lose this match. You can still watch the remaining commanders fight."
-msgstr "Все твои войска разбиты. Ты проигрываешь эту партию. Ты можешь продолжить наблюдать за сражениями остальных командиров."
+#: lib/power_empires/participant_field.rb:21
+msgid "You lost this battle. You can still explore the map."
+msgstr "Ты проиграл битву. Ты всё ещё можешь изучать карту."
 
 #: games/generated/rulebooks/poker.rb:50
 msgid "All-in and side pots"

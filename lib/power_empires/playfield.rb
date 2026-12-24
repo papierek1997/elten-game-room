@@ -558,26 +558,23 @@ module GameRoomPowerEmpires
       end
     end
 
+    def sector_details(view)
+      text=[[coordinate,sector_label(view,deposits:false),(@detail && detail_name)].compact.join('. ')+'.']
+      return text unless view[:visibility]==:visible
+      gold,wood,stone=view[:deposits]
+      text<<(_('Gold deposit: %{count}.') % {count:gold}) if gold.to_i.positive?
+      text<<(_('Timber: %{count}.') % {count:wood}) if wood.to_i.positive?
+      text<<(_('Stone: %{count}.') % {count:stone}) if stone.to_i.positive?
+      text
+    end
     def inspect_current_sector
       v = @view.inspect_sector
       if v[:visibility]==:loading
         @inspect_when_ready=@view.sector
         return
       end
-      text = [coordinate,sector_label(v)]
-      text << detail_name if @detail
-      if v[:visibility]==:remembered
-        (v[:last_contacts] || {}).each { |(_,kind),n| text<<(_('%{unit}: %{count}') % {unit:label(kind),count:n}) }
-      end
+      text=sector_details(v)
       if v[:visibility] == :visible
-        v[:counts].sort_by { |(side,kind),_| [side,kind.to_s] }.each do |(side,kind),amount|
-          text << (_('%{side}: %{unit}, %{count}.') % {
-            side: @seat.allied?(side) ? _('Friendly') : _('Enemy'), unit:label(kind),count:amount })
-        end
-        gold, wood, stone = v[:deposits]
-        text << (_('Gold deposit: %{count}.') % {count:gold}) if gold.positive?
-        text << (_('Timber: %{count}.') % {count:wood}) if wood.positive?
-        text << (_('Stone: %{count}.') % {count:stone}) if stone && stone.positive?
         text<<(_('Free building plots: %{count}.') % {count:v[:plots]}) if v[:plots].to_i.positive?
       end
       if %i[visible remembered].include?(v[:visibility])
@@ -1012,7 +1009,7 @@ module GameRoomPowerEmpires
       when :defences_only then _('Last line of defence. Only your defensive structures remain.')
       when :defeat
         return _('No way to fight or rebuild. You lose this match.') if kind==:no_recovery
-        _('All your units have been defeated. You lose this match. You can still explore the map and follow a surviving ally.')
+        defeat_text
       when :surrender,:eliminated
         name=@participant_name&.call(kind) || (_('Player %{number}') % {number:kind.to_i+1})
         (what==:surrender ? _('%{player} capitulates.') : _('%{player} defeated.')) % {player:name}
@@ -1118,7 +1115,7 @@ module GameRoomPowerEmpires
       end
     end
     def coordinate; @grid.coordinate_label; end
-    def sector_label(v)
+    def sector_label(v,deposits:true)
       return _('Checking this sector.') if v[:visibility]==:loading
       return _('Unexplored') if v[:visibility] == :unknown
       if v[:visibility]==:remembered
@@ -1149,7 +1146,7 @@ module GameRoomPowerEmpires
       parts<<(_('Allies: %{units}') % {units:count_names(sides[:ally])}) if sides[:ally]
       parts<<(_('Your units: %{units}') % {units:count_names(sides[:own],own:true)}) if sides[:own]
       names=[_('Gold'),_('Timber'),_('Stone')]
-      resources.uniq.sort.each { |i| parts<<names[i] if names[i] }
+      resources.uniq.sort.each { |i| parts<<names[i] if names[i] } if deposits
       parts.join('. ')
     end
     def count_names(rows,own:false)
@@ -1294,6 +1291,11 @@ module GameRoomPowerEmpires
         if status[:repeat] && (status[:blocked] || status[:repeat] != status[:training])
           words << (_('Next: %{unit}.') % {unit:label(status[:repeat])})
         end
+      elsif details && rows.one?
+        # A guest's first factory query is asynchronous. The roster already
+        # describes the current job; never wait for the detailed queue here.
+        activity=unit_activity(rows.first,rows.first[5])
+        words<<activity if activity
       end
       words.concat(fleet_details(rows)) if details
       words.map { |sentence| sentence.sub(/[.]\z/,'') }.join('. ')

@@ -12,6 +12,14 @@ module GameRoomPowerEmpires
       super if ALLOWED.include?(key)
     end
     def pan_steps(dx,dy,n); super(dx,dy,n,free_navigation:true); end
+    def navigation
+      [super,@seat.spectator_perspective]
+    end
+    def resume_navigation(saved)
+      navigation,perspective=saved
+      @seat.set_spectator_perspective(perspective) unless perspective.nil?
+      super(navigation)
+    end
     def introduce
       return if @introduced
       @introduced=true
@@ -54,7 +62,7 @@ module GameRoomPowerEmpires
     def observer_name(side)
       @participant_name&.call(side) || _('Neutral forces')
     end
-    def sector_label(view)
+    def sector_label(view,deposits:true)
       return super unless view[:visibility]==:visible
       text=[label(view[:terrain])]
       text<<_('High ground') if view[:high]
@@ -67,7 +75,7 @@ module GameRoomPowerEmpires
         text<<_('%{player}: %{units}') % {player:observer_name(side),units:count_names(rows)}
       end
       Array(view[:deposits]).each_with_index do |count,i|
-        text<<[_('Gold'),_('Timber'),_('Stone')][i] if count.to_i.positive?
+        text<<[_('Gold'),_('Timber'),_('Stone')][i] if deposits && count.to_i.positive?
       end
       text.compact.join('. ')
     end
@@ -80,12 +88,7 @@ module GameRoomPowerEmpires
         @inspect_when_ready=@view.sector
         return
       end
-      words=[coordinate,sector_label(view)]
-      Array(view[:deposits]).each_with_index do |count,i|
-        next unless count.to_i.positive?
-        words<<([_('Gold deposit: %{count}.'),_('Timber: %{count}.'),_('Stone: %{count}.')][i] % {count:count})
-      end
-      @say.call(words.join('. '))
+      @say.call(sector_details(view).join(' '))
     end
   end
 end

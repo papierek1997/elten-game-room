@@ -229,7 +229,9 @@ module GameRoomPowerEmpires
       @number=@summary=@sequence=@seen=@entry=@factory_focus=@observer=nil
       @participant_fates=@observation_allies=[]
       @observation_target=nil
-      @spectating=@spectator_perspective=@spectator_seats=nil
+      # A radio epoch changes within this match. Keep the chosen viewpoint,
+      # but never its previous map or permission to watch.
+      @spectating=@spectator_seats=nil
       @practice_allowed=@practice_view=false
       @observation_generation=0
       @observation_audio=nil

@@ -6,6 +6,7 @@ require_relative '../../../lib/power_empires/playfield'
 require_relative '../../../lib/power_empires/scenarios'
 require_relative '../../../lib/power_empires/commander'
 require_relative '../../../lib/power_empires/remote_seat'
+require_relative '../../../lib/power_empires/hosted_match'
 include GameRoomTest::Assertions
 r=GameRoomPowerEmpires
 spoken='No way to fight or rebuild. You lose this match.'
@@ -61,11 +62,13 @@ wire_notes=JSON.parse(JSON.generate({'tick'=>1,'notes'=>notes.select { |row| row
 remote.send(:apply,:alerts,nil,wire_notes)
 assert_equal(notes.select { |row| row[1]==:defeat },remote.take_notices)
 
-allied=make.call([0,0,1,2])
+host=r::HostedMatch.new(match_id:'allied',layout: :m1,seed:903045156,accounts:%w[A B C D],owner:'A',teams:[0,0,1,2])
+allied=host.world
 destroy.call(allied,0); allied.step
+ally_seat=host.seat(0)
+ally_seat.enable_participant_observation
+ally_field=r::Playfield.new(ally_seat,announce:->(*){},objective:->{''},choose:->(*){},confirm:->(*){true},skirmish:true)
 assert(!allied.instance_variable_get(:@charting)[0],'Living allies gained an omniscient scout')
-destroy.call(allied,1); allied.step
-assert(allied.instance_variable_get(:@charting)[0] && allied.instance_variable_get(:@charting)[1], 'Defeated team did not enter observation')
 
 # A scripted/custom objective can still have reinforcements after an empty roster.
 campaign=r::World.new(map:r::Terrain.new(3,1,types:[:plain]*3,passages:[[0,1],[1,2]]),
@@ -78,11 +81,19 @@ assert(campaign.take_events(0).none? { |row| row[1]==:defeat },'Empty campaign a
  'es'=>'Todas tus unidades han sido derrotadas. Pierdes esta partida. Todavía puedes explorar el mapa y observar a un aliado que siga en la partida.',
  'ru'=>'Все твои войска разбиты. Ты проигрываешь эту партию. Ты можешь изучать карту и следить за союзником, который ещё в игре.'}.each do |lang,text|
   GameRoomLocalization.boot(directory:File.expand_path('../../../locale',__dir__),settings:{'interface_language'=>lang})
-  assert_equal(text,field.send(:alert_text,[1,:defeat,0,nil,1]))
+  assert_equal(text,ally_field.send(:alert_text,[1,:defeat,0,nil,1]))
+  solo_text={'pl'=>'Przegrywasz tę bitwę. Nadal możesz przeglądać mapę.',
+             'cs'=>'Prohráváš tuto bitvu. Stále si můžeš prohlížet mapu.',
+             'es'=>'Has perdido la batalla. Puedes seguir explorando el mapa.',
+             'ru'=>'Ты проиграл битву. Ты всё ещё можешь изучать карту.'}
+  assert_equal(solo_text.fetch(lang),field.send(:alert_text,[1,:defeat,0,nil,1]))
   if lang=='pl'
     assert_equal('Upadek gospodarki. Od teraz masz do dyspozycji tylko wojsko.',field.send(:alert_text,[1,:army_only,0,nil,1]))
     assert_equal('Ostatnia linia obrony. Dysponujesz już tylko budowlami obronnymi.',field.send(:alert_text,[1,:defences_only,0,nil,1]))
     assert_equal('Brak możliwości walki i odbudowy. Przegrywasz tę partię.',field.send(:alert_text,[1,:defeat,0,:no_recovery,1]))
   end
 end
+destroy.call(allied,1); allied.step
+assert(allied.instance_variable_get(:@charting)[0] && allied.instance_variable_get(:@charting)[1], 'Defeated team did not enter observation')
+assert_equal(field.defeat_text,ally_field.defeat_text,'The last ally is no longer available')
 puts 'Elimination: one immediate notice, persistent channels, continuing battle, remote view, allied fog, campaign reinforcements and translations passed.'
