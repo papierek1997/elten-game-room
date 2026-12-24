@@ -71,7 +71,7 @@ pueden seguir funcionando si el servidor permite el acceso.
 
 ## A qué puedes jugar
 
-Power Games incluye 59 juegos: cartas, juegos de tablero, palabras
+Power Games incluye 60 juegos: cartas, juegos de tablero, palabras
 y conocimientos, práctica de escritura y juegos basados en el oído
 y los reflejos.
 
@@ -87,6 +87,7 @@ y los reflejos.
 - Palabras y conocimientos: Subasta por el bote, Krowa, Teclamanía, Países y ciudades, Quiz Party,
   Scrabble y Tabú.
 - Acción: Billar, Axel Pong, Audio Ball, Dardos y Deathmatch.
+- Estrategia en tiempo real: Power Empires. Desarrolla un asentamiento y dirige tu ejército en una campaña individual o en una escaramuza en una mesa.
 
 Las fichas de los juegos son solo virtuales.
 
@@ -111,7 +112,9 @@ En la lista de mesas y en el widget puedes consultar, antes de entrar:
 En una mesa, Ctrl+I permite invitar a alguien que esté conectado;
 Ctrl+Shift+I ofrece tus contactos. Acepta invitaciones desde una notificación
 de ELTEN, el menú contextual o Ctrl+J. Ctrl+J funciona en todo Power Games,
-incluido el widget.
+incluido el widget. La excepción es el mapa de Power Empires, donde Ctrl+J
+selecciona las catapultas. Allí acepta las invitaciones desde el menú
+contextual, o pasa al chat y pulsa Ctrl+J.
 
 Si el juego admite espectadores, puedes seguir la partida sin ocupar
 una plaza de jugador. Observar no permite ver cartas ni respuestas ocultas.
@@ -379,7 +382,7 @@ El sonido 3D (HRTF) está activado por defecto. En los juegos compatibles,
 ayuda a distinguir a los jugadores por la dirección de sus jugadas:
 tú te oyes en el centro y los demás delante, de izquierda a derecha según
 sus asientos. La lista bajo el interruptor permite elegir los juegos
-a los que se aplica, incluido el Billar. Axel Pong, Audio Ball, Dardos y Deathmatch
+a los que se aplica, incluido el Billar. Axel Pong, Audio Ball, Dardos, Power Empires y Deathmatch
 tienen su propia distribución del sonido, independiente de este ajuste.
 Los efectos comunes, como ganar o barajar, permanecen en el centro.
 
@@ -389,7 +392,7 @@ En Ajustes → General puedes elegir por separado:
 - si se leen los avisos de la mesa fuera de su ventana;
 - si suena la señal de tu turno;
 - si al cambiar de ventana se silencian todos los juegos, solo los de audio
-  (Axel Pong, Audio Ball, Dardos y Deathmatch) o ninguno.
+  (Axel Pong, Audio Ball, Dardos, Power Empires y Deathmatch) o ninguno.
 
 Por defecto no se silencian los sonidos de las partidas. Silenciarlos
 en segundo plano no desactiva la señal de turno independiente ni los sonidos

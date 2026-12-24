@@ -3,8 +3,8 @@
   "id": "c24d98cc-9ccd-4d50-b801-459da324ff60",
   "name": "Power Games",
   "description": "Accessible multiplayer games for ELTEN users.",
-  "version": "2.0.6.27",
-  "build_id": "290",
+  "version": "2.0.7",
+  "build_id": "291",
   "EltenAPIVersion": "3.0.5",
   "main_language": "en",
   "supported_languages": ["en", "pl", "cs", "es", "ru"],
@@ -26,6 +26,53 @@
       "auction_gavel", "auction_chest", "auction_call_low", "auction_call_high",
       "billiards_cue", "billiards_collision", "billiards_cushion", "billiards_pocket",
       "connect", "disconnect", "chatmsg", "notice", "table_notice", "invitation_rejected", "conference_created", "buzzer", "buzzer2", "quiz_wrong_answer", "bingo_draw", "roulette_spin", "roulette_chips", "duck_challenge", "duck_question", "duck_countdown", "duck_quack", "duck_correct", "duck_frozen",
+      "power_empires_1000", "power_empires_1003", "power_empires_1008", "power_empires_1012", "power_empires_1016",
+      "power_empires_1027", "power_empires_1029", "power_empires_1031", "power_empires_1034", "power_empires_1035",
+      "power_empires_1036", "power_empires_1037", "power_empires_1038", "power_empires_1039", "power_empires_1040",
+      "power_empires_1041", "power_empires_1042", "power_empires_1043", "power_empires_1046", "power_empires_1047",
+      "power_empires_1048", "power_empires_1049", "power_empires_1051", "power_empires_1052",
+      "power_empires_1053", "power_empires_1054", "power_empires_1055", "power_empires_1056", "power_empires_1057",
+      "power_empires_1058", "power_empires_1059", "power_empires_1060", "power_empires_1061", "power_empires_1062",
+      "power_empires_1063", "power_empires_1065", "power_empires_1067", "power_empires_1068",
+      "power_empires_1069", "power_empires_1070", "power_empires_1078", "power_empires_1079", "power_empires_1082",
+      "power_empires_1083", "power_empires_1084", "power_empires_1085", "power_empires_1087", "power_empires_1088",
+      "power_empires_1089", "power_empires_1090", "power_empires_1091", "power_empires_1092", "power_empires_1093",
+      "power_empires_1097", "power_empires_1098", "power_empires_1099", "power_empires_1100", "power_empires_1194",
+      "power_empires_1195", "power_empires_1196", "power_empires_1200", "power_empires_1300", "power_empires_1301",
+      "power_empires_1302", "power_empires_1303", "power_empires_1304", "power_empires_1305", "power_empires_1306",
+      "power_empires_1309", "power_empires_1310", "power_empires_1311",
+      "power_empires_1312", "power_empires_1313", "power_empires_1314", "power_empires_1316", "power_empires_1317",
+      "power_empires_1318", "power_empires_1319", "power_empires_1320", "power_empires_1322",
+      "power_empires_1323", "power_empires_1324", "power_empires_1328", "power_empires_1330",
+      "power_empires_1331", "power_empires_1332", "power_empires_1333", "power_empires_1334", "power_empires_1335",
+      "power_empires_1336", "power_empires_1337", "power_empires_1339", "power_empires_1341", "power_empires_1342",
+      "power_empires_1343", "power_empires_1344", "power_empires_1345", "power_empires_1346", "power_empires_1347",
+      "power_empires_1348", "power_empires_1349", "power_empires_1350", "power_empires_6000", "power_empires_6001",
+      "power_empires_6002", "power_empires_6003", "power_empires_6004", "power_empires_6005", "power_empires_6006",
+      "power_empires_6007", "power_empires_6008", "power_empires_6009", "power_empires_6010", "power_empires_6100",
+      "power_empires_6101", "power_empires_6102", "power_empires_6103", "power_empires_6104", "power_empires_6105",
+      "power_empires_6106", "power_empires_6107", "power_empires_6108", "power_empires_6109", "power_empires_6110",
+      "power_empires_6111", "power_empires_6112", "power_empires_6113", "power_empires_6114",
+      "power_empires_6115", "power_empires_6116", "power_empires_6117", "power_empires_6118",
+      "power_empires_6119", "power_empires_6120", "power_empires_6121", "power_empires_6122", "power_empires_6123",
+      "power_empires_11100", "power_empires_11194",
+      "power_empires_11195", "power_empires_11196", "power_empires_11200", "power_empires_11309", "power_empires_11310",
+      "power_empires_16000", "power_empires_16001", "power_empires_16002", "power_empires_16003", "power_empires_16004",
+      "power_empires_16005", "power_empires_16006", "power_empires_16007", "power_empires_16008", "power_empires_16009",
+      "power_empires_16010", "power_empires_16100", "power_empires_16101", "power_empires_16102", "power_empires_16103",
+      "power_empires_16104", "power_empires_16105", "power_empires_16106", "power_empires_16107", "power_empires_16108",
+      "power_empires_16109", "power_empires_16110", "power_empires_21100", "power_empires_21194", "power_empires_21195",
+      "power_empires_21196", "power_empires_21200", "power_empires_21309", "power_empires_21310", "power_empires_26000",
+      "power_empires_26001", "power_empires_26002", "power_empires_26003", "power_empires_26004", "power_empires_26005",
+      "power_empires_26006", "power_empires_26007", "power_empires_26008", "power_empires_26009", "power_empires_26010",
+      "power_empires_26100", "power_empires_26101", "power_empires_26102", "power_empires_26103", "power_empires_26104",
+      "power_empires_26105", "power_empires_26106", "power_empires_26107", "power_empires_26108", "power_empires_26109",
+      "power_empires_26110", "power_empires_31100", "power_empires_31194", "power_empires_31195", "power_empires_31196",
+      "power_empires_31200", "power_empires_31309", "power_empires_31310", "power_empires_36000", "power_empires_36001",
+      "power_empires_36002", "power_empires_36003", "power_empires_36004", "power_empires_36005", "power_empires_36006",
+      "power_empires_36007", "power_empires_36008", "power_empires_36009", "power_empires_36010", "power_empires_36100",
+      "power_empires_36101", "power_empires_36102", "power_empires_36103", "power_empires_36104", "power_empires_36105",
+      "power_empires_36106", "power_empires_36107", "power_empires_36108", "power_empires_36109", "power_empires_36110",
       "duck_final_lap", "duck_shot", "darts_hit_1", "darts_hit_2", "darts_hit_3", "darts_hit_4", "darts_hit_5", "darts_edge", "darts_limit", "darts_throw", "darts_applause", "darts_consolation", "darts_locator_round", "darts_locator_clear", "darts_locator_bright", "duck_note_c", "duck_memory_bark", "duck_memory_bell", "duck_memory_drop", "duck_memory_clap", "duck_memory_zip",
       "duck_rhythm_f", "duck_rhythm_j", "war_open", "ding", "shuffle", "round_finished", "scopa", "scopa_deal", "scopa_take", "draw", "draw2", "bouillabaisse_rank", "bouillabaisse_card",
       "farkle", "cht-roll-dice", "cht-bank", "cht-lost-points", "cht-cat-minus-8", "cht-cat-plus-8",
@@ -491,8 +538,8 @@ class EltenGameRoom < Program
   extend GameRoomDeathmatch::ProgressionRuntime
   extend GameRoomSportsRankings::Runtime
   extend GameRoomDartsRankings::Runtime
-  GAME_ROOM_VERSION = "2.0.6.27".freeze
-  GAME_ROOM_BUILD_ID = 290
+  GAME_ROOM_VERSION = "2.0.7".freeze
+  GAME_ROOM_BUILD_ID = 291
   GAME_ROOM_CAPABILITIES = ["invitations", "live_sessions", "live_session_stack"].freeze
   LOBBY_ACTIVITY_POLL_INTERVAL = 5.0
 
@@ -2692,7 +2739,7 @@ class EltenGameRoom < Program
       change_table_game_options(row)
     when :edit_teams
       change_table_teams(row)
-    when :add_bot, :remove_bot
+    when :add_bot, :remove_bot, :bot_difficulty
       change_room_computer(row, action, participant)
     when :observe_next_game, :play_next_game
       change_observer_mode(row, action)
@@ -2776,6 +2823,14 @@ class EltenGameRoom < Program
     choice = table_departure_choice(row, question)
     return false if choice == nil
 
+    if block_given? && own_table && state&.active?
+      successor=run_network_task(_("Updating table"),ui: :none) { @lobby.successor_for(state.room,Session.name) }
+      if successor
+        changed=change_table_control(row,:transfer_master,successor)
+        return false unless changed && GameRoomParticipants.same?(@lobby.owner_of(changed.table),successor)
+        return false unless yield(successor,state.replay)
+      end
+    end
     result = run_network_task(_("Leaving table")) do
       leave_current_table(row)
     end
@@ -2857,6 +2912,11 @@ class EltenGameRoom < Program
     return if !available.include?(action)
     return if action == :remove_bot && !GameRoomParticipants.includes?(state.room.bots, participant)
 
+    if state.game.respond_to?(:bot_difficulty_choices) && [:add_bot,:bot_difficulty].include?(action)
+      require_relative 'lib/power_empires/bot_setup'
+      return GameRoomPowerEmpires::BotSetup.change(self,row,state,action,participant)
+    end
+
     level = choose_computer_level(state.game) if action == :add_bot
     return nil if level == :cancelled
     previous_bots = state.room.bots.dup
@@ -2887,7 +2947,7 @@ class EltenGameRoom < Program
     return :closed unless room
     return :stale unless GameRoomParticipants.same?(@lobby.owner_of(room.table), Session.name)
     return :stale if @lobby.playing?(room.table) || !room.table['resume_save_id'].to_s.empty?
-    @lobby.add_bot(room.table, snapshot: room) do |current, bots, participant|
+    @lobby.add_bot(room.table, snapshot: room) do |current, participant, bots|
       options = state.game.options_from_json(current['game_options'])
       JSON.generate(state.game.options_with_computer(options, bots: bots, participant: participant, level: level))
     end
@@ -4568,7 +4628,7 @@ class EltenGameRoom < Program
       save_recording: ->(client) { save_audio_history(client) },
       edit_options: ->(current_table) { change_table_game_options(current_table) },
       abort_game: ->(current_table, current_session) { abort_current_game(current_table, current_session) },
-      leave_table: ->(current_table) { leave_table_from_screen(current_table) },
+      leave_table: ->(current_table,&after_transfer) { leave_table_from_screen(current_table,&after_transfer) },
       save_game: game.supports_saved_games? && !GameRoomTournamentMarker.present?(table, session) ?
         method(:save_current_game) : nil
     )

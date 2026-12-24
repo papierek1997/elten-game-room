@@ -38,7 +38,7 @@ module GameRoomDeathmatch
       0x01 => N_('Left mouse button'), 0x02 => N_('Right mouse button'), 0x03 => N_('Break'),
       0x04 => N_('Middle mouse button'), 0x05 => N_('Mouse button 4'), 0x06 => N_('Mouse button 5'),
       0x08 => N_('Backspace'), 0x09 => N_('Tab'), 0x0C => N_('Clear key'), 0x0D => N_('Enter'),
-      0x10 => N_('Shift'), 0x11 => N_('Ctrl'), 0x12 => N_('Alt'), 0x13 => N_('Pause'), 0x14 => N_('Caps Lock'),
+      0x10 => N_('Shift'), 0x11 => N_('Ctrl'), 0x12 => N_('Alt'), 0x14 => N_('Caps Lock'),
       0x15 => N_('IME Kana / Hangul'), 0x16 => N_('IME on'), 0x17 => N_('IME Junja'),
       0x18 => N_('IME final'), 0x19 => N_('IME Hanja / Kanji'), 0x1A => N_('IME off'), 0x1B => N_('Escape'),
       0x1C => N_('IME convert'), 0x1D => N_('IME nonconvert'), 0x1E => N_('IME accept'), 0x1F => N_('IME mode change'),
@@ -133,6 +133,7 @@ module GameRoomDeathmatch
     end
 
     def key_name(code)
+      return GameRoomContent.utf8(p_('Keyboard key', 'Pause')) if code == 0x13
       return GameRoomContent.utf8(_(CAPTURE_KEY_NAMES[code])) if CAPTURE_KEY_NAMES.key?(code)
       return code.chr(Encoding::UTF_8) if (0x30..0x39).cover?(code) || (0x41..0x5A).cover?(code)
       return GameRoomContent.utf8("F#{code - 0x6F}") if (0x70..0x87).cover?(code)

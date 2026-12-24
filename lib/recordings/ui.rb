@@ -141,6 +141,10 @@ module GameRoomRecordings
 
     def play(value)
       return unless current_visit?
+      if value['metadata']['game']=='power_empires'
+        require_relative '../power_empires/recording_player'
+        return GameRoomPowerEmpires::RecordingPlayer.new(@program,value).show(valid: method(:current_visit?))
+      end
       progress=nil
       output=GameRoomSoundOutput.new(@program,audio_game:true,covered:-> { progress&.covered? })
       player=Player.new(value,renderer:->(clock) {

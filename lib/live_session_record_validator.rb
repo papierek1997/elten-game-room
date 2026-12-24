@@ -115,15 +115,7 @@ class GameRoomLiveSessionStore
           (!data.key?("subject") || (same_user?(actor, owner) && nonempty_text?(data["subject"]) &&
             data["subject"].length <= 64 && GameRoomParticipants.human?(data["subject"])))
       when "room_activity"
-        if data.key?('visit')
-          return false unless %w[created joined].include?(data['activity_kind']) && GameRoomEventProtocol.visit_id?(data['visit'])
-        end
-        if %w[invited invitation_rejected].include?(data["activity_kind"])
-          return false unless nonempty_text?(data["subject"]) && data["subject"].length <= 64 && positive_integer?(data["invitation_id"])
-        end
-        same_user?(sender, actor) &&
-          %w[created joined left bot_added bot_removed chat invited invitation_rejected].include?(data["activity_kind"]) &&
-          %w[message owner game].all? { |key| data[key].is_a?(String) }
+        valid_room_activity?(sender, actor, data)
       when 'room_departure'
         data.keys.sort == %w[subject visit] && same_user?(sender, actor) && same_user?(sender, owner) &&
           GameRoomEventProtocol.account_name?(data['subject']) && !same_user?(sender, data['subject']) &&
@@ -161,7 +153,8 @@ class GameRoomLiveSessionStore
         end
         same_user?(sender, owner) && same_user?(actor, owner) && positive_integer?(data["session_id"]) &&
           [true, false].include?(data["frozen"]) &&
-          (!data.key?('reason') || (data['aborted'] == true && data['reason'] == 'not_enough_players')) &&
+          (!data.key?('reason') || (data['aborted'] == true && GameRoomEventProtocol.valid_interruption_reason?(
+            data['reason'], @starts[data['session_id']]&.packet&.dig('data', 'game')))) &&
           (!data.key?("aborted") || (data["aborted"] == true && data["frozen"] == true))
       when "game_action"
         valid_game_action_record?(sender, actor, data, owner, ledger: ledger, sequence: sequence,
@@ -169,6 +162,18 @@ class GameRoomLiveSessionStore
       else
         false
       end
+    end
+
+    def valid_room_activity?(sender, actor, data)
+      if data.key?('visit')
+        return false unless %w[created joined].include?(data['activity_kind']) && GameRoomEventProtocol.visit_id?(data['visit'])
+      end
+      if %w[invited invitation_rejected].include?(data["activity_kind"])
+        return false unless nonempty_text?(data["subject"]) && data["subject"].length <= 64 && positive_integer?(data["invitation_id"])
+      end
+      same_user?(sender, actor) &&
+        %w[created joined left bot_added bot_removed chat invited invitation_rejected].include?(data["activity_kind"]) &&
+        %w[message owner game].all? { |key| data[key].is_a?(String) }
     end
 
     def valid_start_record?(sender, actor, data, owner)

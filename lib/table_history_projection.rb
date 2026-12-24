@@ -43,7 +43,7 @@ module GameRoomHistory
     # Export and navigation callers historically receive editable entries.
     # The ordinary form reads the immutable projection without cloning it.
     def editable_entries
-      entries.map { |entry| Entry.new(text: entry.text.dup, category: entry.category) }
+      entries.map { |entry| Entry.new(text: entry.text.dup, category: entry.category, order_key: entry.order_key) }
     end
 
     private
@@ -57,8 +57,9 @@ module GameRoomHistory
       if old && old.key[0] == time && old.key[1] == id && old.entry.category == category && old.entry.text == text
         return old
       end
-      entry = Entry.new(text: text.frozen? ? text : text.dup.freeze, category: category).freeze
-      Row.new([time, id, source, index].freeze, entry)
+      key=[time, id, source, index].freeze
+      entry = Entry.new(text: text.frozen? ? text : text.dup.freeze, category: category,order_key:key).freeze
+      Row.new(key, entry)
     end
   end
 end

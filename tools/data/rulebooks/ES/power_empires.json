@@ -1,0 +1,743 @@
+{
+  "source": "games/power_empires.rb",
+  "sections": [
+    {
+      "id": "settlement",
+      "title": {
+        "es": "Tu primer asentamiento"
+      },
+      "paragraphs": [
+        {
+          "es": "Explora el mapa con las flechas. Pulsa B para saber qué hay en el sector. Mover el cursor no desplaza a las tropas ni descubre enemigos. En una escaramuza normal pierdes al caer el último edificio del asentamiento, salvo que aún te defienda una torre armada. Las murallas y las puertas por sí solas no bastan. También pierdes si ya no puedes combatir ni reconstruir. Algunos mapas tienen sus propios objetivos."
+        },
+        {
+          "es": "F1 abre la ayuda de Power Games con los atajos de la pantalla actual. Ctrl+F1 abre las reglas, los atajos del juego y las opciones actuales de la mesa. En el índice de las reglas, selecciona un capítulo y pulsa Intro para ir a él; Escape vuelve a la pantalla anterior. F2 y F3 ajustan el volumen de Power Games; Mayús+F2/F3 selecciona el grupo de sonidos. F4 sigue sirviendo para publicar en el feed de Elten."
+        },
+        {
+          "es": "El ayuntamiento, la granja y otros edificios cercanos tienen sonidos propios. Al mover el cursor puedes oír a qué lado está el río. Los sonidos no revelan enemigos que no estén a la vista."
+        },
+        {
+          "es": "En el mapa, pulsa Alt+F10 para abrir «Finalizar la batalla», elige «Rendirse» y confirma. Cualquier jugador puede retirar su ejército y permanecer en la mesa para observar el resto de la batalla. «Seguir jugando» o Escape vuelve al mapa sin rendirse."
+        },
+        {
+          "es": "En una escaramuza normal, al derrumbarse la economía te queda el ejército. La última línea de defensa indica que solo quedan estructuras defensivas. Ambos avisos aparecen en Alertas. Si ya no puedes luchar ni reconstruir tu economía, pierdes automáticamente. Se tienen en cuenta las unidades pagadas y los reembolsos por cancelaciones. Las misiones tienen sus propios objetivos."
+        },
+        {
+          "es": "El aviso indica el sector: ataque a distancia para armas de alcance, combate cuerpo a cuerpo para ataques cercanos y ataque cuando coinciden ambos tipos. Los avisos de distintos sectores se anuncian con una pausa entre ellos y el sonido del juego baja brevemente mientras se leen."
+        },
+        {
+          "es": "El ordenador puede capitular cuando ya no tiene tropas ni puede reconstruir su ejército. Si una capitulación pone fin a la batalla, la pantalla final la indica como motivo de la victoria y nombra al jugador que ha capitulado. En los mapas que también exigen derrotar a un ejército neutral, como JS11, ni la capitulación ni la eliminación de un rival terminan la batalla mientras ese ejército exista."
+        },
+        {
+          "es": "Cuando tu ejército queda eliminado, oyes un aviso de derrota, que también se guarda en Todo, Combate y Avisos. Los demás comandantes siguen luchando. En una escaramuza de eliminación, cuando todo tu equipo queda fuera, puedes explorar el resto de la batalla sin controlar sus ejércitos. Mientras siga jugando algún aliado, solo conservas la visión de tu equipo. El resultado final aparece cuando termina toda la batalla."
+        },
+        {
+          "es": "Una misión guardada solo puede reanudarse con una versión compatible de las reglas. Las partidas incompatibles no se cargan; las etapas completadas de la campaña siguen desbloqueadas. Los jugadores de una misma mesa de escaramuza deben utilizar versiones compatibles del juego."
+        },
+        {
+          "es": "Tras la eliminación, la pantalla de derrota permanece abierta hasta que elijas «Seguir observando» o «Volver a la mesa». Las demás tropas siguen combatiendo mientras lees. Al observar, los atajos de tropas y edificios muestran el ejército de un aliado que siga en la partida, sin permitir órdenes. Alt+F11 permite elegir al aliado. Si no queda ninguno, puedes explorar el terreno de todo el mapa, pero no ves ni oyes a los demás ejércitos. Las capitulaciones y eliminaciones también quedan en el historial de la mesa."
+        },
+        {
+          "es": "Al recorrer objetos con Tab, los edificios dañados indican su salud en intervalos de diez puntos porcentuales. Un 50% significa que queda al menos la mitad; menos del 10% avisa de que el edificio está cerca de ser destruido. La salud completa no alarga la descripción."
+        },
+        {
+          "es": "Los oponentes informáticos activos pueden preparar transportes aéreos como detectores tras identificar enemigos invisibles o recibir daño sin ver al atacante. Pagan los costes normales y los desplazan hacia las zonas amenazadas. El nivel fácil no inicia esta respuesta antes de cuatro minutos de juego. Los arqueros oscuros siguen invisibles al disparar; los ejércitos neutrales originales del mapa no reciben detectores adicionales."
+        },
+        {
+          "es": "En las escaramuzas, las ofensivas avanzadas del ordenador empiezan como mínimo a los 8 minutos de juego en fácil, 6 en normal y 4 en difícil. Esto incluye los desembarcos aéreos y las expediciones con catapultas, magos de combate, nigromantes, dragones, cañoneras o buques de guerra. Estas unidades pueden defender los asentamientos desde el principio. Las expediciones terrestres ordinarias conservan sus tiempos de apertura y el ordenador puede desarrollar tecnologías antes de lanzar una ofensiva avanzada. Al aumentar la velocidad del juego, estos intervalos duran menos tiempo real."
+        },
+        {
+          "es": "El juego recuerda la geografía fija del mapa. Si un sector no tiene paso terrestre en una dirección, las flechas normales siguen deteniéndose allí cuando queda fuera de tu vista. Las murallas, los terraplenes y las puertas pueden cambiar: un registro antiguo no crea una barrera permanente para explorar el mapa. Las tropas se mueven según los obstáculos actuales. En el borde, el cursor solo cruza al lado opuesto por un paso real y conocido que conecte ambos extremos. B lee las salidas terrestres conocidas; que falte un paso no significa necesariamente que haya una muralla."
+        },
+        {
+          "es": "La lista de objetos de Tab también incluye los pasos bloqueados. Al recorrer la lista oirás en qué parte del sector se encuentra cada unidad o edificio visible. Si ves uno de los extremos de un paso, la navegación con flechas tiene en cuenta el bloqueo observado desde ambos lados. Un bloqueo recordado fuera de tu vista puede haber cambiado."
+        }
+      ]
+    },
+    {
+      "id": "economy",
+      "title": {
+        "es": "Trabajadores y suministros"
+      },
+      "paragraphs": [
+        {
+          "es": "E selecciona un trabajador y Alt+E busca uno libre. Si en el sector hay un almacén adecuado, los trabajadores libres recogen recursos por su cuenta. Para elegir un yacimiento, señálalo con Tab y pulsa Retroceso. Pueden descargar en un almacén aliado sin ceder los recursos. También reparan edificios y máquinas."
+        },
+        {
+          "es": "Si ordenas recoger un recurso sin señalar un yacimiento concreto, el trabajador elige en el sector de destino el que tenga el camino transitable más corto hasta un almacén adecuado. Tiene en cuenta las posiciones dentro del sector y los pasos disponibles. Si las distancias son iguales, decide el número del objeto. Cuando se agota el yacimiento, elige otro del mismo modo. Un yacimiento elegido expresamente tiene prioridad hasta que se agota; después, el trabajador sigue en el yacimiento más cercano del mismo recurso en ese sector."
+        },
+        {
+          "es": "Selecciona uno o varios trabajadores, ve al sector de destino y elige un edificio. Todos trabajarán en la misma obra. Un astillero necesita una orilla; un terraplén o una puerta, un paso. Si cancelas la construcción, recuperas los recursos. Una granja aporta ocho plazas de población y un ayuntamiento aporta una. El ayuntamiento también cura a las unidades vivas cercanas."
+        },
+        {
+          "es": "La orden de construcción reserva oro y madera. Si el trabajador está de camino, los cimientos aparecen cuando entra en el sector de destino. Si no has señalado un solar concreto, elige el libre más cercano. En una orden de grupo, el primero en llegar elige el lugar y los demás colaboran en la misma obra. Puedes señalar un solar con Tab antes de dar la orden. La selección solo se aplica a esa obra. Para la siguiente, incluso al repetir la orden con Alt+R, los trabajadores elegirán el solar automáticamente a menos que señales otro. Antes de que aparezcan los cimientos, recuperas la reserva si cancelas la tarea de todos los trabajadores asignados, los pierdes a todos o ya no queda espacio. Una orden en cola reserva los materiales cuando un trabajador empieza a ejecutarla."
+        },
+        {
+          "es": "Las reparaciones automáticas, el trabajo en el sector y la reparación de todos los edificios dan prioridad a los edificios con menos del 30 % de salud. Los trabajadores se reparten entre los edificios en peligro e intentan llevarlos al menos al 50 %. Una nueva emergencia puede interrumpir el rescate de un edificio que ya haya superado el 30 %. Cuando pasa el peligro, terminan las reparaciones en curso. El siguiente objetivo se elige por el porcentaje de salud restante y, en caso de empate, por la distancia. El trabajo automático local se limita a su sector; una orden expresa de reparar un objeto concreto sigue siendo obligatoria. Si una reparación automática cercana interrumpe la recogida de recursos, el trabajador vuelve al yacimiento anterior al terminar, siempre que aún pueda trabajar allí. Desactivar las reparaciones automáticas también le permite retomar esa tarea. Una nueva orden manual sustituye la tarea recordada."
+        },
+        {
+          "es": "Con los trabajadores seleccionados, busca «Construcción» con A o Mayús+A y pulsa Intro. Puedes encontrar edificios escribiendo las primeras letras de su nombre. Intro da la orden; Escape vuelve al mapa y anuncia tu selección. La agrupación está activada al principio. Para recuperar las órdenes de cada edificio directamente bajo A/Mayús+A, abre el menú de batalla con F10 y desactiva «Agrupar órdenes de construcción». Esta preferencia personal se guarda y también se aplica a la campaña."
+        },
+        {
+          "es": "La primera lista de Construcción muestra los edificios desbloqueados que se pueden levantar en el lugar indicado, aunque falten recursos. Tab cambia al catálogo completo, que incluye los edificios bloqueados y sus requisitos. Ambas listas siguen el desarrollo del asentamiento y permiten buscar por las primeras letras del nombre."
+        },
+        {
+          "es": "Después de Construcción, A/Mayús+A ofrece la obtención de recursos, la ayuda en obras, las reparaciones y el trabajo automático en el sector. A continuación aparecen el movimiento, los puntos de ruta, la parada y el embarque o la ocupación de puestos. Comportamiento reúne la recolección automática, la reparación automática y la postura. Los trabajadores solo ofrecen avanzar atacando, patrullar, concentrar el ataque, bloquear el paso y mantener la posición cuando adoptan una postura ofensiva."
+        },
+        {
+          "es": "W y Mayús+W recorren tus edificios. Los terraplenes, muros, puertas y torres defensivas se agrupan en Fortificaciones, con el total de puestos ocupados y disponibles. Intro abre el grupo; cada edificio conserva su ocupación y ubicación en la descripción. Escape vuelve al resumen del grupo. La torre de magos sigue siendo un edificio de reclutamiento independiente."
+        },
+        {
+          "es": "En Fortificaciones, A y Mayús+A recorren las órdenes del sector consultado. Tab permite ocupar o liberar todos los puestos del mapa. Cada edificio usa tropas de su propio sector. Intro sin una orden abre la lista de edificios. Allí Tab muestra las torres de vigilancia sin mejorar. Antes de mejorar un grupo oirás el coste total y los recursos que faltan."
+        },
+        {
+          "es": "Selecciona una fortaleza o un castillo con W. Usa A para elegir una torre de guardia o de cañón vacía de su sector y pulsa Intro. Una fortaleza admite dos torres y un castillo cuatro. Cada anexión cuesta 2 de oro y 2 de madera. Desde que llega un trabajador libre tarda 30 segundos si es de guardia y 40 si es de cañón. Dos trabajadores tardan la mitad. Sin trabajadores la obra espera. La torre deja de disparar durante la obra y el edificio puede seguir reclutando. Cancelar supone perder el coste. La torre anexada desaparece del mapa y dispara desde el edificio. Le añade su salud, conservando el daño, y cuatro puestos. El edificio se sigue seleccionando por separado con W."
+        }
+      ]
+    },
+    {
+      "id": "army",
+      "title": {
+        "es": "Entrenar y dirigir tropas"
+      },
+      "paragraphs": [
+        {
+          "es": "W selecciona un edificio sin mover el mapa. En el cuartel, busca la unidad con A y pulsa Intro para entrenarla. Repite la orden para añadir otra a la cola. También puedes elegir el entrenamiento continuo: si faltan recursos o alojamiento, se interrumpe y se reanuda en cuanto vuelven a estar disponibles."
+        },
+        {
+          "es": "S selecciona tus tropas del sector y M las envía al cursor. Recorre las órdenes con A y confirma con Intro. Puedes bloquear un paso, cambiar la actitud de una unidad o concentrar el fuego en un enemigo visible. Si fijas el punto de reunión de un edificio en un yacimiento, los nuevos trabajadores irán allí a recoger recursos. Los aliados comparten las investigaciones terminadas."
+        },
+        {
+          "es": "Pulsa Ctrl+6 para guardar las unidades seleccionadas como grupo y 6 para volver a seleccionarlo. El grupo avanza al paso de su unidad más lenta. Si le das una orden por separado a un soldado, este abandona el grupo. No hace falta seleccionar solo a los arqueros para mejorarlos: las demás unidades no ejecutarán esa orden. Las tropas que estén combatiendo esperarán a que termine el combate antes de moverse. Para retirarlas de inmediato, confirma la orden de movimiento con Ctrl+Intro."
+        },
+        {
+          "es": "Un edificio no puede entrenar unidades e investigar al mismo tiempo. La cuenta del 0 al 10 indica cuánto ha avanzado la tarea en curso. Si cancelas el último encargo, recuperas su coste."
+        },
+        {
+          "es": "Selecciona un transporte para recoger a un pasajero o a todas las unidades de un sector. Los barcos solo pueden embarcar y desembarcar en una orilla baja contigua. Una aeronave puede ir a buscar a sus pasajeros; una torre solo puede acoger unidades de su sector."
+        },
+        {
+          "es": "Las órdenes de reclutamiento, investigación y mejora indican su coste. Recorrer edificios con Tab no cambia las unidades que controlas. El recuento incluye al recluta que se está entrenando; si hay varios tipos en la cola, también se indica cuál está en curso. El edificio anuncia si su mejora está en marcha o en pausa. Pulsa V para consultar el porcentaje de mejora junto con la salud."
+        },
+        {
+          "es": "Si una construcción, un reclutamiento, una investigación o una mejora no está disponible, la descripción de la orden indica primero los edificios e investigaciones necesarios y después el coste en recursos."
+        },
+        {
+          "es": "W recorre los edificios y lee todas las investigaciones encargadas en su orden de ejecución. V indica la salud de la selección y la suma del maná actual y máximo, incluidos los pasajeros de los transportes seleccionados. Al final se anuncia el número de pasajeros. Esa suma no garantiza que cada lanzador tenga maná suficiente para un hechizo. Para un solo edificio en mejora, V redondea el progreso hacia abajo en pasos del 10 %. Cada orden de hechizo indica el maná que cuesta un lanzamiento. Si el lanzador se dirige a ponerse a alcance, su actividad indica el hechizo y el sector de destino."
+        },
+        {
+          "es": "V también anuncia el nombre y el progreso de la investigación actual del edificio seleccionado, redondeado hacia abajo en pasos del 10 %. Una investigación en pausa conserva su porcentaje, incluso mientras el edificio entrena una unidad."
+        },
+        {
+          "es": "Selecciona un dragón y usa A o Mayús+A para elegir «Plegar las alas» o «Desplegar las alas». Cada cambio tarda 3 segundos de juego. Mientras tanto, el dragón permanece quieto y no ataca. A pie usa los pasos terrestres, puede entrar en cuevas y es vulnerable a la infantería. Necesita tierra para aterrizar y solo puede despegar donde se permite volar."
+        },
+        {
+          "es": "Un dragón joven ocupa 3 plazas. A los 6 minutos de juego se vuelve adulto, a los 15 se convierte en gran dragón y a los 60 en dragón legendario. El gran dragón necesita una cuarta plaza y espera a que quede libre para crecer. El legendario sigue ocupando 4. Los dragones invocados permanecen jóvenes. V indica la edad. Al seleccionar un grupo y al pulsar V oirás las cantidades desde los legendarios hasta los jóvenes. El crecimiento figura en Economía y la falta de espacio también en Alertas. Con la edad aumentan la salud, la armadura, el alcance y las velocidades de vuelo y ataque. En tierra conserva la salud y la armadura, camina a 1 m/s e inflige la mitad de daño cada 4 segundos a una distancia de hasta 4 m."
+        },
+        {
+          "es": "En vuelo, todos los dragones ven su sector y hasta ocho sectores vecinos. El dragón grande también ve objetos a un máximo de 18 m y el legendario a 24 m. Detectan arqueros oscuros y submarinos hasta 7 m y 18 m respectivamente. La distancia se mide desde el dragón hasta cada objetivo. Solo el legendario puede ver el interior de las cuevas desde el aire gracias a la telepatía. Las demás unidades aéreas solo conocen la ubicación de la cueva. Los transportes aéreos y las aeronaves de combate detectan arqueros oscuros a un máximo de 7 m, incluso al otro lado del límite del sector. Los transportes aéreos también detectan submarinos en su sector y en los cuatro sectores contiguos al norte, este, sur y oeste. En tierra, todos tienen la visión normal de una unidad terrestre sin detección."
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": {
+        "es": "Mapas, equipos y campaña"
+      },
+      "paragraphs": [
+        {
+          "es": "Al crear la mesa, elige la velocidad de juego: la mitad, normal, el doble o el cuádruple. Se aplica a todos. En una escaramuza también eliges el mapa y los equipos."
+        },
+        {
+          "es": "Ctrl+O añade un jugador controlado por el ordenador y permite elegir su dificultad. Antes de la batalla, el anfitrión puede seleccionarlo en la lista de usuarios y cambiar su nivel con Ctrl+Shift+D. Cada ordenador conserva su propio ajuste. A velocidad normal, un rival fácil envía su primera expedición como mínimo a los cuatro minutos; uno normal, a los dos minutos; y uno difícil, a los 45 segundos. Todos pueden defender su asentamiento desde el principio."
+        },
+        {
+          "es": "La lista de usuarios muestra la dificultad de cada ordenador. La dificultad cambia sus decisiones, no sus precios, tiempos de producción, fuerza de las unidades ni ingresos. El ordenador utiliza su propia exploración y los contactos que recuerda. El rival fácil no envía exploradores dedicados; el normal comienza a explorar a partir de los 60 segundos de juego y el difícil a partir de los 30. Los exploradores evitan combatir. Se mantienen los plazos anteriores para las primeras expediciones de ataque."
+        },
+        {
+          "es": "El reclutamiento de trabajadores depende del trabajo accesible, los recursos que faltan y el alojamiento disponible. Los rivales normales y difíciles pueden ampliar su economía; el fácil se concentra en una base menor e investiga más tarde. Los grupos de ataque valoran las defensas conocidas, se reúnen antes de partir y pueden retirarse de un combate desfavorable. Tras retirarse, esperan refuerzos o información más favorable en lugar de repetir el mismo ataque. El rival difícil puede utilizar dos rutas de aproximación cuando los caminos conocidos lo permiten. Esto no garantiza que todas las posiciones de un mapa se puedan ganar."
+        },
+        {
+          "es": "Los ordenadores pueden construir y mejorar torres defensivas, puertas y terraplenes cuando disponen de recursos de reserva y han detectado una amenaza cercana. Solo convierten un terraplén en una muralla de piedra si queda una ruta alternativa conocida. Los rivales fáciles y normales no asignan guarniciones ordinarias. El difícil intenta ocupar todas sus fortificaciones y reemplazar las bajas con tropas disponibles y reclutas pagados normalmente. Los círculos rúnicos tienen una regla independiente: necesitan un ocupante para activar la protección en cualquier dificultad."
+        },
+        {
+          "es": "Desde el mapa de la batalla, pulsa F7 para ir al chat de la mesa. Para volver al mapa, pulsa Alt+M. En el mapa, Ctrl+J selecciona todas tus catapultas. En el chat de la mesa vuelve a servir para aceptar invitaciones; también puedes aceptarlas desde el menú contextual."
+        },
+        {
+          "es": "En una escaramuza por equipos, el anfitrión puede organizar bandos desiguales, por ejemplo dos contra uno. Al terminar puedes consultar las bajas y la producción de cada ejército. Para guardar la repetición, vuelve a la mesa con Alt+M y pulsa Ctrl+Mayús+S."
+        },
+        {
+          "es": "Antes de empezar una misión nueva, lee el objetivo y las indicaciones de la introducción. La misión espera mientras lees. Elige «Iniciar misión» con Intro para comenzar, o pulsa Escape para volver a la selección de misiones."
+        },
+        {
+          "es": "En la campaña también puedes guardar una misión para continuarla más tarde. F9 recuerda el objetivo; la victoria desbloquea la siguiente misión. Al terminar una misión, el resultado y las estadísticas permanecen en un campo de texto de solo lectura. Tab lleva a los botones para cerrar y guardar la repetición; Mayús+Tab vuelve al resultado. Guardar la repetición mantiene abierto el resumen; Escape lo cierra."
+        },
+        {
+          "es": "El resumen de la misión muestra todas las estadísticas, incluidos los valores cero. Las unidades y los edificios convertidos, así como las unidades resucitadas, se cuentan por separado del entrenamiento y de los enemigos derrotados. Las unidades convertidas y resucitadas se enumeran por tipo. Las unidades resucitadas incluyen tanto las tropas devueltas a la vida por sacerdotes como los zombis y esqueletos creados por nigromantes."
+        },
+        {
+          "es": "El ajuste «Vista de espectadores» determina qué ve quien se une durante una escaramuza. La opción predeterminada, «sin vista del mapa», permite usar el chat y esperar la siguiente batalla. «Con vista del mapa» abre todo el mapa sin asignar un ejército. Como espectador, pulsa Alt+F11 y elige «Mapa completo» o el nombre de un jugador; su perspectiva respeta sus límites de visibilidad. El widget de la mesa indica «con vista del mapa» o «sin vista del mapa» antes de entrar."
+        },
+        {
+          "es": "Si eres el único jugador humano y los demás ejércitos están controlados por ordenadores, Alt+F11 también permite alternar entre «Vista del jugador» y «Mapa completo» mientras diriges tu ejército. Esta ayuda de entrenamiento no cambia lo que saben los ordenadores ni los requisitos normales de las órdenes. No está disponible para los jugadores activos en una partida con otro jugador humano, aunque sea un aliado, independientemente del ajuste para espectadores."
+        },
+        {
+          "es": "Los exploradores del ordenador dejan al menos dos trabajadores para la economía. Los trabajadores evitan posiciones enemigas conocidas en la ruta al yacimiento o almacén. El ejército se acerca a un paso bloqueado que recuerda antes de atacar el obstáculo visible."
+        },
+        {
+          "es": "En Diseño de mapas, crea un proyecto local o copia una variante de escaramuza. Muévete con las flechas, edita con Intro y lee el sector con B. Tab y Mayús+Tab recorren los objetos. Marca dos esquinas opuestas con Espacio y pulsa de nuevo para quitar la selección. Los cambios se guardan automáticamente. Ctrl+Z deshace, Ctrl+Y rehace y Ctrl+S vuelve a guardar."
+        },
+        {
+          "es": "Tab y Mayús+Tab leen el número y la dirección de cada pradera. V indica su posición en metros desde el centro del sector, primero al este u oeste y después al norte o sur. Intro abre un menú con los valores actuales. El acento grave alterna la exploración. Al principio no hay nada marcado. Usa Espacio para marcar unidades terrestres, acuáticas o aéreas. Tab pasa a la lista completa, donde Espacio añade o quita tipos individuales. Pulsa Tab otra vez para ir a Desmarcar todo. Intro en una lista inicia la exploración. Las flechas solo permiten avanzar si puede pasar todo el grupo. A las cuevas se entra por tierra. M abre el menú del proyecto. Define las posiciones iniciales y el destino si es una misión. T prueba una copia. Escape vuelve al editor. Supr elimina la pradera, la unidad o el edificio que hayas seleccionado. Si hay varias unidades o edificios en la misma entrada, se elimina todo el grupo. Las demás praderas y los yacimientos conservan su posición. Ctrl+Z deshace la eliminación. Para salir del editor pulsa Escape y elige Sí."
+        },
+        {
+          "es": "Tab muestra las orillas desde ambos lados donde el terreno bajo limita con un río, lago, mar u océano. En aguas abiertas no hay construcciones, praderas ni yacimientos. Por los puentes pasan tropas terrestres y barcos. Por los vados solo pasan tropas terrestres. En ambos se permiten torres defensivas, terraplenes, murallas y puertas. Cambiar el terreno a agua o a un paso elimina las praderas. Ctrl+Z deshace el cambio. Los barcos pueden permanecer bajo el puente. Los disparos y el daño de área de los impactos no atraviesan el tablero. Otros barcos, los hechizos y los ataques mágicos de magos y nigromantes pueden alcanzarlos. Al añadir unidades, elige el tipo, la cantidad, la salud y el propietario, en ese orden. Si un sector terrestre tiene orillas pero no tiene pasos terrestres, la descripción incluye las direcciones de las orillas."
+        },
+        {
+          "es": "En el editor, Tab lee los puestos ocupados, la capacidad y la composición de la guarnición. Pulsa Intro sobre un edificio. Puedes trasladar unidades del mismo propietario desde el sector, crear defensores, sacarlos o cambiar el propietario del edificio junto con su guarnición. Al borrar un edificio, sus defensores quedan en el sector. Los arqueros disparan desde ambos tipos de puerta a la altura de una torre."
+        },
+        {
+          "es": "En una escaramuza asigna el mismo número de ejército neutral a grupos y edificios de distintos sectores. Pulsa Intro en el punto de captura y elige la captura de ejércitos neutrales, el ejército y la condición. La primera entrada, incluido un sobrevuelo o desembarco, puede otorgar al jugador o al bot el ejército restante, por ejemplo una flota al entrar en un puerto. La ventaja sobre los defensores locales tiene en cuenta la altura, las torres armadas y las guarniciones. Para mantener el sector debes permanecer en él. Si entra otro jugador o sale tu última unidad, el contador vuelve a cero. Las fuerzas neutrales no lo interrumpen."
+        },
+        {
+          "es": "Puedes exigir derrotar o convertir tropas, destruir edificios o destruir un edificio concreto de ese ejército. Convertir un edificio no lo destruye. Indica una cantidad o un porcentaje del total inicial de todo el mapa, incluidas las guarniciones. El resultado se redondea hacia arriba. El progreso es común. Al cumplirse la condición gana el primero en llegar de los jugadores que siguen presentes. Si el punto está vacío, gana el siguiente en llegar. Elegir otro sector mueve el punto. Desactivar elimina la regla. Durante las pruebas F9 lee los puntos, las condiciones y el progreso."
+        },
+        {
+          "es": "En el editor pulsa M y elige la opción de comprobar el mapa. Recibirás un aviso si no hay ruta terrestre abierta hasta otro punto de partida, un yacimiento o un sector de captura, o si las distancias al sector de captura son desiguales. Pulsa Intro para ir al sector. Puedes probar el mapa de todos modos. Los rivales controlados por el juego pueden buscar y mantener sectores de captura. Las tropas presentes desde el inicio cuentan para mantener un sector. La primera entrada exige que una unidad entre en él."
+        },
+        {
+          "es": "La presión de tiempo es un ajuste opcional de la mesa, desactivado por defecto. Termina en empate una batalla estancada cuando pasan los minutos reales elegidos sin combates, bajas, entregas de recursos, unidades, edificios ni investigaciones nuevas. Cualquiera de estos hechos reinicia la cuenta, así que la batalla nunca acaba en pleno combate. Un minuto antes del empate suena un aviso."
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "title": {
+        "es": "Historial de sucesos"
+      },
+      "paragraphs": [
+        {
+          "es": "Ctrl+Mayús+- y Ctrl+Mayús+= cambian de canal en este orden: Todo, Economía, Combate y Avisos. Usa las teclas de menos e igual del teclado principal. Oyes el nombre del canal sin cambiar la posición en el mapa ni las unidades que controlas."
+        },
+        {
+          "es": "- Todo: los sucesos de todos los canales."
+        },
+        {
+          "es": "- Economía: edificios, reclutas e investigaciones terminados, órdenes pendientes que no pudieron ejecutarse y falta de espacio para una nueva unidad."
+        },
+        {
+          "es": "- Combate: ataques contra tus tropas, ataques de tus tropas, bajas, sectores conquistados, adversarios derrotados y capitulaciones."
+        },
+        {
+          "es": "- Avisos: ataques contra tus tropas, bajas, yacimientos agotados, incendios, retiradas, adversarios derrotados y capitulaciones. Los bloqueos de producción permanecen en Economía."
+        },
+        {
+          "es": "Ctrl+- lee el evento anterior y Ctrl+= el siguiente, sin mover el cursor del mapa. Cada canal recuerda la posición. Al llegar a un extremo no se repite el mensaje. Los avisos importantes siguen sonando mientras consultas otro canal. F5 y F6 conservan el control de volumen de Elten."
+        },
+        {
+          "es": "Las bajas de un sector se agrupan en informes breves, por ejemplo tres arqueros y un mago en B1. La pérdida de un transporte menciona el vehículo sin enumerar a sus pasajeros. El fuego continuo cuenta como un solo incidente aunque los disparos fallen."
+        },
+        {
+          "es": "Las bajas de soldados, vehículos y edificios de un mismo sector se agrupan durante cuatro segundos de juego: ocho segundos reales a media velocidad, cuatro a velocidad normal, dos al doble y uno al cuádruple. Los avisos de bajas se leen con al menos tres segundos reales de separación. El historial se actualiza al instante; la derrota se anuncia sin esperar a que termine la agrupación."
+        },
+        {
+          "es": "Tras el combate se anuncia que un sector ha sido defendido si tu equipo lo ocupaba sin enemigos detectados antes de la batalla, o conquistado si se lo arrebató al enemigo. Ambos avisos esperan 15 segundos sin combates que afecten al sector, incluidos los disparos a través de su límite. Deben quedar tropas de tu equipo allí, el sector debe ser visible y no puede contener enemigos detectados. Se cuentan las unidades y los edificios visibles destruidos o capturados por tu equipo, sin incluir a quienes huyeron ni a los pasajeros ocultos. Entrar en una casilla vacía no genera un aviso. Perder la visibilidad del sector termina el recuento de esa batalla."
+        },
+        {
+          "es": "Tres ataques separados contra tu equipo en un sector durante un minuto generan un aviso de ataques repetidos en Combate y Alertas. Los ataques deben estar separados por una pausa de más de ocho segundos; el fuego continuo y un cambio de arma no cuentan como otro ataque. Si los ataques se repiten, habrá como máximo un recordatorio cada 30 segundos. Este aviso sustituye los anuncios repetidos de defensa mientras los tres ataques sigan dentro del último minuto. Los avisos normales de ataque siguen activos."
+        },
+        {
+          "es": "Mientras continúe el combate, oirás como máximo una vez por minuto los tipos y cantidades de enemigos neutralizados desde el informe anterior, incluidos los edificios. Si no hay resultados nuevos, no se anuncia nada. También se incluyen ataques recurrentes demasiado espaciados para activar el aviso de ataques repetidos. El informe final de defensa o conquista enumera los tipos y cantidades de todo el enfrentamiento, incluidos los resultados anunciados durante la lucha."
+        },
+        {
+          "es": "Los avisos automáticos esperan a que termine el texto que se está leyendo, incluidos el primer aviso de ataque, la capitulación, la derrota y el resultado de la partida. Una lectura solicitada con el teclado interrumpe la voz y vacía la cola de textos pendientes. Las entradas permanecen en sus canales y el resumen final puede consultarse de nuevo."
+        },
+        {
+          "es": "Un aviso económico ordinario de más de tres segundos de juego se omite antes de entrar en la cola de voz. Un texto ya encolado puede esperar más tiempo y leerse después. Todas las entradas permanecen en el historial. Los hechizos realizados aparecen en Combate y Todo sin lectura automática. Varios lanzadores que ejecuten juntos el mismo hechizo en un sector generan una sola entrada."
+        },
+        {
+          "es": "Cuando tus tropas empiezan un ataque, suena un breve toque de trompeta de cuatro notas. Una alarma más larga significa que te atacan a ti. Si ocurren ambas cosas a la vez, solo suena la alarma."
+        }
+      ]
+    },
+    {
+      "id": "fleet_research",
+      "title": {
+        "es": "Investigación y reequipamiento"
+      },
+      "paragraphs": [
+        {
+          "es": "Selecciona el edificio y usa A o Mayús+A y después Intro para pausar o reanudar la investigación o reforma. La pausa conserva los recursos pagados y el progreso, y permite reclutar al nivel actual. La reanudación es manual: termina primero el recluta activo y luego continúa el proyecto antes de los demás reclutas. Los reclutas pagados conservan su lugar en la cola y continúan después. Un trabajo sin terminar no concede tecnología ni un nuevo nivel de edificio."
+        },
+        {
+          "es": "Investiga el equipo naval en el astillero y el de transportes aéreos en el taller. Las unidades nuevas compatibles reciben el equipo investigado sin aumentar su precio habitual. Las antiguas necesitan reequipamiento aparte. Una orden de grupo envía los vehículos que lo necesitan a tu instalación, conservando sus nombres y números."
+        },
+        {
+          "es": "El astillero tiene dos puestos de trabajo. La producción o investigación ocupa uno y deja otro para reequipar; sin ellas pueden trabajar en dos barcos a la vez. Durante la reforma, el vehículo no se mueve y ni él ni sus pasajeros atacan. Cancelar devuelve el movimiento y el coste de la parte pendiente del trabajo pagado. Los cascos reforzados acuáticos detienen flechas normales y reforzadas; los transportes aéreos siguen siendo vulnerables. La protección contra incendios reduce a la mitad el daño del fuego y el tiempo de extinción."
+        }
+      ]
+    },
+    {
+      "id": "fleet_crew",
+      "title": {
+        "es": "Pasajeros y hechizos"
+      },
+      "paragraphs": [
+        {
+          "es": "Los barcos y transportes aéreos conservan ocho plazas. Los pasajeros no combaten sin equipo de puestos de tiro. Este permite dos tiradores: arqueros, magos o nigromantes. La infantería y las máquinas de asedio luchan tras desembarcar. La asignación es automática, pero puedes elegir ocupantes. Cada sustitución tarda tres segundos; el otro puesto sigue funcionando."
+        },
+        {
+          "es": "Un trabajador, un soldado de infantería o un arquero ocupa una plaza; un jinete, mago, sacerdote o nigromante ocupa dos; una catapulta ocupa cuatro. Las aeronaves de combate, los destructores y los acorazados tienen armas propias, pero no transportan soldados. Al destruirse un barco de transporte o un transporte aéreo mueren los pasajeros que sigan a bordo."
+        },
+        {
+          "es": "El destructor detecta submarinos en todo su sector. Tus aliados también los ven. Un submarino en un sector vecino puede permanecer oculto incluso al alcance de los cañones del destructor."
+        },
+        {
+          "es": "El destructor también ve las costas elevadas de los sectores vecinos. Si no tiene órdenes, se acerca al borde de su sector cuando desde allí puede disparar al enemigo. También puedes ordenarle que concentre el fuego en un blanco. Sus cañones tienen un alcance de 6 m."
+        },
+        {
+          "es": "Un submarino nuevo se sumerge automáticamente al salir del astillero. Usa A o Shift+A para elegir Salir a la superficie o Sumergirse y pulsa Enter. Cada cambio dura 2 segundos de juego. Durante ese tiempo el submarino es visible y puede moverse y combatir."
+        },
+        {
+          "es": "El submarino ocupa 3 plazas del límite de tu ejército que consultas con C. Haz que salga a la superficie junto a la costa. Selecciona las tropas en el sector terrestre contiguo y, sin cambiar de sector, pulsa A y elige Embarcar en."
+        },
+        {
+          "es": "Para embarcar o desembarcar, el submarino debe estar completamente en la superficie. Tiene 12 plazas, suficientes para 3 catapultas. Los pasajeros no pueden disparar. Durante el embarque no puedes sumergirte. Después de embarcar o desembarcar, da la orden de inmersión. La orden de salir a la superficie dada con Enter se cumple enseguida, también durante la navegación, y no cancela el trayecto. Con Shift+Enter puedes poner en cola toda la operación: navegar, salir a la superficie, desembarcar y sumergirse. Detener cancela la orden actual y toda la cola."
+        },
+        {
+          "es": "Si el submarino está completamente en la superficie y se hunde a 1 m o menos del punto de embarque en la orilla, cada pasajero tiene un 50% de probabilidad de sobrevivir, independientemente de los demás. Los supervivientes necesitan espacio libre en tierra. En los demás casos mueren todos los pasajeros. Un aviso indica cuántos han llegado a la orilla y dónde están."
+        },
+        {
+          "es": "Una sola orden recorre tripulación predeterminada, solo arqueros, mixta, solo magia y de nuevo predeterminada. La mixta busca un arquero y un usuario de magia; si falta un tipo, utiliza el disponible. Todo el grupo recibe el modo anunciado, elegido a partir del transporte con el número más bajo. Recorre las órdenes con A o Shift+A y confirma con Intro."
+        },
+        {
+          "es": "Lluvia de meteoros y Plaga aparecen entre las órdenes del transporte si lleva un pasajero capaz. La orden reserva su maná y lo coloca en un puesto si hace falta. El vehículo se acerca al alcance mientras disparan sus pasajeros, sin perseguir enemigos. Una retirada defensiva conserva la tarea hasta que disminuya la amenaza conocida. El hechizo no cambia el modo de tripulación. Los ataques mágicos normales no gastan maná; levantar muertos exige desembarcar."
+        },
+        {
+          "es": "Un hechizo activo desde un transporte tiene un 80 % de éxito; fallar consume maná. Después se comprueba la precisión. Un hechizo exitoso pero impreciso cae a 6–12 metros del punto elegido. Los pasajeros aéreos tienen la mitad de precisión que en tierra. El fuego intenso puede reducirla otro 30 % relativo, también para el arma del vehículo. Los detalles de selección indican el riesgo de fallo; el terreno también influye en cada disparo."
+        },
+        {
+          "es": "Para elegir un tirador, selecciona el transporte, busca «Ocupantes de los puestos de tiro» con A o Mayús+A y pulsa Intro. Elige el puesto 1 o 2 y después un pasajero. Si hay varios transportes seleccionados, elige primero uno de ellos. Escape cancela la selección. El modo de tripulación y los hechizos siguen siendo órdenes separadas."
+        }
+      ]
+    },
+    {
+      "id": "fire_and_earthworks",
+      "title": {
+        "es": "Flechas, fuego y fortificaciones"
+      },
+      "paragraphs": [
+        {
+          "es": "El daño físico de flechas contra edificios queda en el 20 % antes de aplicar armadura. Los arqueros oscuros también causan daño mágico. Investiga Flechas incendiarias en la forja tras Flechas reforzadas del aserradero: 12 de oro, 15 de madera y 120 segundos. Se aplica inmediatamente a arqueros normales, oscuros y esqueletos arqueros actuales y futuros, también en guarniciones y puestos permitidos."
+        },
+        {
+          "es": "Los impactos incendian edificios y vehículos vulnerables, no soldados. El fuego tiene tres niveles limitados y baja un nivel cada tres segundos tras el último impacto. La madera arde fácilmente; las construcciones mixtas resisten más, y castillos, torres de magos, templos y guaridas de dragones ofrecen gran resistencia. Murallas y terraplenes no arden. El tercer nivel puede provocar pánico y un intento de retirada del vehículo. Los avisos de fuego y retirada aparecen en Combate y Avisos."
+        },
+        {
+          "es": "Las fortificaciones empiezan como terraplenes: 3 de oro, sin madera, 30 segundos, 200 de salud y dos plazas de guarnición. Un terraplén vacío deja pasar a todos por un paso estrecho. Con al menos un guardia, solo pasa su equipo; los enemigos deben destruirlo o rodearlo. Se mejora a muralla y después a muralla reforzada. La muralla bloquea a todos y necesita una puerta aparte. Hasta terminar la mejora se conservan las reglas de paso anteriores. Las puertas pueden arder."
+        },
+        {
+          "es": "Antes de empezar a convertir un terraplén en muralla, confirma el aviso de que la muralla también bloqueará el paso a tus tropas. Puedes rechazarlo sin gastar recursos."
+        },
+        {
+          "es": "El terraplén requiere un ayuntamiento terminado. Convertirlo en muralla requiere una fortaleza, y la muralla reforzada requiere un castillo. La puerta normal no exige otro edificio; reforzarla requiere un ayuntamiento. Un nivel superior ya terminado también satisface los requisitos de los niveles inferiores."
+        },
+        {
+          "es": "Una puerta normal tiene dos puestos de guarnición y una reforzada, cuatro. El terraplén tiene dos; el muro, cuatro; el muro reforzado, ocho. Al recorrer una fortificación se anuncia la ocupación de los puestos antes que el sector."
+        },
+        {
+          "es": "Selecciona las catapultas desplegadas en el campo y señala un edificio enemigo visible con Tab. Busca Asedio con A o Mayús+A y pulsa Intro. Las catapultas se colocan en posición y tardan 8 segundos de juego en prepararse. Cada una dispara solo al edificio elegido, a un máximo de 16 metros y dentro de su sector o de uno contiguo. Si pierdes de vista el objetivo, el fuego se interrumpe hasta que vuelvas a verlo. Recoger la catapulta antes de partir lleva 4 segundos de juego."
+        },
+        {
+          "es": "Al recibir la primera descarga, el defensor oye qué edificio está bajo asedio y de qué sector proceden los disparos. Puede consultar el aviso en los canales Combate y Avisos. Los atajos para seleccionar catapultas desocupadas excluyen las que están dentro de edificios o transportes y las que cumplen una orden, se preparan para disparar o se recogen para partir."
+        }
+      ]
+    },
+    {
+      "id": "orders_guards_shores",
+      "title": {
+        "es": "Órdenes, guardias y orillas"
+      },
+      "paragraphs": [
+        {
+          "es": "Las confirmaciones indican la orden aceptada, también con la acción predeterminada. Al recorrer edificios se anuncia su ocupación. Guarnecer envía a los soldados seleccionados al interior; Ocupar los puestos hace que el edificio reciba unidades; Retirar la guardia saca la guarnición."
+        },
+        {
+          "es": "Las orillas aparecen a ambos lados del límite entre tierra baja y agua, con dirección y sector vecino. La orden predeterminada envía a los soldados al lado terrestre y a los barcos al acuático, sin cruzar. Embarcan primero las unidades aptas más cercanas; se omiten las que no caben y los empates se resuelven por el número de unidad más bajo."
+        },
+        {
+          "es": "Una vez explorados ambos sectores, la orilla sigue disponible aunque ya no los veas. Selecciona tropas o un barco, ve a cualquiera de los dos sectores, elige la orilla con Tab o Mayús+Tab y pulsa Retroceso."
+        },
+        {
+          "es": "Selecciona un transporte, busca la orden con A o Shift+A y confirma con Enter. Desembarcar donde está el vehículo deja a las tropas en el sector actual o en la orilla accesible más cercana. Desembarcar al llegar a A7 lleva a los pasajeros al sector indicado. El barco y el submarino en superficie deben acercarse a un metro o menos del punto de embarque en la orilla."
+        },
+        {
+          "es": "El primer grupo desembarca un segundo de juego después de llegar y los demás a intervalos de un segundo. Esto también se aplica al transporte aéreo. De cada vehículo pueden bajar a la vez unidades que ocupen hasta cuatro plazas en total, por ejemplo, cuatro soldados de infantería o una catapulta. La infantería baja primero. Los arqueros que ocupan puestos de tiro bajan al final y pueden cubrir el desembarco."
+        },
+        {
+          "es": "Llevar a A7 y regresar hace una sola entrega y devuelve el vehículo al punto donde empezó esa orden. Los pasajeros que no quepan en tierra regresan a bordo; un aviso indica que falta espacio para desembarcar. El vehículo no recoge otro grupo automáticamente. Una nueva orden sustituye la entrega o el regreso. El combate ordinario no detiene todo el trayecto, aunque el fuego y el pánico pueden interrumpir el movimiento."
+        },
+        {
+          "es": "«Transporte de recursos: oro de A7», o madera o piedra, necesita trabajadores a bordo. El vehículo desembarca a la tripulación junto al yacimiento y espera allí, expuesto a ataques, mientras cada trabajador extrae una carga y vuelve a bordo con ella. Después lleva a la tripulación al almacén más cercano, donde entregan las cargas como siempre y vuelven a embarcar, y el ciclo se repite hasta agotar el yacimiento. No hace falta un ayuntamiento junto al yacimiento, y las cargas transportadas no reciben la bonificación del almacén. Los soldados en las plazas libres desembarcan con los trabajadores para protegerlos y embarcan los últimos. Un barco deja a la tripulación en la orilla más cercana al yacimiento y al almacén. Una nueva orden al vehículo termina el transporte."
+        },
+        {
+          "es": "Los pasajeros deben llegar al punto de embarque antes de entrar. El transporte espera y los soldados que se acercan permanecen en el mapa, expuestos al enemigo. En la costa se acercan por tierra mientras el barco se aproxima desde el agua. Otra orden al transporte cancela las recogidas pendientes. Durante un desplazamiento normal ordenado con Retroceso, el transporte sigue hacia su destino sin perseguir enemigos ni detenerse a combatir; los pasajeros habilitados pueden seguir disparando si dispone del equipo necesario."
+        },
+        {
+          "es": "Si se cierra el camino hacia el destino de una marcha, una patrulla, un trabajo, una reparación o una obra, la orden termina, empieza la siguiente de la cola y oyes un aviso. Una reparación que hayas ordenado tú espera si faltan recursos y continúa cuando los consigues. Un vehículo que se está mejorando o va a lanzar un hechizo no admite pasajeros."
+        }
+      ]
+    },
+    {
+      "id": "magic_protection",
+      "title": {
+        "es": "Magia y círculos rúnicos"
+      },
+      "paragraphs": [
+        {
+          "es": "Llamada de regreso cuesta 150 de maná y transporta tropas existentes. Su peso es el alojamiento indicado con C, con un mínimo de un punto por unidad. A uno, dos, tres, cuatro o al menos cinco sectores, el límite es de 36, 24, 18, 14 o 12 puntos. La distancia se mide en línea recta entre los centros de los sectores, redondeando hacia arriba; los obstáculos no la alargan. Se eligen primero las unidades más próximas al punto señalado y, en caso de empate, por número. Los vehículos cargados se omiten, salvo que señales uno directamente: la misma Llamada de regreso cuesta entonces 200 de maná y transporta ese vehículo con todos sus pasajeros, sin otras tropas ni límite de peso. Debes disponer del coste completo antes de lanzar el hechizo."
+        },
+        {
+          "es": "Investiga Protección contra la magia en el templo por 50 de oro y 120 segundos; requiere una torre de magos. Los sacerdotes obtienen un hechizo que cuesta 100 de maná. Protege a tus unidades y las aliadas a seis metros del punto objetivo durante 20 segundos, reduciendo todo el daño mágico un 50%. La protección acompaña a las unidades cuando se desplazan. Afecta a los ataques mágicos normales, a la parte mágica de las flechas oscuras y a los hechizos dañinos. Los ataques físicos y el fuego de las flechas incendiarias no cambian."
+        },
+        {
+          "es": "Un trabajador construye un Círculo rúnico en un prado por 30 de oro y 10 de madera en 120 segundos, después de construir un templo. Tiene 300 de salud, ninguna armadura y no puede arder ni ser convertido. Durante toda la construcción debe haber un mago o sacerdote tuyo en el sector, fuera de vehículos y guarniciones. Si no queda ninguno, el trabajo se pausa conservando el progreso y los materiales y se reanuda automáticamente cuando vuelve uno."
+        },
+        {
+          "es": "El círculo terminado tiene un puesto para un mago o sacerdote. Solo un círculo ocupado protege a tus tropas y edificios y los aliados, incluido él mismo, a 12 metros. Uno, dos, tres o cuatro círculos superpuestos reducen el daño mágico un 25%, 45%, 57% o 65%; más círculos no aumentan la protección. Se aplica la mayor protección entre los círculos y el hechizo del sacerdote, sin sumarlas. El ocupante no ataca, lanza hechizos ni cura. La protección no consume maná de forma continua, pero salir del círculo, incluso al escapar de su destrucción, deja al ocupante sin maná. Retirar la guardia desactiva ese círculo. Los demás objetivos protegidos todavía pueden ser convertidos."
+        },
+        {
+          "es": "Los círculos rúnicos pertenecen a Fortificaciones bajo W/Shift+W. Con ese grupo seleccionado, A/Shift+A ofrece ocupar los puestos, retirar la guardia y las mejoras disponibles para las torres; Enter ejecuta la orden elegida. Las órdenes colectivas solo afectan a tus fortificaciones del sector inspeccionado. Cada edificio toma su guarnición de ese sector y cada torre apta paga su propia mejora. Enter sin una orden elegida abre la lista de edificios individuales."
+        },
+        {
+          "es": "Para alzar a los muertos, selecciona al nigromante, señala el lugar de los cuerpos y da la orden del hechizo. El nigromante se acerca hasta estar a alcance y lo lanza sin otra confirmación. El maná se gasta únicamente al ejecutarlo; cancelar el trayecto no lo consume."
+        },
+        {
+          "es": "Un círculo rúnico ocupado emite periódicamente un breve sonido espacial. Los círculos vacíos o en construcción permanecen en silencio. Su volumen sigue los ajustes de efectos de sonido del juego."
+        }
+      ]
+    },
+    {
+      "id": "enemy_search",
+      "title": {
+        "es": "Búsqueda en grupo"
+      },
+      "paragraphs": [
+        {
+          "es": "Selecciona tropas y elige Buscar al enemigo con A o Shift+A; confirma con Enter. Los trabajadores solo ofrecen esta orden en postura ofensiva. El grupo sigue una ruta común al ritmo del miembro más lento: combatientes cuerpo a cuerpo delante, tiradores detrás y sacerdotes, trabajadores y máquinas en retaguardia. Solo usa rutas exploradas y enemigos observados o recordados. Informa de los contactos; la salud, la eficacia del armamento y la fuerza estimada determinan si lucha o se retira."
+        },
+        {
+          "es": "Tras vencer, los supervivientes se reagrupan durante ocho segundos de juego y continúan. Ante fuerzas superiores retroceden por su ruta, con los combatientes cuerpo a cuerpo cubriendo la retirada. Una vez reunidos pueden tomar otra ruta segura sin la pausa de victoria. No repiten un ataque perdedor sin que cambie la situación. Si no queda una ruta segura, la búsqueda se detiene y se avisa una sola vez en Combate y Alertas; da otra orden o mejora la situación. Explorar todo el terreno accesible termina la orden. Comportamiento permite activar búsquedas repetidas."
+        }
+      ]
+    },
+    {
+      "id": "abandoned_armies",
+      "title": {
+        "es": "Después de rendirse"
+      },
+      "paragraphs": [
+        {
+          "es": "La rendición elimina inmediatamente al comandante. Los edificios terminados y las tropas restantes pasan a ser objetos neutrales abandonados, identificados al examinarlos. Los edificios dejan de producir, investigar y disparar. Desaparecen los cimientos, las reformas se descartan conservando el nivel terminado anterior y se vacían las colas de reclutamiento e investigación. Las murallas siguen bloqueando el paso. Solo un sacerdote puede convertir un edificio abandonado; los Círculos rúnicos siguen siendo inmunes."
+        },
+        {
+          "es": "Las guarniciones salen y se unen a las tropas neutrales; si no hay espacio, esperan dentro hasta poder salir. Los pasajeros permanecen a bordo. Las tropas abandonadas solo se defienden tras un ataque. Tus tropas y Buscar al enemigo no las atacan automáticamente, aunque puedes ordenar un ataque explícito. Soldados y vehículos desertan en silencio por grupos cada minuto de juego, hasta desaparecer en cinco minutos; los pasajeros se van con su vehículo. La deserción no crea cadáveres ni bajas de combate. Las unidades convertidas dejan de desertar. Los edificios permanecen y pueden funcionar de nuevo tras su conversión."
+        }
+      ]
+    },
+    {
+      "id": "conversion",
+      "title": {
+        "es": "Conversión"
+      },
+      "paragraphs": [
+        {
+          "es": "Tras investigar Conversión, selecciona un sacerdote, señala un objetivo enemigo visible o abandonado y ordena el hechizo con A y Enter. El sacerdote se acerca a 12 metros y debe mantener esa distancia durante todo el hechizo. Solo puede convertir vehículos y edificios vacíos; los Círculos rúnicos son inmunes. Al comenzar a mantener el hechizo gasta 150 de maná, sin devolución si se interrumpe."
+        },
+        {
+          "es": "Convertir una unidad tarda seis segundos de juego más dos por cada plaza de alojamiento adicional a la primera; las unidades sin coste de alojamiento cuentan como una plaza. Un edificio enemigo activo requiere 20 segundos y uno abandonado diez. Recibir daño no interrumpe el hechizo, pero sí la muerte del sacerdote, una nueva orden, la pérdida del objetivo o salir del alcance."
+        },
+        {
+          "es": "Magos, nigromantes, sacerdotes, arqueros oscuros, jinetes, dragones, tripulaciones de máquinas y vehículos, y todos los edificios activos avisan a su dueño de cada nuevo intento en Combate y Alertas, sin abandonar su orden. La infantería, los arqueros y los trabajadores comunes no reconocen el intento. Una conversión completada se anuncia como pérdida al dueño anterior, pero no cuenta como muerte ni como baja enemiga."
+        },
+        {
+          "es": "La unidad convertida se retira automáticamente hacia el sacerdote. Durante dos segundos de juego su antiguo equipo no la elige como objetivo automático. Si ataca, termina ese plazo; una orden enemiga explícita de ataque lo ignora. El daño de área sigue afectándola. A velocidad doble y cuádruple dura un segundo y medio segundo reales, respectivamente, por lo que no garantiza escapar de un ejército numeroso."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": {
+        "es": "Atajos de teclado"
+      },
+      "paragraphs": [
+        {
+          "es": "Flechas: ir al sector vecino."
+        },
+        {
+          "es": "Mayús+flechas: desplazar el cursor cinco sectores."
+        },
+        {
+          "es": "Tab / Shift+Tab: Recorrer los objetos de este sector."
+        },
+        {
+          "es": "Ctrl+Tab / Ctrl+Shift+Tab: Recorrer objetivos útiles para los trabajadores."
+        },
+        {
+          "es": "Alt+M: Alternar entre el mapa y la mesa."
+        },
+        {
+          "es": "W / Shift+W: Seleccionar un edificio o Fortificaciones; Intro abre el grupo."
+        },
+        {
+          "es": "Ctrl+W: Incluir edificios sin órdenes."
+        },
+        {
+          "es": "Alt+W: Seleccionar un edificio inactivo."
+        },
+        {
+          "es": "E / Shift+E: Seleccionar un trabajador."
+        },
+        {
+          "es": "Alt+E: Siguiente trabajador libre."
+        },
+        {
+          "es": "Ctrl+Alt+E / Ctrl+Alt+D / Ctrl+': Seleccionar a todos los trabajadores desocupados."
+        },
+        {
+          "es": "': Siguiente trabajador libre."
+        },
+        {
+          "es": "Q / Shift+Q: Seleccionar una unidad de este sector."
+        },
+        {
+          "es": "Ctrl+Q / Ctrl+Shift+Q: Seleccionar una unidad en cualquier parte del mapa."
+        },
+        {
+          "es": "Barra inversa: Seleccionar la unidad propia señalada."
+        },
+        {
+          "es": "D: Seleccionar los trabajadores de este sector."
+        },
+        {
+          "es": "Alt+D: Seleccionar a los trabajadores desocupados del sector."
+        },
+        {
+          "es": "Alt+J: Seleccionar las catapultas desocupadas del sector."
+        },
+        {
+          "es": "Ctrl+Alt+J: Seleccionar todas las catapultas desocupadas."
+        },
+        {
+          "es": "Ctrl+D / Ctrl+E: Seleccionar a todos los trabajadores."
+        },
+        {
+          "es": "S: Seleccionar las tropas de este sector."
+        },
+        {
+          "es": "Shift+S: Seleccionar trabajadores y tropas de este sector."
+        },
+        {
+          "es": "Ctrl+S: Seleccionar todas las tropas."
+        },
+        {
+          "es": "Ctrl+Shift+S / Ctrl+Alt+S: Seleccionar a todos los trabajadores y tropas."
+        },
+        {
+          "es": "R T Y U I O P: Seleccionar una unidad; las teclas corresponden, por orden, a infantería, arqueros, jinetes, catapultas, dragones, unidades mágicas y vehículos. Con Mayús se retrocede."
+        },
+        {
+          "es": "F G H J K L ;: Seleccionar todas las unidades del tipo correspondiente en el sector, en el mismo orden: H son los jinetes y J las catapultas."
+        },
+        {
+          "es": "Ctrl+R T Y U I O P / Ctrl+F G H J K L ;: Seleccionar todas las unidades de ese tipo en el mapa."
+        },
+        {
+          "es": "Alt+P: Recorrer los grupos de vehículos del mismo tipo en este sector. Si seleccionas un vehículo con P, la primera pulsación selecciona todos los de su tipo en el sector, si los hay."
+        },
+        {
+          "es": "Alt+Shift+P: Recorrer los grupos de vehículos del mismo tipo en todo el mapa. Al cambiar el ámbito se conserva el tipo seleccionado si está disponible. Las pulsaciones siguientes omiten los tipos ausentes."
+        },
+        {
+          "es": "F G K L ;: Repite la tecla en 0,7 segundos para recorrer los tipos presentes y volver al grupo completo. Con Ctrl se selecciona en todo el mapa. Mantener pulsada la tecla no cambia la selección."
+        },
+        {
+          "es": "F / Ctrl+F: Infantería."
+        },
+        {
+          "es": "G / Ctrl+G: Arqueros."
+        },
+        {
+          "es": "K / Ctrl+K: Todos los dragones, después los legendarios, grandes, adultos y jóvenes."
+        },
+        {
+          "es": "L / Ctrl+L: Magos, sacerdotes y nigromantes."
+        },
+        {
+          "es": "; / Ctrl+;: Vehículos. Alt+P y Alt+Shift+P funcionan sin límite de tiempo."
+        },
+        {
+          "es": "A / Shift+A: Recorrer las órdenes de la selección."
+        },
+        {
+          "es": "Ctrl+A / Ctrl+Shift+A: Recorrer las órdenes no disponibles."
+        },
+        {
+          "es": "Enter: Dar la orden elegida o tomar el mando de la unidad señalada."
+        },
+        {
+          "es": "Shift+Enter: Añadir la orden elegida a la cola."
+        },
+        {
+          "es": "Ctrl+Enter / Ctrl+Shift+Enter: Dar una orden con prioridad o añadirla a la cola."
+        },
+        {
+          "es": "Backspace: Usar el objeto señalado o moverse a este sector."
+        },
+        {
+          "es": "Shift+Backspace: Añadir a la cola la orden predeterminada para el objetivo."
+        },
+        {
+          "es": "Ctrl+Backspace / Ctrl+Shift+Backspace: Dar la orden predeterminada con prioridad o añadirla a la cola."
+        },
+        {
+          "es": "Alt+R: Volver a seleccionar la última orden."
+        },
+        {
+          "es": "Alt+A: Elegir una orden por letra."
+        },
+        {
+          "es": "Alt+G / Alt+Shift+G: Repetir la orden o añadirla a la cola. Si necesita un objetivo, hay que indicarlo."
+        },
+        {
+          "es": "Space: Localizar y describir la selección."
+        },
+        {
+          "es": "V: Salud, maná, pasajeros y progreso de investigaciones y mejoras."
+        },
+        {
+          "es": "B: Examinar este sector."
+        },
+        {
+          "es": "Shift+B: Buscar una unidad o un edificio."
+        },
+        {
+          "es": "Shift+K: Costes y requisitos."
+        },
+        {
+          "es": "Z: Oro."
+        },
+        {
+          "es": "X: Cantidad de madera y, en los mapas con piedra, también de piedra."
+        },
+        {
+          "es": "C: Alojamiento."
+        },
+        {
+          "es": "M: Moverse aquí."
+        },
+        {
+          "es": "Shift+M: Añadir este sector a la ruta."
+        },
+        {
+          "es": "Home / End / Num+ / Num−: Ajustar el volumen del campo de batalla."
+        },
+        {
+          "es": "Shift+Home: Seguir a la unidad seleccionada."
+        },
+        {
+          "es": "Ctrl+Space: Escuchar desde la unidad seleccionada."
+        },
+        {
+          "es": "Esc: Cancelar la orden seleccionada, la vista o el objetivo."
+        },
+        {
+          "es": "Alt+F3: Consultar el tiempo de batalla."
+        },
+        {
+          "es": "Ctrl+F3: Activar o desactivar la señal de cada minuto."
+        },
+        {
+          "es": "Ctrl+Shift+F3: Activar o desactivar el sonido de los pasos de simulación."
+        },
+        {
+          "es": "F10 / Ctrl+C: Abrir el menú del campo de batalla."
+        },
+        {
+          "es": "F11: Leer los nombres de los jugadores."
+        },
+        {
+          "es": "Alt+F10: Abrir las opciones para finalizar la batalla."
+        },
+        {
+          "es": "Alt+F11: Elegir la vista del mapa; disponible para espectadores con acceso al mapa y al practicar contra ordenadores."
+        },
+        {
+          "es": "Ctrl: Examinar el objeto señalado o el sector."
+        },
+        {
+          "es": "F8: Explorar el sector de cerca."
+        },
+        {
+          "es": "F9: Objetivo actual."
+        },
+        {
+          "es": "Page Down / Page Up: Sectores visibles."
+        },
+        {
+          "es": "Shift+Page Down / Page Up: Yacimientos conocidos."
+        },
+        {
+          "es": "Ctrl+Page Down / Page Up: Enemigos visibles."
+        },
+        {
+          "es": "Alt+Page Down / Page Up: Sectores sin explorar."
+        },
+        {
+          "es": "1–5: Seleccionar las unidades del mismo tipo en el sector: todas, la mitad, un tercio, un cuarto o un quinto."
+        },
+        {
+          "es": "Ctrl+1–5: Seleccionar esa proporción en todo el mapa."
+        },
+        {
+          "es": "0: Conservar una unidad de la selección."
+        },
+        {
+          "es": "Ctrl+6–9: Guardar la selección como grupo."
+        },
+        {
+          "es": "6–9: Seleccionar un grupo guardado."
+        },
+        {
+          "es": "Shift+6–9: Añadir la selección a un grupo."
+        },
+        {
+          "es": "Ctrl+flechas / Ctrl+Shift+flechas: Mover el cursor a través de obstáculos sin desplazar tropas."
+        },
+        {
+          "es": "Ctrl+Shift+D: Cambia la dificultad del ordenador seleccionado en Usuarios antes de la batalla; solo el anfitrión."
+        },
+        {
+          "es": "Ctrl+-: Suceso anterior de este canal."
+        },
+        {
+          "es": "Ctrl+=: Suceso siguiente de este canal."
+        },
+        {
+          "es": "Ctrl+Shift+-: Canal de sucesos anterior."
+        },
+        {
+          "es": "Ctrl+Shift+=: Canal de sucesos siguiente."
+        }
+      ]
+    }
+  ],
+  "option_chapters": {
+    "mode": "settings",
+    "map": "settings",
+    "team_size": "settings",
+    "speed": "settings",
+    "spectator_view": "settings",
+    "time_pressure": "settings"
+  }
+}

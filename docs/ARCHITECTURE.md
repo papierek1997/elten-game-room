@@ -386,7 +386,12 @@ the current state and permissions, including after the menu opens. Returning
 from the rules preserves the previous focus and chat draft.
 
 Ctrl+J and the “Zaproszenia” (“Invitations”) context-menu item work throughout
-Game Room, including in the game field, chat and history. Ctrl+J in the widget
+Game Room, including in game fields, chat and history. The one exception is
+the focused Power Empires map, where Ctrl+J selects catapults: that form's
+`game_room_invitation_shortcut?` returns false, so the form handler and the
+global context-menu accelerator ignore Ctrl+J and F1 omits it, while the
+context-menu item remains available (see [UI.md](UI.md#invitation-shortcut-ownership)).
+Chat and other table fields of the same form keep Ctrl+J. Ctrl+J in the widget
 uses the same path, directing handling to the active program instance.
 Rejection through Ctrl+Shift+J remains a main-menu shortcut. A notification
 allows accepting or rejecting a specific invitation. All these entry points

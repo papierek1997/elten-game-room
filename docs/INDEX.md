@@ -112,6 +112,11 @@ the current code; confirm any unresolved decision before changing behavior.
   authorized server deployment and diagnostic trials.
 - [Mahjong integration](MAHJONG.md): variants, scoring profiles, shared UI,
   ordinary games, server-private tournament hands and finite history budgets.
+- [Power Empires](POWER_EMPIRES.md): real-time strategy rules, controls and
+  speech, computer commanders, protocol and journal versions, map editor,
+  audio, verification and SoundRTS provenance; the
+  [player-control comparison](POWER_EMPIRES_PARITY.md) records parity with
+  SoundRTS and its acceptance evidence.
 
 - [Forms and help](UI.md), [card hands](CARD_HAND.md)
   and the [audio tutorial](AUDIO_TUTORIAL.md).

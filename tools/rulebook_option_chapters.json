@@ -404,5 +404,13 @@
     "variant": "settings",
     "score_limit": "settings"
   },
-  "hearts": {}
+  "hearts": {},
+  "power_empires": {
+    "mode": "settings",
+    "map": "settings",
+    "team_size": "settings",
+    "speed": "settings",
+    "spectator_view": "settings",
+    "time_pressure": "settings"
+  }
 }

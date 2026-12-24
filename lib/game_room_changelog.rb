@@ -1048,6 +1048,17 @@ module GameRoomChangelog
         "In both Ludo games, new tables offer two ways to leave the base: on a 1 or 6, or only on a 6.",
         "In new games of Ludo: two gates, a 6 lets you pass an opponent's blockade, but not land on it. The game announces when you pass a blockade."
       ].freeze
+    ).freeze,
+    Entry.new(
+      version: "2.0.7",
+      build: 291,
+      changes: [
+        "Power Empires is a new real-time strategy game. Send workers to gather gold and wood, build up your settlement and train an army. While you give orders, your opponents keep playing.",
+        "Explore the map with the arrow keys and press B to hear what is in the current sector. Spatial sound helps you locate nearby buildings, follow a river and tell where a battle is taking place.",
+        "Play through the campaign or start a skirmish with other players or bots. Depending on the map, up to eight players can fight individually, in pairs or in alliances. You can also design and test your own maps.",
+        "Many thanks to postukujący and rogan for their help with Power Empires!",
+        "In both Ludo games, the move list now tells you whose pawn you can capture. Position announcements identify blockades. In Ludo: two gates, the bases and their home lanes are now labelled A and B."
+      ].freeze
     ).freeze
   ].freeze
 
