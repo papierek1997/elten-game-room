@@ -70,7 +70,7 @@ zawsze wyłączone; rankingi mogą działać, jeśli serwer zezwala na dostęp.
 
 ## W co można zagrać
 
-Power Games zawiera 58 gier: od karcianek i planszówek po zabawy słowne,
+Power Games zawiera 59 gier: od karcianek i planszówek po zabawy słowne,
 ćwiczenia pisania i gry, w których najważniejsze są słuch i refleks.
 
 - Karcianki: 3-5-8, 99, 1000 mil, Biblios, Blackjack, Bouillabaisse,
@@ -85,6 +85,7 @@ Power Games zawiera 58 gier: od karcianek i planszówek po zabawy słowne,
 - Pozostałe gry losowe: Bingo i Ruletka.
 - Słowa i wiedza: Awantura o kasę, Krowa, Mania pisania, Państwa-miasta, Quiz, Scrabble i Taboo.
 - Gry zręcznościowe: Bilard, Axel Pong, Audio Ball i Darts.
+- Strategia czasu rzeczywistego: Power Empires. Rozwijaj osadę i dowódź armią w kampanii lub w potyczce przy stole.
 
 Żetony używane w grach są wyłącznie wirtualne.
 
@@ -110,7 +111,9 @@ Jeszcze przed dołączeniem, na liście stołów lub w widgecie, możesz użyć:
 Przy stole Ctrl+I otwiera zapraszanie osób będących online, a Ctrl+Shift+I
 pozwala wybrać kogoś z kontaktów. Zaproszenie przyjmiesz przez powiadomienie
 ELTEN-a, menu kontekstowe albo Ctrl+J. Ten ostatni skrót działa w całym
-Power Games, również w widgecie.
+Power Games, również w widgecie. Wyjątkiem jest mapa Power Empires, gdzie
+Ctrl+J zaznacza katapulty. Tam przyjmiesz zaproszenie z menu kontekstowego
+albo przez Ctrl+J po przejściu na czat.
 
 Jeśli gra dopuszcza obserwatorów, możesz śledzić partię bez zajmowania
 miejsca gracza. Obserwowanie nie daje dostępu do ukrytych kart ani odpowiedzi.
@@ -375,7 +378,7 @@ Dźwięk 3D (HRTF) jest domyślnie włączony. W obsługiwanych grach pozwala
 rozpoznawać graczy po kierunku ich ruchów: siebie słyszysz na środku,
 pozostałych przed sobą, od lewej do prawej zgodnie z miejscami przy stole.
 Na liście pod przełącznikiem możesz wybrać gry, w tym Bilard, w których
-HRTF ma działać. Axel Pong, Audio Ball i Darts mają własny układ dźwięku
+HRTF ma działać. Axel Pong, Audio Ball, Darts i Power Empires mają własny układ dźwięku
 niezależny od tego ustawienia. Wspólne efekty, takie jak wygrana
 czy tasowanie, pozostają na środku.
 
@@ -385,7 +388,7 @@ partii. W Ustawienia → Ogólne wybierzesz osobno:
 - czy odczytywać komunikaty stołu poza jego oknem;
 - czy odtwarzać sygnał Twojej tury;
 - czy po zmianie okna wyciszać wszystkie gry, tylko gry audio
-  (Axel Pong, Audio Ball i Darts), czy nie wyciszać żadnych.
+  (Axel Pong, Audio Ball, Darts i Power Empires), czy nie wyciszać żadnych.
 
 Domyślnie dźwięki gier nie są wyciszane. Wyciszenie w tle nie wyłącza
 osobnego sygnału tury ani dźwięków czatu, zaproszeń i zmian obsady.

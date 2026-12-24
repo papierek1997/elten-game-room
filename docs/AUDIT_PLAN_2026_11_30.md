@@ -318,11 +318,12 @@ initial failures and final results distinct; unavailable checks are not passes.
    improvement requiring edits. A pass with any repair, including a justified
    cleanup or optimization, is not clean. Complete it before the next pass.
    A stylistic preference alone is not a reason to restart.
-3. Carry all verified `main` changes to Deathmatch and SoundRTS separately,
+3. Carry all verified `main` changes to `deathmatch` and `soundrts` separately,
    including direct fixes, tests, catalogs and docs. Compare each entire tree
    with the final stable revision, explain retained experimental differences
    and verify their own entry points and changed shared paths. A PR list or
-   merge ancestor alone is not this check.
+   merge ancestor alone is not this check. Power Empires is part of the
+   stable baseline from 2.0.7; Deathmatch is not.
 
 Report actual outcomes and limits, including what was not reproduced. This
 plan does not authorize a release, push, installation, changes to ELTEN,

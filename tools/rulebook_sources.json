@@ -346,5 +346,11 @@
     "kind": "class",
     "source": "games/billiards.rb",
     "output": "games/generated/rulebooks/billiards.rb"
+  },
+  "power_empires.json": {
+    "class": "PowerEmpires",
+    "kind": "class",
+    "source": "games/power_empires.rb",
+    "output": "games/generated/rulebooks/power_empires.rb"
   }
 }

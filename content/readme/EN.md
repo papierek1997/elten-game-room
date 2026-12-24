@@ -68,7 +68,7 @@ rankings can still work when the server permits access.
 
 ## What you can play
 
-Power Games includes 58 games, ranging from cards and board games to word
+Power Games includes 59 games, ranging from cards and board games to word
 games, typing practice and games built around listening and quick reactions.
 
 - Card games: 3-5-8, 99, 1000 miles, Biblios, Blackjack, Bouillabaisse,
@@ -83,6 +83,7 @@ games, typing practice and games built around listening and quick reactions.
 - Words and knowledge: Cash Auction, Krowa, Typoholism, Countries and cities, Quiz Party,
   Scrabble and Taboo.
 - Action games: Billiards, Axel Pong, Audio Ball and Darts.
+- Real-time strategy: Power Empires. Build a settlement and command your army in a solo campaign or a skirmish at the table.
 
 Games use virtual chips only.
 
@@ -107,7 +108,9 @@ In the table list or widget, you can check a table before joining:
 At a table, Ctrl+I lets you invite someone who is online; Ctrl+Shift+I lets
 you choose a contact. Accept invitations through an ELTEN notification,
 the context menu or Ctrl+J. Ctrl+J works throughout Power Games,
-including the widget.
+including the widget. The exception is the Power Empires map, where Ctrl+J
+selects catapults. There, accept invitations from the context menu, or move
+to chat and press Ctrl+J.
 
 Where spectators are supported, you can watch without taking a player's
 seat. Watching does not give you access to hidden cards or answers.
@@ -363,7 +366,7 @@ Typoholism settings.
 players by the direction of their moves: you hear yourself in the centre
 and others in front of you, from left to right according to their seats.
 Use the list below the switch to choose which games use HRTF, including
-Billiards. Axel Pong, Audio Ball and Darts have their own sound layout
+Billiards. Axel Pong, Audio Ball, Darts and Power Empires have their own sound layout
 and are not affected by this setting.
 Shared effects, such as winning or shuffling, stay in the centre.
 
@@ -373,7 +376,7 @@ In Settings → General, choose separately:
 - whether table announcements are spoken outside the table window;
 - whether to play your turn signal;
 - whether switching windows mutes all games, only audio games
-  (Axel Pong, Audio Ball and Darts) or none.
+  (Axel Pong, Audio Ball, Darts and Power Empires) or none.
 
 Game sounds are not muted by default. Background muting does not silence
 the separate turn signal, chat, invitations or people joining and leaving.

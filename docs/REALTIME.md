@@ -116,6 +116,97 @@ a valid sender before its local participant list catches up. Preserve current
 sender, match/epoch, sequence and delivery checks during recovery. Regression:
 `test/realtime/channel_roster_history_test.rb`.
 
+An addressed `send` or `send_event` takes `only: account`; a missing
+recipient must never turn a private packet into a broadcast. Power Empires uses
+this for each seat's fog-limited observations and sounds. Its event dialect
+opts into `membership_sequences: true`: a restarted sequence belongs to the
+authenticated returning account only when the native member identity has
+actually changed. The seat's independent order receipt and client
+correlation still apply; a delayed reply cannot purchase a unit again.
+Default Pong and Audio Ball dialects keep their original watermarks.
+Regressions: `test/realtime/private_recipient_test.rb` and
+`test/games/power_empires/radio_test.rb`.
+
+Power Empires exposes late-join map access through the `spectator_view` table
+choice, off by default. The shared table-variant presenter supplies the
+widget and invitation labels. An admitted observer has no player seat or
+order sequence. `watch` replies contain bounded sector pages and transient
+effects; full-map and selected-player projections share the regular decoder.
+Alt+F11 changes perspective without changing visibility or control of a player.
+The host authorizes this separately from ordinary player queries, which cannot
+use `watch` to bypass fog. An active seat may explicitly request an omniscient
+sector projection only when the fixed roster contains exactly one human and
+at least one server-controlled bot. The authority derives this permission
+from its bot-seat configuration, never the request or spectator table flag.
+Alt+F11 offers Player view / Full map in that training case. World visibility,
+orders and AI remain unchanged; the setting is presentation-only and resets
+on reconnection. A perspective generation rejects delayed responses
+even after switching back to the same player. Audio uses independent bounded
+buffers (64 listeners, 48 effects each), never another player's drained queue.
+The table flag is part of the authority handoff identity; legacy journals with
+viewing disabled retain their existing identity. Observer-host rendering uses
+the same read-only projection as a guest. Regressions:
+`spectator_protocol_test.rb`, `spectator_transport_test.rb`,
+`spectator_native_test.rb`, and the shared `table_variant_labels_test.rb`.
+
+Power Empires keeps table departure and army surrender separate. Alt+F10 belongs
+only to the active skirmish map and opens the ending picker; chat keeps its
+ordinary shortcuts. A confirmed surrender uses the existing seat order for
+hosts and guests alike, without leaving or aborting the table. The other
+armies continue until the normal victory condition is met. Revalidate the
+army after each modal, because simulation continues behind the picker.
+Regression: `test/games/power_empires/surrender_menu_native_test.rb` covers native
+input, cancellation, guest surrender, observation and return to the same map.
+
+Power Empires hands a battle over with a private journal
+(`HostedMatch`, `lib/power_empires/hosted_match.rb`). The versions written and
+restored are listed only in [its own document](POWER_EMPIRES.md#identifiers-and-formats). It stores human commands
+and a streaming SHA-256 digest of computer commands; from version 17 the header
+also carries the opening-truce tick. Recovery runs the same planners at the
+same ticks and verifies their digest before resuming; it does not trust a
+restored planner object. Restore selects the recorded planner strategy
+and rule set from the version number. The previous referee keeps its paused
+battle until the successor's receipt is public. If ownership moves on first, it
+offers the same battle again or resumes it. The successor hears restoring
+progress, and a host whose journal is full hears once that the battle can no
+longer be handed over. The 2 MiB transfer, 16,384 retained orders and bounded
+replay clock limits apply to every version. Computer commands are not retained
+as rows (version 5 onwards), so they do not consume the retained-order budget.
+The board seed mixes the public boot token with a secret held only by the
+first host, so guests cannot recompute enemy starts from table data. The
+journal header carries the seed, and a successor referee takes it from the
+journal it was handed rather than deriving it.
+Regressions: `handover_test.rb`, `client_handover_test.rb` and
+`session_handover_test.rb`.
+
+Power Empires uses pg-power-empires-private-18 for the private simulation
+and pg-power-empires-handoff-5 when changing the referee. Mission saves
+(`MissionJournal`, `lib/power_empires/mission_journal.rb`) carry the game ID and
+are validated on load.
+Campaign progress is separate and is not reset.
+
+Power Empires private presentation preferences live in `power_empires_presentation.json`.
+F10's building-order grouping uses the shared native choice helper and atomic
+Program JSON writes; it does not change table options or simulation state.
+The saved choice applies to skirmishes and campaigns. Building-menu acceptance
+rechecks the selected workers, sector and available order after the modal.
+
+Power Empires boarding reservations belong to the simulation, keyed by carrier
+and passenger. Until physical arrival, passengers remain attackable in their
+land sector. Capacity uses transport volume, not passenger count. Retasking,
+death and capture release reservations. Owned roster pages include bounded
+current/maximum mana, computed with regeneration; they reveal no enemy mana.
+Remembered passages preserve their last observed barrier state. Regression
+coverage is in `session_boarding_test.rb`, `session_feedback_native_test.rb`
+and `session_reports_test.rb`.
+
+Combat reports keep separate engagement totals and unreported counts. A
+minute report drains only the latter; a final sector report uses the total.
+Repeated-attack speech suppression cannot suppress these progress entries.
+Ordinary economy speech expires after 12 simulation ticks (three seconds),
+without removing history. Spell completions are grouped in history and do
+not request speech. Buffer navigation does not change the map cursor.
+
 Pong's Inferno difficulty adds `-inferno-1` to its existing event dialect,
 including mixed and doubles matches. Earlier clients normalize an unknown
 difficulty to Normal and cannot simulate this ball speed; their invitations

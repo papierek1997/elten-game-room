@@ -44,7 +44,7 @@ class GameRoomLiveSessionStore
   PRIVATE_CARDS_DISCOVERY_PROTOCOL = 9
   DISCOVERY_BYTES = 1024
   MAX_OPTIONS_BYTES = 8192
-  MAX_CAPACITY = 8
+  MAX_CAPACITY = GameRoomTableControl::MAX_SEATS
   STACK_ENTRIES = 4_096
   STACK_ENTRY_BYTES = 16_384
   ARCHIVE_EVENTS_PER_RECORD = 10
@@ -814,7 +814,7 @@ class GameRoomLiveSessionStore
   end
 
   def abort_game(session, reason: nil)
-    raise ArgumentError, 'Invalid interruption reason' unless reason == nil || reason == 'not_enough_players'
+    raise ArgumentError, 'Invalid interruption reason' unless reason.nil? || GameRoomEventProtocol.valid_interruption_reason?(reason,session['game'])
     table_id = table_identifier(session["table_id"])
     id = session["__id"].to_i
     ensure_current(table_id, force: true)

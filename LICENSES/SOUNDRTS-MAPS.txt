@@ -1,0 +1,16 @@
+SoundRTS maps, scenario data and rule declarations
+
+Reference revision: f3bd98384fb991e17b55e2f40bf31bf9e1f14989
+Repository: https://github.com/soundmud/soundrts
+Sources: res/multi, single-player campaign and orc scenario, base and
+map-specific declarations. The packaged quarry also contains a rule override.
+The Power Games compiler preserves the authored layouts and scenario behaviour;
+new interface titles and the Ruby implementation are separate from this data.
+
+The upstream README explicitly limits the BSD statement to Python source
+code and does not identify a general licence for other materials. Some map
+sources carry an individual author's reservation; for example see
+res/multi/z5.txt. No blanket licence for the maps is asserted by Power Games.
+The maintainer's permission recorded in SOUNDRTS-AUDIO.txt applies to
+recordings, not automatically to maps. Verify redistribution permissions for
+the map data before a public package. A private test is not such a clearance.

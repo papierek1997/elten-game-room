@@ -44,6 +44,7 @@ require_relative "krowa"
 require_relative "mania_pisania"
 require_relative "axel_pong"
 require_relative "audio_ball"
+require_relative "power_empires"
 require_relative "darts"
 require_relative "war"
 require_relative "scientific_war"
@@ -106,6 +107,7 @@ module GameRoomGames
     GameRoomGames::ManiaPisania,
     GameRoomGames::AxelPong,
     GameRoomGames::AudioBall,
+    GameRoomGames::PowerEmpires,
     GameRoomGames::Darts,
     GameRoomGames::War,
     GameRoomGames::ScientificWar,

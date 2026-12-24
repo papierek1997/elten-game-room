@@ -1,5 +1,25 @@
 # Third-party notices
 
+Power Empires is inspired by SoundRTS and uses selected effects from the SoundRTS soundpack, with
+selected original-game effects for cues the mod does not replace. Source,
+credits and the scope of the distribution permission: [SoundRTS recordings](LICENSES/SOUNDRTS-AUDIO.txt).
+Human farms use an excerpt of [Chickens demanding food](https://commons.wikimedia.org/wiki/File:Chickens_demanding_food.ogg)
+by alys, PD Sounds, public domain.
+The pig farm uses a separate CC BY 3.0 mix of Caroline Ford and Mike Koenig
+recordings. See [credits and edits](LICENSES/SOUNDRTS-AUDIO.txt) and
+[the licence](LICENSES/CC-BY-3.0.txt).
+The town hall uses a separate CC BY 4.0 mix of three recordings from
+Sounds of Changes. See [credits and edits](LICENSES/SOUNDRTS-AUDIO.txt)
+and [the licence](LICENSES/CC-BY-4.0.txt).
+The workshop uses an edited recording of a wheelwright by Monika Widzicka
+under CC BY 4.0. See the [credits](LICENSES/SOUNDRTS-AUDIO.txt) and
+[licence](LICENSES/CC-BY-4.0.txt).
+The keep, castle, barracks and great hall use independent mixes of CC0,
+public domain, CC BY 3.0 and CC BY 4.0 recordings. See the [credits,
+sources, edits and terms for each building](LICENSES/SOUNDRTS-AUDIO.txt).
+The original battlefields, missions and rule data have separate
+[source and redistribution notes](LICENSES/SOUNDRTS-MAPS.txt).
+
 Billiards uses CC0 ball/rail recordings by Za-Games and mccarthy@bedmas.com,
 and a CC BY 4.0 pool recording by cmusounddesign. Sources and edits are documented in
 `LICENSES/BILLIARDS-SOUNDS.txt`; the CC BY license is included in

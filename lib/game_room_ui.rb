@@ -264,10 +264,14 @@ module GameRoomUI
       append_game_room_invitation(menu)
     end
 
+    def game_room_invitation_shortcut?
+      true
+    end
+
     def append_game_room_invitation(menu)
       return unless game_room_invitation_context?
 
-      menu.option(GameRoomContent.utf8(_("Accept invitation")), nil, "j") do
+      menu.option(GameRoomContent.utf8(_("Accept invitation")), nil, game_room_invitation_shortcut? ? "j" : "") do
         accept_game_room_invitation
       end
     end
@@ -337,7 +341,7 @@ module GameRoomUI
           keyboard_binding_pressed?([0x54,:control],first:true)
         open_tournaments
       end
-      if game_room_hotkeys_active? && @game_room_program&.respond_to?(:switch_to_invited_table, true) &&
+      if game_room_hotkeys_active? && game_room_invitation_shortcut? && @game_room_program&.respond_to?(:switch_to_invited_table, true) &&
           main_shortcut_pressed?('j', first: true)
         # Handle this before the focused field, including chat and modal forms.
         # The existing invitation path owns admission, confirmation and cleanup.
@@ -465,7 +469,7 @@ module GameRoomUI
         game_room_general_help_tips.to_a
       end
       global_tips = GLOBAL_TIPS.map { |tip| _(tip) } + GameRoomUI.direct_volume_tips
-      if @game_room_program&.respond_to?(:switch_to_invited_table, true)
+      if game_room_invitation_shortcut? && @game_room_program&.respond_to?(:switch_to_invited_table, true)
         global_tips.unshift(GameRoomContextHelp.shortcut_tip('Ctrl+J', _("Accept invitation")))
       end
       global_tips.unshift(GameRoomContextHelp.shortcut_tip('Ctrl+Shift+T',_("My tournaments"))) if game_room_tournament_shortcut?

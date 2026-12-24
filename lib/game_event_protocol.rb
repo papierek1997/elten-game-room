@@ -12,6 +12,10 @@ module GameRoomEventProtocol
   ARCHIVE_EVENT_FIELDS = %w[id sequence actor action value created_at game_time].freeze
   module_function
 
+  def valid_interruption_reason?(reason, game)
+    reason == 'not_enough_players' || (reason == 'power_empires_authority_lost' && game == 'power_empires')
+  end
+
   def single_line_text?(value, limit, empty: false)
     value.is_a?(String) && (empty || !value.empty?) && value.length <= limit && !value.match?(/[\r\n\0]/)
   end

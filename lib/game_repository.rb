@@ -18,7 +18,7 @@ class GameRepository
   MAX_PLAYERS = GameRoomTableControl::MAX_SEATS
   MAX_PLAYER_LENGTH = 64
   PLAYERS_FORMAT_VERSION = 1
-  MAX_PLAYERS_JSON_LENGTH = 1_024
+  MAX_PLAYERS_JSON_LENGTH = 2_560
 
   def initialize(program, transport: nil, server_tables: nil)
     @transport = transport || GameRoomTransport.new(program)

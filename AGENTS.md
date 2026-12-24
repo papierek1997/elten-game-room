@@ -37,13 +37,14 @@ existing creator-text protection and source restrictions intact.
 
 ## Current contract
 
-- After every accepted change to `main`, synchronize the maintained
-  `deathmatch` and `soundrts` branches **from main**, not into it or into
-  each other. Preserve all unpublished work. Review shared registry, input,
+- Power Empires is part of the standard `main` release starting with 2.0.7.
+  After every accepted change to `main`, synchronize the maintained
+  `deathmatch` and `soundrts` branches **from main**, not from each other.
+  Preserve all unpublished work. Review shared registry, input,
   audio, replay, tournament, localization and packaging conflicts against
   both versions; test the affected common paths and each game's own entry
-  points. Confirm that neither experimental game nor its assets appear in
-  the release tree. Publish the branches separately when publishing updates.
+  points. Keep Deathmatch and its assets out of the release and `soundrts`
+  trees. Publish the branches separately when publishing updates.
 
 - The sources require the final ELTEN 3.0.5 release; the integration contract
   is described in [HOST_API.md](docs/HOST_API.md).
