@@ -338,3 +338,12 @@ scout.send(:apply,:sector,[224,1],fog.merge('page'=>1))
 assert_equal([],scout.objects(224))
 assert_equal([224,0],scout.send(:sector_query))
 assert_equal({},scout.survey(224)[:last_contacts])
+
+# A second page in the same fog continues both contacts and geography.
+scout.send(:apply, :sector, [224, 0], fog)
+continuation = fog.merge('page'=>1, 'memory'=>[[0, 'infantry', 4]], 'exits'=>[])
+scout.send(:apply, :sector, [224, 1], continuation)
+remembered = scout.survey(224)
+assert_equal({[0, :archer]=>2, [0, :infantry]=>4}, remembered[:last_contacts])
+assert_equal([[223, :path, true]], remembered[:exits])
+assert_equal([], scout.objects(224))

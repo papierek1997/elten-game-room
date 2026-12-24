@@ -404,29 +404,50 @@ module GameRoomPowerEmpires
         @revision+=1
         return
       end
-      if data['page']==0 && (arg[3] || @sector)==(@listening_at || @sector)
-        @ambient_at,@ambient_time=arg[3] || @sector,@clock.call
-        @ambient=Array(data['ambient']).first(Cues::AMBIENT_LIMIT).select do |r|
-          r.is_a?(Array) && r.size==3 && r[0].is_a?(Integer) && r[0].between?(0,@width*@height-1) &&
-            r[1].is_a?(Integer) && r[1].between?(0,Cues::AMBIENT.size-1) &&
-            r[2].is_a?(Integer) && r[2].between?(0,10200)
-        end
+
+      apply_sector_ambience(arg[3] || @sector, data) if data['page'] == 0
+      if visibility == :visible
+        apply_visible_sector_page(data)
+      else
+        apply_hidden_sector_page(data, visibility)
       end
-      if visibility!=:visible
-        @remembered={} if data['page']==0 || !@remembered
-        Array(data['memory']).first(8).each { |side,k,n| type=enum(k); @remembered[[side,type]]=n if type && n.is_a?(Integer) }
-        navigation=remembered_navigation_page(data)
-        @seen={visibility:visibility,terrain:enum(data['terrain']),high:data['high']==true,last_contacts:@remembered.dup,
-          counts:{},deposits:nil,build:[]}.merge(navigation)
-        @entry=nil
-        page,last=%w[page last].map { |key| data[key].is_a?(Integer) ? data[key] : 0 }
-        @sector_page=last>page ? page+1 : 0
-        @next[:sector]=0.0 if @sector_page>0
-        @revision+=1
-        remember_navigation if visibility==:remembered
-        return
+    end
+
+    def apply_sector_ambience(origin, data)
+      return unless origin == (@listening_at || @sector)
+
+      @ambient_at, @ambient_time = origin, @clock.call
+      @ambient = Array(data['ambient']).first(Cues::AMBIENT_LIMIT).select do |row|
+        next unless row.is_a?(Array) && row.size == 3
+        sector, cue, point = row
+        sector.is_a?(Integer) && sector.between?(0, @width * @height - 1) &&
+          cue.is_a?(Integer) && cue.between?(0, Cues::AMBIENT.size - 1) &&
+          point.is_a?(Integer) && point.between?(0, 10200)
       end
-      page,last=data.values_at('page','last')
+    end
+
+    def apply_hidden_sector_page(data, visibility)
+      @remembered = {} if data['page'] == 0 || !@remembered
+      Array(data['memory']).first(8).each do |side, kind, count|
+        type = enum(kind)
+        @remembered[[side, type]] = count if type && count.is_a?(Integer)
+      end
+      navigation = remembered_navigation_page(data)
+      @seen = {
+        visibility: visibility, terrain: enum(data['terrain']), high: data['high'] == true,
+        last_contacts: @remembered.dup, counts: {}, deposits: nil, build: []
+      }.merge(navigation)
+      @entry = nil
+      page, last = %w[page last].map { |key| data[key].is_a?(Integer) ? data[key] : 0 }
+      @sector_page = last > page ? page + 1 : 0
+      @next[:sector] = 0.0 if @sector_page > 0
+      @revision += 1
+      remember_navigation if visibility == :remembered
+      nil
+    end
+
+    def apply_visible_sector_page(data)
+      page, last = data.values_at('page', 'last')
       return unless page.is_a?(Integer) && last.is_a?(Integer) && page.between?(0,last)
       unless page==@sector_page
         return unless page==last && page<@sector_page # the authority clamped a now-absent page
@@ -461,7 +482,10 @@ module GameRoomPowerEmpires
         @sector_points[key]=point if point.is_a?(Integer) && point.between?(0,10200)
       end
       if !@seen && page==data['counts_last']
-        @entry={visibility:visibility,terrain:enum(data['terrain']),partial:data['partial']==true,high:data['high']==true,counts:@sector_rows.dup,deposits:data['resources']}
+        @entry = {
+          visibility: :visible, terrain: enum(data['terrain']), partial: data['partial'] == true,
+          high: data['high'] == true, counts: @sector_rows.dup, deposits: data['resources']
+        }
         @revision+=1
       end
       if last>page
@@ -472,10 +496,14 @@ module GameRoomPowerEmpires
         # Inserts/removals can move an object over a page boundary. Keep
         # the latest coordinates, without duplicating a target in the list.
         objects=page.zero? ? @object_rows : @object_rows.to_h { |r| [r[0]==0 ? r[1] : r.first(3),r] }.values
-        @seen={visibility:visibility,terrain:enum(data['terrain']),partial:data['partial']==true,ground:data['ground']==true,water:data['water']==true,
-            air:data['air']==true,high:data['high']==true,counts:@sector_rows.dup,
-            deposits:data['resources'],build:@sector_build,plots:@plots,exits:@exits,wall_exits:@wall_exits,water_edges:@water_edges,wrap_exits:@wrap_exits,
-            marks:@marks,points:@sector_points,objects:objects,shores:@shores,wrap_only_exits:@wrap_only_exits}
+        @seen = {
+          visibility: :visible, terrain: enum(data['terrain']), partial: data['partial'] == true,
+          ground: data['ground'] == true, water: data['water'] == true, air: data['air'] == true,
+          high: data['high'] == true, counts: @sector_rows.dup, deposits: data['resources'],
+          build: @sector_build, plots: @plots, exits: @exits, wall_exits: @wall_exits,
+          water_edges: @water_edges, wrap_exits: @wrap_exits, marks: @marks,
+          points: @sector_points, objects: objects, shores: @shores, wrap_only_exits: @wrap_only_exits
+        }
         @revision+=1
         remember_navigation
       end

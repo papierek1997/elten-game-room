@@ -60,33 +60,7 @@ module GameRoomPowerEmpires
         field=Playfield.new(story.journal.controller,announce:announce,announce_automatically:automatic,
           choose:->(title,options){ @choose.call(title,options,0) },
           objective:story.method(:goal),introduction:!!snapshot,confirm:@confirm,soundscape:mix,presentation:@presentation,program:@program)
-        leave=Button.new(_('Leave mission'))
-        save=Button.new(_('Save mission'))
-        save.on(:press) do
-          next unless @valid.call
-          @say.call(@journey.save_mission ? _('Mission saved.') : _('The mission could not be saved.'))
-        end
-        replay=Button.new(_('Save battle replay')) if @game
-        replay&.on(:press) { @program.save_audio_history(self) if @valid.call }
-        fields=[field.grid,save,replay,leave].compact
-        form=GameRoomUI::Form.new(fields,program:@program,quiet:true)
-        form.extend(MapTabRouting)
-        form.close_unless(&@valid)
-        form.game_room_background_help_enabled=true
-        form.cancel_button=leave
-        GameRoomRules.bind_ctrl_f1(form,fields,&@rules) if @rules
-        leave.on(:press) do
-          if story.world.outcome || story.journal.loading?
-            form.resume
-          else
-            decision=@choose.call(_('Leave mission'),[_('Return to mission'),_('Save and leave'),_('Leave without saving')],0)
-            if !@valid.call || decision==2 || decision==1 && @journey.save_mission
-              form.resume
-            elsif decision==1
-              @say.call(_('The mission could not be saved.'))
-            end
-          end
-        end
+        form = mission_form(story, field)
         battle=Battle.new(story.world,advance:story.method(:step),speed:@speed,finished:->(_side){ form.resume })
         battle.listen(0,field:field,mix:mix)
         # Decode a small batch per form update, never inside a key handler.
@@ -126,6 +100,43 @@ module GameRoomPowerEmpires
     end
 
     private
+
+    def mission_form(story, field)
+      leave = Button.new(_('Leave mission'))
+      save = Button.new(_('Save mission'))
+      save.on(:press) do
+        next unless @valid.call
+        @say.call(@journey.save_mission ? _('Mission saved.') : _('The mission could not be saved.'))
+      end
+      replay = Button.new(_('Save battle replay')) if @game
+      replay&.on(:press) { @program.save_audio_history(self) if @valid.call }
+
+      fields = [field.grid, save, replay, leave].compact
+      form = GameRoomUI::Form.new(fields, program: @program, quiet: true)
+      form.extend(MapTabRouting)
+      form.close_unless(&@valid)
+      form.game_room_background_help_enabled = true
+      form.cancel_button = leave
+      GameRoomRules.bind_ctrl_f1(form, fields, &@rules) if @rules
+      leave.on(:press) { request_mission_exit(story, form) }
+      form
+    end
+
+    def request_mission_exit(story, form)
+      return form.resume if story.world.outcome || story.journal.loading?
+
+      options = [_('Return to mission'), _('Save and leave'), _('Leave without saving')]
+      decision = @choose.call(_('Leave mission'), options, 0)
+      return form.resume if !@valid.call || decision == 2
+      return unless decision == 1
+
+      if @journey.save_mission
+        form.resume
+      else
+        @say.call(_('The mission could not be saved.'))
+      end
+    end
+
     # A damaged file must neither look like a fresh campaign nor be replaced.
     def journey
       @journey ||= Journey.new(@program,@account)

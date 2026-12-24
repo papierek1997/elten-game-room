@@ -1254,52 +1254,62 @@ module GameRoomPowerEmpires
         activity=unit_activity(rows.first,rows.first[5])
         words<<activity if activity
       end
-      if details && rows.size==1
-        r=rows.first
-        maximum=display_maximum_health(r).ceil
-        words << (_('Health: %{current} of %{maximum}.') % {current:r[3],maximum:maximum}) if r[3]<maximum
-      end
-      if details && rows.size==1 && World::TROOPS.key?(rows.first[1])
-        row=rows.first
-        task=row[5]
-        words << (unit_activity(row,task) || _('Idle'))
-        if task && [:patrol,:move,:advance,:gather].include?(task.first) && task[1].is_a?(Integer)
-          dest=task[1]
-          words << @grid.coordinate_label(dest%@seat.width,dest/@seat.width)
-          if [:move,:advance].include?(task.first) && task[3]
-            dest=task[3]
-            words << (_('Last waypoint: %{place}.') % {place:@grid.coordinate_label(dest%@seat.width,dest/@seat.width)})
-          end
-        end
-      elsif details && rows.size==1 && (status=@seat.factory(rows.first[0]))
-        recruits=recruitment_text(status[:recruitment],status[:training])
-        words<<recruits if recruits
-        words<<_('Upgrade in progress') if rows.first[5]&.first==:upgrade
-        words << (_('Research: %{name}') % {name:label(status[:research])}) if status[:research]
-        words<<fleet_activity([:paused_research,status[:paused_research]]) if status[:paused_research]
-        words<<fleet_activity([:paused_upgrade,status[:paused_upgrade]]) if status[:paused_upgrade]
-        if status[:blocked]
-          reason = case status[:blocked]
-          when :housing then _('Waiting for housing.')
-          when :gold then _('Waiting for gold.')
-          when :wood then _('Waiting for timber.')
-          when :stone then _('Waiting for stone.')
-          when :prerequisite then _('Waiting for the required building.')
-          end
-          words << reason if reason
-        end
-        if status[:repeat] && (status[:blocked] || status[:repeat] != status[:training])
-          words << (_('Next: %{unit}.') % {unit:label(status[:repeat])})
-        end
-      elsif details && rows.one?
-        # A guest's first factory query is asynchronous. The roster already
-        # describes the current job; never wait for the detailed queue here.
-        activity=unit_activity(rows.first,rows.first[5])
-        words<<activity if activity
-      end
+      append_unit_details(words, rows.first) if details && rows.one?
       words.concat(fleet_details(rows)) if details
-      words.map { |sentence| sentence.sub(/[.]\z/,'') }.join('. ')
+      words.map { |sentence| sentence.sub(/[.]\z/, '') }.join('. ')
     end
+
+    def append_unit_details(words, row)
+      maximum = display_maximum_health(row).ceil
+      if row[3] < maximum
+        words << (_('Health: %{current} of %{maximum}.') % {current: row[3], maximum: maximum})
+      end
+
+      if World::TROOPS.key?(row[1])
+        append_troop_activity(words, row)
+      elsif (status = @seat.factory(row[0]))
+        append_factory_activity(words, row, status)
+      else
+        # A guest's first factory query is asynchronous. Use the roster until it arrives.
+        activity = unit_activity(row, row[5])
+        words << activity if activity
+      end
+    end
+
+    def append_troop_activity(words, row)
+      task = row[5]
+      words << (unit_activity(row, task) || _('Idle'))
+      return unless task && %i[patrol move advance gather].include?(task.first) && task[1].is_a?(Integer)
+
+      dest = task[1]
+      words << @grid.coordinate_label(dest % @seat.width, dest / @seat.width)
+      return unless %i[move advance].include?(task.first) && task[3]
+
+      waypoint = task[3]
+      place = @grid.coordinate_label(waypoint % @seat.width, waypoint / @seat.width)
+      words << (_('Last waypoint: %{place}.') % {place: place})
+    end
+
+    def append_factory_activity(words, row, status)
+      recruits = recruitment_text(status[:recruitment], status[:training])
+      words << recruits if recruits
+      words << _('Upgrade in progress') if row[5]&.first == :upgrade
+      words << (_('Research: %{name}') % {name: label(status[:research])}) if status[:research]
+      words << fleet_activity([:paused_research, status[:paused_research]]) if status[:paused_research]
+      words << fleet_activity([:paused_upgrade, status[:paused_upgrade]]) if status[:paused_upgrade]
+      reason = case status[:blocked]
+               when :housing then _('Waiting for housing.')
+               when :gold then _('Waiting for gold.')
+               when :wood then _('Waiting for timber.')
+               when :stone then _('Waiting for stone.')
+               when :prerequisite then _('Waiting for the required building.')
+               end
+      words << reason if reason
+      if status[:repeat] && (status[:blocked] || status[:repeat] != status[:training])
+        words << (_('Next: %{unit}.') % {unit: label(status[:repeat])})
+      end
+    end
+
     # Prices belong to choosing an order, not to repeated activity reports.
     # Reuse the same map-specific plan as the costs/requirements reference.
     def order_plan(choice)
