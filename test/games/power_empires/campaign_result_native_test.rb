@@ -161,4 +161,29 @@ end
   assert_equal(nil,journey.mission,'Escape left a running mission')
   assert_equal(:abandoned,journey.leave(journey.start(0)),'Cancelled mission could not be restarted')
 end
+
+# Resume a saved mission. Returning to the map and a failed save must both
+# keep the same form open until the player explicitly leaves without saving.
+GameRoomLocalization.boot(directory: File.expand_path('../../../locale', __dir__), settings: {'interface_language'=>'en'})
+pe = GameRoomPowerEmpires
+checkpoint = pe::Campaign.open(0).journal.snapshot
+program = Object.new
+program.define_singleton_method(:read_json) do |path, default:|
+  path == pe::Journey::SLOTS ? {Session.name.downcase => {'0' => checkpoint}} : default
+end
+program.define_singleton_method(:update_json) { |*| raise IOError, 'Cannot save' }
+program.define_singleton_method(:create_sound_from_asset) { |*| nil }
+choices = [0, 0, 1, 2] # Resume, return to mission, save and leave, leave without saving.
+choose = lambda do |_title, _options, default|
+  assert_equal(0, default)
+  choices.shift
+end
+spoken = []
+screen = pe::CampaignScreen.new(program, account: Session.name, say: ->(line) { spoken << line }, choose: choose)
+still_playing = ->(form) { assert_equal(0, form.index, 'Lost map focus after declining to leave') }
+CampaignResultDriver.new([[], [27], [], still_playing, [27], [], still_playing, [27], []])
+assert_equal(:abandoned, screen.run(0))
+assert_equal([], choices)
+assert_equal(1, spoken.count('The mission could not be saved.'))
+
 puts 'Campaign briefing and results: native text, focus, Tab/back, frozen pregame, Enter/Escape, cancellation cleanup, no duplicate introduction, saving and outcomes passed in five languages.'
