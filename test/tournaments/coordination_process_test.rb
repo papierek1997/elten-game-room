@@ -22,7 +22,13 @@ finish=->(child) do
     env:ENV.to_h.slice('TMPDIR','TMP','TEMP','GEM_PATH','GEM_HOME','RUBYLIB','RUBYOPT','ELTEN_HOST_SOURCE','ELTEN_ZSTD_LIBRARY','COORD_EVIDENCE_DIR')}))
   F.assert(status.success?,"Dziecko #{pid}: #{File.binread(prefix+'.stderr.raw')}")
   File.binwrite(prefix+'.request.raw',File.binread(command[2]))
-  File.binwrite(prefix+'.service-state.raw',File.binread(command[3])) if File.file?(command[3])
+  # A sibling may still be committing the next transaction. On Windows,
+  # opening service.json for evidence can block its atomic replacement.
+  snapshot=File.open(command[3]+'.lock',File::RDWR|File::CREAT,0o600) do |lock|
+    lock.flock(File::LOCK_SH)
+    File.binread(command[3]) if File.file?(command[3])
+  end
+  File.binwrite(prefix+'.service-state.raw',snapshot) if snapshot
   Dir.glob(File.join(command[4],'coordination-v1','*.json')).each_with_index do |path,index|
     File.binwrite(prefix+".journal-#{index}.raw",File.binread(path))
   end
